@@ -61,6 +61,10 @@ function withSiteHeaders(response, pathname, encodeBody = "automatic", immutable
     // Unlisted mockups (worker/mockups.js): reachable only by link, never indexed.
     // The Fernwork QR reader mockup needs the camera.
     headers.set("X-Robots-Tag", "noindex, nofollow");
+    if (mockup === "mueller") {
+      headers.set("Cache-Control", "private, no-cache");
+      headers.set("Referrer-Policy", "no-referrer");
+    }
     if (mockup === "projects") {
       headers.set("Cache-Control", "no-cache, no-store, must-revalidate");
       headers.set("Referrer-Policy", "no-referrer");
@@ -96,6 +100,27 @@ function withSiteHeaders(response, pathname, encodeBody = "automatic", immutable
   });
 }
 
+// Mockups behind a simple shared password (HTTP Basic, any user name). Only the SHA-256 of the password is stored.
+const PASSWORD_SHA256 = {
+  mueller: "6647a187d9f708818d0acd116133383cae0ad23532e3194f4dcfdb386a486259", // Stefan Müller Vermessung website draft
+};
+
+async function passwordOk(request, hash) {
+  const auth = request.headers.get("Authorization") || "";
+  const m = auth.match(/^Basic\s+(.+)$/i);
+  if (!m) return false;
+  let decoded;
+  try {
+    decoded = new TextDecoder().decode(Uint8Array.from(atob(m[1]), (c) => c.charCodeAt(0)));
+  } catch {
+    return false;
+  }
+  const password = decoded.slice(decoded.indexOf(":") + 1);
+  const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(password));
+  const hex = [...new Uint8Array(digest)].map((b) => b.toString(16).padStart(2, "0")).join("");
+  return hex === hash;
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
@@ -117,6 +142,19 @@ export default {
     if (prefixMatch) {
       site = prefixMatch[1];
       pathname = prefixMatch[2] || "/";
+    }
+
+    const locked = site === "gehirn" ? PASSWORD_SHA256[pathname.split("/")[1]] : null;
+    if (locked && !(await passwordOk(request, locked))) {
+      return new Response("Passwort erforderlich", {
+        status: 401,
+        headers: {
+          "WWW-Authenticate": 'Basic realm="Entwurf", charset="UTF-8"',
+          "Cache-Control": "no-store",
+          "X-Robots-Tag": "noindex, nofollow",
+          "Content-Type": "text/plain; charset=utf-8",
+        },
+      });
     }
 
     // The berg:work Projects web preview moved to bergwork.app (built there from the Fernwork monorepo). The old copy
