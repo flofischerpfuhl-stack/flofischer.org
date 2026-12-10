@@ -10,6 +10,7 @@ export const MOCKUPS = new Set([
   "fernlings", // Fernworld starter Fernlings as spinnable 3D models
   "fernwork", // Fernwork One redesign mockups
   "builder", // HimmelCAD Builder UI redesign (builder-ui-lab)
+  "flaechenfenster", // HimmelCAD Builder: Create-surface window mockup (static, 2026-12-10)
   "win", // one-time Windows PC remote-access setup page (SSH + Tailscale)
   "games", // Fernworld Games test build: Fern Rangers, Pip's Tower, Fernling-Arena and Bounce Brigade
   "fernwork-editor-entwurf-2026-11", // Fernwork PDF editor design drafts, wave 2 (measure bar, properties, selection, stacks, phone drawer)

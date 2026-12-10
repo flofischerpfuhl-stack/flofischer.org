@@ -1,0 +1,139 @@
+// Beispieldaten: erfundenes Straßenaufmaß (keine Kundendaten). Lokale Koordinaten in m, Höhen in m.
+// Straße in x-Richtung, Achse y = 20, Fahrbahn 6 m, Bordstein 0.30 m, Gehweg 2.50 m, Vorgärten.
+// Südseite: Grundstückszufahrt mit abgesenktem Bord bei x 38–44 – dort kreuzt die Bordsteinlinie
+// die Rinne zweimal ohne gemeinsamen Messpunkt (Problem „Crossing breaklines").
+(function () {
+  function rng(seed) {
+    return () => {
+      seed |= 0;
+      seed = (seed + 0x6d2b79f5) | 0;
+      let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+  const R = rng(11);
+  const zc = (x) => 102.8 - 0.012 * x;
+  const gut = (x) => zc(x) - 0.075;
+  function terrain(x, y) {
+    const d = Math.abs(y - 20);
+    const g = gut(x);
+    if (d <= 3) return zc(x) - 0.025 * d;
+    if (d <= 3.3) return g + (0.12 * (d - 3)) / 0.3;
+    const kt = g + 0.12;
+    if (d <= 5.8) return kt + 0.02 * (d - 3.3);
+    return kt + 0.05 + 0.018 * (d - 5.8) + 0.08 * Math.sin(x / 9 + y / 5) + 0.05 * Math.cos(x / 4.3);
+  }
+  const r3 = (v) => Math.round(v * 1000) / 1000;
+  const noise = () => (R() - 0.5) * 0.008;
+
+  const points = [];
+  let no = 1001;
+  const clock = (i) => {
+    const m = 8 * 60 + 5 + i * 2;
+    return `${String(Math.floor(m / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`;
+  };
+  function addP(x, y, z, code) {
+    const p = { id: 'p' + no, no: String(no), x: r3(x), y: r3(y), z: z == null ? null : r3(z + noise()), code, time: clock(points.length) };
+    no++;
+    points.push(p);
+    return p;
+  }
+
+  const lines = [];
+  function line(id, name, group, pts, opts = {}) {
+    lines.push({ id, name, group, pts, closed: !!opts.closed, heightless: !!opts.heightless });
+  }
+
+  const xs = [];
+  for (let x = 4; x <= 82; x += 6) xs.push(x);
+  xs.push(86);
+  for (const side of [
+    { s: 1, n: '1' },
+    { s: -1, n: '2' },
+  ]) {
+    const gy = 20 + side.s * 3;
+    const ky = 20 + side.s * 3.3;
+    const by = 20 + side.s * 5.8;
+    const G = [];
+    const K = [];
+    const B = [];
+    for (const x of xs) G.push(addP(x, gy, terrain(x, gy), 'Rinne'));
+    let kx = xs;
+    if (side.s === -1) kx = [4, 10, 16, 22, 28, 34, 38, 39.2, 42.8, 44, 50, 56, 62, 68, 74, 80, 86];
+    for (const x of kx) {
+      if (x === 39.2 || x === 42.8) K.push(addP(x, 17.25, gut(x) + 0.03, 'Bordstein oben'));
+      else K.push(addP(x, ky, terrain(x, ky), 'Bordstein oben'));
+    }
+    for (const x of xs) B.push(addP(x, by, terrain(x, by), 'Gehweg hinten'));
+    const xyz = (p) => [p.x, p.y, p.z];
+    line('BO' + side.n, 'Bordstein oben ' + side.n, 'Bordstein oben', K.map(xyz));
+    line('RI' + side.n, 'Rinne ' + side.n, 'Rinne', G.map(xyz));
+    line('GH' + side.n, 'Gehweg hinten ' + side.n, 'Gehweg hinten', B.map(xyz));
+  }
+  for (let x = 7; x <= 85; x += 8) addP(x, 20 + (R() - 0.5) * 0.2, terrain(x, 20), 'Fahrbahn');
+
+  const inBuilding = (x, y) => x > 8 && x < 22 && y > 3.3 && y < 11.7;
+  const garden = [];
+  while (garden.length < 64) {
+    const x = 3 + R() * 84;
+    const y = R() < 0.5 ? 3 + R() * 10.6 : 26.4 + R() * 11;
+    if (inBuilding(x, y)) continue;
+    garden.push(addP(x, y, terrain(x, y), 'Gelände'));
+  }
+  // Same position, other height: measured again from another station.
+  const first = garden[9];
+  const again = addP(first.x + 0.012, first.y - 0.008, first.z + 0.033 - noise(), 'Gelände');
+  again.time = '11:40';
+  first.time = '09:12';
+  // A manhole cover measured without height.
+  const shaft = { id: 'p2210', no: '2210', x: 61.3, y: 18.4, z: null, code: 'Schacht', time: '10:02' };
+  points.push(shaft);
+
+  const bnd = [
+    [2, 2.5],
+    [46, 2],
+    [88, 2.6],
+    [88.4, 20],
+    [88, 37.6],
+    [45, 38],
+    [2.4, 37.5],
+    [2, 20],
+  ].map(([x, y]) => [x, y, r3(terrain(x, y))]);
+  line('GR', 'Grenze Aufmaß', 'Grenze Aufmaß', bnd, { closed: true });
+  line(
+    'GEB',
+    'Gebäude 12',
+    'Gebäude',
+    [
+      [9, 4, null],
+      [21, 4, null],
+      [21, 11, null],
+      [9, 11, null],
+    ],
+    { closed: true, heightless: true },
+  );
+  line(
+    'ZA',
+    'Zaun 1',
+    'Zaun',
+    [
+      [26, 12.4, null],
+      [55, 12.4, null],
+      [84, 12.6, null],
+    ],
+    { heightless: true },
+  );
+
+  // A cloud, sampled for the view (the real one has 1.24 M points).
+  const C = rng(5);
+  const cloud = [];
+  while (cloud.length < 3600) {
+    const x = C() * 90;
+    const y = C() * 40;
+    if (inBuilding(x, y)) continue;
+    cloud.push([x, y, terrain(x, y) + (C() - 0.5) * 0.02]);
+  }
+
+  window.DATA = { points, lines, cloud, terrain, dup: [first.id, again.id], shaft: shaft.id, cloudCount: 1243518 };
+})();

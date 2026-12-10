@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="de" class="hc-theme-dark show-v">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow, noarchive" />
+    <title>Flächenfenster</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <div class="review">
+      <b>Flächenfenster · Mockup</b>
+      <button data-scn="start">1 Geöffnet</button>
+      <button data-scn="roles">2 Rollen gesetzt</button>
+      <button data-scn="focus">3 Problem gewählt</button>
+      <button data-scn="ready">4 Bereit</button>
+      <button data-scn="cloud">5 Mit Punktwolke</button>
+      <button data-scn="edit">6 Rezept bearbeiten</button>
+      <span class="sep"></span>
+      <button id="tg-v" class="on">Vorschläge markieren</button>
+      <button id="tg-light">Hell</button>
+      <button id="tg-notes">Notizen</button>
+    </div>
+
+    <div class="notes" id="notes" hidden>
+      <button class="btn small x">Schließen</button>
+      <h2>Flächenfenster – was anders ist</h2>
+      <p style="margin:0 0 6px;color:var(--ui-fg-secondary)">
+        Ablauf: links die Rolle je Linie setzen (nichts ist vorbelegt), die Vorschau rechnet live, rechts
+        stehen nur noch die offenen Probleme. Klick auf ein Problem springt hin, die Korrektur steht direkt
+        darunter. <kbd>↑</kbd>/<kbd>↓</kbd> gehen die Stellen durch, <kbd>Strg+Z</kbd> nimmt Korrekturen
+        zurück, <kbd>Esc</kbd> schließt nie das Fenster. Violett markiert = Vorschlag (V1–V8).
+      </p>
+      <h3>Vorschläge gegenüber dem Lab-Entwurf</h3>
+      <ol>
+        <li><b>V1</b> Rechte Spalte ohne Umschalter „Issues | Fixes“ und ohne Filter „Show resolved“: eine
+          Liste, oben der Plan, darunter die Problemklassen. Die Zahl offener Probleme steht nur im Spaltenkopf.</li>
+        <li><b>V2</b> Korrekturen stehen aufgeklappt unter der gewählten Stelle (statt unten angeheftet), mit
+          „All n“ am selben Knopf – damit entfällt der eigene Reiter für flächenweite Korrekturen.
+          Bei Kreuzungen und Dubletten stehen die beiden Höhen daneben.</li>
+        <li><b>V3</b> „Line without role“: Klick springt zur Zeile links und öffnet dort das Rollenfeld,
+          statt die Rollen ein zweites Mal als Knöpfe in der Problemliste anzubieten.</li>
+        <li><b>V4</b> Abschnitt „Corrections“ links: jede Änderung am Entwurf als Zeile, einzeln
+          zurücknehmbar (×). Links steht damit das ganze Rezept (Quellen, Umriss, Korrekturen), so wie es
+          später „Edit recipe“ wieder öffnet.</li>
+        <li><b>V5</b> Wolke: „außerhalb des Umrisses“ und „nahe Bruchkanten“ weglassen (Florian S10) als
+          Schalter in Corrections – keine Fehlerklassen, die Create sperren (die Fehlerliste im Wiki
+          kennt sie nicht).</li>
+        <li><b>V6</b> Rollen in der Ansicht nur über die Strichart (grau: Bruchkante durchgezogen,
+          Formlinie gestrichelt, Rand dick, Loch mittel); rot gestrichelt = Linie ohne Rolle. Außerhalb des
+          Umrisses und Löcher abgedunkelt. Problemstellen sind rote Punkte, die gewählte gelb.</li>
+        <li><b>V7</b> Umriss: ist eine Linie Rand, steht ihr Name dort (statt eines gesperrten Umschalters
+          Hull | Max edge).</li>
+        <li><b>V8</b> „Point without height“ bietet neben „Leave out point“ den Sprung zu „Assign heights…“
+          (Wiki-Empfehlung, noch nicht entschieden).</li>
+      </ol>
+      <h3>Unverändert aus Lab und Wiki</h3>
+      <ul>
+        <li>Erst Linien, dann je Linie die Rolle in dieser Fläche; keine Vorbelegung aus Layer oder Spezifikation;
+          Gruppen nach Spezifikation, eine Rolle für die ganze Gruppe.</li>
+        <li>Plan „n fixes resolve all“ mit Apply all; Korrektur für eine Stelle oder alle; Create wartet auf jedes
+          offene Problem; Schließen fragt Keep draft / Discard draft.</li>
+        <li>Fuß: „Ready“ links, genau zwei Knöpfe; eigene Ansicht Plan | 3D, Zuschnitt zeichnen, Punkte weglassen.</li>
+      </ul>
+      <h3>Offene Fragen an Florian</h3>
+      <ol>
+        <li>Bordstein kreuzt an der Zufahrt die Rinne ohne gemeinsamen Punkt (Δz 7 cm): was soll das Fenster
+          anbieten? a) eine Linie gibt die Höhe (heute) · b) Schnittpunkt einfügen mit der Höhe einer Linie
+          (wie RIBs Fehlerkorrektur) · c) beides.</li>
+        <li>Neun Linien ohne Rolle: Rolle nur links setzen (V3) oder zusätzlich Rollenknöpfe in der Problemliste (Lab)?</li>
+        <li>Was korrigiert wurde: als Liste „Corrections“ links (V4), als Filter „Show resolved“ in der Problemliste
+          (Lab) oder nur über Rückgängig?</li>
+        <li>Wolkenpunkte außerhalb des Rands / nahe Bruchkanten: Schalter in Corrections (V5) oder Fehlerklasse, die
+          Create sperrt, bis man sie weglässt (Lab)?</li>
+      </ol>
+    </div>
+
+    <div class="desk" id="desk">
+      <div class="scaler" id="scaler">
+        <div id="deskextra"></div>
+        <div class="win" id="win" role="dialog" aria-label="Create surface">
+          <div class="head" id="head"></div>
+          <div class="side" id="side"></div>
+          <div class="stage" id="stage" data-v="6">
+            <svg class="view" id="view" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none"></svg>
+            <div class="vtools" id="vtools"></div>
+            <div class="readout" id="readout"></div>
+            <div class="vtip" id="vtip" hidden></div>
+          </div>
+          <div class="issues" id="issues"></div>
+          <div class="foot" id="foot"></div>
+          <div id="over"></div>
+          <div class="split" id="split-l" title="Drag · double-click resets"></div>
+          <div class="split" id="split-r" title="Drag · double-click resets"></div>
+          <div class="edge r" id="edge-r"></div>
+          <div class="edge b" id="edge-b"></div>
+          <div class="edge rb" id="edge-rb"></div>
+        </div>
+      </div>
+    </div>
+    <script src="./data.js"></script>
+    <script src="./app.js"></script>
+  </body>
+</html>
