@@ -12,12 +12,12 @@
   </head>
   <body>
     <div class="review">
-      <b>Oberflächenfenster · Mockup R3</b>
+      <b>Oberflächenfenster · Mockup R4</b>
       <button data-scn="start">1 Geöffnet</button>
       <button data-scn="half">2 Rollen halb</button>
       <button data-scn="roles">3 Rollen gesetzt</button>
       <button data-scn="focus">4 Kreuzung gewählt</button>
-      <button data-scn="measures">5 Maßnahmen</button>
+      <button data-scn="fixes">5 Fixes</button>
       <button data-scn="cloud">6 Mit Punktwolke</button>
       <button data-scn="ready">7 Bereit</button>
       <button data-scn="edit">8 Rezept bearbeiten</button>
@@ -28,83 +28,77 @@
     </div>
 
     <div class="notes" id="notes" hidden>
-      <button class="btn small x">Schließen</button>
-      <h2>Oberflächenfenster – Runde 3: Fehler, Maßnahmen, Plan</h2>
-      <p class="lead">Grundlage: deine Vorgabe vom 06.11. („pro Fehler alle Möglichkeiten, DGM-weite Quickfixes mit Anzahl,
-        am Anfang ein Vorschlag mit minimaler Zahl Quickfixes in der besten Reihenfolge“), S10 (Wolkenpunkte per Regel
-        weglassen), MT-D16 (keine erfundene Höhe an Kreuzungen) und die Fix-Logik im Lab.</p>
+      <button class="x">Schließen</button>
+      <h2>Oberflächenfenster – Runde 4</h2>
+      <p class="lead">Diese Runde ist jedes Teil einzeln gegen die geschriebenen Regeln geprüft (Designsystem, Listen im
+        Elementbaum, Menüs und Popups, Eingabefeld, Mauszeiger, Arbeitsfenster) und auf die Bauteile der Lab-Bibliothek
+        gestellt (Liste, Feld, Knopf, Menü, Plan, Quick fixes).</p>
 
-      <h3>Das Modell: jede Lösung ist eine Maßnahme</h3>
+      <h3>Deine drei Punkte</h3>
       <ul>
-        <li><b>Stelle</b> = ein Fehler an einem Ort (eine Kreuzung, ein Punktpaar, eine Linie mit Wolkenpunkten).</li>
-        <li><b>Maßnahme</b> = was getan wird, für jede Stelle, die sie erreicht – auch über Fehlerklassen hinweg:
-          „Remove Rinne 2“ löst ihre 2 Kreuzungen <i>und</i> ihre Wolkenpunkte. Manche Maßnahmen haben einen Wert
-          (Abstand in cm), ihre Reichweite ändert sich live mit dem Wert.</li>
-        <li>Jede Option an einer Stelle ist eine Maßnahme: Klick auf die Zeile = nur hier, „All n“ = überall, wo
-          dieselbe Maßnahme greift (Zahl steht drauf, Hover zeigt die Stellen in Liste, Balken und Ansicht).</li>
-        <li><b>Drei Blicke auf dasselbe</b> (deine drei Wünsche vom 06.11.): <i>Issues</i> – nach Fehler, je Stelle alle
-          Möglichkeiten; <i>Measures</i> – jede flächenweite Maßnahme einmal, mit Reichweite („2 crossings · 1 line“) und
-          Folge („Bends Bordstein oben 2 by up to 7.1 cm“), erst die, die alle Quellen und Rollen behalten;
-          <i>Plan</i> – oben, die wenigsten Maßnahmen, die alles lösen. Angewandte Maßnahmen stehen unter „Applied“
-          und lassen sich einzeln zurücknehmen.</li>
-        <li>Vorbild: VS Code / JetBrains (Problem → Quickfix, „Fix all of this kind“), ESLint-Regeln (Maßnahme zuerst),
-          Merge-Tools (Konflikt: „ours / theirs / beide“, einzeln oder für alle) – eine Kreuzung ist genau so ein
-          Konflikt zweier Linien.</li>
+        <li><b>Mehrfachauswahl:</b> Sources und Issues sind jetzt dieselbe Liste wie der Elementbaum – 32-px-Zeilen ohne
+          Abstand, Hover und Auswahl über die ganze Breite, eine zusammenhängende Auswahl ist ein Block. Bedienung wie im
+          Dateimanager: Klick, Strg, Umschalt, über Zeilen ziehen, Pfeile, Leertaste, Strg+A, Esc.</li>
+        <li><b>Icons:</b> ein Icon je Elementtyp (Linie, Punkte, Wolke), dasselbe wie im Elementbaum. Fünfeck und Quadrat
+          stammten aus dem Lab-Entwurf (geschlossen / ohne Höhe) – das sind Eigenschaften, keine Typen. „2D“ hat seine
+          Marke, die Rolle ihr Zeichen im Feld.</li>
+        <li><b>Rollen im Plan:</b> stehen jetzt als erste Schritte im Plan. Eine Rolle wird nie geraten, darum wartet der
+          Schritt auf deine Wahl (roter Punkt + Fehlerklasse). Nach der Wahl rechnet der Plan auf einer Kopie weiter und
+          zeigt die Folgeschritte – auch die Kreuzungen, die erst durch die Bruchkanten entstehen.</li>
       </ul>
 
-      <h3>Der Plan – und die Frage „alle Wege“</h3>
+      <h3>Was sonst gegen die Regeln verstieß</h3>
       <ul>
-        <li><b>Minimum, bewiesen:</b> geprüft werden alle Kombinationen von Maßnahmen mit steigender Größe; die erste
-          Größe, die alle erreichbaren Stellen löst, ist das Minimum (kein gieriges Verfahren). Bei echten Daten
-          zerfallen die Stellen in unabhängige Gruppen (nichts Gemeinsames: keine Linie, kein Punkt) – die Suche läuft
-          je Gruppe und bleibt klein.</li>
-        <li><b>Mehrere gleich kleine Pläne:</b> erst die kleinste Änderung; gibt es dann noch Gleichstand, rät das
-          Fenster nicht – der Schritt wartet gelb auf deine Wahl („the data favours none“), „Apply 2 of 3“
-          wendet den Rest an. Mit Scan entscheidet die Nähe zum Scan („Closer to the scan“).</li>
-        <li><b>Kann man alle Wege deterministisch finden?</b> Ja: Optionen je Stelle sind endlich, ein Abstandswert hat
-          nur endlich viele Schwellen, an denen sich etwas ändert. Aber die Zahl ganzer Wege ist das Produkt der
-          unabhängigen Entscheidungen (20 Kreuzungen × 7 Wege = 7<sup>20</sup>) – eine Liste ganzer Pläne ist
-          unbrauchbar. Darum: <i>ein</i> Plan, und jeder Schritt öffnet ein Menü mit allen Alternativen, die genau
-          dieselben Stellen lösen. So ist jeder Weg erreichbar, ohne ihn aufzuzählen.</li>
-        <li><b>Was nie in den Plan kommt:</b> Rollen (nie geraten, und sie erzeugen erst Kreuzungen – darum stehen sie
-          vor allem anderen und der Plan sagt „9 lines without role first“); Entfernen, Brechen, Mittelhöhe (verändern
-          Quellen oder erfinden eine Höhe) – die stehen als Alternativen in jedem Schritt.</li>
-        <li><b>Reihenfolge:</b> erst was Daten weglässt (Wolke, Punkte), dann Höhen – so bleibt jeder spätere Schritt gültig.</li>
+        <li>Erklärsätze, graue Unterzeilen, Gruppen-Überschriften → überall Namen mit höchstens vier Wörtern, Trennlinien
+          statt Überschriften.</li>
+        <li>Die Zahl offener Fehler stand viermal → einmal, im Kopf der rechten Spalte.</li>
+        <li>Zweiter Knopf-Look (weißes „Create“) → ein Look; „Create“ ist nur breiter.</li>
+        <li>Eigene Farben (helleres Blau, anderes Gelb) und Farbe auf Zuständen → nur Blau, Gelb, Rot aus den Tokens;
+          Hover, an, Fokus, gesperrt sind Graustufen. Auswahl und Auswahlrechteck in der Ansicht wie im Lab.</li>
+        <li>Gesperrtes war als Ganzes durchsichtig und sagte nicht warum → Wort und Symbol dimmen, der Grund steht im
+          Tooltip („11 open“, „Plan only“, „No height“).</li>
+        <li>Greifhand und Textmarke am Fensterkopf → Pfeil. Toast nach „Create“ → die Konsole meldet es.</li>
+        <li>Neu: Fokusring per Tastatur, neutrale Textauswahl, Zahlenfeld behält Unsinn rot mit „Not a number“, Menüs per
+          Pfeiltasten, Menü klappt nach oben, wenn unten kein Platz ist.</li>
+        <li>Karte mitten in der Liste → feste Fläche am Fuß der Spalte (wie „Quick fixes“ im Lab), immer am selben Ort.</li>
       </ul>
 
-      <h3>Kreuzende Bruchkanten in 2.5D</h3>
+      <h3>Rechte Spalte</h3>
       <ul>
-        <li>Eine 2.5D-Fläche hat je Lage eine Höhe. An der Kreuzung müssen beide Linien einen Punkt teilen – oder eine
-          weicht. Es gibt <b>keinen Sprung</b>: die andere Linie bekommt dort den gemeinsamen Punkt und knickt zwischen
-          ihren Nachbarpunkten. Wie stark, steht an der Option („Bordstein oben 2 drops 7.1 cm, back on its points 0.7 m
-          and 0.6 m away“) und das Profil zeigt es beim Überfahren (gelb = neu, gestrichelt = bisher).</li>
-        <li>Alle Wege stehen zur Wahl (du hattest recht: keinen vorenthalten): Höhe von A, von B, Mittelhöhe (mit Hinweis,
-          dass dort keine gemessen ist), eine Linie bricht dort (Lücke, die Fläche folgt der anderen), eine Linie entfernen.</li>
+        <li><b>Kopf:</b> Issues | Fixes, „n open“, Gelöste zeigen, Zurück/Weiter (F8). Darunter ein Segment je Stelle.</li>
+        <li><b>Plan:</b> die wenigsten Fixes, die alles lösen (alle Kombinationen geprüft, nicht gierig). Ein Schritt
+          wartet, wenn die Daten nicht entscheiden: Rollen; zwei gleich gute Wege (ohne Scan: welche Messung bleibt,
+          welche Linie die Höhe gibt); Wege, die eine Quelle entfernen. Jeder Schritt öffnet alle Alternativen für genau
+          seine Stellen, mit Anzahl; nach der Linie stehen die, die schneiden oder entfernen.</li>
+        <li><b>Issues:</b> Klasse → Stellen. Klick auf die Klasse wählt alle ihre Stellen. Unten die Fixes der Auswahl:
+          „This“ für die Stelle, „These n“ für mehrere, „All n“ überall, wo derselbe Fix greift. Bei einer Kreuzung
+          zeichnet das Profil den Fix unter dem Zeiger (gelb = neu, gestrichelt = gemessen).</li>
+        <li><b>Fixes:</b> jeder flächenweite Fix einmal mit Anzahl; „Applied“ nimmt einzelne zurück.</li>
       </ul>
 
-      <h3>Neu: Wolkenpunkte an Bruchkanten (V12)</h3>
-      <ul>
-        <li>Ein Wolkenpunkt näher als 10 cm an einer Bruchkante, dessen Höhe mehr als 2 cm von ihr abweicht, macht in
-          2.5D eine Stufe direkt neben der Kante. Je Linie eine Stelle (12 000 Punkte einzeln wären Unsinn) – hier ist die
-          Maßnahme das Erste: „Leave out cloud within 10 cm of breaklines“, Abstand im Measures-Blick einstellbar.</li>
-        <li>„Leave out outside outline“ löst keinen Fehler (Punkte außerhalb kommen nie in die Fläche) – bleibt
-          Einstellung an der Wolke links.</li>
-      </ul>
-
-      <h3>Geändert gegenüber Runde 2</h3>
+      <h3>Vorschläge (V-Marken)</h3>
       <ol>
-        <li>Klassennamen wie im Wiki: „Line without role“ (nicht „Roles“).</li>
-        <li>„n fixable · Fix all“ weg – klang, als wäre der Rest nicht lösbar. Jetzt „Plan · 3 steps resolve 4 of 4“.</li>
-        <li>Neu: Measures-Blick (V13), Plan mit Alternativen je Schritt (V4), „All n“ an jeder Option, Profil an Kreuzungen,
-          Wolkenpunkte an Bruchkanten (V12).</li>
-        <li>Unverändert: Rollen links mit Menü (V10), Regler „Other elements“ (V9), Fortschrittsbalken, F8.</li>
+        <li>Zwei Blicke „Issues | Fixes“ mit Fortschritts-Segmenten.</li>
+        <li>Fixes der Auswahl fest am Spaltenfuß, mit Profil und „This / These n / All n“.</li>
+        <li>Plan mit Rollen-Schritten, wartenden Schritten und Alternativen je Schritt.</li>
+        <li>Wolkenpunkte an Bruchkanten: eine Stelle je Linie (im Lab je Punkt).</li>
+        <li>Unter „Outline“ steht die Grenzlinie, sobald es eine gibt (statt gesperrter Wahl).</li>
+        <li>Regler „Other elements“: wie stark der Rest des Plans durchscheint.</li>
+        <li>Tasten 1–5 und Entf setzen die Rolle der gewählten Linien.</li>
+        <li>„Assign heights…“ öffnet die Funktion Höhen zuweisen.</li>
       </ol>
+
+      <h3>Nicht im Mockup</h3>
+      <ul>
+        <li>„Line without height“ kann hier nicht entstehen: das Rollenmenü sperrt Höhenrollen für 2D-Linien (wie im Lab).</li>
+        <li>Detach, Höhen zuweisen und der Auswahlmanager sind nur als violetter Hinweis da.</li>
+      </ul>
 
       <h3>Offene Fragen an Florian</h3>
       <ol>
-        <li>Mittelhöhe an Kreuzungen (MT-D16 hat sie verworfen): a) als Wahl, nie vorgeschlagen (Mockup) · b) weglassen.</li>
-        <li>Wolkenpunkte an Bruchkanten: a) Fehler, sperrt Create (Mockup) · b) Hinweis, sperrt nicht · c) keine Prüfung, nur die Regel.</li>
-        <li>Grenzen dafür: a) fest 10 cm / 2 cm · b) im Fenster einstellbar · c) in den Projekteinstellungen.</li>
+        <li>Wolkenpunkte liegen auf einer Bruchkante. a) Fehler, „Create“ wartet (Mockup, wie Lab) · b) Hinweis, „Create“
+          geht trotzdem · c) keine Prüfung, nur der Fix unter „Fixes“.</li>
+        <li>Rolle per Taste: a) 1–5 und Entf (Mockup) · b) keine Tasten, nur das Menü.</li>
       </ol>
     </div>
 
@@ -114,7 +108,7 @@
         <div class="win" id="win" role="dialog" aria-label="Create surface">
           <div class="head" id="head"></div>
           <div class="side" id="side"></div>
-          <div class="stage" id="stage" data-v="6">
+          <div class="stage" id="stage">
             <svg class="view" id="view" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none"></svg>
             <div class="vtools" id="vtools"></div>
             <div class="readout" id="readout"></div>
@@ -132,6 +126,7 @@
       </div>
     </div>
     <div class="tip" id="tip" hidden></div>
+    <div id="mockhint" hidden></div>
     <script src="./data.js"></script>
     <script src="./app.js"></script>
   </body>
