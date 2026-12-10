@@ -46,24 +46,27 @@
   const pointById = Object.fromEntries(D.points.map((p) => [p.id, p]));
 
   // ---- State ---------------------------------------------------------------------------------------
+  // The recipe: sources, roles, outline and how each place was resolved (`fx`, keyed by place). A place
+  // resolved by a measure remembers the measure (`mk`), so the measure can be shown as applied and undone.
   const base = () => ({
-    name: 'Surface 1', roles: {}, removed: [], added: [], corrections: [], leftOut: [],
-    outline: 'hull', maxEdge: 25, crops: [], cloud: false, rules: { outside: false, near: false, dist: 0.05 },
+    name: 'Surface 1', roles: {}, removed: [], added: [], fx: {}, leftOut: [], closed: [], near: {},
+    outline: 'hull', maxEdge: 25, crops: [], cloud: false, outside: false,
   });
   let R = base();
   const U = { undo: [], redo: [] };
   const V = {
-    editing: false, focus: null, sel: [], open: new Set(), stage: {}, more: new Set(), all: {}, plan: false,
+    editing: false, focus: null, sel: [], open: new Set(), stage: {}, more: new Set(), plan: true, view: 'issues',
     mode: 'plan', tool: null, cropDraft: [], closing: false, done: null, aside: false, menu: null, renaming: false,
     busy: false, showV: true, theme: 'dark', notes: false, vb: { plan: null, '3d': null }, hover: [], scn: 'start',
-    win: null, sideW: 384, issuesW: 384, adding: true, ctx: 35, box: null,
+    win: null, sideW: 384, issuesW: 400, adding: true, ctx: 35, box: null, pick: {}, preview: null, lit: [], nearD: 0.1,
   };
   const roleOf = (id) => R.roles[id] || 'none';
   const gone = (id) => R.removed.includes(id);
-  const isSrc = (l) => (l.inSel || R.added.includes(l.id)) && !gone(l.id);
+  const inSet = (l) => l.inSel || R.added.includes(l.id);
+  const isSrc = (l) => inSet(l) && !gone(l.id);
   const live = () => D.lines.filter(isSrc);
-  const leaveSet = () => new Set([...R.corrections.flatMap((c) => c.leave || []), ...R.leftOut]);
-  const closeSet = () => new Set(R.corrections.flatMap((c) => c.close || []));
+  const leaveSet = () => new Set([...Object.values(R.fx).flatMap((f) => f.leave || []), ...R.leftOut]);
+  const closeSet = () => new Set(R.closed);
 
   let busyTimer;
   function change(fn) {
@@ -76,7 +79,9 @@
   }
   const openOrder = () => check().stages.map((s) => ({ id: s.id, open: s.open.map((p) => p.id) }));
   function afterChange(before) {
-    // The focused place is fixed: the next open place of its stage takes the focus (Xcode, IDE quick fix).
+    V.preview = null;
+    // The focused place is resolved: the next open place of its kind takes the focus, then the next kind
+    // (IDE quick fix, test explorer „next failure“).
     if (V.focus && !openPlace(V.focus)) {
       const st = before.find((s) => s.open.includes(V.focus));
       const now = st && check().stages.find((s) => s.id === st.id);
@@ -85,7 +90,6 @@
         const i = st.open.indexOf(V.focus);
         next = st.open.slice(i + 1).find((id) => now.open.some((p) => p.id === id)) || now.open[0]?.id || null;
       }
-      // Its stage is done: on to the next stage with something open (test explorer: next failure).
       if (!next && st) {
         const all = check().stages;
         const k = all.findIndex((s) => s.id === st.id);
@@ -163,7 +167,7 @@
   const boundaryLine = () => live().find((l) => roleOf(l.id) === 'boundary');
   let gcache = { key: null };
   function geometry() {
-    const key = JSON.stringify([R.roles, R.removed, R.added, R.corrections.map((c) => c.id), R.leftOut, R.outline, R.maxEdge, R.crops]);
+    const key = JSON.stringify([R.roles, R.removed, R.added, R.fx, R.leftOut, R.closed, R.outline, R.maxEdge, R.crops]);
     if (gcache.key === key) return gcache.g;
     const leave = leaveSet(), closed = closeSet();
     const verts = [], seen = new Set();
@@ -179,6 +183,11 @@
       const r = roleOf(l.id);
       if (l.heightless) continue;
       if (ELEV.includes(r) || r === 'boundary') for (const q of l.pts) add(q[0], q[1], q[2]);
+    }
+    // Shared points the user chose at crossings (and a pair's middle height).
+    for (const f of Object.values(R.fx)) if (f.vz) {
+      const k = Math.round(f.vz[0] * 50) + ',' + Math.round(f.vz[1] * 50);
+      if (!seen.has(k)) { seen.add(k); verts.push(f.vz); }
     }
     const tris0 = delaunay(verts);
     const bl = boundaryLine();
@@ -209,7 +218,12 @@
     return g;
   }
 
-  // ---- Check: stages, places, options ---------------------------------------------------------------
+  // ---- Check: kinds, places and their options; measures; the plan -----------------------------------
+  // One model for all three views Florian asked for (2026-11-06): every option at a place belongs to a
+  // measure (`mk`). „This place“ applies it to one place, „All n“ to every open place that offers the same
+  // measure, the Measures view lists each measure once with what it resolves, and the plan is the fewest
+  // measures that resolve every open place. A measure can reach across kinds (Remove Rinne 2 resolves
+  // its crossings and its cloud points).
   function crossings(a, b) {
     const out = [];
     for (let i = 0; i < a.pts.length - 1; i++)
@@ -220,7 +234,12 @@
         const t = ((q1[0] - p1[0]) * (q2[1] - q1[1]) - (q1[1] - p1[1]) * (q2[0] - q1[0])) / d;
         const u = ((q1[0] - p1[0]) * (p2[1] - p1[1]) - (q1[1] - p1[1]) * (p2[0] - p1[0])) / d;
         if (t <= 0.001 || t >= 0.999 || u <= 0.001 || u >= 0.999) continue;
-        out.push({ x: p1[0] + t * (p2[0] - p1[0]), y: p1[1] + t * (p2[1] - p1[1]), za: p1[2] + t * (p2[2] - p1[2]), zb: q1[2] + u * (q2[2] - q1[2]) });
+        const la = Math.hypot(p2[0] - p1[0], p2[1] - p1[1]), lb = Math.hypot(q2[0] - q1[0], q2[1] - q1[1]);
+        out.push({
+          x: p1[0] + t * (p2[0] - p1[0]), y: p1[1] + t * (p2[1] - p1[1]),
+          za: p1[2] + t * (p2[2] - p1[2]), zb: q1[2] + u * (q2[2] - q1[2]),
+          sa: { d: [t * la, (1 - t) * la], z: [p1[2], p2[2]] }, sb: { d: [u * lb, (1 - u) * lb], z: [q1[2], q2[2]] },
+        });
       }
     return out;
   }
@@ -228,107 +247,287 @@
     const q = l.pts[Math.floor((l.pts.length - 1) / 2)];
     return [q[0], q[1], q[2] ?? D.terrain(q[0], q[1])];
   };
-  const corr = (id, label, places, extra = {}) => ({ id, label, covers: places.map((p) => p.id), ...extra });
+  const cm = (v) => num(Math.abs(v) * 100, 1);
+  const m1 = (v) => num(v, 1);
+  // Cloud samples beside a breakline whose height differs from the line: in a 2.5D mesh each one is a
+  // step between the point and the line, a few centimetres wide (S10: „innerhalb x cm um Bruchkanten“).
+  const NEAR = 0.1, NEAR_DZ = 0.02, SCALE = D.cloudCount / D.cloud.length;
+  const nearCache = {};
+  function nearOf(l) {
+    if (nearCache[l.id]) return nearCache[l.id];
+    const out = [];
+    D.cloud.forEach(([x, y, z], i) => {
+      let best = Infinity, zl = 0;
+      for (let k = 0; k < l.pts.length - 1; k++) {
+        const p = l.pts[k], q = l.pts[k + 1];
+        const vx = q[0] - p[0], vy = q[1] - p[1], L = vx * vx + vy * vy || 1;
+        const u = Math.max(0, Math.min(1, ((x - p[0]) * vx + (y - p[1]) * vy) / L));
+        const d = Math.hypot(x - p[0] - u * vx, y - p[1] - u * vy);
+        if (d < best) { best = d; zl = p[2] + u * (q[2] - p[2]); }
+      }
+      if (best < NEAR && Math.abs(z - zl) > NEAR_DZ) out.push({ i, d: best });
+    });
+    return (nearCache[l.id] = out);
+  }
+  const NOUN = { roles: ['line', 'lines'], open: ['boundary', 'boundaries'], cross: ['crossing', 'crossings'], dup: ['pair', 'pairs'], nh: ['point', 'points'], near: ['line', 'lines'] };
+  const nounN = (st, n) => `${n} ${NOUN[st][n === 1 ? 0 : 1]}`;
+  const rmOpt = (l) => ({
+    mk: 'rm:' + l.id, grp: 'Take out', label: 'Remove ' + l.name, hint: 'Out of this surface with all its crossings and points', alabel: 'Remove ' + l.name, short: 'line out', mlabel: 'Remove ' + l.name, plan: false, rank: 9,
+    meff: () => 'Takes the line out of the surface', apply: (r) => { if (!r.removed.includes(l.id)) r.removed.push(l.id); },
+  });
+
   let ccache = { key: null };
   function check() {
-    const key = JSON.stringify([R.roles, R.removed, R.added, R.corrections.map((c) => c.id), R.leftOut]);
+    const key = JSON.stringify([R.roles, R.removed, R.added, R.fx, R.leftOut, R.closed, R.near, R.cloud, V.nearD]);
     if (ccache.key === key) return ccache.c;
-    const coverBy = new Map();
-    for (const c of R.corrections) for (const pid of c.covers || []) coverBy.set(pid, c);
     const leave = new Set(R.leftOut), closed = closeSet();
-    const L = live();
     const stages = [];
-    // 1 Roles: every line needs its role in this surface (never guessed).
-    stages.push({
-      id: 'roles', title: 'Roles', total: L.length, done: L.filter((l) => roleOf(l.id) !== 'none').length,
-      open: L.filter((l) => roleOf(l.id) === 'none').map((l) => ({ id: 'role:' + l.id, label: l.name, detail: l.heightless ? '2D' : '', line: l.id, at: mid(l) })),
-      resolved: [],
-    });
-    const data = [];
-    const ob = L.filter((l) => ['boundary', 'hole'].includes(roleOf(l.id)) && !l.closed);
-    data.push({
-      id: 'open', title: 'Open boundary', suggest: 'close', noun: 'boundaries',
-      places: ob.map((l) => ({ id: 'open:' + l.id, label: l.name, detail: RL[roleOf(l.id)], line: l.id, at: mid(l) })),
-      options: (p) => [
-        { key: 'close', label: 'Close between its ends' },
-        { key: 'breakline', label: 'Use as breakline', disabled: lineById[p.line].heightless ? 'No height' : '' },
-        { key: 'remove', label: 'Remove from surface' },
-      ],
-      fix: (key, ps) =>
-        key === 'close' ? { corr: corr('close:' + ps.map((p) => p.line).join(','), 'Closed', ps, { close: ps.map((p) => p.line) }) }
-        : key === 'breakline' ? { role: ps.map((p) => p.line) } : { remove: ps.map((p) => p.line) },
-    });
-    const el = L.filter((l) => ['breakline', 'formline'].includes(roleOf(l.id)));
-    const xp = [];
-    for (let i = 0; i < el.length; i++)
-      for (let j = i + 1; j < el.length; j++) {
-        const [a, b] = el[i].group === 'Rinne' ? [el[j], el[i]] : [el[i], el[j]];
-        crossings(a, b).forEach((c, k) => {
-          if (Math.abs(c.za - c.zb) < 0.005) return;
-          xp.push({ id: `x:${a.id}:${b.id}:${k}`, label: `${a.name} × ${b.name}`, detail: 'Δz ' + num(Math.abs(c.za - c.zb), 3), at: [c.x, c.y, (c.za + c.zb) / 2], facts: [[a.name, num(c.za, 3)], [b.name, num(c.zb, 3)]], pair: [a.id, b.id] });
-        });
+    const all = D.lines.filter(inSet);
+    // Line without role: chosen at the line's row, never guessed — not part of any measure but removal.
+    {
+      const places = [], resolved = [];
+      for (const l of all) {
+        const r = roleOf(l.id);
+        const p = { id: 'role:' + l.id, label: l.name, detail: l.heightless ? '2D' : '', line: l.id, at: mid(l), opts: [
+          { mk: 'rm-norole', mlabel: 'Remove lines without role', plan: false, rank: 9, meff: (ps) => `Takes ${nounN('roles', ps.length)} out of the surface`,
+            apply: (rr, ps) => { for (const q of ps) if (!rr.removed.includes(q.line)) rr.removed.push(q.line); } },
+        ] };
+        if (gone(l.id)) { if (r === 'none') resolved.push({ place: p, how: 'Removed' }); }
+        else if (r === 'none') places.push(p);
+        else resolved.push({ place: p, how: RL[r] });
       }
-    const byLine = {};
-    for (const p of xp) for (const lid of p.pair) byLine[lid] = (byLine[lid] || 0) + 1;
-    const best = Object.keys(byLine).sort((a, b) => byLine[b] - byLine[a] || (lineById[b].group === 'Rinne') - (lineById[a].group === 'Rinne'))[0];
-    data.push({
-      id: 'cross', title: 'Crossing breaklines', suggest: best, places: xp, noun: 'crossings',
-      options: (p) => [p.pair[1], p.pair[0]].map((lid) => ({ key: lid, label: 'Height from ' + lineById[lid].name })),
-      fix: (key, ps) => ({ corr: corr('h:' + key + ':' + ps.map((p) => p.id).join(','), 'Height from ' + lineById[key].name, ps) }),
-      applies: (key, p) => p.pair.includes(key),
-    });
-    const [d1, d2] = D.dup.map((id) => pointById[id]);
-    data.push({
-      id: 'dup', title: 'Same position, other height', suggest: 'later', noun: 'points',
-      places: gone('pts') || leave.has(d1.id) || leave.has(d2.id) ? [] : [{ id: 'dup', label: `${d1.no} × ${d2.no}`, detail: 'Δz ' + num(Math.abs(d2.z - d1.z), 3), at: [d1.x, d1.y, d1.z], facts: [[`${d1.no} · ${d1.time}`, num(d1.z, 3)], [`${d2.no} · ${d2.time}`, num(d2.z, 3)]] }],
-      options: () => [{ key: 'later', label: 'Keep later measurement' }, { key: 'first', label: 'Keep first measurement' }],
-      fix: (key, ps) => ({ corr: corr('keep:' + key, key === 'later' ? `Kept ${d2.no}` : `Kept ${d1.no}`, ps, { leave: [key === 'later' ? d1.id : d2.id] }) }),
-    });
-    const sh = pointById[D.shaft];
-    data.push({
-      id: 'nh', title: 'Point without height', suggest: 'leave', noun: 'points',
-      places: gone('pts') || leave.has(sh.id) ? [] : [{ id: 'nh', label: sh.no, detail: sh.code, at: [sh.x, sh.y, D.terrain(sh.x, sh.y)] }],
-      options: () => [{ key: 'leave', label: 'Leave out point' }, { key: 'assign', label: 'Assign heights…', v: 8 }],
-      fix: (key, ps) => ({ corr: corr('lo:' + ps.map((p) => p.id).join(','), 'Left out', ps, { leave: [sh.id] }) }),
-    });
-    for (const c of data) {
-      const resolved = [], open = [];
-      for (const p of c.places) (coverBy.has(p.id) ? resolved.push({ place: p, corr: coverBy.get(p.id) }) : open.push(p));
-      // A fix that took its place away (a point left out) keeps it listed through its snapshot.
-      for (const cr of R.corrections)
-        if (cr.cls === c.id && cr.snap)
-          for (const s of cr.snap) if (!c.places.some((p) => p.id === s.id) && !resolved.some((r) => r.place.id === s.id)) resolved.push({ place: s, corr: cr });
-      const total = open.length + resolved.length;
-      if (total) stages.push({ ...c, open, resolved, total, done: resolved.length });
+      stages.push({ id: 'roles', title: 'Line without role', open: places, resolved });
     }
+    // Open boundary
+    {
+      const open = [], resolved = [];
+      for (const l of live().filter((l) => ['boundary', 'hole'].includes(roleOf(l.id)) && !l.closed)) {
+        const p = { id: 'open:' + l.id, label: l.name, detail: RL[roleOf(l.id)], line: l.id, at: mid(l), opts: [
+          { mk: 'close', label: 'Close between its ends', mlabel: 'Close open boundaries', plan: false, rank: 1, meff: (ps) => `Closes ${nounN('open', ps.length)}`,
+            apply: (r, ps) => { for (const q of ps) if (!r.closed.includes(q.line)) r.closed.push(q.line); } },
+          { mk: 'asbl', label: 'Use as breakline', disabled: l.heightless ? 'No height' : '', mlabel: 'Use open boundaries as breaklines', plan: false, rank: 2,
+            meff: () => 'Changes their role', apply: (r, ps) => { for (const q of ps) r.roles[q.line] = 'breakline'; } },
+          rmOpt(l),
+        ] };
+        (closed.has(l.id) ? resolved.push({ place: p, how: 'Closed' }) : open.push(p));
+      }
+      if (open.length + resolved.length) stages.push({ id: 'open', title: 'Open boundary', open, resolved });
+    }
+    // Crossing breaklines: two constraint lines meet away from a shared point. A 2.5D surface has one
+    // height there, so the two lines must share a point (or one gives way). Every way is offered; what it
+    // does to the other line is said at the option and drawn in the profile.
+    {
+      const el = all.filter((l) => ['breakline', 'formline'].includes(roleOf(l.id)));
+      const open = [], resolved = [];
+      for (let i = 0; i < el.length; i++)
+        for (let j = i + 1; j < el.length; j++) {
+          const [a, b] = el[i].group === 'Rinne' ? [el[j], el[i]] : [el[i], el[j]];
+          crossings(a, b).forEach((c, k) => {
+            const dz = c.zb - c.za;
+            if (Math.abs(dz) < 0.005) return;
+            const id = `x:${a.id}:${b.id}:${k}`;
+            const z = { [a.id]: c.za, [b.id]: c.zb };
+            const seg = { [a.id]: c.sa, [b.id]: c.sb };
+            const other = (lid) => (lid === a.id ? b : a);
+            const scanZ = D.terrain(c.x, c.y);
+            const from = (L) => {
+              const O = other(L.id), d = z[L.id] - z[O.id], sd = seg[O.id].d;
+              return {
+                mk: 'from:' + L.id, grp: 'Shared point at the crossing', label: `Height from ${L.name} · ${num(z[L.id], 3)}`, alabel: `Height from ${L.name}`, short: `≤ ${cm(d)} cm`,
+                hint: `${O.name} ${d < 0 ? 'drops' : 'rises'} ${cm(d)} cm, back on its points ${m1(sd[0])} m and ${m1(sd[1])} m away`, mlabel: `Shared points · height from ${L.name}`, plan: true,
+                rank: R.cloud ? Math.abs(z[L.id] - scanZ) : 0, why: R.cloud ? 'Closer to the scan' : '',
+                meff: (ps) => `Bends ${[...new Set(ps.map((q) => q.names[q.pair.find((x) => x !== L.id)]))].join(', ')} by up to ${cm(Math.max(...ps.map((q) => q.dz)))} cm`,
+                apply: (r, ps) => { for (const q of ps) r.fx[q.id] = { mk: 'from:' + L.id, how: 'Height from ' + L.name, vz: [q.at[0], q.at[1], q.z[L.id]] }; },
+              };
+            };
+            const brk = (L) => ({
+              mk: 'brk:' + L.id, grp: 'One line gives way', label: `Break ${L.name} here`, alabel: `Break ${L.name}`, short: 'gap',
+              hint: `No breakline for ${m1(seg[L.id].d[0] + seg[L.id].d[1])} m; the surface there follows ${other(L.id).name}`,
+              mlabel: `Break ${L.name} at its crossings`, plan: false, rank: 5,
+              meff: (ps) => `${L.name} is no breakline over ${nounN('cross', ps.length).replace('crossings', 'segments').replace('crossing', 'segment')}`,
+              apply: (r, ps) => { for (const q of ps) r.fx[q.id] = { mk: 'brk:' + L.id, how: `${L.name} broken` }; },
+            });
+            const p = {
+              id, label: `${a.name} × ${b.name}`, detail: 'Δz ' + num(Math.abs(dz), 3), at: [c.x, c.y, (c.za + c.zb) / 2], dz: Math.abs(dz),
+              pair: [a.id, b.id], z, seg, names: { [a.id]: a.name, [b.id]: b.name },
+              facts: [[a.name, num(c.za, 3)], [b.name, num(c.zb, 3)]],
+              opts: [
+                from(b), from(a),
+                { mk: 'mid', grp: 'Shared point at the crossing', label: `Middle height · ${num((c.za + c.zb) / 2, 3)}`, alabel: 'Middle height', short: `both ≤ ${cm(dz / 2)} cm`, hint: `Both lines move ${cm(dz / 2)} cm; neither height was measured there`, mlabel: 'Shared points · middle height', plan: false, rank: 3,
+                  meff: (ps) => `Bends both lines by up to ${cm(Math.max(...ps.map((q) => q.dz)) / 2)} cm`,
+                  apply: (r, ps) => { for (const q of ps) r.fx[q.id] = { mk: 'mid', how: 'Middle height', vz: [q.at[0], q.at[1], q.at[2]] }; } },
+                brk(a), brk(b), rmOpt(a), rmOpt(b),
+              ],
+            };
+            if (gone(a.id) || gone(b.id)) resolved.push({ place: p, how: `${gone(a.id) ? a.name : b.name} removed` });
+            else if (R.fx[id]) resolved.push({ place: p, how: R.fx[id].how, mk: R.fx[id].mk });
+            else open.push(p);
+          });
+        }
+      const seenL = {}, allP = [...open, ...resolved.map((r) => r.place)];
+      for (const p of allP) if (allP.filter((q) => q.label.split(' · ')[0] === p.label).length > 1) p.label += ' · ' + (seenL[p.label] = (seenL[p.label] || 0) + 1);
+      if (open.length + resolved.length) stages.push({ id: 'cross', title: 'Crossing breaklines', open, resolved });
+    }
+    // Same position, other height
+    if (!gone('pts')) {
+      const [d1, d2] = D.dup.map((id) => pointById[id]);
+      const keep = (k, P, O, plan, rank, why) => ({
+        mk: 'keep:' + k, label: `Keep ${P.no} · ${P.time}`, hint: num(P.z, 3), mlabel: k === 'later' ? 'Keep later measurements' : 'Keep first measurements',
+        plan, rank, why, meff: (ps) => `Leaves out ${nounN('nh', ps.length)}`,
+        apply: (r) => { r.fx.dup = { mk: 'keep:' + k, how: `Kept ${P.no}`, leave: [O.id] }; },
+      });
+      const p = { id: 'dup', label: `${d1.no} × ${d2.no}`, detail: 'Δz ' + num(Math.abs(d2.z - d1.z), 3), at: [d1.x, d1.y, d1.z],
+        facts: [[`${d1.no} · ${d1.time}`, num(d1.z, 3)], [`${d2.no} · ${d2.time}`, num(d2.z, 3)]], opts: [
+          keep('later', d2, d1, true, 0, 'Measured later'), keep('first', d1, d2, true, 1, ''),
+          { mk: 'keep:mid', label: 'Middle height', hint: num((d1.z + d2.z) / 2, 3), mlabel: 'Middle height of each pair', plan: false, rank: 3,
+            meff: () => 'One point at the middle height', apply: (r) => { r.fx.dup = { mk: 'keep:mid', how: 'Middle height', leave: [d1.id, d2.id], vz: [d1.x, d1.y, (d1.z + d2.z) / 2] }; } },
+        ] };
+      const st = { id: 'dup', title: 'Same position, other height', open: [], resolved: [] };
+      if (R.fx.dup) st.resolved.push({ place: p, how: R.fx.dup.how, mk: R.fx.dup.mk });
+      else if (leave.has(d1.id) || leave.has(d2.id)) st.resolved.push({ place: p, how: 'Left out by hand' });
+      else st.open.push(p);
+      stages.push(st);
+    }
+    // Point without height
+    if (!gone('pts')) {
+      const sh = pointById[D.shaft];
+      const p = { id: 'nh', label: sh.no, detail: sh.code, at: [sh.x, sh.y, D.terrain(sh.x, sh.y)], opts: [
+        { mk: 'nh:leave', label: 'Leave out point', hint: 'surface spans it', mlabel: 'Leave out points without height', plan: true, rank: 0, why: 'Only one',
+          meff: (ps) => `Leaves out ${nounN('nh', ps.length)}`, apply: (r) => { r.fx.nh = { mk: 'nh:leave', how: 'Left out', leave: [sh.id] }; } },
+        { mk: 'nh:assign', label: 'Assign heights…', hint: 'opens the tool', v: 8, tool: true, mlabel: 'Assign heights…', plan: false, rank: 9, meff: () => 'Opens Assign heights', apply: () => {} },
+      ] };
+      const st = { id: 'nh', title: 'Point without height', open: [], resolved: [] };
+      if (R.fx.nh) st.resolved.push({ place: p, how: R.fx.nh.how, mk: R.fx.nh.mk });
+      else if (leave.has(sh.id)) st.resolved.push({ place: p, how: 'Left out by hand' });
+      else st.open.push(p);
+      stages.push(st);
+    }
+    // Cloud points at breaklines (only with a cloud): one place per line; measure first — no one leaves
+    // out ten thousand points one by one.
+    if (R.cloud && !gone('cloud')) {
+      const st = { id: 'near', title: 'Cloud points at breaklines', open: [], resolved: [], v: 12 };
+      for (const l of all.filter((l) => ['breakline', 'formline'].includes(roleOf(l.id)))) {
+        const nl = nearOf(l);
+        if (!nl.length) continue;
+        const lim = R.near[l.id] || 0;
+        const left = nl.filter((q) => q.d > lim);
+        const out = (d) => nl.filter((q) => q.d <= d).length;
+        const p = { id: 'near:' + l.id, label: l.name, detail: compact(left.length * SCALE) + ' points', line: l.id, at: mid(l), nearN: left.length, opts: [
+          { mk: 'near', label: `Leave out within ${num(V.nearD * 100)} cm`, hint: `${compact(out(V.nearD) * SCALE)} points`,
+            mlabel: `Leave out cloud within ${num(V.nearD * 100)} cm of breaklines`, plan: true, rank: 0, why: 'Keeps every line', param: true,
+            meff: (ps) => `Leaves out ${compact(ps.reduce((s, q) => s + q.nearN, 0) * SCALE)} of ${compact(D.cloudCount)} points`,
+            apply: (r, ps) => { for (const q of ps) r.near[q.line] = V.nearD; } },
+          rmOpt(l),
+        ] };
+        if (gone(l.id)) st.resolved.push({ place: p, how: 'Line removed' });
+        else if (!left.length) st.resolved.push({ place: p, how: `Left out within ${num(lim * 100)} cm`, mk: 'near' });
+        else st.open.push(p);
+      }
+      if (st.open.length + st.resolved.length) stages.push(st);
+    }
+    for (const s of stages) { s.total = s.open.length + s.resolved.length; s.done = s.resolved.length; }
     const open = stages.reduce((s, st) => s + st.open.length, 0);
-    const c = { stages, open };
+    const c = { stages, open, measures: measuresOf(stages) };
     ccache = { key, c };
     return c;
   }
   const openPlace = (id) => check().stages.flatMap((s) => s.open).find((p) => p.id === id);
   const stageOfPlace = (id) => check().stages.find((s) => s.open.some((p) => p.id === id));
-  function doFix(st, key, places) {
-    if (key === 'assign') return;
-    const f = st.fix(key, places);
-    change((r) => {
-      if (f.corr) {
-        f.corr.cls = st.id;
-        f.corr.snap = places.map((p) => ({ id: p.id, label: p.label, detail: p.detail, at: p.at }));
-        r.corrections = r.corrections.filter((c) => c.id !== f.corr.id);
-        r.corrections.push(f.corr);
-      }
-      if (f.role) for (const id of f.role) r.roles[id] = 'breakline';
-      if (f.remove) r.removed.push(...f.remove);
-    });
+
+  // Every measure once, with the open places it resolves (across kinds).
+  function measuresOf(stages) {
+    const M = new Map();
+    for (const st of stages)
+      for (const p of st.open)
+        for (const o of p.opts) {
+          if (o.disabled) continue;
+          let m = M.get(o.mk);
+          if (!m) M.set(o.mk, (m = { mk: o.mk, label: o.mlabel, opt: o, covers: [], kinds: {}, plan: o.plan, rank: 0, why: o.why, tool: o.tool, param: o.param }));
+          m.covers.push(p);
+          m.kinds[st.id] = (m.kinds[st.id] || 0) + 1;
+          m.rank += o.rank;
+        }
+    const out = [...M.values()];
+    for (const m of out) {
+      m.effect = m.opt.meff ? m.opt.meff(m.covers) : '';
+      m.short = m.opt.short || m.effect;
+      m.what = Object.entries(m.kinds).map(([k, n]) => nounN(k, n)).join(' · ');
+      m.apply = (r) => { for (const p of m.covers) p.opts.find((q) => q.mk === m.mk).apply(r, [p]); };
+    }
+    // Measures that keep every source and role first (the ones the plan may suggest), then by reach.
+    return out.sort((a, b) => b.plan - a.plan || b.covers.length - a.covers.length || a.rank - b.rank);
   }
-  // ESLint: „n problems, m fixable“ — the plan is the suggested option of every stage that has one.
-  const planSteps = () =>
-    check().stages.filter((s) => s.id !== 'roles' && s.open.length && s.suggest).map((s) => {
-      const ps = s.open.filter((p) => !s.applies || s.applies(s.suggest, p));
-      const opt = s.options(ps[0]).find((o) => o.key === s.suggest);
-      return { st: s, ps, label: opt ? opt.label : s.title };
+  // Applied measures, from the recipe (what was resolved by which measure).
+  function appliedMeasures() {
+    const { stages } = check();
+    const A = new Map();
+    for (const st of stages) for (const r of st.resolved) if (r.mk) {
+      const a = A.get(r.mk) || { mk: r.mk, how: r.how, n: 0, kinds: {} };
+      a.n++; a.kinds[st.id] = (a.kinds[st.id] || 0) + 1;
+      A.set(r.mk, a);
+    }
+    for (const id of R.removed) if (lineById[id]) A.set('rm:' + id, { mk: 'rm:' + id, how: 'Removed ' + lineById[id].name, n: 0, kinds: {} });
+    return [...A.values()];
+  }
+  function unapply(r, mk) {
+    for (const [k, f] of Object.entries(r.fx)) if (f.mk === mk) delete r.fx[k];
+    if (mk === 'near') r.near = {};
+    if (mk === 'close') r.closed = [];
+    if (mk.startsWith('rm:')) r.removed = r.removed.filter((x) => x !== mk.slice(3));
+  }
+
+  // The plan: the fewest measures that resolve every open place they can (exact: every combination
+  // up to the size of the first cover found, so the minimum is proven, not greedy), then the
+  // smallest change (rank). Only measures that keep every source and every role may be suggested;
+  // the others stay as alternatives in each step. Where the data gives no reason to prefer one
+  // alternative (two lines, no scan), the step waits for the user instead of guessing.
+  const ORDER = ['near', 'open', 'dup', 'nh', 'cross'];
+  function plan() {
+    const { stages, measures } = check();
+    const target = stages.filter((s) => s.id !== 'roles').flatMap((s) => s.open);
+    const cand = measures.filter((m) => m.plan);
+    const reach = new Set(cand.flatMap((m) => m.covers.map((p) => p.id)));
+    const goal = target.filter((p) => reach.has(p.id)).map((p) => p.id);
+    const waits = target.filter((p) => !reach.has(p.id));
+    const roles = stages.find((s) => s.id === 'roles').open.length;
+    let best = [], bestCost = Infinity;
+    if (goal.length) {
+      for (let k = 1; k <= cand.length && !best.length; k++) {
+        const pick = (start, chosen) => {
+          if (chosen.length === k) {
+            const cov = new Set(chosen.flatMap((m) => m.covers.map((p) => p.id)));
+            if (goal.every((g) => cov.has(g))) {
+              const cost = chosen.reduce((s, m) => s + m.rank, 0);
+              if (cost < bestCost - 1e-9) { bestCost = cost; best = [chosen]; }
+              else if (Math.abs(cost - bestCost) < 1e-9) best.push(chosen);
+            }
+            return;
+          }
+          for (let i = start; i < cand.length; i++) pick(i + 1, [...chosen, cand[i]]);
+        };
+        pick(0, []);
+      }
+    }
+    const chosen = best[0] || [];
+    const kindOf = (m) => ORDER.findIndex((k) => m.kinds[k]);
+    const steps = chosen.slice().sort((a, b) => kindOf(a) - kindOf(b)).map((m) => {
+      const key = m.covers.map((p) => p.id).sort().join('|');
+      const ids = new Set(m.covers.map((p) => p.id));
+      const alts = measures.filter((x) => !x.tool && m.covers.every((p) => x.covers.some((q) => q.id === p.id)));
+      // Ties: another suggestable measure, equally good, covering the same places.
+      const tie = alts.some((x) => x !== m && x.plan && Math.abs(x.rank - m.rank) < 1e-9 && x.covers.length === m.covers.length);
+      const picked = V.pick[key] && alts.find((x) => x.mk === V.pick[key]);
+      return { key, m: picked || (tie ? null : m), alts, ids, n: m.covers.length, why: picked ? 'Your choice' : tie ? 'the data favours none' : m.why };
     });
+    return { steps, roles, waits, n: steps.reduce((s, x) => s + x.n, 0), total: target.length };
+  }
+  function applyMeasures(ms) {
+    U.undo.push(JSON.stringify(R)); U.redo = [];
+    R = JSON.parse(JSON.stringify(R));
+    const before = openOrder();
+    for (const m of ms) m.apply(R);
+    afterChange(before);
+  }
 
   // ---- Sources ---------------------------------------------------------------------------------------
   function sourceGroups() {
@@ -392,13 +591,9 @@
       if (g.key === 'pts' && R.leftOut.length && V.open.has('pts'))
         for (const id of R.leftOut)
           h += `<div class="corr child"><span class="sicon">${I.out}</span><span class="cname">${pointById[id].no}</span><span class="cdetail">Left out</span><button class="tool" data-a="restore" data-id="${id}" data-tip="Use again">${I.x}</button></div>`;
-      // The cloud's rules (S10): at the cloud, not as errors.
-      if (g.key === 'cloud') {
-        h += `<div class="sub" data-v="5">`;
-        h += inlineCheck('Leave out outside outline', R.rules.outside, 'rule', 'data-r="outside"');
-        h += inlineCheck('Leave out near breaklines', R.rules.near, 'rule', 'data-r="near"', `<label class="num" data-stop="1"><input data-a="dist" value="${R.rules.dist.toFixed(2)}" inputmode="decimal"><span class="unit">m</span></label>`);
-        h += '</div>';
-      }
+      // S10, the rule that resolves nothing (outside points never reach the surface): a setting of the
+      // cloud. The other rule (near breaklines) resolves issues and is a measure on the right.
+      if (g.key === 'cloud') h += `<div class="sub" data-v="5">${inlineCheck('Leave out outside outline', R.outside, 'outside')}</div>`;
     }
     h += '</div>';
     const bl = boundaryLine();
@@ -426,7 +621,10 @@
     el.scrollTop = t;
   }
 
-  // ---- Check column: progress (test explorer), problems by kind (Problems panel), quick fixes -------
+  // ---- Check column -----------------------------------------------------------------------------------
+  // Head: what is open, the way through it (F8), progress (one segment per place, JetBrains' error
+  // stripe). Then the plan (fewest measures, each step with its alternatives). Then the same work two
+  // ways: by issue (Problems panel) or by measure (ESLint rules, JetBrains „fix all of this kind“).
   function ring(done, total) {
     if (total && done >= total)
       return `<svg class="ring done" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7"/><path d="M4.8 8.2 7 10.3l4.2-4.6"/></svg>`;
@@ -443,72 +641,147 @@
     if (V.focus && st.open.some((p) => p.id === V.focus)) return true;
     return st.id === first;
   }
+  const measureByMk = (mk) => check().measures.find((m) => m.mk === mk);
   function renderIssues() {
-    const { stages, open } = check();
+    const { stages, open, measures } = check();
     const first = stages.find((s) => s.open.length)?.id;
-    // One segment per thing to do (JetBrains' error stripe): filled when done, yellow while worked on.
     const segs = [];
     for (const st of stages) {
       for (let i = 0; i < st.done; i++) segs.push({ cls: 'done' });
-      for (const p of st.open) segs.push({ cls: V.focus === p.id ? 'focus' : '', id: p.id });
+      for (const p of st.open) segs.push({ cls: V.focus === p.id ? 'focus' : V.lit.includes(p.id) ? 'lit' : '', id: p.id });
     }
     const total = segs.length, doneN = segs.filter((s) => s.cls === 'done').length;
     let h = `<div class="chk"><div class="chk-head"><h3 class="vout" data-v="1">Check</h3>${
-      open ? `<span class="chk-n"><b>${open}</b> open</span>` : `<span class="chk-ok">${I.check}All resolved</span>`
+      open ? `<span class="chk-n"><b>${open}</b> open · ${doneN} of ${total} resolved</span>` : `<span class="chk-ok">${I.check}All ${total} resolved</span>`
     }<span class="tools"><button class="tool" data-a="prev" data-tip="Previous · Shift+F8" ${open ? '' : 'disabled'}>${I.up}</button><button class="tool" data-a="next" data-tip="Next · F8" ${open ? '' : 'disabled'}>${I.down}</button></span></div>
       <div class="chk-bar${total > 48 ? ' cont' : ''}">${
       total > 48 ? `<i style="width:${(100 * doneN) / total}%"></i>` : segs.map((s) => `<i class="${s.cls}"${s.id ? ` data-a="place" data-id="${esc(s.id)}"` : ''}></i>`).join('')
     }</div></div>`;
     h += '<div class="chk-list">';
-    const steps = planSteps();
-    if (steps.length) {
-      const n = steps.reduce((s, x) => s + x.ps.length, 0);
-      h += `<div class="sugg${V.plan ? ' open' : ''}"><div class="sugg-row"><button class="twisty${V.plan ? ' open' : ''}" data-a="plan" aria-label="Show fixes">${I.chev}</button><span class="sugg-t" data-a="plan"><b>${n}</b> fixable</span><button class="btn small" data-a="applyall">Fix all</button></div>`;
-      if (V.plan) h += steps.map((s, i) => `<button class="step" data-a="step" data-i="${i}"><span class="no">${i + 1}</span><span class="sname">${esc(s.label)}</span><span class="sc">${s.ps.length}</span></button>`).join('');
+    // The plan
+    const P = plan();
+    if (P.steps.length || P.roles || P.waits.length) {
+      const ready = P.steps.filter((s) => s.m);
+      h += `<div class="pl-box${V.plan ? ' open' : ''}" data-v="4"><div class="pl-head"><button class="twisty${V.plan ? ' open' : ''}" data-a="plan" aria-label="Show steps">${I.chev}</button>
+        <span class="pl-t" data-a="plan">${P.steps.length ? `<b>Plan</b> <span class="quiet">· ${P.steps.length} ${P.steps.length === 1 ? 'step resolves' : 'steps resolve'} ${P.n} of ${P.total}</span>` : '<b>Plan</b>'}</span>
+        ${P.steps.length ? `<span class="btnwrap" ${ready.length < P.steps.length ? `data-tip="${P.steps.length - ready.length} waits for your choice"` : ''}><button class="btn small" data-a="applyplan" ${ready.length ? '' : 'disabled'}>${ready.length < P.steps.length ? `Apply ${ready.length} of ${P.steps.length}` : 'Apply'}</button></span>` : ''}</div>`;
+      if (V.plan) {
+        P.steps.forEach((s, i) => {
+          h += `<div class="pl-step${s.m ? '' : ' wait'}" data-a="step-lit" data-i="${i}"><span class="no">${i + 1}</span>
+            <button class="pl-pick${V.menu && V.menu.step === i ? ' exp' : ''}" data-a="step-menu" data-i="${i}" aria-haspopup="menu"><span class="sname">${s.m ? esc(s.m.label) : 'Choose · ' + esc(s.alts[0].what)}</span>${I.more}</button>
+            <span class="sc">${s.n}</span></div>`;
+          h += `<div class="pl-why">${esc(s.m ? s.m.effect : s.alts.length + ' ways')}${s.why ? ` · <span class="${s.m ? '' : 'warn'}">${esc(s.why)}</span>` : ''}</div>`;
+        });
+        if (P.roles) h += `<div class="pl-note">${nounN('roles', P.roles)} without role first — the plan follows your roles</div>`;
+        if (P.waits.length) h += `<div class="pl-note">${P.waits.length} ${P.waits.length === 1 ? 'place needs' : 'places need'} your answer (${esc([...new Set(P.waits.map((p) => stageOfPlace(p.id).title))].join(', '))})</div>`;
+      }
       h += '</div>';
     }
-    for (const st of stages) {
-      const op = stageOpen(st, first);
-      const done = st.done >= st.total;
-      h += `<div class="stg${done ? ' is-done' : ''}"><button class="stg-row${op ? ' open' : ''}" data-a="stage" data-id="${st.id}">${I.chev}<span class="stg-t">${esc(st.title)}</span><span class="stg-n">${st.done}/${st.total}</span>${ring(st.done, st.total)}</button>`;
-      if (op) {
-        h += `<div class="stg-body"${st.id === 'roles' ? ' data-v="3"' : ''}>`;
-        const list = V.more.has(st.id) ? st.open : st.open.slice(0, 7);
-        for (const p of list) {
-          const f = V.focus === p.id;
-          h += `<button class="plc${f ? ' focus' : ''}" data-a="place" data-id="${esc(p.id)}"><span class="pl">${esc(p.label)}</span><span class="pd">${esc(p.detail || '')}</span></button>`;
-          if (f && st.id !== 'roles') h += card(st, p);
+    // By issue | By measure
+    const applied = appliedMeasures();
+    h += `<div class="seg wide" data-v="13"><button class="${V.view === 'issues' ? 'on' : ''}" data-a="view" data-val="issues">Issues <span class="sn">${open}</span></button><button class="${V.view === 'measures' ? 'on' : ''}" data-a="view" data-val="measures">Measures <span class="sn">${measures.filter((m) => !m.tool).length}</span></button></div>`;
+    if (V.view === 'issues') {
+      for (const st of stages) {
+        const op = stageOpen(st, first);
+        const done = st.done >= st.total;
+        h += `<div class="stg${done ? ' is-done' : ''}"${st.v ? ` data-v="${st.v}"` : ''}><button class="stg-row${op ? ' open' : ''}" data-a="stage" data-id="${st.id}">${I.chev}<span class="stg-t">${esc(st.title)}</span><span class="stg-n">${st.done}/${st.total}</span>${ring(st.done, st.total)}</button>`;
+        if (op) {
+          h += `<div class="stg-body"${st.id === 'roles' ? ' data-v="3"' : ''}>`;
+          const list = V.more.has(st.id) ? st.open : st.open.slice(0, 7);
+          for (const p of list) {
+            const f = V.focus === p.id;
+            h += `<button class="plc${f ? ' focus' : ''}${V.lit.includes(p.id) ? ' lit' : ''}" data-a="place" data-id="${esc(p.id)}"><span class="pl">${esc(p.label)}</span><span class="pd">${esc(p.detail || '')}</span></button>`;
+            if (f && st.id !== 'roles') h += card(st, p);
+          }
+          if (st.open.length > 7 && !V.more.has(st.id)) h += `<button class="plc" data-a="more" data-id="${st.id}"><span class="pl quiet">${st.open.length - 7} more</span></button>`;
+          for (const r of st.resolved)
+            h += `<div class="res"><span class="pl">${esc(r.place.label)}</span><span class="pd">${esc(r.how)}</span><span class="ok">${I.check}</span>${r.mk ? `<button class="tool" data-a="unapply" data-mk="${esc(r.mk)}" data-tip="Undo ${esc(r.how)}">${I.undo}</button>` : ''}</div>`;
+          h += '</div>';
         }
-        if (st.open.length > 7 && !V.more.has(st.id)) h += `<button class="plc" data-a="more" data-id="${st.id}"><span class="pl quiet">${st.open.length - 7} more</span></button>`;
-        for (const r of st.resolved)
-          h += `<div class="res"><span class="pl">${esc(r.place.label)}</span><span class="pd">${esc(r.corr.label)}</span><span class="ok">${I.check}</span><button class="tool" data-a="unfix" data-id="${esc(r.corr.id)}" data-tip="Undo fix">${I.undo}</button></div>`;
         h += '</div>';
       }
+    } else {
+      h += '<div class="ms-list">';
+      for (const m of measures.filter((m) => !m.tool)) {
+        h += `<div class="ms${V.lit.join() === m.covers.map((p) => p.id).join() ? ' lit' : ''}" data-a="ms-lit" data-mk="${esc(m.mk)}"><div class="ms-main"><span class="ms-l">${esc(m.label)}</span><span class="ms-e">${esc(m.what)} · ${esc(m.effect)}</span></div>
+          ${m.param ? `<label class="num ms-num" data-stop="1"><input data-a="neard" value="${num(V.nearD * 100)}" inputmode="decimal"><span class="unit">cm</span></label>` : '<span></span>'}
+          <button class="btn small" data-a="ms-apply" data-mk="${esc(m.mk)}">Apply</button></div>`;
+      }
+      if (applied.length) {
+        h += `<div class="ms-sep">Applied</div>`;
+        for (const a of applied)
+          h += `<div class="res"><span class="pl">${esc(a.how)}</span><span class="pd">${a.n ? esc(Object.entries(a.kinds).map(([k, n]) => nounN(k, n)).join(' · ')) : ''}</span><span class="ok">${I.check}</span><button class="tool" data-a="unapply" data-mk="${esc(a.mk)}" data-tip="Undo">${I.undo}</button></div>`;
+      }
+      if (!measures.length && !applied.length) h += '<div class="empty">Nothing to resolve</div>';
       h += '</div>';
     }
     h += '</div>';
     keepScroll(parts.issues, h);
     return open;
   }
-  // The place being worked on: its numbers, then the choices; one click fixes (IDE quick fix); „All n“
-  // as one check under them, like Finder's „Apply to all“ (V2).
+  // The place in focus: its numbers, for a crossing the profile of both lines, then every option. A
+  // row resolves this place; „All n“ at its end resolves every open place the same measure reaches.
   function card(st, p) {
-    const opts = st.options(p);
-    const others = st.open.filter((q) => q.id !== p.id);
     let h = `<div class="card" data-v="2">`;
     if (p.facts) {
       h += '<div class="facts">' + p.facts.map(([n, v]) => `<span>${esc(n)}</span><span class="mono">${v}</span>`).join('');
       h += `<span class="quiet">Δz</span><span class="mono quiet">${p.detail.replace('Δz ', '')}</span></div>`;
     }
+    if (st.id === 'cross') h += profile(p, V.preview);
     h += '<div class="opts">';
-    for (const o of opts) {
-      const sug = o.key === st.suggest;
-      h += `<button class="opt" data-a="opt" data-st="${st.id}" data-id="${esc(p.id)}" data-key="${esc(o.key)}" ${o.disabled ? 'disabled' : ''}${o.v ? ` data-v="${o.v}"` : ''}><span>${esc(o.label)}</span><span class="hint">${o.disabled ? esc(o.disabled) : sug ? 'Suggested' : ''}</span></button>`;
+    const steps = plan().steps;
+    let grp = null;
+    for (const o of p.opts) {
+      if (o.grp && o.grp !== grp) { grp = o.grp; h += `<div class="ogrp">${esc(grp)}</div>`; }
+      const m = measureByMk(o.mk);
+      const n = m ? m.covers.length : 1;
+      const sug = steps.find((s) => s.m && s.m.mk === o.mk && s.ids.has(p.id));
+      h += `<div class="orow"><button class="opt${sug ? ' insug' : ''}" data-a="opt" data-id="${esc(p.id)}" data-mk="${esc(o.mk)}" ${o.disabled ? 'disabled' : ''}${o.v ? ` data-v="${o.v}"` : ''}><span class="ol">${esc(o.label)}${sug ? '<i class="sug">Plan</i>' : ''}</span>${o.disabled || o.hint ? `<span class="hint">${o.disabled ? esc(o.disabled) : esc(o.hint)}</span>` : ''}</button>${
+        n > 1 && !o.disabled && !o.tool ? `<button class="allbtn" data-a="opt-all" data-id="${esc(p.id)}" data-mk="${esc(o.mk)}" data-tip="${esc(m.what)}">All ${n}</button>` : '<span></span>'
+      }</div>`;
     }
     h += '</div>';
-    const n = 1 + others.filter((q) => !st.applies || opts.every((o) => st.applies(o.key, q))).length;
-    if (n > 1) h += inlineCheck(`All ${n} ${st.noun}`, !!V.all[st.id], 'all', `data-st="${st.id}"`);
     return h + '</div>';
+  }
+  // Profile of both lines through the crossing, distance from it along each line; an option under the
+  // pointer is drawn into it.
+  function profile(p, mk) {
+    const W = 300, H = 92, [A, B] = p.pair;
+    const L = Math.max(...p.seg[A].d, ...p.seg[B].d) * 1.08;
+    const res = {};
+    for (const id of [A, B]) {
+      const s = p.seg[id];
+      res[id] = { pts: [[-s.d[0], s.z[0]], [0, p.z[id]], [s.d[1], s.z[1]]], dash: false, hide: false };
+    }
+    if (mk && mk.startsWith('from:')) { const L2 = mk.slice(5), O = L2 === A ? B : A; res[O].pts[1] = [0, p.z[L2]]; res[O].moved = true; }
+    if (mk === 'mid') for (const id of [A, B]) { res[id].pts[1] = [0, p.at[2]]; res[id].moved = true; }
+    if (mk && mk.startsWith('brk:')) res[mk.slice(4)].dash = true;
+    if (mk && mk.startsWith('rm:') && res[mk.slice(3)]) res[mk.slice(3)].hide = true;
+    const zs = [A, B].flatMap((id) => [...p.seg[id].z, p.z[id]]);
+    let z0 = Math.min(...zs), z1 = Math.max(...zs);
+    const pad = Math.max(0.01, (z1 - z0) * 0.15); z0 -= pad; z1 += pad;
+    const X = (d) => 8 + ((d + L) / (2 * L)) * (W - 16), Y = (z) => H - 8 - ((z - z0) / (z1 - z0)) * (H - 16);
+    const path = (pts) => 'M' + pts.map(([d, z]) => `${X(d).toFixed(1)} ${Y(z).toFixed(1)}`).join('L');
+    let s = `<svg class="prof" viewBox="0 0 ${W} ${H}" aria-hidden="true"><line x1="${X(0)}" y1="4" x2="${X(0)}" y2="${H - 4}" class="pf-x"/>`;
+    [A, B].forEach((id, k) => {
+      const r = res[id], orig = [[-p.seg[id].d[0], p.seg[id].z[0]], [0, p.z[id]], [p.seg[id].d[1], p.seg[id].z[1]]];
+      const cls = k ? 'pf-b' : 'pf-a';
+      if (r.moved || r.dash || r.hide) s += `<path d="${path(orig)}" class="${cls} ghost"/>`;
+      if (!r.hide) s += `<path d="${path(r.pts)}" class="${cls}${r.moved ? ' moved' : ''}${r.dash ? ' gap' : ''}"/>`;
+      s += `<circle cx="${X(0)}" cy="${Y(r.pts[1][1])}" r="2.5" class="${r.moved ? 'pf-dot moved' : 'pf-dot'}"/>`;
+      s += `<text x="${X(-p.seg[id].d[0]) + 2}" y="${Y(p.seg[id].z[0]) + (k ? 12 : -5)}" class="pf-t">${esc(p.names[id])}</text>`;
+    });
+    // Heights at the crossing: each distinct one once (a shared point is one label), what moved in yellow.
+    const lab = [];
+    for (const id of [A, B]) if (!res[id].hide) {
+      const zz = res[id].pts[1][1];
+      const same = lab.find((q) => Math.abs(q.z - zz) < 1e-6);
+      if (same) same.moved = same.moved || res[id].moved; else lab.push({ z: zz, moved: !!res[id].moved });
+    }
+    lab.sort((a, b) => b.z - a.z).forEach((q, i) => {
+      s += `<text x="${X(0) + 6}" y="${Y(q.z) + (lab.length > 1 ? (i ? 11 : -4) : -4)}" class="pf-z${q.moved ? ' moved' : ''}">${num(q.z, 3)}</text>`;
+    });
+    return s + '</svg>';
   }
 
   function renderHead() {
@@ -633,14 +906,24 @@
       out.push(`<g opacity="${(V.ctx / 100).toFixed(2)}">${ctxOut.join('')}</g>`);
     }
     if (R.cloud) {
-      let d = '', dOut = '';
-      for (const [x, y, z] of D.cloud) {
-        const [sx, sy] = P(x, y, z);
-        if (R.rules.outside && g.outline && !inside(g.outline, x, y)) dOut += dot(sx, sy);
-        else d += dot(sx, sy);
+      // Cloud points at breaklines: red while open, faint once left out (by the rule or the line removed).
+      const bad = new Map(), outN = new Set();
+      for (const l of D.lines.filter(inSet)) {
+        if (!['breakline', 'formline'].includes(roleOf(l.id))) continue;
+        const lim = gone(l.id) ? -1 : R.near[l.id] || 0;
+        for (const q of nearOf(l)) { if (!gone(l.id) && q.d > lim) bad.set(q.i, l.id); else if (q.d <= lim) outN.add(q.i); }
       }
+      let d = '', dOut = '', dBad = '', dLit = '';
+      D.cloud.forEach(([x, y, z], i) => {
+        const [sx, sy] = P(x, y, z);
+        if (bad.has(i)) { if (V.lit.includes('near:' + bad.get(i)) || V.focus === 'near:' + bad.get(i)) dLit += dot(sx, sy); else dBad += dot(sx, sy); }
+        else if (outN.has(i) || (R.outside && g.outline && !inside(g.outline, x, y))) dOut += dot(sx, sy);
+        else d += dot(sx, sy);
+      });
       out.push(`<path d="${d}" stroke="var(--ui-fg-tertiary)" stroke-opacity=".5" stroke-width="1.6" stroke-linecap="round" ${NS}/>`);
       if (dOut) out.push(`<path d="${dOut}" stroke="var(--ui-fg-tertiary)" stroke-opacity=".15" stroke-width="1.6" stroke-linecap="round" ${NS}/>`);
+      if (dBad) out.push(`<path d="${dBad}" stroke="var(--ui-color-red)" stroke-width="3" stroke-linecap="round" ${NS}/>`);
+      if (dLit) out.push(`<path d="${dLit}" stroke="var(--ui-color-yellow)" stroke-width="3.5" stroke-linecap="round" ${NS}/>`);
     }
     if (!gone('pts')) {
       let d = '', x = '';
@@ -688,9 +971,10 @@
     }
     for (const st of stages)
       for (const p of st.open) {
-        if (st.id === 'roles') continue;
+        if (st.id === 'roles' || st.id === 'near') continue;
         const [sx, sy] = P(p.at[0], p.at[1], p.at[2]);
-        const f = V.focus === p.id;
+        const f = V.focus === p.id, lit = V.lit.includes(p.id);
+        if (lit && !f) out.push(`<path d="${dot(sx, sy)}" stroke="var(--preselect)" stroke-opacity=".55" stroke-width="24" stroke-linecap="round" ${NS}/>`);
         out.push(`<path d="${dot(sx, sy)}" stroke="var(--ui-bg-view)" stroke-width="${f ? 18 : 13}" stroke-linecap="round" ${NS}/>`);
         out.push(`<path d="${dot(sx, sy)}" stroke="${f ? 'var(--ui-color-yellow)' : 'var(--ui-color-red)'}" stroke-width="${f ? 14 : 9}" stroke-linecap="round" ${NS}/>`);
         targets.push({ kind: 'marker', id: p.id, x: sx, y: sy, label: p.label });
@@ -708,7 +992,20 @@
   // ---- Overlays: role menu (the library Menu), close question --------------------------------------
   function renderOver() {
     let h = '';
-    if (V.menu) {
+    if (V.menu && V.menu.step !== undefined) {
+      // A plan step's alternatives: every measure that resolves at least the same places; the ones that
+      // keep all sources and roles first, the ones that cut or remove after the line.
+      const s = plan().steps[V.menu.step];
+      const anchor = parts.issues.querySelector(`.pl-pick[data-i="${V.menu.step}"]`);
+      if (!s || !anchor) V.menu = null;
+      else {
+        const wr = win.getBoundingClientRect(), ar = anchor.getBoundingClientRect(), sc = scale;
+        const top = (ar.bottom - wr.top) / sc + 4, left = (ar.left - wr.left) / sc;
+        const row = (m) => `<button class="mi" data-a="alt" data-mk="${esc(m.mk)}"><span class="ml">${esc(m.opt.alabel || m.label)}</span><span class="why">${esc(m.short)}</span></button>`;
+        const keep = s.alts.filter((m) => m.plan), cut = s.alts.filter((m) => !m.plan);
+        h += `<div class="menu noicon" role="menu" style="top:${top}px;left:${left}px;min-width:${ar.width / sc}px">${keep.map(row).join('')}${keep.length && cut.length ? '<hr>' : ''}${cut.map(row).join('')}</div>`;
+      }
+    } else if (V.menu) {
       const anchor = win.querySelector(`.role[data-key="${CSS.escape(V.menu.key)}"]`);
       if (!anchor) V.menu = null;
       else {
@@ -728,6 +1025,11 @@
     if (V.closing)
       h += `<div class="confirm"><div class="ct">Close ${esc(R.name)}?</div><div class="cb"><button class="btn" data-a="c-discard">Discard draft</button><button class="btn primary" data-a="c-keep">Keep draft</button></div></div>`;
     parts.over.innerHTML = h;
+    const mn = parts.over.querySelector('.menu');
+    if (mn) {
+      const over = mn.offsetLeft + mn.offsetWidth - (win.clientWidth - 8);
+      if (over > 0) mn.style.left = mn.offsetLeft - over + 'px';
+    }
   }
 
   function render() {
@@ -867,9 +1169,10 @@
       case 'outline': return change((r) => { r.outline = ds.val; });
       case 'crop-rm': return change((r) => { r.crops.splice(+ds.i, 1); });
       case 'restore': return change((r) => { r.leftOut = r.leftOut.filter((x) => x !== ds.id); });
-      case 'unfix': return change((r) => { r.corrections = r.corrections.filter((c) => c.id !== ds.id); });
-      case 'rule': if (ev.target.closest('[data-stop]')) return; return change((r) => { r.rules[ds.r] = !r.rules[ds.r]; });
-      case 'all': V.all[ds.st] = !V.all[ds.st]; return renderIssues();
+      case 'unapply': return change((r) => unapply(r, ds.mk));
+      case 'outside': return change((r) => { r.outside = !r.outside; });
+      case 'view': V.view = ds.val; V.lit = []; return render();
+      case 'ms-lit': case 'step-lit': return;
       case 'mode': V.mode = ds.val; if (V.mode === '3d' && V.tool === 'crop') V.tool = null; V.hover = []; return render();
       case 'zoom': return animateTo(fitBox(V.mode));
       case 'tool': V.tool = V.tool === ds.val ? null : ds.val; V.cropDraft = []; return render();
@@ -887,31 +1190,36 @@
         if (V.focus === ds.id && !V.menu) { V.focus = null; return render(); }
         V.menu = null;
         return focusPlace(ds.id);
-      case 'opt': {
-        const st = check().stages.find((s) => s.id === ds.st);
-        const p = st.open.find((q) => q.id === ds.id);
-        const ps = V.all[st.id] ? st.open.filter((q) => !st.applies || st.applies(ds.key, q)) : [p];
-        return doFix(st, ds.key, ps);
+      case 'opt':
+      case 'opt-all': {
+        const st = stageOfPlace(ds.id), p = st && st.open.find((q) => q.id === ds.id);
+        const o = p && p.opts.find((q) => q.mk === ds.mk);
+        if (!o || o.tool) return;
+        const ps = a === 'opt-all' ? measureByMk(ds.mk).covers : [p];
+        return change((r) => { for (const q of ps) q.opts.find((x) => x.mk === ds.mk).apply(r, [q]); });
       }
-      case 'applyall': {
-        const steps = planSteps();
-        U.undo.push(JSON.stringify(R)); U.redo = [];
-        R = JSON.parse(JSON.stringify(R));
-        const before = openOrder();
-        for (const s of steps) {
-          const f = s.st.fix(s.st.suggest, s.ps);
-          if (f.corr) { f.corr.cls = s.st.id; f.corr.snap = s.ps.map((p) => ({ id: p.id, label: p.label, detail: p.detail, at: p.at })); R.corrections.push(f.corr); }
-        }
-        return afterChange(before);
+      case 'ms-apply': { const m = measureByMk(ds.mk); return m && applyMeasures([m]); }
+      case 'applyplan': return applyMeasures(plan().steps.filter((s) => s.m).map((s) => s.m));
+      case 'step-menu': {
+        ev.stopPropagation();
+        V.menu = V.menu && V.menu.step === +ds.i ? null : { step: +ds.i, key: null };
+        renderIssues();
+        return renderOver();
       }
-      case 'step': { const s = planSteps()[+ds.i]; return doFix(s.st, s.st.suggest, s.ps); }
+      case 'alt': {
+        const s = plan().steps[V.menu.step];
+        V.pick[s.key] = ds.mk;
+        V.menu = null;
+        renderOver();
+        return renderIssues();
+      }
     }
   }
   win.addEventListener('click', (ev) => {
     const el = ev.target.closest('[data-a]');
-    if (V.menu && !ev.target.closest('.menu') && !(el && el.dataset.a === 'role')) { V.menu = null; renderSide(); renderOver(); if (!el) return; }
+    if (V.menu && !ev.target.closest('.menu') && !(el && ['role', 'step-menu'].includes(el.dataset.a))) { V.menu = null; renderSide(); renderIssues(); renderOver(); if (!el) return; }
     if (!el || el.disabled) return;
-    if (['rename-start', 'maxedge', 'dist', 'slider'].includes(el.dataset.a)) return;
+    if (['rename-start', 'maxedge', 'neard', 'slider'].includes(el.dataset.a)) return;
     act(el.dataset.a, el, ev);
   });
   $('#desk').addEventListener('click', (ev) => {
@@ -923,7 +1231,7 @@
     const a = ev.target.dataset.a;
     const v = parseFloat(String(ev.target.value).replace(',', '.'));
     if (a === 'maxedge' && v > 0) change((r) => { r.maxEdge = v; });
-    if (a === 'dist' && v > 0) change((r) => { r.rules.dist = v; });
+    if (a === 'neard' && v > 0) { V.nearD = Math.min(0.5, v / 100); ccache.key = null; renderIssues(); }
   });
   const endRename = (v) => { V.renaming = false; if (v && v !== R.name) change((r) => { r.name = v; }); else renderHead(); };
   win.addEventListener('keydown', (ev) => {
@@ -940,6 +1248,31 @@
     const row = ev.target.closest('.src[data-ids]');
     const ids = row && row.dataset.ids ? row.dataset.ids.split(',') : [];
     if (ids.join() !== V.hover.join()) { V.hover = ids; renderView(); }
+  });
+  // Pointer over an option draws it into the profile; over a plan step or a measure lights the places
+  // it resolves, in the list, the progress bar and the view (preselection).
+  parts.issues.addEventListener('mouseover', (ev) => {
+    const o = ev.target.closest('.opt, .allbtn');
+    const mk = o ? o.dataset.mk : null;
+    if (mk !== V.preview) {
+      V.preview = mk;
+      const pr = parts.issues.querySelector('svg.prof'), p = V.focus && openPlace(V.focus);
+      if (pr && p && p.pair) pr.outerHTML = profile(p, mk);
+    }
+    const st = ev.target.closest('[data-a="step-lit"]'), ms = ev.target.closest('[data-a="ms-lit"]');
+    let lit = [];
+    if (st) { const s = plan().steps[+st.dataset.i]; lit = s ? [...s.ids] : []; }
+    else if (ms) { const m = measureByMk(ms.dataset.mk); lit = m ? m.covers.map((p) => p.id) : []; }
+    else if (o && ev.target.closest('.allbtn')) { const m = measureByMk(mk); lit = m ? m.covers.map((p) => p.id) : []; }
+    if (lit.join() !== V.lit.join()) {
+      V.lit = lit;
+      renderView();
+      parts.issues.querySelectorAll('.chk-bar i[data-id], .plc[data-id]').forEach((e) => e.classList.toggle('lit', lit.includes(e.dataset.id)));
+    }
+  });
+  parts.issues.addEventListener('mouseleave', () => {
+    if (V.lit.length) { V.lit = []; renderView(); parts.issues.querySelectorAll('.lit').forEach((e) => e.classList.remove('lit')); }
+    if (V.preview) { V.preview = null; const pr = parts.issues.querySelector('svg.prof'), p = V.focus && openPlace(V.focus); if (pr && p) pr.outerHTML = profile(p, null); }
   });
   parts.side.addEventListener('mouseleave', () => { if (V.hover.length) { V.hover = []; renderView(); } });
 
@@ -964,12 +1297,12 @@
       if (V.closing) act('c-keep', document.body, ev);
       else if (V.tool === 'crop' && V.cropDraft.length >= 3) finishCrop();
       else if (!V.tool && !V.menu && check().open === 0) act('create', document.body, ev);
-    } else if (/^[1-5]$/.test(ev.key) && !ctrl && (V.menu || V.sel.length)) {
-      const ids = V.menu ? V.menu.ids : V.sel;
+    } else if (/^[1-5]$/.test(ev.key) && !ctrl && ((V.menu && V.menu.ids) || V.sel.length)) {
+      const ids = V.menu && V.menu.ids ? V.menu.ids : V.sel;
       V.menu = null;
       setRoles(ids, ROLES[+ev.key - 1]);
-    } else if ((ev.key === 'Delete' || ev.key === 'Backspace') && (V.menu || V.sel.length)) {
-      const ids = V.menu ? V.menu.ids : V.sel;
+    } else if ((ev.key === 'Delete' || ev.key === 'Backspace') && ((V.menu && V.menu.ids) || V.sel.length)) {
+      const ids = V.menu && V.menu.ids ? V.menu.ids : V.sel;
       V.menu = null;
       setRoles(ids, 'remove');
     } else if (ev.key === 'F8') nav(ev.shiftKey ? -1 : 1);
@@ -1222,17 +1555,20 @@
   function scenario(name) {
     R = base();
     U.undo = []; U.redo = [];
-    Object.assign(V, { focus: null, sel: [], menu: null, closing: false, done: null, aside: false, tool: null, cropDraft: [], editing: false, scn: name, renaming: false, plan: false, hover: [] });
-    V.open = new Set(); V.stage = {}; V.more = new Set(); V.all = {};
+    Object.assign(V, { focus: null, sel: [], menu: null, closing: false, done: null, aside: false, tool: null, cropDraft: [], editing: false, scn: name, renaming: false, plan: true, hover: [], lit: [], preview: null, view: 'issues', pick: {}, nearD: 0.1 });
+    V.open = new Set(); V.stage = {}; V.more = new Set();
     V.vb = { plan: null, '3d': null };
     V.mode = 'plan';
     if (name === 'half') { R.roles = { BO1: 'breakline', BO2: 'breakline', RI1: 'breakline', RI2: 'breakline', GR: 'boundary' }; }
     else if (name !== 'start') { R.roles = { ...ROLES_SET }; R.removed = ['ZA']; }
+    if (name === 'cloud') R.cloud = true;
+    if (name === 'measures') V.view = 'measures';
     if (name === 'ready' || name === 'edit') {
-      for (const s of planSteps()) { const f = s.st.fix(s.st.suggest, s.ps); f.corr.cls = s.st.id; f.corr.snap = s.ps.map((p) => ({ id: p.id, label: p.label, detail: p.detail, at: p.at })); R.corrections.push(f.corr); }
+      for (const s of plan().steps) if (!s.m) V.pick[s.key] = 'from:RI2';
+      for (const s of plan().steps) s.m && s.m.apply(R);
+      ccache.key = null;
     }
     if (name === 'edit') { V.editing = true; R.name = 'Hauptstraße Bestand'; }
-    if (name === 'cloud') R.cloud = true;
     render();
     if (name === 'focus') {
       const st = check().stages.find((q) => q.id === 'cross');
