@@ -135,5 +135,42 @@
     cloud.push([x, y, terrain(x, y) + (C() - 0.5) * 0.02]);
   }
 
-  window.DATA = { points, lines, cloud, terrain, dup: [first.id, again.id], shaft: shaft.id, cloudCount: 1243518 };
+  for (const l of lines) l.inSel = true;
+
+  // The rest of the plan: visible in the project, not in the selection (shown faint as context).
+  const ctx = (id, name, group, pts, closed) => {
+    const hl = pts[0].length < 3 || pts[0][2] == null;
+    lines.push({ id, name, group, pts: pts.map((q) => [q[0], q[1], q[2] ?? null]), closed: !!closed, heightless: hl, inSel: false });
+  };
+  const box = (x0, y0, x1, y1) => [[x0, y0], [x1, y0], [x1, y1], [x0, y1]];
+  ctx('FG1', 'Flurstücksgrenze 1', 'Flurstücksgrenze', [[24, 14.2], [24.4, 0]]);
+  ctx('FG2', 'Flurstücksgrenze 2', 'Flurstücksgrenze', [[48, 14.2], [47.6, 0]]);
+  ctx('FG3', 'Flurstücksgrenze 3', 'Flurstücksgrenze', [[70, 14.2], [70.5, 0]]);
+  ctx('FG4', 'Flurstücksgrenze 4', 'Flurstücksgrenze', [[21, 25.8], [21, 40]]);
+  ctx('FG5', 'Flurstücksgrenze 5', 'Flurstücksgrenze', [[42, 25.8], [42.3, 40]]);
+  ctx('FG6', 'Flurstücksgrenze 6', 'Flurstücksgrenze', [[64, 25.8], [63.6, 40]]);
+  ctx('GEB1', 'Gebäude 1', 'Gebäude', box(6, 30, 16, 37), true);
+  ctx('GEB3', 'Gebäude 3', 'Gebäude', box(26, 29.5, 37, 36.5), true);
+  ctx('GEB5', 'Gebäude 5', 'Gebäude', box(47, 30, 58, 37.5), true);
+  ctx('GEB7', 'Gebäude 7', 'Gebäude', box(69, 29.5, 80, 36), true);
+  ctx('GEB14', 'Gebäude 14', 'Gebäude', box(53, 4, 64, 9.5), true);
+  ctx('KAN', 'Kanal 1', 'Kanal', [[0, 19.2], [20.5, 19.2], [61.3, 18.4], [90, 18.6]]);
+  ctx('ZA2', 'Zaun 2', 'Zaun', [[4, 27.4], [86, 27.6]]);
+  // A breakline the selection missed: the top of a garden embankment.
+  ctx('BOE', 'Böschung oben 1', 'Böschung oben', [30, 34, 38, 46, 54, 62].map((x, i) => [x, 32.6 + (i % 2) * 0.4, r3(terrain(x, 32.8) + 0.35)]));
+  const marks = [
+    { kind: 'shaft', name: 'Schacht 2201', at: [20.5, 19.2] },
+    { kind: 'shaft', name: 'Schacht 2210', at: [61.3, 18.4] },
+    { kind: 'text', name: 'Hauptstraße', at: [30, 20.6] },
+    { kind: 'text', name: '12', at: [15, 7.2] },
+    { kind: 'text', name: '14', at: [58.5, 6.4] },
+  ];
+  const T = rng(3);
+  for (let i = 0; i < 14; i++) {
+    const x = 4 + T() * 82;
+    const y = T() < 0.5 ? 10.5 + T() * 2.5 : 38 - T() * 1.5;
+    marks.push({ kind: 'tree', name: 'Baum', at: [x, y], r: 1 + T() * 1.2 });
+  }
+
+  window.DATA = { points, lines, marks, cloud, terrain, dup: [first.id, again.id], shaft: shaft.id, cloudCount: 1243518 };
 })();

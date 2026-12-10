@@ -12,13 +12,14 @@
   </head>
   <body>
     <div class="review">
-      <b>Flächenfenster · Mockup</b>
+      <b>Flächenfenster · Mockup R2</b>
       <button data-scn="start">1 Geöffnet</button>
-      <button data-scn="roles">2 Rollen gesetzt</button>
-      <button data-scn="focus">3 Problem gewählt</button>
-      <button data-scn="ready">4 Bereit</button>
-      <button data-scn="cloud">5 Mit Punktwolke</button>
-      <button data-scn="edit">6 Rezept bearbeiten</button>
+      <button data-scn="half">2 Rollen halb</button>
+      <button data-scn="roles">3 Rollen gesetzt</button>
+      <button data-scn="focus">4 Problem gewählt</button>
+      <button data-scn="ready">5 Bereit</button>
+      <button data-scn="cloud">6 Mit Punktwolke</button>
+      <button data-scn="edit">7 Rezept bearbeiten</button>
       <span class="sep"></span>
       <button id="tg-v" class="on">Vorschläge markieren</button>
       <button id="tg-light">Hell</button>
@@ -27,54 +28,67 @@
 
     <div class="notes" id="notes" hidden>
       <button class="btn small x">Schließen</button>
-      <h2>Flächenfenster – was anders ist</h2>
+      <h2>Flächenfenster – Runde 2</h2>
       <p style="margin:0 0 6px;color:var(--ui-fg-secondary)">
-        Ablauf: links die Rolle je Linie setzen (nichts ist vorbelegt), die Vorschau rechnet live, rechts
-        stehen nur noch die offenen Probleme. Klick auf ein Problem springt hin, die Korrektur steht direkt
-        darunter. <kbd>↑</kbd>/<kbd>↓</kbd> gehen die Stellen durch, <kbd>Strg+Z</kbd> nimmt Korrekturen
-        zurück, <kbd>Esc</kbd> schließt nie das Fenster. Violett markiert = Vorschlag (V1–V8).
+        Ablauf: links je Linie die Rolle (nichts vorbelegt), Vorschau rechnet live, rechts die Prüfung mit
+        Fortschritt. <kbd>F8</kbd> / <kbd>↓</kbd> nächstes Problem, <kbd>Shift+F8</kbd> / <kbd>↑</kbd> voriges,
+        <kbd>1</kbd>–<kbd>5</kbd> Rolle der gewählten Linien, <kbd>Entf</kbd> entfernen, <kbd>Strg+Z</kbd> zurück,
+        <kbd>Enter</kbd> erzeugt, wenn nichts offen ist, <kbd>Esc</kbd> schließt nie das Fenster.
+        Ansicht: Linksziehen = Rechteckwahl (links→rechts Fenster, rechts→links kreuzend), Rechts-/Mittelziehen
+        verschiebt, Rad zoomt. Violett = Vorschlag.
       </p>
-      <h3>Vorschläge gegenüber dem Lab-Entwurf</h3>
-      <ol>
-        <li><b>V1</b> Rechte Spalte ohne Umschalter „Issues | Fixes“ und ohne Filter „Show resolved“: eine
-          Liste, oben der Plan, darunter die Problemklassen. Die Zahl offener Probleme steht nur im Spaltenkopf.</li>
-        <li><b>V2</b> Korrekturen stehen aufgeklappt unter der gewählten Stelle (statt unten angeheftet), mit
-          „All n“ am selben Knopf – damit entfällt der eigene Reiter für flächenweite Korrekturen.
-          Bei Kreuzungen und Dubletten stehen die beiden Höhen daneben.</li>
-        <li><b>V3</b> „Line without role“: Klick springt zur Zeile links und öffnet dort das Rollenfeld,
-          statt die Rollen ein zweites Mal als Knöpfe in der Problemliste anzubieten.</li>
-        <li><b>V4</b> Abschnitt „Corrections“ links: jede Änderung am Entwurf als Zeile, einzeln
-          zurücknehmbar (×). Links steht damit das ganze Rezept (Quellen, Umriss, Korrekturen), so wie es
-          später „Edit recipe“ wieder öffnet.</li>
-        <li><b>V5</b> Wolke: „außerhalb des Umrisses“ und „nahe Bruchkanten“ weglassen (Florian S10) als
-          Schalter in Corrections – keine Fehlerklassen, die Create sperren (die Fehlerliste im Wiki
-          kennt sie nicht).</li>
-        <li><b>V6</b> Rollen in der Ansicht nur über die Strichart (grau: Bruchkante durchgezogen,
-          Formlinie gestrichelt, Rand dick, Loch mittel); rot gestrichelt = Linie ohne Rolle. Außerhalb des
-          Umrisses und Löcher abgedunkelt. Problemstellen sind rote Punkte, die gewählte gelb.</li>
-        <li><b>V7</b> Umriss: ist eine Linie Rand, steht ihr Name dort (statt eines gesperrten Umschalters
-          Hull | Max edge).</li>
-        <li><b>V8</b> „Point without height“ bietet neben „Leave out point“ den Sprung zu „Assign heights…“
-          (Wiki-Empfehlung, noch nicht entschieden).</li>
-      </ol>
-      <h3>Unverändert aus Lab und Wiki</h3>
+      <h3>Was der Nutzer wann sehen will</h3>
       <ul>
-        <li>Erst Linien, dann je Linie die Rolle in dieser Fläche; keine Vorbelegung aus Layer oder Spezifikation;
-          Gruppen nach Spezifikation, eine Rolle für die ganze Gruppe.</li>
-        <li>Plan „n fixes resolve all“ mit Apply all; Korrektur für eine Stelle oder alle; Create wartet auf jedes
-          offene Problem; Schließen fragt Keep draft / Discard draft.</li>
-        <li>Fuß: „Ready“ links, genau zwei Knöpfe; eigene Ansicht Plan | 3D, Zuschnitt zeichnen, Punkte weglassen.</li>
+        <li><b>Beim Öffnen:</b> wie viel Arbeit vor mir liegt – Zahl offen + Balken (ein Strich je Sache) und die
+          Schritte in fester Reihenfolge: erst Rollen, dann Datenfehler.</li>
+        <li><b>Beim Abarbeiten:</b> nur die aktuelle Stelle groß (Höhen, Auswahl), alles andere eine Zeile.
+          Nach dem Beheben springt der Fokus selbst zur nächsten Stelle derselben Art.</li>
+        <li><b>Zwischendurch:</b> dass es vorwärtsgeht – Balken füllt sich, Ring je Schritt wird voll und hakt ab,
+          Erledigtes bleibt grau mit Haken stehen (zurücknehmbar), statt zu verschwinden.</li>
+        <li><b>Am Ende:</b> „All resolved“, Fuß „Ready“, Create aktiv.</li>
+      </ul>
+      <h3>Vorschläge (V) und Vorbild</h3>
+      <ol>
+        <li><b>V1 Prüfspalte „Check“</b> statt „Issues“: Kopf mit „n open“, Pfeilen ←/→ (VS Code Problems:
+          F8 / Shift+F8) und Segmentbalken (JetBrains-Fehlerstreifen, GitHub Checks): grau = erledigt, gelb = gerade
+          dran, Klick auf ein Segment springt hin.</li>
+        <li><b>V2 Karte an der gewählten Stelle</b>: Höhen beider Seiten und Δz, darunter die Möglichkeiten als
+          Knöpfe, „Suggested“ leise am Rand (IDE-Quickfix, Grammarly-Karte). „All n crossings“ als Haken darunter
+          (Finder „Für alle übernehmen“).</li>
+        <li><b>V3 Schritt „Roles“</b> als erster Schritt mit Zähler (6/9) – Klick auf eine Linie öffnet links ihr
+          Rollenfeld; Rollen werden nicht doppelt rechts angeboten.</li>
+        <li><b>V4 „n fixable · Fix all“</b> (ESLint): Vorschläge aller Datenfehler in einem Klick, aufklappbar als
+          Schritte.</li>
+        <li><b>V5</b> Wolkenregeln (außerhalb Umriss, nahe Bruchkanten) als Haken unter der Wolke, keine Fehler.</li>
+        <li><b>V6</b> Ansicht: Fläche schattiert, Rollen per Strichart (grau), rot gestrichelt = ohne Rolle;
+          gewählt blau mit Pfeilspitze, Vorwahl hellblau (wie Trimble Access); Problemstellen rot, die aktuelle
+          gelb mit Höhen.</li>
+        <li><b>V7</b> Umriss: ist eine Linie Rand, steht ihr Name dort.</li>
+        <li><b>V8</b> „Point without height“: zusätzlich „Assign heights…“.</li>
+        <li><b>V9 Regler „Other elements“</b> in der Ansichtsleiste: alles Sichtbare aus dem Plan, das nicht in
+          der Fläche ist (Flurstücke, Gebäude, Kanal, Bäume, Texte), 0–100 %, Standard 35 %, Doppelklick setzt
+          zurück (Photoshop „Auswählen und maskieren“: Deckkraft der Umgebung).</li>
+        <li><b>V10</b> Rollenmenü wie jedes Bibliotheksmenü: Icon in jeder Zeile, Taste rechts (1–5, Entf), kein
+          Haken (das Feld zeigt die Rolle schon), „No height“ statt der Taste, wenn gesperrt. Steht die Zeile in
+          einer größeren Auswahl, gilt die Rolle für alle gewählten Linien (RIB „gemeinsame Eigenschaften“).</li>
+        <li><b>V11</b> Strg+Klick auf ein graues Element in der Ansicht nimmt es in die Fläche auf (z. B. die
+          vergessene „Böschung oben 1“).</li>
+      </ol>
+      <h3>Bewusst nicht übernommen</h3>
+      <ul>
+        <li>VS-Code-„Peek“ (Fehlerfenster schwebt an der Stelle in der Ansicht): wäre eine schwebende Insel – die
+          Karte steht stattdessen in der Liste, die Ansicht zeigt nur Marker und Höhen.</li>
+        <li>Farben je Rolle: Farben haben im Lab nur drei Bedeutungen (blau gewählt, gelb in Arbeit, rot Fehler).</li>
       </ul>
       <h3>Offene Fragen an Florian</h3>
       <ol>
-        <li>Bordstein kreuzt an der Zufahrt die Rinne ohne gemeinsamen Punkt (Δz 7 cm): was soll das Fenster
-          anbieten? a) eine Linie gibt die Höhe (heute) · b) Schnittpunkt einfügen mit der Höhe einer Linie
-          (wie RIBs Fehlerkorrektur) · c) beides.</li>
-        <li>Neun Linien ohne Rolle: Rolle nur links setzen (V3) oder zusätzlich Rollenknöpfe in der Problemliste (Lab)?</li>
-        <li>Was korrigiert wurde: als Liste „Corrections“ links (V4), als Filter „Show resolved“ in der Problemliste
-          (Lab) oder nur über Rückgängig?</li>
-        <li>Wolkenpunkte außerhalb des Rands / nahe Bruchkanten: Schalter in Corrections (V5) oder Fehlerklasse, die
-          Create sperrt, bis man sie weglässt (Lab)?</li>
+        <li>Bordstein kreuzt an der Zufahrt die Rinne ohne gemeinsamen Punkt (Δz 7 cm): a) eine Linie gibt die Höhe
+          (so im Mockup) · b) Schnittpunkt einfügen (RIB-Fehlerkorrektur) · c) beides als Wahl.</li>
+        <li>Erledigtes: a) grau mit Haken in der Liste lassen (Mockup) · b) ausblenden, nur über Rückgängig ·
+          c) eigener Abschnitt „Corrections“ links.</li>
+        <li>Fremde Elemente: a) Regler, Standard 35 % (Mockup) · b) nur Ein/Aus · c) Regler + Strg+Klick zum
+          Aufnehmen (V11).</li>
+        <li>Rollen-Tasten 1–5: a) ja (Mockup) · b) nein, nur Menü.</li>
       </ol>
     </div>
 
@@ -93,14 +107,15 @@
           <div class="issues" id="issues"></div>
           <div class="foot" id="foot"></div>
           <div id="over"></div>
-          <div class="split" id="split-l" title="Drag · double-click resets"></div>
-          <div class="split" id="split-r" title="Drag · double-click resets"></div>
+          <div class="split" id="split-l"></div>
+          <div class="split" id="split-r"></div>
           <div class="edge r" id="edge-r"></div>
           <div class="edge b" id="edge-b"></div>
           <div class="edge rb" id="edge-rb"></div>
         </div>
       </div>
     </div>
+    <div class="tip" id="tip" hidden></div>
     <script src="./data.js"></script>
     <script src="./app.js"></script>
   </body>
