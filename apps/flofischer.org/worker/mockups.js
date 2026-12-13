@@ -19,6 +19,7 @@ export const MOCKUPS = new Set([
   "mueller", // Stefan Müller Vermessung website draft, password-protected (PASSWORD_SHA256 in worker/index.js)
   "progress", // roadmap visualizer: dependencies and progress up to the Fernwork and HimmelCAD releases (data in roadmap.json)
   "himmelcad-web", // himmelcad.com redesign draft (website/ in HimmelCAD, branch website-redesign), 2026-12-13
+  "himmelcad-web-fable", // himmelcad.com redesign draft, second version (branch website-redesign-fable), 2026-12-13
 ]);
 
 export function mockupName(pathname) {
