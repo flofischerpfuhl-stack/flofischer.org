@@ -18,6 +18,7 @@ export const MOCKUPS = new Set([
   "bergwork-pdf", // berg:work PDF in the Schliff look (three directions) and berg:work icon families
   "mueller", // Stefan Müller Vermessung website draft, password-protected (PASSWORD_SHA256 in worker/index.js)
   "progress", // roadmap visualizer: dependencies and progress up to the Fernwork and HimmelCAD releases (data in roadmap.json)
+  "himmelcad-web", // himmelcad.com redesign draft (website/ in HimmelCAD, branch website-redesign), 2026-12-13
 ]);
 
 export function mockupName(pathname) {
