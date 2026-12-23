@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-23T12:53:03+01:00",
+ "stand": "2026-12-23T13:18:33+01:00",
  "env": "11f2da0d-e3f1-4e3b-9ff9-58f1ba7e359a",
  "repos": [
   {
@@ -71,9 +71,9 @@
    "id": "b0222",
    "projekt": "builder",
    "titel": "Builder 0.2.22",
-   "wann": "heute ~15:15",
+   "wann": "heute ~15:00",
    "reihe": 1,
-   "erklaerung": "Builder 0.2.22 ist die nächste Version. Sie bringt vor allem die Korrekturen aus deiner Kritik an 0.2.20 von heute früh und die heute gefundenen Fehler, allen voran das richtige Bearbeiten von eingepassten DXF-Importen. Der Inhalt steht seit 12:10 fest, seitdem kommt nichts mehr dazu. Vor dem Veröffentlichen müssen drei Dinge passen: der volle Klicktest der ganzen Oberfläche auf dem Testrechner in der Cloud (läuft seit 12:14), der Bau des Installers am PC (läuft seit 12:15) und die Probe des installierten Pakets unter Windows ab etwa 14:15. Ist alles grün, soll 0.2.22 laut Chef gegen 15:15 oder etwas früher auf der Download-Seite stehen."
+   "erklaerung": "Builder 0.2.22 ist die nächste Version. Sie bringt vor allem die Korrekturen aus deiner Kritik an 0.2.20 von heute früh und die heute gefundenen Fehler, allen voran das richtige Bearbeiten von eingepassten DXF-Importen. Der volle Klicktest ist durch und die Windows-Abnahme lief am installierten Paket. Dabei fielen drei Fehler auf, die nur Pläne treffen, deren Import mit 0.2.21 oder früher gedreht oder verschoben wurde (Parallele per Klick, Maßkette, Tangentenbogen). Deshalb wird 0.2.22 ein zweites Mal gebaut: nur der geprüfte Stand plus diese eine Korrektur (Code ~13:25, Klicktest ~13:45), dann eine kürzere Prüfung. Laut Chef steht 0.2.22 realistisch gegen 15 Uhr auf der Download-Seite."
   },
   {
    "id": "b0223",
@@ -81,7 +81,7 @@
    "titel": "Builder 0.2.23",
    "wann": "noch kein Termin",
    "reihe": 2,
-   "erklaerung": "Die Version nach 0.2.22, noch ohne Termin. Hinein kommt alles, was heute fertig wurde, aber bewusst nicht mehr in 0.2.22 sollte: Fensterlage je Bildschirm (F12, erster Teil), Ziehen im Elementbaum, schnelles Öffnen und Strg+Z, feste Spalten in der Bibliotheksliste und schnellere Zeichenwerkzeuge. Dazu kommt der Rest deiner Kritik (F02, F04-Rest, F14, F25). Die Warteschlange für den Hauptstand ist wegen des Release bis 14:30 angehalten, danach werden diese Pakete nacheinander übernommen. Einen Termin legt der Chef erst nach 0.2.22 fest."
+   "erklaerung": "Die Version nach 0.2.22, noch ohne Termin. Hinein kommt alles, was heute fertig wurde, aber bewusst nicht mehr in 0.2.22 sollte: Fensterlage je Bildschirm (F12, erster Teil, seit 13:03 im Hauptstand), Ziehen im Elementbaum, schnelles Öffnen und Strg+Z, feste Spalten in der Bibliotheksliste und schnellere Zeichenwerkzeuge. Dazu kommt der Rest deiner Kritik (F02, F04-Rest, F14, F25). Die Warteschlange für den Hauptstand ist seit etwa 13:00 wieder offen, die Pakete werden jetzt nacheinander übernommen. Einen Termin legt der Chef erst nach 0.2.22 fest."
   },
   {
    "id": "a-next",
@@ -240,10 +240,10 @@
    "id": "f12a",
    "in": "b-kritik2",
    "titel": "F12 Fensterlage merken",
-   "status": "eingereiht",
+   "status": "gelandet",
    "wer": "BUILDER UMBAU",
-   "notiz": "geprüft und eingereiht, kommt aber erst nach 0.2.22 (gehört zu 0.2.23)",
-   "erklaerung": "Fenster und ausgekoppelte Panels ließen sich nicht vernünftig auf andere Bildschirme verschieben. Der erste Teil ist fertig: Haupt- und Layoutfenster öffnen wieder auf dem Bildschirm, auf dem sie zuletzt waren, auch maximiert, und ein schmaler Rand ganz oben zieht das Fenster. Er ist geprüft und eingereiht (steht also in der Warteschlange für den Hauptstand), kommt aber nicht mehr in 0.2.22, sondern in die Version danach. Bildschirme mit verschiedener Skalierung, Aero Snap und Win+Pfeil lassen sich erst bei dir im Büro wirklich prüfen."
+   "notiz": "seit 13:03 auf main, mit Korrektur für verschieden skalierte Bildschirme · Windows-Prüfung erst mit neuem Bau, zwei Bildschirme nur bei dir im Büro",
+   "erklaerung": "Fenster und ausgekoppelte Panels ließen sich nicht vernünftig auf andere Bildschirme verschieben. Der erste Teil ist seit 13:03 im Hauptstand: Haupt- und Layoutfenster öffnen wieder auf dem Bildschirm, auf dem sie zuletzt waren, und ein schmaler Rand ganz oben zieht das Fenster. Dank deiner Nachfrage ist auch korrigiert, dass das Fenster auf einem anders skalierten Bildschirm unter Windows in falscher Größe aufgegangen wäre. Es kommt nicht mehr in 0.2.22, sondern in die Version danach. Ob es an echten zwei Bildschirmen passt, kannst nur du im Büro prüfen."
   },
   {
    "id": "f13",
@@ -350,7 +350,7 @@
    "titel": "Heute gefundene Fehler",
    "wer": "-BUILDER-CHEF-",
    "tid": "4d140322-f176-47e0-a392-14b97bf2fc55",
-   "erklaerung": "Hier stehen Fehler, die heute beim Testen und bei der Windows-Abnahme aufgefallen sind und noch in 0.2.22 behoben werden sollten. Alle fünf sind inzwischen im Hauptstand: Import-Einpassung, Löschen von 3D-Kanten, Geländehöhen, springende Ansicht und die hängenden Prüfläufe. Zwei davon hat noch niemand im Programm von Hand gesehen (Gelände, springende Ansicht). Das decken der volle Klicktest und danach die Windows-Probe ab."
+   "erklaerung": "Hier stehen Fehler, die heute beim Testen und bei der Windows-Abnahme aufgefallen sind und in 0.2.22 behoben werden sollen. Die ersten sieben sind im Hauptstand (Import-Einpassung, 3D-Kanten, Geländehöhen, springende Ansicht, hängende Prüfläufe, Zweizeiler-Tempo, Fensterkopf). Neu aus der Windows-Abnahme: An Altplänen messen Parallele per Klick, Maßkette und Tangentenbogen falsch; die Korrektur ist geschrieben und kommt in einen zweiten Bau. Dazu wird geklärt, ob verlorene Klicks in der Layerliste nur die Prüfung oder auch das Programm betreffen."
   },
   {
    "id": "b-import",
@@ -377,7 +377,7 @@
    "status": "gelandet",
    "wer": "DXF-Blöcke bei 0,0",
    "erklaerung": "Wurde eine Bruchkante geändert, zum Beispiel getrimmt, rutschten Entscheidungen an Kreuzungen auf die falsche Stelle, und Geländehöhen änderten sich um 3 bis 16 cm. Die Korrektur ist seit 11:53 im Hauptstand: Kreuzungen und doppelte Punkte bleiben jetzt an ihrer Stelle. Im Programm angeklickt wird es nach 14:00. Der Windows-Prüfer hat dafür einen Altplan mit vierfach gekreuzten Bruchkanten aus 0.2.21 vorbereitet.",
-   "notiz": "seit 11:53 auf main · im Programm erst nach 14:00 geklickt"
+   "notiz": "seit 11:53 auf main · im Windows-Paket an Altplänen grün (13:05)"
   },
   {
    "id": "b-springt",
@@ -415,10 +415,10 @@
    "vor": "b0222",
    "ebene": 2,
    "titel": "Drittes Testpaket für den Kritik-Prüfer",
-   "status": "arbeit",
+   "status": "fertig",
    "wer": "E18-Schnitt",
-   "notiz": "wird seit 12:10 gebaut",
-   "erklaerung": "Der Kritik-Prüfer bekommt ein drittes Testpaket, also ein fertig gebautes Programm vom aktuellen Hauptstand. Damit klickt er an deiner Kritikliste die zuletzt übernommenen Punkte von Hand nach: scharfe Schrift, Codesuche, Eigenschaften, Beschriftungen ziehen und Flächenränder. Das Paket wird seit 12:10 gebaut, mit dem Zweizeiler-Fix und dem Import-Fix. Das Ergebnis kommt nach dem Bau."
+   "notiz": "Paket seit 12:55 da, Kritik-Prüfer wartet auf Platz am Laptop",
+   "erklaerung": "Der Kritik-Prüfer hat ein drittes Testpaket bekommen, genau den Release-Kandidaten. Damit klickt er deine Kritikliste nach (alle F-Punkte, Punktgröße, F04 mit Kopieren/Ausblenden, F21-Flächenrand, F07) und zusätzlich drei schnelle Klicks in der Layerliste. Das Paket ist seit 12:55 da, die Läufe warten auf einen freien Platz am Laptop."
   },
   {
    "id": "b-stand",
@@ -428,7 +428,7 @@
    "titel": "Stand für 0.2.22 festlegen",
    "status": "fertig",
    "wer": "Builder-Chef",
-   "notiz": "seit 12:10 festgelegt, Lande-Reihe bis 14:30 angehalten",
+   "notiz": "Stand bleibt, dazu kommt nur die Altplan-Korrektur (zweiter Bau)",
    "erklaerung": "Der Chef legt fest, welcher Stand genau 0.2.22 wird, damit nichts mehr dazwischenrutscht. Das ist seit 12:10 erledigt, früher als die geplanten 12:45. Die letzte Gruppe ist grün übernommen, und die Warteschlange für den Hauptstand ist bis 14:30 angehalten. Nach der Zweizeiler-Messung um 12:28 ist der Stand bestätigt. Geändert wird er nur noch, wenn der volle Test oder Windows etwas Ernstes findet."
   },
   {
@@ -437,10 +437,10 @@
    "vor": "b0222",
    "ebene": 3,
    "titel": "Voller UI-Lauf grün",
-   "status": "arbeit",
+   "status": "fertig",
    "wer": "Builder-Chef, Oracle",
-   "notiz": "läuft seit 12:14 · 1. Durchgang 5 rot, Wiederholungen offen",
-   "erklaerung": "Vor jedem Release läuft der volle automatische Klicktest der ganzen Oberfläche (83 Abschnitte) auf dem Testrechner in der Cloud. Er läuft seit 12:14, eine Dreiviertelstunde früher als geplant. Im ersten Durchgang waren 5 Prüfungen rot (ein Bogengriff auf einem Punkt und Textbearbeitung „Mitte“ in 2D, 2.5D und 3D), die Wiederholungen stehen noch aus. Rote Tempo-Prüfungen aus der Anfangsphase, als der Rechner stark belegt war, werden einzeln nachgemessen. Erst wenn der Lauf grün ist, darf 0.2.22 als Update raus."
+   "notiz": "laut Chef durch (ca. 13:00), Lande-Reihe für die nächste Version wieder offen",
+   "erklaerung": "Vor jedem Release läuft der volle automatische Klicktest der ganzen Oberfläche (83 Abschnitte) auf dem Testrechner in der Cloud. Er lief ab 12:14 und ist laut Chef seit etwa 13:00 durch. Danach wurde die Warteschlange für den Hauptstand wieder geöffnet. Für den zweiten Bau mit der Altplan-Korrektur reicht eine kürzere Prüfung."
   },
   {
    "id": "b-win",
@@ -450,8 +450,8 @@
    "titel": "Bauen, auf Windows im installierten Paket prüfen",
    "status": "arbeit",
    "wer": "Windows-Prüfer",
-   "notiz": "Altpläne mit 0.2.21 fertig, Bau am PC seit 12:15 · Probe 14:15–15:15 · F01, F11, Öffnen, Zweizeiler",
-   "erklaerung": "Die letzte Hürde: 0.2.22 wird als echter Installer gebaut (läuft am PC seit 12:15) und auf dem Windows-PC so installiert, wie du es tust, als Update über 0.2.21. Der Windows-Prüfer hat schon drei Altpläne mit 0.2.21 angelegt und Vergleichswerte gemessen. Nach dem Update rechnet er nach, ob sich irgendein Element verschoben hat. Außerdem prüft er das Startfenster (F01) bei 100 und 125 % mit Film, das Öffnen der Bibliothek (F11), die Öffnungszeiten und den Zweizeiler im großen Plan. Das Zeitfenster ist laut Leitstand 14:15 bis 15:15."
+   "notiz": "Altpläne öffnen ohne Verschiebung · 3 Fehler an Altplänen (Parallele per Klick, Maßkette, Tangentenbogen) · Gelände grün · prüft jetzt Startfenster",
+   "erklaerung": "Die letzte Hürde: 0.2.22 wird als echter Installer gebaut und auf dem Windows-PC so installiert, wie du es tust, als Update über 0.2.21. Gute Nachricht: Alle vier Altpläne öffnen ohne jede Verschiebung, Geländehöhen sind exakt gleich, und Kopieren, Drehen, Spiegeln, Trimmen, Beschriften und Rückgängig stimmen. Schlecht: An Plänen, deren Import früher gedreht oder verschoben wurde, liefern Parallele per Klick, Maßkette und Tangentenbogen unsinnige Werte (tausende Kilometer). Das wird gerade gemeinsam korrigiert, danach folgt ein zweiter Bau und eine kürzere Prüfung. Der Prüfer testet unter Windows weiter, damit weitere Funde noch mit hineinkommen."
   },
   {
    "id": "b-kritik2",
@@ -486,7 +486,7 @@
    "titel": "F12 Fenster auf andere Bildschirme (Rest)",
    "status": "arbeit",
    "wer": "BUILDER UMBAU",
-   "notiz": "Probe: Firmenmanager als eigenes Fenster gebaut, wird gemessen",
+   "notiz": "Probe Firmenmanager als eigenes Fenster gebaut, letzter Rundgang wartet am Laptop auf Platz",
    "erklaerung": "Der Rest von F12: Auch ausgekoppelte Panels und Funktionsfenster sollen echte Fenster werden, die man auf andere Bildschirme ziehen kann. Heute sind nur Haupt- und Layoutfenster echte Fenster. Als Probe ist der Firmenmanager als eigenes Fenster gebaut und wird gerade durchgemessen. Danach entscheidet der Umbau-Chef, ob weitere Fenster so umgestellt werden. Bewusst wird nichts versprochen, weil es tief ins Fenstersystem eingreift."
   },
   {
@@ -502,10 +502,10 @@
    "id": "f25",
    "in": "b-kritik2",
    "titel": "F25 Graue Drafting-Funktionen (9 Pakete)",
-   "status": "geplant",
+   "status": "arbeit",
    "wer": "Block-, DXF-, Auswahl-Kind",
-   "notiz": "Start 14:00",
-   "erklaerung": "Nach den Fixes sollen alle in Drafting ausgegrauten Funktionen gebaut werden. Laut RIB-Abgleich sind das 36 Funktionen, geordnet in 9 Pakete nach Nutzen für einen Lageplan. Zuerst kommen Funktionen, die es schon gibt und die nur in der Leiste angemeldet werden müssen (Set specification, Make free, Edit text …), dann das Ändern von Linienzügen (Verbinden, Teilen, Schließen …), dann das Bemaßen. Drei Agents (Block, DXF, Auswahl) starten ab 14:00 ohne Vorrang, wenn 0.2.22 durch ist."
+   "notiz": "Block prüft 9 Pakete gemeinsam (Kern, Tests, UI-Lauf); Rechtwinkelzug und Arc center zuerst wegen Symbol-Umzug",
+   "erklaerung": "Nach den Fixes sollen alle in Drafting ausgegrauten Funktionen gebaut werden. Laut RIB-Abgleich sind das 36 Funktionen, geordnet in 9 Pakete nach Nutzen für einen Lageplan. Seit die Warteschlange wieder offen ist, prüft der Block-Agent seine neun fertigen Pakete gemeinsam (Rechtwinkelzug, Bogenmitte, Tangentenschnitt, graue Einträge, Teilungspunkte, Messen …). Rechtwinkelzug und Bogenmitte kommen zuerst, weil sie neue Symbole anlegen und die Symbole bald in ein gemeinsames Paket umziehen. Eingereiht wird erst nach einem eigenen grünen Lauf im Programm."
   },
   {
    "id": "b-umbau2",
@@ -541,7 +541,7 @@
    "titel": "Ziehen im Elementbaum (0 → 36 von 36)",
    "status": "eingereiht",
    "wer": "Szene aus dem Viewport lösen",
-   "notiz": "5/5 grün, eingereiht 12:16 · kommt nach 0.2.22",
+   "notiz": "Lande-Reihe wieder offen, Landung läuft (13:10), eine Prüfung rot, wird angesehen",
    "erklaerung": "Wer im Elementbaum Linien zügig in einen Ordner zog, verlor das Ablegen; im Test klappten 0 von 36 Versuchen, nach dem Fix 36 von 36. Jetzt kommt schnelles Loslassen an, neben dem Zeiger steht, was man zieht (zum Beispiel „2 items“), und ein Klick auf eine von mehreren gewählten Zeilen wählt nur diese, wie im Dateimanager. Seit 12:16 geprüft und eingereiht, kommt nach 0.2.22. Der Windows-Prüfer klickt es danach in drei Schritten nach, und andere Listen wie die Dateiablage der Firmenbibliothek bekommen dieselbe Korrektur."
   },
   {
@@ -552,7 +552,8 @@
    "titel": "Beschriftung nach „Replace“ wieder beweglich",
    "status": "arbeit",
    "wer": "Hilfspunkte und Fang",
-   "erklaerung": "Nach „Replace“ (eine DXF neu importieren und die alten Elemente ersetzen) lassen sich Beschriftungen nicht mehr verschieben. Der Agent für Hilfspunkte und Fang arbeitet daran. Es kommt nach 0.2.22."
+   "erklaerung": "Nach „Replace“ (eine DXF neu importieren und die alten Elemente ersetzen) lassen sich Beschriftungen nicht mehr verschieben. Der Agent für Hilfspunkte und Fang arbeitet daran. Es kommt nach 0.2.22.",
+   "notiz": "Korrektur fertig, Chef hat noch nicht entschieden, ob sie in 0.2.22 soll"
   },
   {
    "id": "b-punkteingabe",
@@ -560,9 +561,10 @@
    "vor": "b0223",
    "ebene": 2,
    "titel": "Gemeinsame Punkteingabe (8 Pakete)",
-   "status": "geplant",
+   "status": "pruefung",
    "wer": "Hilfspunkte und Fang",
-   "erklaerung": "Folge aus F22: Statt dass jede Funktion ihr eigenes Eingabefeld hat, sollen alle Zeichen- und Bearbeitungsfunktionen dieselbe Punkteingabe bekommen, also Länge, Richtung, Höhenunterschied, Punktnummer und Auswahl aus einer Liste. Den Baustein dafür gibt es seit F22. Ihn überall einzubauen ist in 8 Pakete aufgeteilt. Geplant nach 0.2.22, beim Agent für Hilfspunkte und Fang."
+   "erklaerung": "Folge aus F22: Statt dass jede Funktion ihr eigenes Eingabefeld hat, sollen alle Zeichen- und Bearbeitungsfunktionen dieselbe Punkteingabe bekommen, also Länge, Richtung, Höhenunterschied, Punktnummer und Auswahl aus einer Liste. Den Baustein dafür gibt es seit F22. Ihn überall einzubauen ist in 8 Pakete aufgeteilt. Geplant nach 0.2.22, beim Agent für Hilfspunkte und Fang.",
+   "notiz": "8 Pakete auf aktuellem main grün (1212 Tests), Klickläufe nach 0.2.22"
   },
   {
    "id": "b-tempo2",
@@ -573,7 +575,7 @@
    "status": "arbeit",
    "wer": "Zeichenwerkzeuge zu langsam",
    "erklaerung": "Beim Zeichnen wurde das Fenster für jede neue Linie achtmal neu gezeichnet, das macht die Werkzeuge träge. Drei Änderungen bringen das auf zweimal, und die 1.194 automatischen Tests sind grün. Bevor das Paket eingereiht wird, laufen ab 14:05 noch 18 Abschnitte des Klicktests auf dem Testrechner in der Cloud. Kommt nach 0.2.22 und soll auch bei F02 helfen.",
-   "notiz": "3 Änderungen fertig, Tests grün · UI-Prüfung ab 14:05, dann einreihen"
+   "notiz": "3 Änderungen fertig, Tests grün · UI-Prüfung ab 14:05 · dazu liest der Kern nach Undo/Verschieben nur noch geänderte Linien (Fang-Kind)"
   },
   {
    "id": "b-neon",
@@ -714,8 +716,9 @@
    "vor": "pl-test",
    "ebene": 1,
    "titel": "Richtung festlegen: Läufe stabil oder UI zuerst",
-   "status": "du",
-   "erklaerung": "Du sollst festlegen, womit PhotoLab weitermacht: erst die Rechenläufe stabil machen (sie brechen heute bei Neustart, GPU-Ausfall oder großen Meshes ab) oder erst die neue Oberfläche fertig umstellen. Davon hängt ab, was der PhotoLab-Agent nach seiner Pause zuerst baut. Durch deine Zusagen zum Drei-Schichten-Konzept von heute ist die UI-Seite inzwischen klarer, die Reihenfolge selbst hast du aber noch nicht entschieden. Die eigentliche Frage steht unten bei „PhotoLab: zuerst Läufe oder UI?“."
+   "status": "fertig",
+   "erklaerung": "Die Frage war, womit PhotoLab weitermacht: erst die Rechenläufe stabil oder erst die neue Oberfläche. Mit deinem Auftrag von 12:51 ist das geklärt: BRAINSTORM PHOTOLAB übernimmt den PhotoLab-Thread samt aller offenen Aufgaben. Die alten fertigen Zweige kommen zuerst auf den Hauptstand, danach das Backend (abbrechende Läufe, Nähte, Koordinaten, Mesh), parallel dazu baut ein Kind die neue angedockte Oberfläche.",
+   "notiz": "entschieden 12:51: BRAINSTORM PHOTOLAB übernimmt PhotoLab, Altzweige und Backend laufen parallel zur neuen UI"
   },
   {
    "id": "pl-backend",
@@ -764,10 +767,11 @@
   {
    "id": "pl-zweige",
    "in": "pl-backend",
-   "titel": "Zwei fertige Zweige (DeDoDe + Potree, Quality Hybrid)",
-   "status": "eingereiht",
-   "erklaerung": "Zwei Verbesserungen sind seit dem 16.12. fertig gebaut und geprüft, aber noch nicht im Hauptstand: ein Speicher-Fix für das robuste Bild-Matching (DeDoDe) samt Ersatzweg beim Punktwolken-Import (Potree), und dass das Profil „Quality Hybrid“ auch auf Rechnern mit nur 8 GB läuft, mit Anzeige vor dem Start, welche Profile der Rechner schafft. Beide liegen beim Koordinator in der Landereihe, sind aber laut Stand von heute Mittag noch nicht übernommen, weil seitdem nur Builder-Änderungen gelandet sind. Nicht getestet sind ein echter 8-GB-Rechner und Windows.",
-   "notiz": "seit 16.12. fertig, Stand 12:07 noch nicht im Hauptstand"
+   "titel": "Fertige Altzweige (DeDoDe + Potree, Quality Hybrid, Laufzeit-Pakete)",
+   "status": "arbeit",
+   "erklaerung": "Mehrere Verbesserungen sind seit Mitte Dezember fertig, aber nie in den Hauptstand gekommen: ein Speicher-Fix für das robuste Bild-Matching (DeDoDe) samt Ersatzweg beim Punktwolken-Import, das Profil „Quality Hybrid“ auf 8-GB-Rechnern und die Offline-Laufzeitpakete. Ein neues Kind von BRAINSTORM PHOTOLAB bringt sie einzeln auf main; ein vierter Zweig war schon drin. Bei „Quality Hybrid“ landet nur der Rechenteil, die Oberflächenteile kommen später mit der neuen UI (bis dahin wird ein zu großes Profil erst beim Start mit Begründung abgelehnt). Die Linux-Laufzeit mit den neuen Paketen ist grün, gelandet wird nicht vor 14:30.",
+   "notiz": "neuer Agent seit 12:55 · ein Zweig war schon auf main · Linux-Laufzeit mit neuen Paketen grün · Landung frühestens 14:30",
+   "wer": "PhotoLab-Altzweige"
   },
   {
    "id": "pl-ui",
@@ -775,9 +779,9 @@
    "vor": "pl-test",
    "ebene": 2,
    "titel": "Neue UI (erst ¼ umgestellt)",
-   "status": "pausiert",
-   "notiz": "Drei-Schichten-Entscheidung gefallen (12:29); wartet auf Start, zuerst neue Hülle als Klickbild",
-   "erklaerung": "PhotoLab bekommt eine neue Oberfläche, bisher ist erst ein Viertel umgestellt (Funktionsleiste, Menüs, Tooltips, Statusleiste). Offen sind die Felder und Panels (auch die kleine Schrift, die dich gestört hat), der Fortschrittsbalken, die Konsole und bekannte Fehler wie rohe Steuerzeichen in Meldungen. Die Arbeit ruht seit 11.12. auf deinen Wunsch; die Grundsatzfrage zum Drei-Schichten-Aufbau hast du heute um 12:29 mit Ja beantwortet. Als Nächstes käme laut Konzept erst die neue angedockte Hülle als Klickbild zur Abnahme, gestartet hat das aber noch niemand."
+   "status": "arbeit",
+   "notiz": "neue angedockte Hülle wird gebaut (Dock-Bausteine, 37 Tests grün) · Builder-Panelgriff wird mitbenutzt, ohne sichtbare Änderung im Builder",
+   "erklaerung": "PhotoLab bekommt eine neue Oberfläche, bisher ist erst ein Viertel umgestellt (Funktionsleiste, Menüs, Tooltips, Statusleiste). Seit 12:55 baut ein Kind von BRAINSTORM PHOTOLAB die neue angedockte Hülle nach dem Entwurf, der dir gefallen hat (Flüge als Reiter, eigener Reiter für den vereinten Block). Die Dock-Bausteine stehen, 37 Tests sind grün, die Browser-Prüfung folgt. Der Griff zum Größerziehen von Panels wird aus dem Builder mitbenutzt; BUILDER UMBAU hat zugestimmt unter der Bedingung, dass sich im Builder nichts sichtbar ändert."
   },
   {
    "id": "pl-pakete",
@@ -785,8 +789,9 @@
    "vor": "pl-test",
    "ebene": 3,
    "titel": "Laufzeit-Pakete für die Testversion",
-   "status": "offen",
-   "erklaerung": "Damit man PhotoLab auf einem fremden Rechner installieren kann, müssen alle Hilfsprogramme mit eingepackt werden: Geo-Bausteine für Windows, eine Nachprüfung der Rechenhelfer, der Windows-Bau und das Bündeln zu einem Installer. Ohne diese Pakete gibt es keine Testversion. Die Arbeit ist seit 14.12. pausiert und kommt laut Plan erst nach den Backend- und UI-Punkten."
+   "status": "arbeit",
+   "erklaerung": "Damit man PhotoLab auf einem fremden Rechner installieren kann, müssen alle Hilfsprogramme mit eingepackt werden: Geo-Bausteine für Windows, eine Nachprüfung der Rechenhelfer, der Windows-Bau und das Bündeln zu einem Installer. Ohne diese Pakete gibt es keine Testversion. Die Arbeit ist seit 14.12. pausiert und kommt laut Plan erst nach den Backend- und UI-Punkten.",
+   "notiz": "Laufzeit-Pakete-Zweig wird mit den Altzweigen gelandet, Linux-Probe grün"
   },
   {
    "id": "pl-bericht",
@@ -809,10 +814,10 @@
    "projekt": "hc-allgemein",
    "vor": null,
    "titel": "UI in drei Schichten (Fundament, Bausteine, eigene Hülle)",
-   "status": "geplant",
-   "notiz": "alle 4 Entscheidungen beantwortet (12:29), Umbau noch nicht gestartet",
+   "status": "arbeit",
+   "notiz": "Umbau seit 12:55 gestartet (BRAINSTORM PHOTOLAB), BUILDER UMBAU hat gegengeprüft: grünes Licht mit Auflagen",
    "tid": "db3da61d-7a4d-457b-8e63-5cdf8b21cd23",
-   "erklaerung": "Vorschlag für den Aufbau der Oberflächen aller drei Programme: ein gemeinsames Fundament (Farben, Schrift, Symbole und Regeln wie Zahlenschreibweise und Esc), gemeinsame Bausteine nur für Builder und PhotoLab (Eigenschaften, Konsole, Messen, Listen) und eine eigene Hülle je Programm (PhotoLab angedockt wie VS Code, Assembler behält seine Shapr3D-Zonen). Damit bekommt zum Beispiel der Assembler endlich die eigenen CAD-Symbole des Builders. Du hast um 12:29 allen vier Punkten zugestimmt, mit Ergänzungen: PhotoLab übernimmt auch Import- und Export-Manager, der Agent-Chat soll gemeinsam werden, und der Assembler muss danach genau so aussehen wie heute. Gebaut ist noch nichts; die Entscheidungen kommen mit dem Start des Umbaus ins Wiki, wer ihn baut, steht noch nicht fest."
+   "erklaerung": "Aufbau der Oberflächen aller drei Programme: ein gemeinsames Fundament (Farben, Schrift, Symbole und Regeln wie Zahlenschreibweise und Esc), gemeinsame Bausteine nur für Builder und PhotoLab und eine eigene Hülle je Programm (PhotoLab angedockt wie VS Code, Assembler behält seine Shapr3D-Zonen). Du hast um 12:29 zugestimmt und um 12:51 BRAINSTORM PHOTOLAB mit dem Umbau beauftragt. BUILDER UMBAU hat den Plan gegengeprüft und grünes Licht gegeben, mit Auflagen: zuerst die Prüfungen so erweitern, dass Änderungen an Farben, Konsole und Symbolen den Builder-Klicktest auslösen; Builder und Assembler müssen danach pixelgleich aussehen; Fenster werden vorerst nicht umgebaut. In Arbeit sind die gemeinsame Symbolbibliothek und die neue PhotoLab-Hülle."
   },
   {
    "id": "st-astra",
@@ -822,8 +827,8 @@
    "titel": "Astra hört 115 Instrumente einzeln durch",
    "status": "arbeit",
    "wer": "Astra",
-   "erklaerung": "Astra ist ein KI-Modell, das Audio wirklich anhören kann (der Soundtrack-Agent kann nur messen). Es spielt sich gerade alle 115 Instrumente des Soundtracks einzeln vor und notiert, was komisch, dünn oder übersteuert klingt, weil du das beim Hören bemerkt hast. Erste Funde sind schon eingebaut: schrille hohe Lagen bei Geige und Klarinette, Orgelklang bei Begleitstreichern, grelle Blechbläser-Töne. Gegen 12 Uhr war gut die Hälfte noch offen, Astra arbeitet weiter.",
-   "notiz": "gut die Hälfte noch offen (Stand 12:00), erste Korrekturen eingebaut"
+   "erklaerung": "Astra ist ein KI-Modell, das Audio wirklich anhören kann (der Soundtrack-Agent kann nur messen). Der erste Durchgang durch alle 115 Instrumente brach nach 77 wegen einer Verbindungsstörung ab. Die Funde sind repariert: zehn fehlerhafte Aufnahmen getauscht (Sologeige, gedämpfte Trompete, Flöte, Oboe …), echtes statt künstliches Banjo, Glas, Glockenspiel und Becken klingen schneller aus, Trommelwirbel klingen nicht mehr wie ein Motor. Jetzt hört Astra die zehn neuen Melodien, vergleicht die reparierten Instrumente und hört die restlichen 38.",
+   "notiz": "1. Durchgang brach nach 77 von 115 ab · Fehlaufnahmen, Banjo, Glas/Becken, Trommelwirbel repariert · Astra hört jetzt Skizzen und restliche 38"
   },
   {
    "id": "st-verzerr",
@@ -841,8 +846,8 @@
    "ebene": 1,
    "titel": "10 Melodie-Skizzen (5 Pokémon, 5 John Williams)",
    "status": "arbeit",
-   "erklaerung": "Du wolltest mehr Melodien, deshalb schreibt der Soundtrack-Agent zehn neue Stücke von je etwa einer Minute: fünf im Stil früherer Pokémon-Spiele, fünf im Stil von John Williams, aber passend zum Rest. Übernommen ist nur die Machart, die Melodien sind eigene. Laut Agent sind alle zehn geschrieben und werden gerade aufgenommen. Du bekommst sie per Telegram, sobald Astras Hinweise zu den Instrumenten eingearbeitet sind.",
-   "notiz": "10 Melodien geschrieben, werden aufgenommen"
+   "erklaerung": "Du wolltest mehr Melodien, deshalb hat der Soundtrack-Agent zehn neue Stücke geschrieben: fünf im Stil früherer Pokémon-Spiele, fünf im Stil von John Williams. Astra hat sechs schon gehört; Schellen, Becken und Besen sind jetzt leiser, und der Zauberwalzer bekam eine neue Melodie, weil seine ersten vier Töne denen des Harry-Potter-Themas glichen. Die zehn kommen von selbst einzeln per Telegram, sobald sie aufgenommen sind; der volle Laptop kann das verzögern. Die überarbeiteten alten Stücke schickt er dir wie gewünscht nicht noch einmal.",
+   "notiz": "Schellen/Becken leiser, Zauberwalzer neu (glich dem Harry-Potter-Thema) · kommen einzeln per Telegram, sobald aufgenommen"
   },
   {
    "id": "st-neu",
@@ -850,8 +855,9 @@
    "vor": "st-album2",
    "ebene": 2,
    "titel": "Ganzes Album neu aufnehmen",
-   "status": "geplant",
-   "erklaerung": "Wenn alle Instrumente repariert sind, nimmt der Soundtrack-Agent das komplette Album mit allen 250 Titeln neu auf, damit überall die besseren Klänge drin sind. Danach hört Astra in einer zweiten Runde alle Stücke durch. Startet erst, wenn Astra mit den Instrumenten fertig ist; ein Zeitpunkt steht noch nicht fest."
+   "status": "arbeit",
+   "erklaerung": "Wenn alle Instrumente repariert sind, nimmt der Soundtrack-Agent das komplette Album mit allen 250 Titeln neu auf, damit überall die besseren Klänge drin sind. Danach hört Astra in einer zweiten Runde alle Stücke durch. Startet erst, wenn Astra mit den Instrumenten fertig ist; ein Zeitpunkt steht noch nicht fest.",
+   "notiz": "läuft seit ~12:50 mit einer Bahn, mehrere Stunden; ersetzt die alten Aufnahmen im Albumordner"
   },
   {
    "id": "st-player",
@@ -859,9 +865,9 @@
    "vor": null,
    "titel": "Player und Klänge im Builder",
    "status": "arbeit",
-   "notiz": "Fragen beantwortet; Klang-Entwurf 2, Astra hört erstes Probepaket",
+   "notiz": "Klänge fertig (Probe 3, Astra: „einbaureif“) · Einbau in den Builder läuft seit 13:10 (BRAINSTORM SOUNDTRACK)",
    "tid": "313a3217-f907-4476-9c05-dda4ab4d3074",
-   "erklaerung": "Für den Builder entsteht ein Musik-Player mit eigenen Reglern für Musik und Soundeffekte, mit Titelliste, Suche und Auswahl, welche Effekte klingen sollen. Dazu kommt ein Konzept für Soundeffekte: Zeichnen soll sich anfühlen wie Bauen in Minecraft, Menüs und Knöpfe klingen wie in Pokémon, beides getrennt ein- und ausschaltbar, und die CAD-Agenten haben damit keine Mehrarbeit. Deine Antworten sind eingetragen (Player-Symbol an der Konsole, Linksklick stumm, Rechtsklick öffnet; steigende Töne ab Werk aus). Gerade hört Astra ein erstes, selbst erzeugtes Probepaket an; danach bekommst du die fünf Klänge, die du zuerst anhören solltest. Gebaut ist im Builder noch nichts."
+   "erklaerung": "Für den Builder entsteht ein Musik-Player mit eigenen Reglern für Musik und Soundeffekte. Zeichnen klingt wie Bauen in Minecraft, Menüs und Knöpfe wie in Pokémon, steigende Töne ab Werk aus. Astra hat die Klänge in drei Runden angehört und verbessert (mehr Varianten für Punkt und Fläche, Linie und Fang-Tick leiser) und hält sie für einbaureif; eine 3-Minuten-Probesitzung liegt in player-konzept/probe3. Auf deine Frage hin baut BRAINSTORM SOUNDTRACK den Player und die Klänge jetzt selbst in den Builder ein (Lautsprecher an der Konsolen-Pille, Linksklick stumm, Rechtsklick öffnet den Player), in mehreren Schritten. Ob man es den ganzen Tag aushält, zeigt erst echtes Zeichnen."
   },
   {
    "id": "st-credit",
@@ -879,7 +885,7 @@
    "titel": "Gemeinsame Landung: spätes Bild, Formen, Marker",
    "status": "pruefung",
    "wer": "PDFium-Agent",
-   "notiz": "Pflichttest + Zieh-Tests grün, Unit und letzter Formen-Lauf offen; Formen-Frist 13:15, alles vor 15:10",
+   "notiz": "Prüfungen grün, läuft seit 13:01 am PC (Prüfungen vor dem Push), Laptop-Eintrag zurückgezogen",
    "erklaerung": "Drei fertige Verbesserungen werden in einem Rutsch auf den Hauptstand übernommen („gemeinsame Landung“): das Bild nach Strg+Z kommt nicht mehr zu spät, Formen verhalten sich wie in PowerPoint, Unterstreichungen, Marker und Links wandern beim Textändern mit. Der Pflichttest und die 47 Zieh-Tests sind grün, offen sind noch die Unit-Tests (automatischer Testsatz) und der letzte Formen-Lauf. Für die Formen gilt eine Frist bis 13:15, sonst gehen die anderen beiden ohne sie raus. Alles muss vor 15:10 laufen, weil der Testrechner in der Cloud (Oracle) danach für die Tempo-Messung reserviert ist. Dahinter warten schon mehrere fertige Fixes, die erst nach dieser Landung dürfen."
   },
   {
@@ -889,7 +895,7 @@
    "ebene": 1,
    "titel": "Text ändern muss stimmen",
    "wer": "Text-Agent",
-   "notiz": "Ziel 9 von 10 Dateien, Stand 6–7",
+   "notiz": "Messlücke gefunden und geschlossen: „ganze Zeile löschen“ fehlte · Zahlen 60/91 und 55/90 gelten nur für die alten 5 Bedienungen · nach dem Absturz-Fix wird neu gezählt",
    "erklaerung": "Wer in einer fremden PDF eine Zeile ändert, soll danach eine saubere Zeile sehen: richtige Schrift, keine verschluckten Leerzeichen, nichts abgeschnitten. Gemessen wird an 100 echten PDFs. Ohne deutlichen Fehler sind jetzt 60 von 91 Überschriften und 55 von 90 Fließtext-Zeilen (online vorher rund 25 und 11), Ziel sind 9 von 10. Die Zahlen können noch sinken, weil die Messung stehengebliebene Linien und Rahmen bisher oft übersieht. Das ist ein Blocker für PDF 0.1.3, der Text-Agent arbeitet daran."
   },
   {
@@ -947,14 +953,14 @@
    "titel": "Formularfeld auf zwei Seiten verliert Wert",
    "status": "eingereiht",
    "erklaerung": "Ein Formularfeld, das auf zwei Seiten vorkommt (z. B. Name oben auf Seite 1 und 2), hatte nach dem Speichern auf Seite 2 keinen Wert, bei Textfeldern und Auswahllisten. Der Fehler ist alt und auch online. Der Fix ist fertig und geprüft (Pflichttest 102 von 102, 123 Browser-Tests grün). Er wartet nur, bis die gemeinsame Landung durch ist, und geht direkt danach online.",
-   "notiz": "Fix fertig, landet direkt nach der gemeinsamen Landung"
+   "notiz": "Fix fertig (mit Pfeilspitzen und Buchstaben in einem Zweig, Unit am PC grün), landet nach gemeinsamer Landung und Absturz-Fix"
   },
   {
    "id": "pdf-ypsilon",
    "in": "pdf-formen",
    "titel": "„ÿ“ statt polnischer/griechischer/kyrillischer Buchstaben",
    "status": "eingereiht",
-   "notiz": "Fix fertig, landet direkt nach der gemeinsamen Landung",
+   "notiz": "Fix fertig (gemeinsamer Zweig, Unit grün), landet nach gemeinsamer Landung und Absturz-Fix",
    "erklaerung": "Neue Textfelder schrieben „ÿ“ statt polnischer, griechischer oder kyrillischer Buchstaben, aus „Łódź“ wurde „ÿódÿ“. Deutsche Umlaute waren nicht betroffen. Der Fix ist inzwischen fertig und geprüft (nicht mehr 14 von 18, sondern alle Tests grün) und kommt zusammen mit dem Formularfeld-Fix direkt nach der gemeinsamen Landung online."
   },
   {
@@ -998,7 +1004,7 @@
    "ebene": 1,
    "titel": "Android-Prüfung #399/#400b",
    "status": "arbeit",
-   "notiz": "läuft seit 12:30 automatisch, wartet auf ruhigen Laptop; Ergebnis muss jemand ansehen",
+   "notiz": "abgebrochen, weil er die Landung blockierte · neu angesetzt heute Nacht 01:40; Ergebnis muss jemand ansehen",
    "erklaerung": "Bevor die erste Handy-App erscheint, werden im Android-Emulator zwei Fehler geprüft: ob die App beim Schließen hängt (#399) und ob eine ungespeicherte Änderung einen Absturz übersteht (#400b). Datenverlust wäre ein klares Nein für die Veröffentlichung. Die Prüfung läuft seit 12:30 automatisch und wartet gerade darauf, dass der Laptop ruhig genug ist, jeder Teil hat bis zu drei Versuche. Das Ergebnis landet in einer Protokolldatei und meldet sich nicht von selbst, jemand muss es danach ansehen."
   },
   {
@@ -1290,7 +1296,7 @@
    "status": "arbeit",
    "wer": "STABSCHEF",
    "tid": "159b1655-7edd-4a1c-b9ac-e5b661fe4ea3",
-   "notiz": "45 GB frei um 12:40",
+   "notiz": "Laptop 44 GB (System) und 27 GB frei um 12:52 · am PC bremst die Platte (13:07)",
    "erklaerung": "Die Platte des Laptops wächst gerade um etwa 3 GB pro Stunde, weil die Agents beim Bauen und Testen viele Zwischenstände anlegen. Um 12:40 waren nach dem Löschen alter Builder-Bauten wieder 45 GB frei. Der Stabschef hat eine Ursache gefunden (ein Arbeitsordner wuchs in 45 Minuten um 2 GB) und beobachtet weiter; ohne dein Ja löscht er nichts von dir.",
    "ebene": 1
   },
@@ -1299,18 +1305,18 @@
    "projekt": "pdf",
    "vor": "pdf013",
    "ebene": 1,
-   "titel": "Absturz beim Löschen eines Worts im CAD-Plan",
-   "status": "arbeit",
+   "titel": "Absturz beim Leeren einer ganzen Textzeile (fast jede PDF)",
+   "status": "pruefung",
    "wer": "PDFium-Agent",
-   "notiz": "5 von 5 Mal, neuer Blocker",
-   "erklaerung": "Wer in einem aus CAD erzeugten Plan ein Wort löscht, bringt den PDF-Kern zum Absturz, in 5 von 5 Versuchen. Danach lässt sich die Datei erst nach dem Neuöffnen wieder bearbeiten oder speichern, vermutlich auch online auf fernwork.net. Das ist ein neuer Blocker für PDF 0.1.3. Der PDFium-Agent nimmt ihn sofort dran, noch vor dem verlorenen Fett."
+   "notiz": "online seit mind. 18.12. · Fix gebaut: 0 Abstürze in 100 Dateien · Browser-Test mit Vorrang auf Oracle · landet nach der gemeinsamen Landung",
+   "erklaerung": "Löscht man beim Schreiben eine ganze Zeile leer, stürzt der PDF-Kern ab, nicht nur im CAD-Plan, sondern in 96 von 100 geprüften PDFs, online schon seit mindestens 18. Dezember. Danach gilt das Dokument als beschädigt. Bis zum Fix: Zeile beim Schreiben nicht ganz leeren, vorher speichern. Der Fix ist gebaut: Eine geleerte Zeile wird jetzt wie mit der Entf-Taste gelöscht; in 100 Dateien gibt es keinen Absturz mehr (vorher 825 von 867 Zeilen). Der neue Browser-Test läuft mit Vorrang, danach geht der Fix direkt nach der gemeinsamen Landung online. Die Tests hatten es übersehen, weil sie nie eine ganze Zeile gelöscht haben; das ist jetzt fest drin."
   },
   {
    "id": "pdf-pfeil",
    "in": "pdf-formen",
    "titel": "Fremde Linien werden beim Verschieben als Pfeil gespeichert",
    "status": "eingereiht",
-   "notiz": "Fix fertig, landet nach der gemeinsamen Landung",
+   "notiz": "Fix fertig (gemeinsamer Zweig, Unit grün), landet nach gemeinsamer Landung und Absturz-Fix",
    "erklaerung": "Verschiebt man eine Linie, die ein anderes Programm gezeichnet hat, speichert der Editor sie danach als Pfeil. Das passiert in 6 von 8 Testfällen und ist so schon online. Es ist ein Blocker für 0.1.3. Der Fix ist fertig und wird direkt nach der gemeinsamen Landung übernommen."
   },
   {
@@ -1333,9 +1339,9 @@
    "id": "pdf-usgs",
    "in": "pdf-text",
    "titel": "Große Karte: Textänderung nach über einer Minute nicht fertig",
-   "status": "geplant",
-   "notiz": "nimmt sich der Text-Agent als Nächstes vor",
-   "erklaerung": "Auf einer sehr großen Karte mit vielen Objekten war eine Textänderung nach über einer Minute noch nicht übernommen. Das zeigt, dass die Fixes für schwere Seiten bei extremen Dateien noch nicht reichen. Der Text-Agent nimmt sich das als Nächstes vor."
+   "status": "arbeit",
+   "notiz": "Ursache behoben: über 1 min → 1,3 s (direkt gemessen, Browser offen) · 1,3 s noch zu viel, nächster Schritt",
+   "erklaerung": "Auf einer sehr großen Karte mit 51.401 Beschriftungen war eine Textänderung nach über einer Minute noch nicht übernommen. Ursache: Nach jeder Änderung sortierte der Editor den ganzen Text der Seite neu und verglich jede Beschriftung mit jeder Zeile. Der Fix bringt das auf 1,3 s, das Ergebnis ist auf 390 Testseiten gleich. Im Browser ist es noch nicht nachgemessen, und 1,3 s Stillstand je Änderung sind noch zu viel: Als Nächstes soll nur noch die betroffene Zeile neu einsortiert werden."
   },
   {
    "id": "b-zweizeiler",
@@ -1361,9 +1367,10 @@
    "vor": "b0223",
    "ebene": 1,
    "titel": "Warnzeichen „Update“ für verknüpfte Parallelen",
-   "status": "arbeit",
+   "status": "fertig",
    "wer": "Import bricht ab",
-   "erklaerung": "Wenn sich ein Import ändert, sollen Parallelen, die daran hängen, ein kleines Warnzeichen „Update“ bekommen. So siehst du sofort, welche Elemente veraltet sind, statt sie suchen zu müssen. Das Import-Kind baut das gerade; es kommt nach 0.2.22."
+   "erklaerung": "Wenn sich ein Import ändert, sollen Parallelen, die daran hängen, ein kleines Warnzeichen „Update“ bekommen. So siehst du sofort, welche Elemente veraltet sind, statt sie suchen zu müssen. Das Import-Kind baut das gerade; es kommt nach 0.2.22.",
+   "notiz": "fertig, landet nach 0.2.22, wartet hinter der Altplan-Korrektur"
   },
   {
    "id": "b-bogen",
@@ -1391,6 +1398,96 @@
    "status": "geplant",
    "wer": "Szene aus dem Viewport lösen",
    "erklaerung": "Derselbe Fehler wie im Elementbaum (Ziehen und Ablegen kommt nicht an) steckt auch in anderen Listen, zum Beispiel in der Dateiablage und der Firmenbibliothek. Sobald der Baum-Fix gelandet ist, wird dieselbe Lösung dort übernommen."
+  },
+  {
+   "id": "b-altplan",
+   "in": "b-heute",
+   "titel": "Altpläne: Parallele per Klick, Maßkette und Tangentenbogen messen falsch",
+   "status": "arbeit",
+   "wer": "Import bricht ab",
+   "notiz": "gefunden 12:55–13:05 unter Windows · Fix 13:08 geschrieben, Klicklauf ~13:45, dann zweiter Bau",
+   "erklaerung": "Die Windows-Abnahme hat an alten Plänen, deren Import mit 0.2.21 oder früher gedreht oder verschoben wurde, drei Fehler gefunden: Eine Parallele per Mausklick landet über 5.000 km neben dem Plan, eine Maßkette zeigt 771 km Abstand und nimmt die Ecken nicht an, ein Tangentenbogen bekommt einen unsinnigen Radius. Ursache: Diese Werkzeuge messen den Mausabstand gegen die Rohkoordinaten der Datei statt gegen die Lage im Plan. Neue Importe mit 0.2.22 sind richtig, und getippte Abstände stimmen schon. Das Import-Kind behebt es an einer gemeinsamen Stelle für alle Werkzeuge; danach wird 0.2.22 neu gebaut."
+  },
+  {
+   "id": "b-layerklick",
+   "in": "b-heute",
+   "titel": "Klicks in der Layerliste gehen im Test verloren",
+   "status": "arbeit",
+   "wer": "E18-Bibliothek",
+   "notiz": "Ursache belegt (13:08), Meldung an Chef folgt · Kritik-Prüfer testet dreifach-Klick am Kandidaten",
+   "erklaerung": "Im vollen Klicktest gingen schnelle Klicks in der Layerliste verloren, während das Layoutfenster offen war. Unklar war, ob das ein echter Fehler im Programm ist oder nur die Prüfung stört (zum Beispiel weil sich die gemerkte Klickstelle mit dem neuen Startfenster verschiebt). Der Bibliotheks-Agent hat die Ursache inzwischen belegt und meldet sie gleich dem Chef. Ob es 0.2.22 betrifft, steht danach fest."
+  },
+  {
+   "id": "b-pl-schutz",
+   "projekt": "builder",
+   "vor": "b0223",
+   "ebene": 1,
+   "titel": "Datenverlust: Builder überschreibt PhotoLab-Projekte beim Öffnen",
+   "status": "offen",
+   "wer": "BRAINSTORM PHOTOLAB",
+   "tid": "db3da61d-7a4d-457b-8e63-5cdf8b21cd23",
+   "notiz": "gefunden 13:06 im Konzept Zusammenspiel · bis zum Fix kein echtes PhotoLab-Projekt im Builder öffnen",
+   "erklaerung": "Öffnet der Builder einen PhotoLab-Projektordner (.hcad), überschreibt er dessen Projektdatei ohne Meldung: In einer Probe an der Kopie eines echten Projekts wurde aus 68 Elementen ein leerer Plan. Die Oberfläche prüft vorher nur die Dateiendung, und beide Programme benutzen dieselbe Endung. Bis das behoben ist, solltest du kein echtes PhotoLab-Projekt im Builder öffnen. Vorschlag aus dem Konzept: Der Builder lehnt fremde Projekte ab, und PhotoLab bekommt eine eigene Endung. Wer es behebt, ist noch nicht festgelegt."
+  },
+  {
+   "id": "b-luecken",
+   "projekt": "builder",
+   "vor": null,
+   "ebene": 1,
+   "titel": "Lücken und Regressionstests: Statusleiste, Linienfarben, Auswahl/Hover, Tempo",
+   "status": "arbeit",
+   "wer": "Builder-Lücken und Regressionstests",
+   "tid": "e60b8b21-d034-4df5-bf77-a2ddeb357431",
+   "notiz": "dein Auftrag 13:03, Agent liest Umbau-Plan und frühere Berichte",
+   "erklaerung": "Dein neuer Auftrag: Wo hat der Builder noch Lücken? Konkret: Statusleisten-Schalter wirken auf jedes Element und sollten sich schnell testen lassen; wann Hilfslinien und wann gelbe/orange Linien erscheinen, folgt keiner einheitlichen Regel; Klick- und Hover-Zustände sind uneinheitlich (z. B. beim Zweizeiler nur die Leitlinie blau, der Rest wie Hover); und warum gestern die Hilfslinie beim Zeichnen nicht am Cursor hing, obwohl das schon behoben war. Gesucht sind Vorschläge und Regressionstests, die nicht wieder so schwer werden wie vor dem Umbau. Der Agent liest gerade den Umbau-Plan und lässt die Fragen im Code untersuchen."
+  },
+  {
+   "id": "hc-icons",
+   "projekt": "hc-allgemein",
+   "vor": null,
+   "ebene": 1,
+   "titel": "Gemeinsame Symbolbibliothek mit Test gegen Doppelbelegung",
+   "status": "arbeit",
+   "wer": "Symbolbibliothek (BRAINSTORM PHOTOLAB)",
+   "tid": "db3da61d-7a4d-457b-8e63-5cdf8b21cd23",
+   "notiz": "Prüf-Commit auf Platz 7 der Lande-Reihe · Umzug der Symbole erst direkt vor dem Einreihen",
+   "erklaerung": "Dein Auftrag: Die CAD-Symbole ziehen in ein eigenes Paket für alle drei Programme, und ein Test stellt sicher, dass kein Symbol für zwei Dinge steht. Ein erster Vergleich fand schon Doppelbelegungen zwischen Builder und PhotoLab, z. B. die Kamera für „Ansicht wiederherstellen“ und „Fotos ausrichten“. Zuerst landet nur die Erweiterung der Prüfungen (steht in der Warteschlange). Die Symbole selbst ziehen erst ganz zum Schluss um, weil gerade drei Builder-Agenten neue Symbole in dieselbe Datei schreiben; sonst könnten Symbole verloren gehen. Den Zeitpunkt stimmt das Kind mit dem Builder-Chef ab."
+  },
+  {
+   "id": "hc-startbild",
+   "projekt": "hc-allgemein",
+   "vor": null,
+   "ebene": 2,
+   "titel": "Gemeinsamer Startbildschirm und Firmeneinstellungen",
+   "status": "geplant",
+   "wer": "BRAINSTORM PHOTOLAB",
+   "tid": "db3da61d-7a4d-457b-8e63-5cdf8b21cd23",
+   "notiz": "Konzept fertig 13:06 (anklickbarer Entwurf), wartet auf deine 6 Antworten",
+   "erklaerung": "Dein Auftrag: Startbildschirm und Firmeneinstellungen sollen für alle drei Programme gemeinsam werden. Das Konzept liegt als anklickbare Seite vor (ui-schichten/konzept-startbildschirm.html): Builder und PhotoLab teilen den Startbildschirm, drei Schilder schalten zwischen den Projekten der Programme um; der Assembler behält seine Startseite und bekommt nur die Firmenauswahl. Firmenliste und Hell/Dunkel liegen künftig in einem gemeinsamen Ordner, deine Bibliothek muss den Umzug heil überstehen. Gebaut ist nichts; erst brauchen die 6 Fragen deine Antwort."
+  },
+  {
+   "id": "hc-zusammenspiel",
+   "projekt": "hc-allgemein",
+   "vor": null,
+   "ebene": 2,
+   "titel": "Zusammenspiel: PhotoLab → Builder, Assembler-Objekte im Builder, Agent über alle Programme",
+   "status": "geplant",
+   "wer": "BRAINSTORM PHOTOLAB",
+   "tid": "db3da61d-7a4d-457b-8e63-5cdf8b21cd23",
+   "notiz": "Konzept fertig 13:06, wartet auf deine 7 Antworten",
+   "erklaerung": "Dein Auftrag: Die drei Programme sollen besser zusammenarbeiten, z. B. aus einem PhotoLab-Projekt direkt einen Builder-Plan anlegen, Parameterobjekte für den Builder im Assembler entwerfen, und ein Agent soll für einen Auftrag mehrere Programme nutzen. Das Konzept liegt vor (ui-schichten/konzept-zusammenspiel.html): Jedes Programm behält seine Datei, dazwischen wandern Pakete mit Herkunft; Reihenfolge: erst Schutz vor fremden Projekten, dann Knopf PhotoLab → Builder, dann Assembler-Objekte in der Builder-Bibliothek, zuletzt Agentenzugang für alle. Dabei wurde ein Datenverlust-Fehler gefunden (siehe Builder 0.2.23). Gebaut ist nichts; 7 Fragen warten auf dich."
+  },
+  {
+   "id": "fw-dunkel",
+   "projekt": "fw-veroeffentlichung",
+   "vor": null,
+   "ebene": 1,
+   "titel": "Dunkelmodus der neuen berg:work-Oberfläche neu entwerfen",
+   "status": "arbeit",
+   "wer": "BRAINSTORM BERGWORK UI",
+   "tid": "8400084c-8750-4e64-87d0-c26ed0066bb1",
+   "notiz": "deine Frage 12:54, Analyse fertig · du hast Ja gesagt: Ist-Stand fotografieren und 2–3 Dunkel-Varianten zum Vergleich bauen",
+   "erklaerung": "Deine Frage: Warum gefällt dir die neue berg:work-Oberfläche hell, dunkel aber gar nicht? Antwort des Agents: Für den Dunkelmodus gab es nie einen eigenen Entwurf, er ist nur das Hellbild mit umgedrehten Farben. Der schwarze Umriss um Emoji, Kürzel und Zahlen verschwindet auf Schwarz und wird durch einen unscharfen hellen Schein ersetzt; Leisten, Fläche und Karten liegen nur zwei Farbstufen auseinander, Karten sind sogar dunkler als der Grund; reines Weiß als Schrift überstrahlt. Vorschlag: abgestufte Flächen (Karten heller als der Grund), gedämpfte Schrift, dunkelgraue statt schwarze Umrisse. Auf dein Ja baut er gerade den Ist-Stand und zwei, drei Varianten zum Vergleichen, ohne Code im Hauptstand zu ändern."
   }
  ],
  "fragen": [
@@ -1501,26 +1598,6 @@
    "notiz": "Teilfrage Duplicate ist erledigt (Florian 22.12.: klickbar)"
   },
   {
-   "id": "q-sound",
-   "projekt": "soundtrack",
-   "gruppe": "entscheiden",
-   "text": "Klänge: ab Werk an und leise? Materialien einstellbar oder fest? „Musikalisch“ ja oder nein?",
-   "wo": "BRAINSTORM SOUNDTRACK",
-   "tid": "313a3217-f907-4476-9c05-dda4ab4d3074",
-   "erklaerung": "Die drei Fragen stammen aus dem ersten Klangentwurf und sind inzwischen größtenteils überholt: Materialien gibt es im zweiten Entwurf nicht mehr (du hattest angemerkt, dass Nutzer eigene Materialien anlegen), und „Musikalisch“, also steigende Töne beim Setzen von Punkten, hast du ab Werk auf Aus gestellt. Offen ist nur noch, ob Zeichen- und Oberflächenklänge ab Werk an und leise sein sollen; das schlägt der Agent vor. Ohne Antwort bleibt dieser Vorschlag stehen, gebaut wird ohnehin erst nach dem Probehören.",
-   "notiz": "größtenteils beantwortet: Materialien entfallen, steigende Töne aus; offen nur „ab Werk an und leise“"
-  },
-  {
-   "id": "q-photolab",
-   "projekt": "photolab",
-   "gruppe": "entscheiden",
-   "text": "PhotoLab: zuerst „Läufe brechen ab“ oder zuerst die UI? Meldungen nur in der Konsole wie im Builder?",
-   "wo": "Photolab",
-   "tid": "505ad245-549e-40e4-a41c-628d2119548b",
-   "erklaerung": "Zwei Entscheidungen für PhotoLab: Erstens, was zuerst kommt, wenn der Agent wieder baut, die abbrechenden Rechenläufe oder die Fortsetzung der neuen Oberfläche. Zweitens, ob Meldungen wie im Builder nur noch in der Konsole erscheinen sollen statt als Toasts, Statuszeile und Jobs-Eintrag; das empfiehlt der Agent, und das Drei-Schichten-Konzept, dem du heute zugestimmt hast, sieht genau das vor. Zur Reihenfolge hat der Agent keine feste Empfehlung abgegeben, er fragte nur, ob er nach den zwei wartenden Verbesserungen mit „Läufe brechen ab“ anfangen soll. Ohne Antwort bleibt PhotoLab auch nach dem 24.12. weitgehend liegen.",
-   "notiz": "Konsole-Frage durch das Drei-Schichten-Konzept faktisch beantwortet; offen: Läufe oder UI zuerst"
-  },
-  {
    "id": "q-recht",
    "projekt": "fw-veroeffentlichung",
    "gruppe": "entscheiden",
@@ -1536,22 +1613,13 @@
    "erklaerung": "Bitte teste auf echten Handys, was im Emulator nicht geht: die vier Handy-Blocker (Finger-Auswahl mit Griffen auf iOS, Zwei-Finger-Zoom und -Drehen, Antippen der Seite, Bildspeicher auf iOS). Dazu: Zeile auswählen, dann Akzenttaste ´ und danach o tippen (das erste Zeichen ging früher verloren), und deinen Businessplan bearbeiten. Was dir auffällt, schickst du an FINISH-FERNWORK. Ohne diese Tests kann PDF 0.1.3 mit der Handy-App nicht erscheinen."
   },
   {
-   "id": "q-photolab-entwurf",
-   "projekt": "photolab",
-   "gruppe": "entscheiden",
-   "text": "Neuen PhotoLab-Entwurf ansehen: Flüge als Reiter, eigener Reiter für den vereinten Block, Kameragraph.",
-   "wo": "BRAINSTORM PHOTOLAB",
-   "tid": "db3da61d-7a4d-457b-8e63-5cdf8b21cd23",
-   "erklaerung": "Nach deinem Ja zu den drei UI-Schichten hat der Brainstorm-Agent einen genaueren Entwurf für PhotoLab gebaut: Jeder Drohnenflug bekommt einen eigenen Reiter, der zusammengeführte Block hat einen eigenen Reiter, dazu ein Bild, wie die Kamerapositionen zusammenhängen. Er wartet auf deinen Blick, bevor daraus Arbeit für den PhotoLab-Agenten wird. Ohne Antwort passiert nichts; PhotoLab ruht ohnehin bis morgen 9 Uhr."
-  },
-  {
    "id": "q-hoehenmassstab",
    "projekt": "pdf",
    "gruppe": "entscheiden",
-   "text": "Brauchst du im Alltag einen eigenen Höhenmaßstab für Längsschnitte im PDF-Editor?",
+   "text": "Höhenmaßstab für Längsschnitte: Rahmen um den Schnitt ziehen, „Längen 1:“ und „Höhen 1:“ eintragen, Maße zeigen z. B. „L 84,20 m · H 3,15 m“. Passt das so?",
    "wo": "FINISH-FERNWORK",
    "tid": "7c0e15a6-cd31-4221-82af-6f4116f53f16",
-   "erklaerung": "Bei Längsschnitten ist die Höhe oft anders überhöht als die Länge (z. B. 1:100 hoch, 1:1000 lang). Der Editor soll fremde Maßlinien mit so einem Maßstab erst einmal nur schützen. Wenn du das im Alltag selbst brauchst, zieht der Koordinator den zweiten Schritt vor: eigener Höhenmaßstab auch für deine eigenen Maße. Ohne Antwort bleibt es beim Schützen, der Rest kommt nach 0.1.3."
+   "erklaerung": "Bei Längsschnitten ist die Höhe oft anders überhöht als die Länge (z. B. 1:100 hoch, 1:1000 lang). Der Formen-Agent hat jetzt einen Bedienvorschlag: Du ziehst einen Rahmen um den Schnitt und trägst „Längen 1:“ und „Höhen 1:“ ein; Maße darin zeigen dann beide Werte, zum Beispiel „L 84,20 m · H 3,15 m“. FINISH-FERNWORK fragt, ob das so passt. Fremde Maßlinien werden ohnehin erst einmal nur geschützt; der eigene Höhenmaßstab kommt nach 0.1.3 (Notiz „release: after“)."
   },
   {
    "id": "q-parallelen",
@@ -1561,6 +1629,24 @@
    "wo": "-BUILDER-CHEF-",
    "tid": "4d140322-f176-47e0-a392-14b97bf2fc55",
    "erklaerung": "Der Import hat bisher bei eingepassten Plänen (verschoben, gedreht, skaliert) falsch gerechnet. Parallelen und Spiegelungen, die du an solchen Importen gemacht hast, liegen deshalb an der falschen Stelle. 0.2.22 rechnet richtig, verschiebt aber die schon gezeichneten falschen Elemente nicht von selbst. Nach dem Update musst du sie löschen und neu machen; das steht auch in der Release-Meldung."
+  },
+  {
+   "id": "q-startbild",
+   "projekt": "hc-allgemein",
+   "gruppe": "entscheiden",
+   "text": "Gemeinsamer Startbildschirm: 6 Fragen (zwischen Programmen umschalten, Assembler-Start bleibt, Firmenwechsel für alle, keine Anmeldung, Hell/Dunkel gemeinsam, Logo/Anschrift an einer Stelle). Empfehlung jeweils Ja.",
+   "wo": "BRAINSTORM PHOTOLAB",
+   "tid": "db3da61d-7a4d-457b-8e63-5cdf8b21cd23",
+   "erklaerung": "Das Konzept für den gemeinsamen Startbildschirm ist fertig (anklickbarer Entwurf unter HimmelCAD/ui-schichten/konzept-startbildschirm.html). Bevor gebaut wird, braucht es deine Antworten: 1) zwischen den Programmen umschalten mit Schildern, 2) Assembler-Startseite bleibt wie heute, 3) Firmenwechsel gilt für alle drei ab dem nächsten Projekt, 4) Konto und Anmeldung weglassen, 5) Hell/Dunkel gemeinsam mit Ausnahme je Programm, 6) Logo und Anschrift des Büros an einer Stelle im Firmenmanager. Der Agent empfiehlt überall Ja; ohne Antwort passiert nichts."
+  },
+  {
+   "id": "q-zusammenspiel",
+   "projekt": "hc-allgemein",
+   "gruppe": "entscheiden",
+   "text": "Zusammenspiel der Programme: 7 Fragen (was beim neuen Plan aus PhotoLab vorab angehakt ist, Hinweis auf neuere PhotoLab-Fassung, Vorlagen-Änderung im Assembler, feste Varianten, erste drei Objekte, eigene PhotoLab-Endung, wie frei ein Agent arbeiten darf).",
+   "wo": "BRAINSTORM PHOTOLAB",
+   "tid": "db3da61d-7a4d-457b-8e63-5cdf8b21cd23",
+   "erklaerung": "Das Konzept fürs Zusammenspiel liegt unter HimmelCAD/ui-schichten/konzept-zusammenspiel.html. Die Empfehlungen: 1) beim neuen Builder-Plan aus PhotoLab vorab dichte Wolke, Oberflächenmodell, Ortho und Passpunkte, 2) Builder weist still auf neuere PhotoLab-Fassung hin, Übernahme nur auf Klick, 3) geänderte Assembler-Vorlagen ziehen gesetzte Objekte erst auf Klick nach, 4) für den Anfang feste Varianten, 5) erste Objekte Winkelstein, Schachtabdeckung, Straßenablauf, 6) PhotoLab bekommt eine eigene Endung (z. B. .hcphoto), 7) Agent arbeitet im Auftragsordner frei, außerhalb fragt er einmal, Löschen immer bestätigen. Ohne Antwort bleibt es beim Konzept."
   }
  ],
  "agents": [
@@ -1569,10 +1655,10 @@
    "projekt": "builder",
    "titel": "-BUILDER-CHEF-",
    "tid": "4d140322-f176-47e0-a392-14b97bf2fc55",
-   "tut": "Landet alles auf main und veröffentlicht den Builder",
+   "tut": "Zweiter Bau 0.2.22 mit Altplan-Korrektur (~15 Uhr), Lande-Reihe für 0.2.23 wieder offen",
    "lage": "wartet",
    "wartet": "Landungen, dann 0.2.22",
-   "zuletzt": "11:51"
+   "zuletzt": "13:05"
   },
   {
    "id": "k-import",
@@ -1580,21 +1666,10 @@
    "projekt": "builder",
    "titel": "Import bricht ab: Platzierung 31,8 mm",
    "tid": "thread:delegated-task:command%3Amcp%3A3a6ab082-428e-4dfa-8795-ef515934c665%3Adelegate-task%3Aa13c7daa-fc73-4175-b1b3-72a5f2ad469a",
-   "tut": "Import-Einpassung",
+   "tut": "Altplan-Korrektur: Werkzeuge messen gegen Plankoordinaten, Klicklauf ~13:45",
    "lage": "laeuft",
    "wartet": "Landung ca. 12:10",
-   "zuletzt": "11:50"
-  },
-  {
-   "id": "k-auswahl",
-   "chef": "c-builder",
-   "projekt": "builder",
-   "titel": "Auswahl: Tab-Wechsel und DXF blau",
-   "tid": "thread:delegated-task:command%3Amcp%3A3a6ab082-428e-4dfa-8795-ef515934c665%3Adelegate-task%3A7d1db1ed-e3c1-4960-a26f-1e07bdcf7c78",
-   "tut": "3D-Kante (Pflicht), F07, danach F14",
-   "lage": "wartet",
-   "wartet": "Prüfung, UI-Platz",
-   "zuletzt": "11:37"
+   "zuletzt": "13:09"
   },
   {
    "id": "k-dxfblock",
@@ -1602,10 +1677,10 @@
    "projekt": "builder",
    "titel": "DXF-Blöcke bei 0,0 angezeigt",
    "tid": "thread:delegated-task:command%3Amcp%3A3a6ab082-428e-4dfa-8795-ef515934c665%3Adelegate-task%3Ad5f3fa23-0cc7-456f-a4f1-d7b1db00f0ce",
-   "tut": "Gelände-Fix",
+   "tut": "Geländefix gelandet, Klicklauf Gelände ab 14:00",
    "lage": "wartet",
    "wartet": "Landung, ab 14:00 Paket B",
-   "zuletzt": "11:30"
+   "zuletzt": "11:58"
   },
   {
    "id": "k-dxflinie",
@@ -1613,10 +1688,10 @@
    "projekt": "builder",
    "titel": "DXF-Linien unscharf",
    "tid": "thread:delegated-task:command%3Amcp%3A3a6ab082-428e-4dfa-8795-ef515934c665%3Adelegate-task%3Adbb8174b-9169-4e16-a265-09340be2cfc9",
-   "tut": "Korrektur der Schriftprüfung",
-   "lage": "wartet",
+   "tut": "Deckkraft für DXF-Flächen: Ansicht durchscheinend, Blatt/PDF voll schwarz",
+   "lage": "laeuft",
    "wartet": "Landung",
-   "zuletzt": "11:10"
+   "zuletzt": "13:10"
   },
   {
    "id": "k-fang",
@@ -1624,10 +1699,10 @@
    "projekt": "builder",
    "titel": "Fang-Anzeige, Mittelpunkte, Cursor",
    "tid": "thread:delegated-task:command%3Amcp%3A3a6ab082-428e-4dfa-8795-ef515934c665%3Adelegate-task%3Ab8cc0da8-3662-40e9-a8e4-f6d36e3595de",
-   "tut": "Rechtsklick-Prüfung läuft nochmal",
-   "lage": "wartet",
+   "tut": "Kern liest nach Undo/Verschieben nur geänderte Linien (nach 0.2.22)",
+   "lage": "laeuft",
    "wartet": "Lauf auf Oracle",
-   "zuletzt": "11:41"
+   "zuletzt": "13:10"
   },
   {
    "id": "k-tempo",
@@ -1635,10 +1710,10 @@
    "projekt": "builder",
    "titel": "Zeichenwerkzeuge zu langsam",
    "tid": "thread:delegated-task:command%3Amcp%3A3a6ab082-428e-4dfa-8795-ef515934c665%3Adelegate-task%3A59eee153-5121-4954-b64e-09fea941a458",
-   "tut": "F02 Tempo, Messskripte",
+   "tut": "Fenster zeichnet je Linie nur zweimal, UI-Abschnitte ab 14:05",
    "lage": "wartet",
    "wartet": "Platz in der Reihe",
-   "zuletzt": "10:34"
+   "zuletzt": "13:05"
   },
   {
    "id": "k-hilfspunkte",
@@ -1646,10 +1721,10 @@
    "projekt": "builder",
    "titel": "Hilfspunkte und Fang",
    "tid": "thread:delegated-task:command%3Amcp%3A3a6ab082-428e-4dfa-8795-ef515934c665%3Adelegate-task%3Aa858ae96-fe09-4fb7-921b-e4c3130c95a4",
-   "tut": "Beschriftung nach „Replace“",
+   "tut": "8 Punkteingabe-Pakete grün, wartet auf Klickläufe nach 0.2.22",
    "lage": "wartet",
    "wartet": "Release-Commit",
-   "zuletzt": "11:52"
+   "zuletzt": "13:09"
   },
   {
    "id": "k-block",
@@ -1657,10 +1732,10 @@
    "projekt": "builder",
    "titel": "Block drehen und spiegeln",
    "tid": "thread:delegated-task:command%3Amcp%3A3a6ab082-428e-4dfa-8795-ef515934c665%3Adelegate-task%3Ab245ae42-8efa-4a0d-b625-13ffaeb1521f",
-   "tut": "Springende Ansicht, ab 14:00 graue Funktionen",
+   "tut": "Prüft 9 Pakete gemeinsam (graue Funktionen F25), Rechtwinkelzug und Bogenmitte zuerst",
    "lage": "wartet",
    "wartet": "Typprüfung grün",
-   "zuletzt": "11:47"
+   "zuletzt": "13:04"
   },
   {
    "id": "k-infra",
@@ -1668,20 +1743,20 @@
    "projekt": "builder",
    "titel": "Infra im Repo: Wettlauf, Rückfall, Nachtlauf",
    "tid": "thread:delegated-task:command%3Amcp%3A3a6ab082-428e-4dfa-8795-ef515934c665%3Adelegate-task%3Ab39f680b-c0fe-499a-8e76-8dd7246267e7",
-   "tut": "Lande-Reihe, Zugflächen-Fix",
-   "lage": "wartet",
+   "tut": "Leere Doppel-Commits behoben, Mindestzahlen eingereiht, jetzt wackelnde Prüfungen",
+   "lage": "laeuft",
    "wartet": "Beleg mit echten Klicks bis 12:15",
-   "zuletzt": "11:35"
+   "zuletzt": "13:10"
   },
   {
    "id": "c-umbau",
    "projekt": "builder",
    "titel": "BUILDER UMBAU",
    "tid": "7b0e2b9b-2801-4b95-a2a9-95c9f6cc6b59",
-   "tut": "Grundgerüst umbauen, Phasen 0–3 fertig",
+   "tut": "Gegenprüfung UI-Schichten/Symbole erledigt, F12 a) gelandet, Probe Firmenmanager-Fenster",
    "lage": "wartet",
    "wartet": "Kinder",
-   "zuletzt": "11:43"
+   "zuletzt": "13:04"
   },
   {
    "id": "k-uitest",
@@ -1689,10 +1764,10 @@
    "projekt": "builder",
    "titel": "Voller UI-Test unter 15 Minuten",
    "tid": "thread:delegated-task:command%3Amcp%3Aaada864b-aaf0-43d5-9e7c-a6a655b39d63%3Adelegate-task%3A627a4b16-7980-4f73-b9b4-a0aa3bafc986",
-   "tut": "F01 Startfenster, danach F12",
-   "lage": "wartet",
+   "tut": "Probe Firmenmanager als eigenes Fenster: Rundgang wartet auf Platz, dann Bericht",
+   "lage": "laeuft",
    "wartet": "Platz auf Oracle",
-   "zuletzt": "11:46"
+   "zuletzt": "13:11"
   },
   {
    "id": "k-modul",
@@ -1700,10 +1775,10 @@
    "projekt": "builder",
    "titel": "Umbau: Umzug in Modulordner per Skript",
    "tid": "thread:delegated-task:command%3Amcp%3Ac1ddaaa8-88b0-44f9-b059-30fb0b334762%3Adelegate-task%3A94138b3d-b6f8-4869-b66f-b8d7751210b5",
-   "tut": "Schnelles Öffnen, library.read",
+   "tut": "library.read beschleunigen, misst Varianten abwechselnd",
    "lage": "laeuft",
    "wartet": "Bau und Messung",
-   "zuletzt": "11:50"
+   "zuletzt": "13:10"
   },
   {
    "id": "k-szene",
@@ -1711,20 +1786,20 @@
    "projekt": "builder",
    "titel": "Umbau: Szene aus dem Viewport lösen",
    "tid": "thread:delegated-task:command%3Amcp%3Ac1ddaaa8-88b0-44f9-b059-30fb0b334762%3Adelegate-task%3A3828e112-7813-418e-962f-693d3c1312da",
-   "tut": "Ziehen im Elementbaum, eingereiht",
-   "lage": "wartet",
+   "tut": "Ziehen im Elementbaum landet (eine Prüfung rot), Ablagetest Firmenmanager ins Repo",
+   "lage": "laeuft",
    "wartet": "Landung nach 0.2.22",
-   "zuletzt": "12:18"
+   "zuletzt": "13:10"
   },
   {
    "id": "c-bib",
    "projekt": "builder",
    "titel": "Builder-Standardbibliothek und Revit-Parität",
    "tid": "e7291c98-e8eb-45b3-ae89-0a3160e7fbff",
-   "tut": "Startbibliothek aus E18, Inhalt eingefroren",
+   "tut": "Verlorene Layerklicks im Test, Bibliotheksspalten nach 0.2.22",
    "lage": "wartet",
    "wartet": "Kinder",
-   "zuletzt": "11:49"
+   "zuletzt": "12:53"
   },
   {
    "id": "k-e18bib",
@@ -1732,10 +1807,10 @@
    "projekt": "builder",
    "titel": "E18: Bibliothek in drei Tabs",
    "tid": "thread:delegated-task:command%3Amcp%3Ad95cf53a-3373-4eb7-8d6f-1cd9293b352e%3Adelegate-task%3Ae18-bibliothek-1",
-   "tut": "Fix für hängende Prüfläufe, F04/F05/F08/F11",
-   "lage": "wartet",
+   "tut": "Ursache der verlorenen Layerklicks belegt, meldet an Chef",
+   "lage": "laeuft",
    "wartet": "Landung vor 12:30",
-   "zuletzt": "11:41"
+   "zuletzt": "13:08"
   },
   {
    "id": "k-e18schnitt",
@@ -1746,45 +1821,45 @@
    "tut": "Drittes Testpaket",
    "lage": "wartet",
    "wartet": "Import- und Ringpunkt-Landung",
-   "zuletzt": "11:49"
+   "zuletzt": "12:53"
   },
   {
    "id": "c-assembler",
    "projekt": "assembler",
    "titel": "YouTube-Video ansehen",
    "tid": "d6e9d5cc-226a-499d-97ff-8e4d855af672",
-   "tut": "Eigentlich der Assembler-Thread: Shapr3D-Ablauf nachbauen",
-   "lage": "laeuft",
+   "tut": "Farbregel landet 14:15, danach Probe Terrasse/Fassade/Holzfläche",
+   "lage": "wartet",
    "wartet": "Windows-Test",
-   "zuletzt": "11:51"
+   "zuletzt": "12:39"
   },
   {
    "id": "c-sound",
    "projekt": "soundtrack",
    "titel": "Neues Soundtrack-Lied entwickeln",
    "tid": "ceb29ea1-a8d0-4f76-90a4-69dd464304b9",
-   "tut": "Album überarbeiten",
-   "lage": "laeuft",
+   "tut": "Album neu aufnehmen (eine Bahn, mehrere Stunden), 10 Melodien kommen einzeln per Telegram",
+   "lage": "wartet",
    "wartet": "",
-   "zuletzt": "11:51"
+   "zuletzt": "12:59"
   },
   {
    "id": "k-astra",
    "chef": "c-sound",
    "projekt": "soundtrack",
-   "titel": "Astra hört alle Instrumente durch",
-   "tid": "thread:delegated-task:command%3Amcp%3A32cddb6c-9ce4-4871-8038-672ddc0e890e%3Adelegate-task%3A19f1cf6a-a7fa-4297-9492-f7a790187f41",
-   "tut": "115 Instrumenten-Proben anhören",
+   "titel": "Astra hört Skizzen und Reparaturen",
+   "tid": "thread:delegated-task:command%3Amcp%3Aa14c17f0-4aed-464a-b982-9af4017c4ff5%3Adelegate-task%3A64900385-dfb5-49fd-9620-00c0a46f6a2c",
+   "tut": "Hört die 10 Skizzen, reparierte Instrumente und die restlichen 38",
    "lage": "laeuft",
    "wartet": "",
-   "zuletzt": "11:50"
+   "zuletzt": "13:05"
   },
   {
    "id": "c-photolab",
    "projekt": "photolab",
    "titel": "Photolab",
    "tid": "505ad245-549e-40e4-a41c-628d2119548b",
-   "tut": "ruht",
+   "tut": "Abgelöst durch BRAINSTORM PHOTOLAB (dein Auftrag 12:51)",
    "lage": "ruht",
    "wartet": "bis 24.12. 09:00",
    "zuletzt": "18.12."
@@ -1794,10 +1869,10 @@
    "projekt": "fw-veroeffentlichung",
    "titel": "FINISH-FERNWORK",
    "tid": "7c0e15a6-cd31-4221-82af-6f4116f53f16",
-   "tut": "Fernwork und berg:work release-fertig machen",
+   "tut": "Absturz-Fix und gemeinsame Landung, danach Formen-Zweig",
    "lage": "wartet",
    "wartet": "Kinder",
-   "zuletzt": "11:50"
+   "zuletzt": "13:00"
   },
   {
    "id": "k-text",
@@ -1805,10 +1880,10 @@
    "projekt": "pdf",
    "titel": "Text ändern muss stimmen",
    "tid": "thread:delegated-task:command%3Amcp%3Ab3cff468-c34a-414e-8e0f-247d619ee508%3Adelegate-task%3A4d0db605-4b53-4bde-b32d-9c5309b563f6",
-   "tut": "Textändern an 100 PDFs, schwere Seiten, Tempo",
+   "tut": "Messlücke geschlossen, große Karte 1,3 s, Bericht mit beiden Zahlen",
    "lage": "laeuft",
    "wartet": "Messfenster 15:30",
-   "zuletzt": "11:50"
+   "zuletzt": "13:10"
   },
   {
    "id": "k-pdfium",
@@ -1816,10 +1891,10 @@
    "projekt": "pdf",
    "titel": "PDFium: umrandeter Text wird dick",
    "tid": "thread:delegated-task:command%3Amcp%3Aab0b0ad3-2290-4e9d-96c0-2a6cb735bd0f%3Adelegate-task%3Ab336beff-89cc-46b2-8e81-602192188905",
-   "tut": "Integriert die gemeinsame Landung",
-   "lage": "laeuft",
+   "tut": "Absturz-Fix in Prüfung mit Vorrang, gemeinsame Landung läuft am PC",
+   "lage": "wartet",
    "wartet": "Zieh-Tests, critical, Unit",
-   "zuletzt": "11:51"
+   "zuletzt": "13:04"
   },
   {
    "id": "k-formen",
@@ -1827,10 +1902,10 @@
    "projekt": "pdf",
    "titel": "Formen wie PowerPoint + Maßketten",
    "tid": "thread:delegated-task:command%3Amcp%3Aab0b0ad3-2290-4e9d-96c0-2a6cb735bd0f%3Adelegate-task%3Aa6b719d3-3437-470a-826a-db07a4204549",
-   "tut": "Unterschriften, Sonderzeichen, Formularfeld",
-   "lage": "laeuft",
+   "tut": "Pfeilspitzen, Buchstaben, Formularfeld in einem Zweig, wartet auf beide Landungen",
+   "lage": "wartet",
    "wartet": "Plätze auf Oracle",
-   "zuletzt": "11:50"
+   "zuletzt": "13:00"
   },
   {
    "id": "k-public",
@@ -1841,7 +1916,7 @@
    "tut": "Export ohne private Daten prüfen",
    "lage": "wartet",
    "wartet": "Export-Lauf, deine Antworten",
-   "zuletzt": "11:44"
+   "zuletzt": "12:44"
   },
   {
    "id": "k-fwumbau",
@@ -1849,10 +1924,10 @@
    "projekt": "pdf",
    "titel": "HimmelCAD-Umbau auf Fernwork übertragen",
    "tid": "thread:delegated-task:command%3Amcp%3A0a7ecdc7-331f-4b71-bf5b-bd6f676ee93e%3Adelegate-task%3A61b30aaa-8e67-43fa-aea6-07c706c7845d",
-   "tut": "Wiederholbarer Lauf mit 3 schweren Seiten",
-   "lage": "laeuft",
+   "tut": "Acht Messläufe warten auf Oracle (Absturz, Speichern, große Karte)",
+   "lage": "wartet",
    "wartet": "",
-   "zuletzt": "11:44"
+   "zuletzt": "12:53"
   },
   {
    "id": "c-projects",
@@ -1870,10 +1945,97 @@
    "projekt": "rechner",
    "titel": "STABSCHEF",
    "tid": "159b1655-7edd-4a1c-b9ac-e5b661fe4ea3",
-   "tut": "Verteilt die Rechner, Telegram-Berichte 07:30/13:30/19:30",
+   "tut": "Lastverteilung alle 5 min, Vorrang für PDF-Absturz-Fix, PC-Platte bremst",
    "lage": "laeuft",
    "wartet": "",
-   "zuletzt": "11:51"
+   "zuletzt": "13:07"
+  },
+  {
+   "id": "k-winpruefer",
+   "chef": "c-builder",
+   "projekt": "builder",
+   "titel": "Abnahme: Lageplan komplett zeichnen",
+   "tid": "thread:delegated-task:command%3Amcp%3A3a6ab082-428e-4dfa-8795-ef515934c665%3Adelegate-task%3A93db7b4f-2655-4229-9028-b534c2d0b3f4",
+   "tut": "Windows-Abnahme 0.2.22: Altpläne 3× rot, Gelände grün, jetzt Startfenster bei 125 %",
+   "lage": "laeuft",
+   "zuletzt": "13:08"
+  },
+  {
+   "id": "k-kritikpruefer",
+   "chef": "c-builder",
+   "projekt": "builder",
+   "titel": "Abnahme: Florians Kritikpunkte nachprüfen",
+   "tid": "thread:delegated-task:command%3Amcp%3A3a6ab082-428e-4dfa-8795-ef515934c665%3Adelegate-task%3A4a9a736d-c4ca-4ac8-bfdf-638f9fad875c",
+   "tut": "Kritikliste und Layer-Dreifachklick am Release-Kandidaten",
+   "lage": "wartet",
+   "wartet": "Platz am Laptop",
+   "zuletzt": "12:52"
+  },
+  {
+   "id": "c-luecken",
+   "projekt": "builder",
+   "titel": "Builder-Lücken und Regressionstests",
+   "tid": "e60b8b21-d034-4df5-bf77-a2ddeb357431",
+   "tut": "Untersucht Lücken: Statusleiste, Linienfarben, Auswahl/Hover, Cursor-Regression",
+   "lage": "laeuft",
+   "zuletzt": "13:04"
+  },
+  {
+   "id": "c-bssound",
+   "projekt": "soundtrack",
+   "titel": "BRAINSTORM SOUNDTRACK",
+   "tid": "313a3217-f907-4476-9c05-dda4ab4d3074",
+   "tut": "Baut Player und Klänge selbst in den Builder ein (eigene Arbeitskopie)",
+   "lage": "laeuft",
+   "zuletzt": "13:11"
+  },
+  {
+   "id": "c-bsphoto",
+   "projekt": "photolab",
+   "titel": "BRAINSTORM PHOTOLAB",
+   "tid": "db3da61d-7a4d-457b-8e63-5cdf8b21cd23",
+   "tut": "Übernimmt PhotoLab: UI-Schichten, Symbolbibliothek, Altzweige, Konzepte Startbildschirm und Zusammenspiel",
+   "lage": "laeuft",
+   "zuletzt": "13:07"
+  },
+  {
+   "id": "k-icons",
+   "chef": "c-bsphoto",
+   "projekt": "hc-allgemein",
+   "titel": "Symbolbibliothek @himmelcad/icons",
+   "tid": "thread:delegated-task:command%3Amcp%3A607214f0-c41f-48cd-8662-cc35aeb56fdf%3Adelegate-task%3A1dcac53c-717d-424a-82ea-cd364bb0f2fc",
+   "tut": "Prüf-Commit eingereiht (Platz 7), baut das gemeinsame Symbolpaket",
+   "lage": "laeuft",
+   "zuletzt": "13:08"
+  },
+  {
+   "id": "k-huelle",
+   "chef": "c-bsphoto",
+   "projekt": "photolab",
+   "titel": "PhotoLab-Hülle angedockt nach Entwurf",
+   "tid": "thread:delegated-task:command%3Amcp%3A607214f0-c41f-48cd-8662-cc35aeb56fdf%3Adelegate-task%3A07f0e240-ae55-4bc1-a0c5-df1a681d9118",
+   "tut": "Dock-Bausteine gebaut, 37 Tests grün, jetzt Browser-Prüfung",
+   "lage": "laeuft",
+   "zuletzt": "13:08"
+  },
+  {
+   "id": "k-altzweige",
+   "chef": "c-bsphoto",
+   "projekt": "photolab",
+   "titel": "PhotoLab-Altzweige auf main bringen",
+   "tid": "thread:delegated-task:command%3Amcp%3A7e995f29-fea4-458c-b280-0136685acaef%3Adelegate-task%3A1a101527-1593-4a5b-bcd0-173596c77b0f",
+   "tut": "DeDoDe, Laufzeit-Pakete, Quality Hybrid ohne UI; Linux-Probe grün, Landung ab 14:30",
+   "lage": "laeuft",
+   "zuletzt": "13:10"
+  },
+  {
+   "id": "c-bwui",
+   "projekt": "fw-veroeffentlichung",
+   "titel": "BRAINSTORM BERGWORK UI",
+   "tid": "8400084c-8750-4e64-87d0-c26ed0066bb1",
+   "tut": "Dunkelmodus: Ist-Stand fotografieren, 2–3 Varianten zum Vergleich bauen",
+   "lage": "laeuft",
+   "zuletzt": "13:09"
   }
  ]
 }
