@@ -17,7 +17,7 @@ export const MOCKUPS = new Set([
   "bergwork-web", // bergwork.app website overhaul concepts (Metadannye display font)
   "bergwork-pdf", // berg:work PDF in the Schliff look (three directions) and berg:work icon families
   "mueller", // Stefan Müller Vermessung website draft, password-protected (PASSWORD_SHA256 in worker/index.js)
-  "progress", // roadmap visualizer: dependencies and progress up to the Fernwork and HimmelCAD releases (data in roadmap.json)
+  "progress", // project status board: timeline, kanban, open questions, agents (brett.json), password-protected
   "himmelcad-web", // himmelcad.com redesign draft (website/ in HimmelCAD, branch website-redesign), 2026-12-13
   "himmelcad-web-fable", // himmelcad.com redesign draft, second version (branch website-redesign-fable), 2026-12-13
 ]);

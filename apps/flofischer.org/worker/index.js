@@ -103,6 +103,7 @@ function withSiteHeaders(response, pathname, encodeBody = "automatic", immutable
 // Mockups behind a simple shared password (HTTP Basic, any user name). Only the SHA-256 of the password is stored.
 const PASSWORD_SHA256 = {
   mueller: "6647a187d9f708818d0acd116133383cae0ad23532e3194f4dcfdb386a486259", // Stefan Müller Vermessung website draft
+  progress: "7a0a5b5513322d0c7ca9af125d0e5708f2e473dba6f8652564f86ee1856693ba", // project status board (Gehirn Progress), data maintained by the PLANNER thread
 };
 
 async function passwordOk(request, hash) {
