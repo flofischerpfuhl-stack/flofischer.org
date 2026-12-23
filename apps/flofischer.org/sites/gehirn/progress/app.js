@@ -1,7 +1,7 @@
 "use strict";
 (function () {
   var D = null;
-  var S = { scope: "alle", view: "timeline", auf: {}, erledigte: true, kanbanFertig: false, offen: {} };
+  var S = { scope: "alle", view: "timeline", auf: {}, erledigte: true, kanbanFertig: false, offen: {}, q: "" };
   try { var g = JSON.parse(localStorage.getItem("brett-ui") || "{}"); S.auf = g.auf || {}; if (g.erledigte === false) S.erledigte = false; } catch (e) {}
   function merken() { try { localStorage.setItem("brett-ui", JSON.stringify({ auf: S.auf, erledigte: S.erledigte })); } catch (e) {} }
 
@@ -101,7 +101,7 @@
     if (zu.length && S.erledigte) {
       var offenZu = zu.filter(function (k) { return S.offen[k.id]; });
       h += '<div class="done-row"><span>Erledigt</span>' + zu.map(function (k) {
-        var kurz = (k.titel.match(/^(F\d+\w?)\b/) || [])[1] || (k.titel.length > 30 ? k.titel.slice(0, 28) + "…" : k.titel);
+        var tt = k.titel.replace(/^F\d+\w?\s+/, ""), kurz = tt.length > 34 ? tt.slice(0, 32) + "…" : tt;
         return '<button class="done-chip" data-open="' + esc(k.id) + '" title="' + esc(k.titel) + '">✓ ' + esc(kurz) + "</button>";
       }).join("") + "</div>";
       if (offenZu.length) h += '<div class="kids">' + offenZu.map(function (k) { return card(k); }).join("") + "</div>";
@@ -186,21 +186,46 @@
   }
 
   // ---------- Antworten ----------
+  function frage(f) {
+    var open = !!S.offen[f.id];
+    return '<article class="card' + (f.gruppe === "heute" ? " s-du" : "") + (open ? " open" : "") + '" data-id="' + esc(f.id) + '"><div class="card-head" role="button" tabindex="0" aria-expanded="' + open + '">' +
+      '<div class="card-row"><span class="ctx">' + dot(f.projekt) + esc(PJ[f.projekt].repo.name + " › " + PJ[f.projekt].p.name) + "</span>" + (f.frist ? '<span class="deadline">bis ' + esc(f.frist) + "</span>" : "") + '<span class="sp"></span>' + I.chev + "</div>" +
+      '<div class="card-title">' + esc(f.text) + "</div></div>" +
+      body(f, [["Wo", f.wo ? (f.tid ? t3(f.tid, f.wo, f.env) : '<span class="mono">' + esc(f.wo) + "</span>") : ""]]) + "</article>";
+  }
   function antworten() {
     var pids = scopePids(), fr = D.fragen.filter(function (f) { return pids.indexOf(f.projekt) >= 0; });
     var G = [["heute", "Heute, mit Frist"], ["schnell", "In fünf Minuten erledigt"], ["entscheiden", "Entscheiden, nicht eilig"], ["testen", "Selbst ausprobieren"]];
     var h = G.map(function (g) {
       var l = fr.filter(function (f) { return f.gruppe === g[0]; });
       if (!l.length) return "";
-      return '<div class="q-group"><h3>' + g[1] + ' <span class="n">' + l.length + '</span></h3><div class="q-list">' + l.map(function (f) {
-        var open = !!S.offen[f.id];
-        return '<article class="card' + (g[0] === "heute" ? " s-du" : "") + (open ? " open" : "") + '" data-id="' + esc(f.id) + '"><div class="card-head" role="button" tabindex="0" aria-expanded="' + open + '">' +
-          '<div class="card-row"><span class="ctx">' + dot(f.projekt) + esc(PJ[f.projekt].repo.name + " › " + PJ[f.projekt].p.name) + "</span>" + (f.frist ? '<span class="deadline">bis ' + esc(f.frist) + "</span>" : "") + '<span class="sp"></span>' + I.chev + "</div>" +
-          '<div class="card-title">' + esc(f.text) + "</div></div>" +
-          body(f, [["Wo", f.wo ? (f.tid ? t3(f.tid, f.wo, f.env) : '<span class="mono">' + esc(f.wo) + "</span>") : ""]]) + "</article>";
-      }).join("") + "</div></div>";
+      return '<div class="q-group"><h3>' + g[1] + ' <span class="n">' + l.length + '</span></h3><div class="q-list">' + l.map(frage).join("") + "</div></div>";
     }).join("");
     return h ? '<div class="qs">' + h + "</div>" : '<p class="empty">Hier wartet gerade nichts auf dich.</p>';
+  }
+
+  // ---------- Suche (über alles, auch Erledigtes) ----------
+  function norm(x) { return String(x || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/ß/g, "ss"); }
+  function suche() {
+    var w = norm(S.q).split(/\s+/).filter(Boolean);
+    var hit = function (parts) { var t = norm(parts.join(" ")); return w.every(function (x) { return t.indexOf(x) >= 0; }); };
+    var it = D.items.filter(function (i) { var e = parent(i); return hit([i.titel, i.erklaerung, i.notiz, i.wer, e && e.titel]); });
+    it.sort(function (a, b) { return (fertig(a.status) ? 1 : 0) - (fertig(b.status) ? 1 : 0); });
+    var fr = D.fragen.filter(function (f) { return hit([f.text, f.erklaerung, f.wo]); });
+    var ag = D.agents.filter(function (a) { return hit([a.titel, a.tut, a.wartet]); });
+    var n = it.length + fr.length + ag.length;
+    var h = '<p class="search-sum">' + n + (n === 1 ? " Treffer" : " Treffer") + " für „" + esc(S.q.trim()) + "“, in allen Projekten, auch erledigte</p>";
+    if (fr.length) h += '<div class="section-title">Fragen an dich</div><div class="q-list">' + fr.map(frage).join("") + "</div>";
+    if (it.length) h += '<div class="section-title">Karten</div><div class="hits">' + it.map(function (i) {
+      var e = parent(i), pid = pidOf(i), ctx = dot(pid) + esc(PJ[pid] ? PJ[pid].repo.name + " › " + PJ[pid].p.name : "") + (e ? " › " + esc(e.titel) : "");
+      if (i.status) return card(i, ctx);
+      return '<article class="card' + (S.offen[i.id] ? " open" : "") + '" data-id="' + esc(i.id) + '"><div class="card-head" role="button" tabindex="0" aria-expanded="' + !!S.offen[i.id] + '"><div class="ctx">' + ctx + '</div><div class="card-row"><span class="tag">Gruppe, ' + kids(i.id).length + ' Teile</span><span class="sp"></span>' + I.chev + '</div><div class="card-title">' + esc(i.titel) + "</div></div>" +
+        body(i, [["Zuständig", i.wer ? t3(i.tid, i.wer, i.env) : ""], ["Notiz", esc(i.notiz || "")], ["Teile", esc(kids(i.id).map(function (k) { return k.titel; }).join(" · "))]]) + "</article>";
+    }).join("") + "</div>";
+    if (ag.length) h += '<div class="section-title">Agents</div><div class="hits">' + ag.map(function (a) {
+      return '<div class="card"><div class="card-head"><div class="card-row">' + st(a.lage) + '<span class="sp"></span><span class="when">' + esc(a.zuletzt || "") + '</span></div><div class="card-title">' + t3(a.tid, a.titel, a.env) + '</div><div class="card-meta"><span>' + esc(a.tut || "") + "</span></div></div></div>";
+    }).join("") + "</div>";
+    return '<div class="search-res">' + h + (n ? "" : '<p class="empty">Nichts gefunden. Probier ein anderes Wort, zum Beispiel nur den Anfang.</p>') + "</div>";
   }
 
   // ---------- Agents ----------
@@ -249,6 +274,7 @@
   }
   function alerts() {
     var pids = scopePids(), h = [], a = age();
+    if (D.pflege) h.push('<div class="alert du">' + I.clock + "<div><b>Hinweis:</b> " + esc(D.pflege) + "</div></div>");
     if (a.min > 40) h.push('<div class="alert bad">' + I.warn + "<div><b>Nicht aktuell.</b> Seit " + a.min + " Minuten keine Aktualisierung. Die Pflege hängt vielleicht.</div></div>");
     var heute = D.fragen.filter(function (f) { return f.gruppe === "heute" && pids.indexOf(f.projekt) >= 0; });
     if (heute.length && S.view !== "antworten") h.push('<div class="alert du">' + I.clock + "<div><b>" + heute.length + (heute.length === 1 ? " Sache wartet" : " Sachen warten") + " heute auf dich</b>" +
@@ -275,7 +301,8 @@
     alerts();
     var V = { timeline: timeline, kanban: kanban, antworten: antworten, agents: agents };
     var y = window.scrollY;
-    $("inhalt").innerHTML = (V[S.view] || timeline)();
+    if (S.q.trim()) { $("titel").textContent = "Suche"; $("crumb").textContent = ""; }
+    $("inhalt").innerHTML = S.q.trim() ? suche() : (V[S.view] || timeline)();
     window.scrollTo(0, y);
     document.title = n[1] + " · Progress";
   }
@@ -288,9 +315,9 @@
   $("baum").addEventListener("click", function (e) {
     var t = e.target.closest("[data-toggle]");
     if (t) { e.stopPropagation(); var id = t.dataset.toggle; S.auf[id] = S.auf[id] === false; merken(); tree(); return; }
-    var b = e.target.closest(".node"); if (b) go(b.dataset.s, S.view);
+    var b = e.target.closest(".node"); if (b) { var war = S.q; suchAus(); if (war && b.dataset.s === S.scope) draw(); go(b.dataset.s, S.view); }
   });
-  $("reiter").addEventListener("click", function (e) { var b = e.target.closest("button"); if (b) go(S.scope, b.dataset.v); });
+  $("reiter").addEventListener("click", function (e) { var b = e.target.closest("button"); if (!b) return; var war = S.q; suchAus(); if (war && b.dataset.v === S.view) draw(); go(S.scope, b.dataset.v); });
   function toggle(id) { if (S.offen[id]) delete S.offen[id]; else S.offen[id] = true; draw(); }
   $("inhalt").addEventListener("click", function (e) {
     if (e.target.closest("a")) return;
@@ -306,6 +333,16 @@
     if (e.target.id === "t-erl") { S.erledigte = e.target.checked; merken(); draw(); }
     if (e.target.id === "k-fertig") { S.kanbanFertig = e.target.checked; draw(); }
   });
+  var sinp = $("suche"), sT = 0;
+  sinp.addEventListener("input", function () { clearTimeout(sT); sT = setTimeout(function () { S.q = sinp.value; draw(); window.scrollTo(0, 0); }, 120); });
+  sinp.addEventListener("keydown", function (e) {
+    if (e.key === "Enter") { sinp.blur(); closeNav(); }
+    if (e.key === "Escape") { sinp.value = ""; S.q = ""; draw(); sinp.blur(); }
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "/" && document.activeElement !== sinp && !/INPUT|TEXTAREA/.test(document.activeElement.tagName)) { e.preventDefault(); sinp.focus(); sinp.select(); }
+  });
+  function suchAus() { if (S.q) { S.q = ""; sinp.value = ""; } }
   function closeNav() { $("side").classList.remove("open"); $("schleier").hidden = true; $("menue").setAttribute("aria-expanded", "false"); }
   $("menue").addEventListener("click", function () { var o = !$("side").classList.contains("open"); $("side").classList.toggle("open", o); $("schleier").hidden = !o; $("menue").setAttribute("aria-expanded", String(o)); });
   $("schleier").addEventListener("click", closeNav);
