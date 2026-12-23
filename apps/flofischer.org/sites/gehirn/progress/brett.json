@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-23T19:15:51+01:00",
+ "stand": "2026-12-23T19:20:38+01:00",
  "env": "11f2da0d-e3f1-4e3b-9ff9-58f1ba7e359a",
  "repos": [
   {
@@ -1572,6 +1572,18 @@
    "tid": "159b1655-7edd-4a1c-b9ac-e5b661fe4ea3",
    "notiz": "dein Auftrag 14:30",
    "erklaerung": "Du willst zusätzliche Rechenleistung für die Agenten und hast dem Agenten aufgetragen, etwas Günstiges unter 100 € zu suchen, das wirklich hilft. Gekauft ist noch nichts."
+  },
+  {
+   "id": "pl-kerne",
+   "projekt": "photolab",
+   "vor": null,
+   "ebene": 1,
+   "titel": "PhotoLab: Rechnung nutzt nur 1,8 von 8 Kernen (Konsens-Phase ~100 s)",
+   "status": "arbeit",
+   "wer": "PhotoLab Performance verbessern",
+   "tid": "2173a8d6-eb76-4b65-a7be-420bd64151c3",
+   "notiz": "Ursache gefunden: ~80 Mio. Einzel-Systemaufrufe auf einem Thread, Fix wird gebaut; Test auch auf dem Laptop, niedrige Priorität",
+   "erklaerung": "Florian hat bemerkt, dass PhotoLab bei ihm nur auf 1,8 von 8 Kernen lief (Nachricht 19:16). Der Agent hat die Ursache gefunden: In der Konsens-Phase läuft sehr viel auf einem einzigen Thread, das dauert etwa 100 Sekunden. Der Fix wird gerade in einem eigenen Arbeitsbaum gebaut. Getestet wird auch auf dem Laptop, mit niedriger Priorität."
   }
  ],
  "fragen": [
@@ -1713,7 +1725,7 @@
    "tut": "Zweiter Bau 0.2.22 mit Altplan-Korrektur (~15 Uhr), Lande-Reihe für 0.2.23 wieder offen",
    "lage": "wartet",
    "wartet": "Landungen, dann 0.2.22",
-   "zuletzt": "19:14"
+   "zuletzt": "19:17"
   },
   {
    "id": "k-import",
@@ -1779,7 +1791,7 @@
    "tut": "8 Punkteingabe-Pakete grün, wartet auf Klickläufe nach 0.2.22",
    "lage": "wartet",
    "wartet": "Release-Commit",
-   "zuletzt": "19:14"
+   "zuletzt": "19:16"
   },
   {
    "id": "k-block",
@@ -1801,7 +1813,7 @@
    "tut": "Leere Doppel-Commits behoben, Mindestzahlen eingereiht, jetzt wackelnde Prüfungen",
    "lage": "laeuft",
    "wartet": "Beleg mit echten Klicks bis 12:15",
-   "zuletzt": "19:14"
+   "zuletzt": "19:15"
   },
   {
    "id": "c-umbau",
@@ -1844,7 +1856,7 @@
    "tut": "Ziehen im Elementbaum landet (eine Prüfung rot), Ablagetest Firmenmanager ins Repo",
    "lage": "laeuft",
    "wartet": "Landung nach 0.2.22",
-   "zuletzt": "19:02"
+   "zuletzt": "19:19"
   },
   {
    "id": "c-bib",
@@ -1886,7 +1898,7 @@
    "tut": "Farbregel landet 14:15, danach Probe Terrasse/Fassade/Holzfläche",
    "lage": "wartet",
    "wartet": "Windows-Test",
-   "zuletzt": "19:07"
+   "zuletzt": "19:19"
   },
   {
    "id": "c-sound",
@@ -1938,7 +1950,7 @@
    "tut": "Messlücke geschlossen, große Karte 1,3 s, Bericht mit beiden Zahlen",
    "lage": "laeuft",
    "wartet": "Messfenster 15:30",
-   "zuletzt": "19:13"
+   "zuletzt": "19:17"
   },
   {
    "id": "k-pdfium",
@@ -1960,7 +1972,7 @@
    "tut": "Pfeilspitzen, Buchstaben, Formularfeld in einem Zweig, wartet auf beide Landungen",
    "lage": "wartet",
    "wartet": "Plätze auf Oracle",
-   "zuletzt": "19:13"
+   "zuletzt": "19:20"
   },
   {
    "id": "k-public",
@@ -2013,7 +2025,7 @@
    "tid": "thread:delegated-task:command%3Amcp%3A3a6ab082-428e-4dfa-8795-ef515934c665%3Adelegate-task%3A93db7b4f-2655-4229-9028-b534c2d0b3f4",
    "tut": "Windows-Abnahme 0.2.22: Altpläne 3× rot, Gelände grün, jetzt Startfenster bei 125 %",
    "lage": "laeuft",
-   "zuletzt": "19:13"
+   "zuletzt": "19:18"
   },
   {
    "id": "k-kritikpruefer",
@@ -2111,7 +2123,7 @@
    "tid": "thread:delegated-task:command%3Amcp%3Ac95a2aba-6de5-4d6b-93c8-b91f5dc93605%3Adelegate-task%3A5f5d4a45-6b56-4989-8424-84a9ebc6e49e",
    "tut": "Builder lehnt Ordner ab, die kein Builder-Plan sind",
    "lage": "laeuft",
-   "zuletzt": "19:04"
+   "zuletzt": "19:16"
   },
   {
    "id": "k-pdfmarker",
@@ -2128,10 +2140,10 @@
    "projekt": "photolab",
    "titel": "PhotoLab Performance verbessern",
    "tid": "2173a8d6-eb76-4b65-a7be-420bd64151c3",
-   "tut": "Colab bringt wenig: Tiefenkarten brauchen Vulkan, das die T4 nicht kann; nichts geändert",
-   "lage": "wartet",
+   "tut": "Baut Fix für die Ein-Thread-Konsens-Phase (80 Mio. Systemaufrufe), Test auch auf dem Laptop mit niedriger Priorität",
+   "lage": "laeuft",
    "wartet": "Entscheidung, ob CPU-Stufen auf Colab",
-   "zuletzt": "18:45"
+   "zuletzt": "19:18"
   },
   {
    "id": "c-website",
