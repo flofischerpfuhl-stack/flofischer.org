@@ -1,0 +1,1554 @@
+{
+ "stand": "2026-12-23T12:29:28+01:00",
+ "env": "11f2da0d-e3f1-4e3b-9ff9-58f1ba7e359a",
+ "repos": [
+  {
+   "id": "himmelcad",
+   "name": "HimmelCAD",
+   "projekte": [
+    {
+     "id": "hc-allgemein",
+     "name": "Allgemein",
+     "farbe": 0
+    },
+    {
+     "id": "builder",
+     "name": "Builder",
+     "farbe": 1
+    },
+    {
+     "id": "assembler",
+     "name": "Assembler",
+     "farbe": 4
+    },
+    {
+     "id": "photolab",
+     "name": "PhotoLab",
+     "farbe": 6
+    },
+    {
+     "id": "soundtrack",
+     "name": "Soundtrack",
+     "farbe": 5
+    }
+   ]
+  },
+  {
+   "id": "fernwork",
+   "name": "Fernwork / berg:work",
+   "projekte": [
+    {
+     "id": "fw-veroeffentlichung",
+     "name": "Fernwork fertig",
+     "farbe": 2
+    },
+    {
+     "id": "pdf",
+     "name": "PDF-Editor",
+     "farbe": 2
+    },
+    {
+     "id": "projects",
+     "name": "Projects",
+     "farbe": 3
+    }
+   ]
+  },
+  {
+   "id": "betrieb",
+   "name": "Betrieb",
+   "projekte": [
+    {
+     "id": "rechner",
+     "name": "Rechner & Leitstand",
+     "farbe": 0
+    }
+   ]
+  }
+ ],
+ "meilensteine": [
+  {
+   "id": "b0222",
+   "projekt": "builder",
+   "titel": "Builder 0.2.22",
+   "wann": "heute ~15:15",
+   "reihe": 1
+  },
+  {
+   "id": "b0223",
+   "projekt": "builder",
+   "titel": "Builder 0.2.23",
+   "wann": "noch kein Termin",
+   "reihe": 2
+  },
+  {
+   "id": "a-next",
+   "projekt": "assembler",
+   "titel": "Assembler: nächste Fassung",
+   "wann": "frühestens heute 14:15",
+   "reihe": 1
+  },
+  {
+   "id": "pl-test",
+   "projekt": "photolab",
+   "titel": "PhotoLab Testversion",
+   "wann": "noch kein Termin",
+   "reihe": 1
+  },
+  {
+   "id": "st-album2",
+   "projekt": "soundtrack",
+   "titel": "Album 2 (neu aufgenommen)",
+   "wann": "offen",
+   "reihe": 1
+  },
+  {
+   "id": "pdf013",
+   "projekt": "pdf",
+   "titel": "PDF 0.1.3 (mit erster APK)",
+   "wann": "kein Termin, 27.12. gilt nicht mehr",
+   "reihe": 1
+  },
+  {
+   "id": "fw-fertig",
+   "projekt": "fw-veroeffentlichung",
+   "titel": "Fernwork öffentlich und fertig",
+   "wann": "nach PDF 0.1.3",
+   "reihe": 1
+  },
+  {
+   "id": "p0104",
+   "projekt": "projects",
+   "titel": "Projects 0.1.104",
+   "wann": "Abnahme 24.12. 07:00",
+   "reihe": 1
+  },
+  {
+   "id": "p0105",
+   "projekt": "projects",
+   "titel": "Projects 0.1.105",
+   "wann": "frühestens 27.12.",
+   "reihe": 2
+  }
+ ],
+ "items": [
+  {
+   "id": "b-kritik",
+   "projekt": "builder",
+   "vor": "b0222",
+   "ebene": 1,
+   "titel": "Deine Kritik zu 0.2.20 (für 0.2.22)",
+   "notiz": "Telegram 23.12. 06:48, Liste in KRITIK.md",
+   "wer": "-BUILDER-CHEF-",
+   "tid": "4d140322-f176-47e0-a392-14b97bf2fc55"
+  },
+  {
+   "id": "f01",
+   "in": "b-kritik",
+   "titel": "F01 Startfenster klein, Plan maximiert",
+   "status": "eingereiht",
+   "wer": "Voller UI-Test (Umbau)",
+   "notiz": "Rückbau bereit, falls es auf Windows flackert"
+  },
+  {
+   "id": "f03",
+   "in": "b-kritik",
+   "titel": "F03 Gelber Rahmen um Fangpunkt",
+   "status": "fertig",
+   "wer": "Fang-Anzeige"
+  },
+  {
+   "id": "f04",
+   "in": "b-kritik",
+   "titel": "F04 Beschriftungen als eigene Elemente",
+   "status": "gelandet",
+   "wer": "E18-Bibliothek",
+   "notiz": "Kopieren/Ausblenden kommt später"
+  },
+  {
+   "id": "f05",
+   "in": "b-kritik",
+   "titel": "F05 Properties zeigen Spezifikation",
+   "status": "gelandet",
+   "wer": "E18-Bibliothek"
+  },
+  {
+   "id": "f06",
+   "in": "b-kritik",
+   "titel": "F06 Schrift nicht scharf",
+   "status": "gelandet",
+   "wer": "DXF-Linien unscharf"
+  },
+  {
+   "id": "f07",
+   "in": "b-kritik",
+   "titel": "F07 Vorschau der Maßkette",
+   "status": "pruefung",
+   "wer": "Auswahl: Tab-Wechsel"
+  },
+  {
+   "id": "f08",
+   "in": "b-kritik",
+   "titel": "F08 Codesuche max. 10, nach Gruppen",
+   "status": "gelandet",
+   "wer": "E18-Bibliothek"
+  },
+  {
+   "id": "f09",
+   "in": "b-kritik",
+   "titel": "F09 Zweizeiler: Vorschau",
+   "status": "fertig",
+   "wer": "E18-Schnitt"
+  },
+  {
+   "id": "f10",
+   "in": "b-kritik",
+   "titel": "F10 Zweizeiler: Ecken",
+   "status": "fertig",
+   "wer": "E18-Schnitt"
+  },
+  {
+   "id": "f11",
+   "in": "b-kritik",
+   "titel": "F11 Library öffnet langsam",
+   "status": "pruefung",
+   "wer": "E18-Bibliothek",
+   "notiz": "Entscheidung auf Windows"
+  },
+  {
+   "id": "f12a",
+   "in": "b-kritik",
+   "titel": "F12 Fensterlage merken",
+   "status": "eingereiht",
+   "wer": "BUILDER UMBAU",
+   "notiz": "nur der erste Teil"
+  },
+  {
+   "id": "f13",
+   "in": "b-kritik",
+   "titel": "F13 Punkte ohne Symbol als Quadrat",
+   "status": "fertig",
+   "wer": "E18"
+  },
+  {
+   "id": "f15",
+   "in": "b-kritik",
+   "titel": "F15 Doppelfang",
+   "status": "fertig",
+   "wer": "Fang-Anzeige"
+  },
+  {
+   "id": "f16",
+   "in": "b-kritik",
+   "titel": "F16 3D-Griffe",
+   "status": "fertig",
+   "wer": "Hilfspunkte und Fang"
+  },
+  {
+   "id": "f17",
+   "in": "b-kritik",
+   "titel": "F17 From/To aufklappbar",
+   "status": "fertig",
+   "wer": "Block drehen und spiegeln"
+  },
+  {
+   "id": "f18",
+   "in": "b-kritik",
+   "titel": "F18 Insert vertex in 3D",
+   "status": "fertig",
+   "wer": "Hilfspunkte und Fang"
+  },
+  {
+   "id": "f19",
+   "in": "b-kritik",
+   "titel": "F19 Dreiecke",
+   "status": "fertig",
+   "wer": "Hilfspunkte und Fang"
+  },
+  {
+   "id": "f20",
+   "in": "b-kritik",
+   "titel": "F20 Rechtsklick beendet Funktion",
+   "status": "fertig",
+   "wer": "Block drehen und spiegeln"
+  },
+  {
+   "id": "f21",
+   "in": "b-kritik",
+   "titel": "F21 Pick inside, Fläche folgt",
+   "status": "fertig",
+   "wer": "Auswahl: Tab-Wechsel"
+  },
+  {
+   "id": "f22",
+   "in": "b-kritik",
+   "titel": "F22 Eingabefeld",
+   "status": "fertig",
+   "wer": "Hilfspunkte und Fang"
+  },
+  {
+   "id": "f23",
+   "in": "b-kritik",
+   "titel": "F23 Fläche ziehen",
+   "status": "fertig",
+   "wer": "Auswahl: Tab-Wechsel"
+  },
+  {
+   "id": "f24",
+   "in": "b-kritik",
+   "titel": "F24 „Wenn ich…“ (Satz bricht ab)",
+   "status": "du",
+   "wer": "du"
+  },
+  {
+   "id": "f26",
+   "in": "b-kritik",
+   "titel": "F26 RIB-Katalog gegenprüfen",
+   "status": "fertig",
+   "wer": "Kritik-Prüfer",
+   "notiz": "3 Fragen an dich"
+  },
+  {
+   "id": "b-heute",
+   "projekt": "builder",
+   "vor": "b0222",
+   "ebene": 1,
+   "titel": "Heute gefundene Fehler",
+   "wer": "-BUILDER-CHEF-",
+   "tid": "4d140322-f176-47e0-a392-14b97bf2fc55"
+  },
+  {
+   "id": "b-import",
+   "in": "b-heute",
+   "titel": "Import-Einpassung (Lage, Drehung, Maßstab, UTM→GK)",
+   "status": "pruefung",
+   "wer": "Import bricht ab",
+   "notiz": "16/16 grün, landet ca. 12:10"
+  },
+  {
+   "id": "b-3dkante",
+   "in": "b-heute",
+   "titel": "Pflicht: Explode › Lines löscht ganze 3D-Fläche",
+   "status": "pruefung",
+   "wer": "Auswahl: Tab-Wechsel",
+   "notiz": "Ringpunkt-Spur"
+  },
+  {
+   "id": "b-gelaende",
+   "in": "b-heute",
+   "titel": "Gelände: falsche Höhe nach dem Löschen",
+   "status": "pruefung",
+   "wer": "DXF-Blöcke bei 0,0"
+  },
+  {
+   "id": "b-springt",
+   "in": "b-heute",
+   "titel": "Ansicht springt beim Laden",
+   "status": "arbeit",
+   "wer": "Block drehen und spiegeln",
+   "optional": true,
+   "notiz": "nur wenn die Typen grün sind"
+  },
+  {
+   "id": "b-haenger",
+   "in": "b-heute",
+   "titel": "UI-Prüfläufe hängen (Testfehler)",
+   "status": "eingereiht",
+   "wer": "E18-Bibliothek",
+   "notiz": "muss vor 13:00 landen"
+  },
+  {
+   "id": "b-e18nach",
+   "projekt": "builder",
+   "vor": "b0222",
+   "ebene": 1,
+   "titel": "e18-nachschlagen und zwei korrigierte Prüfungen",
+   "status": "eingereiht",
+   "wer": "E18-Schnitt, DXF-Linien"
+  },
+  {
+   "id": "b-paket3",
+   "projekt": "builder",
+   "vor": "b0222",
+   "ebene": 2,
+   "titel": "Drittes Testpaket für den Kritik-Prüfer",
+   "status": "geplant",
+   "wer": "E18-Schnitt",
+   "notiz": "nach Import- und Ringpunkt-Landung"
+  },
+  {
+   "id": "b-stand",
+   "projekt": "builder",
+   "vor": "b0222",
+   "ebene": 2,
+   "titel": "Stand für 0.2.22 festlegen",
+   "status": "geplant",
+   "wer": "Builder-Chef",
+   "notiz": "12:45"
+  },
+  {
+   "id": "b-ui",
+   "projekt": "builder",
+   "vor": "b0222",
+   "ebene": 3,
+   "titel": "Voller UI-Lauf grün",
+   "status": "geplant",
+   "wer": "Builder-Chef, Oracle",
+   "notiz": "13:00–14:00"
+  },
+  {
+   "id": "b-win",
+   "projekt": "builder",
+   "vor": "b0222",
+   "ebene": 4,
+   "titel": "Bauen, auf Windows im installierten Paket prüfen",
+   "status": "geplant",
+   "wer": "Windows-Prüfer",
+   "notiz": "ab 14:15 · F01 bei 100/125 %, F11, F12"
+  },
+  {
+   "id": "b-kritik2",
+   "projekt": "builder",
+   "vor": "b0223",
+   "ebene": 1,
+   "titel": "Deine Kritik zu 0.2.20 (Rest)",
+   "wer": "-BUILDER-CHEF-",
+   "tid": "4d140322-f176-47e0-a392-14b97bf2fc55"
+  },
+  {
+   "id": "f02",
+   "in": "b-kritik2",
+   "titel": "F02 Klick bis Hilfspunkt schneller",
+   "status": "arbeit",
+   "wer": "Zeichenwerkzeuge zu langsam",
+   "notiz": "auf main, aber noch rot (70 statt 78 ms)"
+  },
+  {
+   "id": "f04b",
+   "in": "b-kritik2",
+   "titel": "F04 Beschriftungen kopieren und ausblenden",
+   "status": "offen",
+   "wer": "E18-Bibliothek"
+  },
+  {
+   "id": "f12b",
+   "in": "b-kritik2",
+   "titel": "F12 Fenster auf andere Bildschirme (Rest)",
+   "status": "offen",
+   "wer": "BUILDER UMBAU",
+   "notiz": "nichts versprechen"
+  },
+  {
+   "id": "f14",
+   "in": "b-kritik2",
+   "titel": "F14 Explode für Parallele",
+   "status": "arbeit",
+   "wer": "Auswahl: Tab-Wechsel"
+  },
+  {
+   "id": "f25",
+   "in": "b-kritik2",
+   "titel": "F25 Graue Drafting-Funktionen (9 Pakete)",
+   "status": "geplant",
+   "wer": "Block-, DXF-, Auswahl-Kind",
+   "notiz": "Start 14:00"
+  },
+  {
+   "id": "b-umbau2",
+   "projekt": "builder",
+   "vor": "b0223",
+   "ebene": 1,
+   "titel": "Umbau-Nacharbeit",
+   "wer": "BUILDER UMBAU",
+   "tid": "7b0e2b9b-2801-4b95-a2a9-95c9f6cc6b59"
+  },
+  {
+   "id": "b-oeffnen",
+   "in": "b-umbau2",
+   "titel": "Schnelles Öffnen und Strg+Z ohne Warten auf die Platte",
+   "status": "eingereiht",
+   "wer": "Umzug in Modulordner",
+   "notiz": "nach dem Release-Commit"
+  },
+  {
+   "id": "b-libread",
+   "in": "b-umbau2",
+   "titel": "library.read beschleunigen",
+   "status": "arbeit",
+   "wer": "Umzug in Modulordner"
+  },
+  {
+   "id": "b-baum",
+   "in": "b-umbau2",
+   "titel": "Ziehen im Elementbaum (0 → 36 von 36)",
+   "status": "arbeit",
+   "wer": "Szene aus dem Viewport lösen",
+   "notiz": "seit 10:15 still"
+  },
+  {
+   "id": "b-replace",
+   "projekt": "builder",
+   "vor": "b0223",
+   "ebene": 1,
+   "titel": "Beschriftung nach „Replace“ wieder beweglich",
+   "status": "arbeit",
+   "wer": "Hilfspunkte und Fang"
+  },
+  {
+   "id": "b-punkteingabe",
+   "projekt": "builder",
+   "vor": "b0223",
+   "ebene": 2,
+   "titel": "Gemeinsame Punkteingabe (8 Pakete)",
+   "status": "geplant",
+   "wer": "Hilfspunkte und Fang"
+  },
+  {
+   "id": "b-tempo2",
+   "projekt": "builder",
+   "vor": "b0223",
+   "ebene": 2,
+   "titel": "Tempo: Fenster zeichnet je Linie nur zweimal",
+   "status": "geplant",
+   "wer": "Zeichenwerkzeuge zu langsam"
+  },
+  {
+   "id": "b-neon",
+   "projekt": "builder",
+   "vor": null,
+   "titel": "Umbau-Messung mit Neon",
+   "status": "geplant",
+   "notiz": "Kontingent ab ca. 26.12."
+  },
+  {
+   "id": "b-trasse",
+   "projekt": "builder",
+   "vor": null,
+   "titel": "Erste Fachobjektart: Trassierung",
+   "status": "offen"
+  },
+  {
+   "id": "b-bib-spaeter",
+   "projekt": "builder",
+   "vor": null,
+   "titel": "Bibliothek später",
+   "wer": "Builder-Standardbibliothek",
+   "tid": "e7291c98-e8eb-45b3-ae89-0a3160e7fbff"
+  },
+  {
+   "id": "b-bib-spalten",
+   "in": "b-bib-spaeter",
+   "titel": "Feste Spalten in der Bibliotheksliste",
+   "status": "offen"
+  },
+  {
+   "id": "b-bib-leitung",
+   "in": "b-bib-spaeter",
+   "titel": "Leitungssymbole 2.5D/3D, Kostengrenze",
+   "status": "offen"
+  },
+  {
+   "id": "b-bib-revit",
+   "in": "b-bib-spaeter",
+   "titel": "Abgleich mit echtem Revit",
+   "status": "offen"
+  },
+  {
+   "id": "b-bib-inhalt",
+   "in": "b-bib-spaeter",
+   "titel": "Inhalt bleibt eingefroren, bis du drin gearbeitet hast",
+   "status": "pausiert"
+  },
+  {
+   "id": "b-deckkraft",
+   "projekt": "builder",
+   "vor": null,
+   "titel": "Deckkraft für DXF-Linien",
+   "status": "offen",
+   "wer": "DXF-Linien unscharf"
+  },
+  {
+   "id": "b-controlpts",
+   "projekt": "builder",
+   "vor": null,
+   "titel": "„Control points“ lässt sich nicht schließen",
+   "status": "offen",
+   "wer": "Infra-Kind"
+  },
+  {
+   "id": "a-test",
+   "projekt": "assembler",
+   "vor": "a-next",
+   "ebene": 1,
+   "titel": "Pflichttest Windows: Update 0.1.1 → 0.1.31, Platte, Wand, Speichern",
+   "status": "arbeit",
+   "wer": "YouTube-Video ansehen",
+   "tid": "d6e9d5cc-226a-499d-97ff-8e4d855af672"
+  },
+  {
+   "id": "a-farbe",
+   "projekt": "assembler",
+   "vor": "a-next",
+   "ebene": 1,
+   "titel": "Farbregel: Blau nur für „läuft gerade“",
+   "status": "du",
+   "notiz": "gebaut, dein Einspruch bis 14:15"
+  },
+  {
+   "id": "a-farbe-land",
+   "projekt": "assembler",
+   "vor": "a-next",
+   "ebene": 2,
+   "titel": "Farbregel landen",
+   "status": "geplant",
+   "notiz": "nach voller Prüfung"
+  },
+  {
+   "id": "a-fenster",
+   "projekt": "assembler",
+   "vor": null,
+   "titel": "Fensteraufteilung",
+   "status": "offen"
+  },
+  {
+   "id": "a-geraet",
+   "projekt": "assembler",
+   "vor": null,
+   "titel": "Drei Punkte, die nur am echten Gerät gehen",
+   "status": "offen"
+  },
+  {
+   "id": "a-shapr",
+   "projekt": "assembler",
+   "vor": null,
+   "titel": "Shapr3D-Vergleich: 31 von 41 gebaut, 6 teilweise",
+   "status": "arbeit"
+  },
+  {
+   "id": "pl-richtung",
+   "projekt": "photolab",
+   "vor": "pl-test",
+   "ebene": 1,
+   "titel": "Richtung festlegen: Läufe stabil oder UI zuerst",
+   "status": "du"
+  },
+  {
+   "id": "pl-backend",
+   "projekt": "photolab",
+   "vor": "pl-test",
+   "ebene": 2,
+   "titel": "Backend stabil",
+   "notiz": "steht seit 14.12. weitgehend still"
+  },
+  {
+   "id": "pl-abbruch",
+   "in": "pl-backend",
+   "titel": "Läufe brechen ab (Neustart, GPU, Mesh-Kacheln)",
+   "status": "offen"
+  },
+  {
+   "id": "pl-naht",
+   "in": "pl-backend",
+   "titel": "Naht-Raster im Orthomosaik (92,4 statt 95 %)",
+   "status": "offen"
+  },
+  {
+   "id": "pl-koord",
+   "in": "pl-backend",
+   "titel": "Koordinatenfehler bei COLMAP- und Splat-Export",
+   "status": "offen"
+  },
+  {
+   "id": "pl-mesh",
+   "in": "pl-backend",
+   "titel": "Mesh-Probleme",
+   "status": "offen"
+  },
+  {
+   "id": "pl-ausricht",
+   "in": "pl-backend",
+   "titel": "Ausrichtung reparieren S4–S6",
+   "status": "offen"
+  },
+  {
+   "id": "pl-zweige",
+   "in": "pl-backend",
+   "titel": "Zwei fertige Zweige (DeDoDe + Potree, Quality Hybrid)",
+   "status": "eingereiht"
+  },
+  {
+   "id": "pl-ui",
+   "projekt": "photolab",
+   "vor": "pl-test",
+   "ebene": 2,
+   "titel": "Neue UI (erst ¼ umgestellt)",
+   "status": "pausiert",
+   "notiz": "hängt an der Drei-Schichten-Entscheidung"
+  },
+  {
+   "id": "pl-pakete",
+   "projekt": "photolab",
+   "vor": "pl-test",
+   "ebene": 3,
+   "titel": "Laufzeit-Pakete für die Testversion",
+   "status": "offen"
+  },
+  {
+   "id": "pl-bericht",
+   "projekt": "photolab",
+   "vor": null,
+   "titel": "PDF-Bericht neu gestalten",
+   "status": "offen"
+  },
+  {
+   "id": "pl-video",
+   "projekt": "photolab",
+   "vor": null,
+   "titel": "Abnahmevideo: Agent wertet Befliegung und Handyvideo aus",
+   "status": "offen"
+  },
+  {
+   "id": "hc-schichten",
+   "projekt": "hc-allgemein",
+   "vor": null,
+   "titel": "UI in drei Schichten (Fundament, Bausteine, eigene Hülle)",
+   "status": "du",
+   "notiz": "Vorschlag aus BRAINSTORM PHOTOLAB, 4 Entscheidungen",
+   "tid": "db3da61d-7a4d-457b-8e63-5cdf8b21cd23"
+  },
+  {
+   "id": "st-astra",
+   "projekt": "soundtrack",
+   "vor": "st-album2",
+   "ebene": 1,
+   "titel": "Astra hört 115 Instrumente einzeln durch",
+   "status": "arbeit",
+   "wer": "Astra"
+  },
+  {
+   "id": "st-verzerr",
+   "projekt": "soundtrack",
+   "vor": "st-album2",
+   "ebene": 1,
+   "titel": "Verzerrer raus, Horn neu",
+   "status": "fertig"
+  },
+  {
+   "id": "st-skizzen",
+   "projekt": "soundtrack",
+   "vor": "st-album2",
+   "ebene": 1,
+   "titel": "10 Melodie-Skizzen (5 Pokémon, 5 John Williams)",
+   "status": "offen"
+  },
+  {
+   "id": "st-neu",
+   "projekt": "soundtrack",
+   "vor": "st-album2",
+   "ebene": 2,
+   "titel": "Ganzes Album neu aufnehmen",
+   "status": "geplant"
+  },
+  {
+   "id": "st-player",
+   "projekt": "soundtrack",
+   "vor": null,
+   "titel": "Player und Klänge im Builder",
+   "status": "du",
+   "notiz": "Konzept fertig, 3 Fragen an dich",
+   "tid": "313a3217-f907-4476-9c05-dda4ab4d3074"
+  },
+  {
+   "id": "st-credit",
+   "projekt": "soundtrack",
+   "vor": null,
+   "titel": "Namensnennung Salamander Grand Piano im Builder",
+   "status": "offen"
+  },
+  {
+   "id": "pdf-landung",
+   "projekt": "pdf",
+   "vor": "pdf013",
+   "ebene": 1,
+   "titel": "Gemeinsame Landung: spätes Bild, Formen, Marker",
+   "status": "pruefung",
+   "wer": "PDFium-Agent",
+   "notiz": "Schlussprüfung muss bis 15:10 laufen"
+  },
+  {
+   "id": "pdf-text",
+   "projekt": "pdf",
+   "vor": "pdf013",
+   "ebene": 1,
+   "titel": "Text ändern muss stimmen",
+   "wer": "Text-Agent",
+   "notiz": "Ziel 9 von 10 Dateien, Stand 6–7"
+  },
+  {
+   "id": "pdf-vorschau",
+   "in": "pdf-text",
+   "titel": "Alter Text bleibt nach dem Tippen stehen",
+   "status": "fertig",
+   "notiz": "live 11:18"
+  },
+  {
+   "id": "pdf-schwer",
+   "in": "pdf-text",
+   "titel": "Schwere Seiten (Karten, Pläne)",
+   "status": "arbeit",
+   "notiz": "Kern behoben, nicht gelandet"
+  },
+  {
+   "id": "pdf-tempo",
+   "in": "pdf-text",
+   "titel": "Tempo: 300 ms auf gebremstem Rechner",
+   "status": "arbeit",
+   "notiz": "Messung 15:30–16:40"
+  },
+  {
+   "id": "pdf-rest",
+   "in": "pdf-text",
+   "titel": "Restliche Textfehler E, C, A",
+   "status": "geplant"
+  },
+  {
+   "id": "pdf-marker",
+   "in": "pdf-text",
+   "titel": "Teil D: Unterstreichung, Marker, Links wandern mit",
+   "status": "arbeit",
+   "wer": "Marker-Agent"
+  },
+  {
+   "id": "pdf-formen",
+   "projekt": "pdf",
+   "vor": "pdf013",
+   "ebene": 1,
+   "titel": "Formen und Formulare",
+   "wer": "Formen-Agent"
+  },
+  {
+   "id": "pdf-ff2",
+   "in": "pdf-formen",
+   "titel": "Formularfeld auf zwei Seiten verliert Wert",
+   "status": "pruefung"
+  },
+  {
+   "id": "pdf-ypsilon",
+   "in": "pdf-formen",
+   "titel": "„ÿ“ statt polnischer/griechischer/kyrillischer Buchstaben",
+   "status": "arbeit",
+   "notiz": "14 von 18 grün"
+  },
+  {
+   "id": "pdf-sig",
+   "in": "pdf-formen",
+   "titel": "Unterschriften fälschlich „valid“",
+   "status": "pruefung",
+   "notiz": "du prüfst in Acrobat"
+  },
+  {
+   "id": "pdf-ziehen",
+   "in": "pdf-formen",
+   "titel": "Ziehen fremder Formen",
+   "status": "pruefung"
+  },
+  {
+   "id": "pdf-shape-text",
+   "in": "pdf-formen",
+   "titel": "Text in einer Form",
+   "status": "geplant",
+   "notiz": "kommt zuletzt"
+  },
+  {
+   "id": "pdf-mobil",
+   "projekt": "pdf",
+   "vor": "pdf013",
+   "ebene": 1,
+   "titel": "PDF mobil Runde 4: 5 Handy-Blocker",
+   "status": "niemand",
+   "notiz": "pausiert, 4 davon in deiner Testwoche"
+  },
+  {
+   "id": "pdf-android",
+   "projekt": "pdf",
+   "vor": "pdf013",
+   "ebene": 1,
+   "titel": "Android-Prüfung #399/#400b",
+   "status": "niemand",
+   "notiz": "für 12:30 geplant, niemandem zugeteilt"
+  },
+  {
+   "id": "pdf-fett",
+   "projekt": "pdf",
+   "vor": "pdf013",
+   "ebene": 2,
+   "titel": "Fett und Pfeil-Schritt gehen nach dem Ziehen verloren",
+   "status": "offen",
+   "wer": "PDFium-Agent",
+   "notiz": "nach der Landung, Ursache unklar"
+  },
+  {
+   "id": "pdf-klein",
+   "projekt": "pdf",
+   "vor": "pdf013",
+   "ebene": 2,
+   "titel": "Kleinkram: Linkrahmen, kursives Wort, Rückgängig-Reihenfolge, Felder beim Zoom",
+   "status": "niemand"
+  },
+  {
+   "id": "pdf-testwoche",
+   "projekt": "pdf",
+   "vor": "pdf013",
+   "ebene": 3,
+   "titel": "Deine Testwoche auf echten Handys",
+   "status": "du"
+  },
+  {
+   "id": "pdf-de",
+   "projekt": "pdf",
+   "vor": null,
+   "titel": "PDF-Editor auf Deutsch",
+   "status": "offen"
+  },
+  {
+   "id": "pdf-shell",
+   "projekt": "pdf",
+   "vor": null,
+   "titel": "Umbau Teil B: große Shell zerlegen",
+   "status": "geplant",
+   "wer": "HimmelCAD-Umbau auf Fernwork übertragen"
+  },
+  {
+   "id": "pdf-after",
+   "projekt": "pdf",
+   "vor": null,
+   "titel": "218 Punkte „release: after“ in den Notizen",
+   "status": "offen"
+  },
+  {
+   "id": "fw-bisher",
+   "projekt": "fw-veroeffentlichung",
+   "vor": "fw-fertig",
+   "ebene": 1,
+   "titel": "Schritte 0–6",
+   "wer": "FINISH-FERNWORK",
+   "tid": "7c0e15a6-cd31-4221-82af-6f4116f53f16"
+  },
+  {
+   "id": "fw-s0",
+   "in": "fw-bisher",
+   "titel": "0 Test-Infrastruktur",
+   "status": "arbeit",
+   "notiz": "A1–A6 gelandet, B/C teils offen"
+  },
+  {
+   "id": "fw-s1",
+   "in": "fw-bisher",
+   "titel": "1 UI-Umbau, Webseite, Bilder",
+   "status": "fertig"
+  },
+  {
+   "id": "fw-s2",
+   "in": "fw-bisher",
+   "titel": "2 PDF mobil",
+   "status": "pausiert",
+   "notiz": "Runde 4 offen"
+  },
+  {
+   "id": "fw-s3",
+   "in": "fw-bisher",
+   "titel": "3 Projects-Onboarding",
+   "status": "fertig"
+  },
+  {
+   "id": "fw-s4",
+   "in": "fw-bisher",
+   "titel": "4 Rechtstexte, „Für Firmen“",
+   "status": "fertig"
+  },
+  {
+   "id": "fw-s5",
+   "in": "fw-bisher",
+   "titel": "5 Agent-Tauglichkeit",
+   "status": "fertig",
+   "notiz": "Windows/macOS ungeprüft"
+  },
+  {
+   "id": "fw-s6",
+   "in": "fw-bisher",
+   "titel": "6 Release-Pipeline",
+   "status": "fertig"
+  },
+  {
+   "id": "fw-s7",
+   "projekt": "fw-veroeffentlichung",
+   "vor": "fw-fertig",
+   "ebene": 1,
+   "titel": "7 PDF 0.1.3 veröffentlichen",
+   "status": "arbeit",
+   "notiz": "siehe PDF-Editor"
+  },
+  {
+   "id": "fw-export",
+   "projekt": "fw-veroeffentlichung",
+   "vor": "fw-fertig",
+   "ebene": 1,
+   "titel": "Öffentlicher Export ohne private Daten",
+   "status": "pruefung",
+   "wer": "Öffentliches Repo vorbereiten",
+   "notiz": "ca. 85 %, Lauf am PC"
+  },
+  {
+   "id": "fw-s7b",
+   "projekt": "fw-veroeffentlichung",
+   "vor": "fw-fertig",
+   "ebene": 1,
+   "titel": "7b Aufräumen freigeben",
+   "status": "du"
+  },
+  {
+   "id": "fw-antw",
+   "projekt": "fw-veroeffentlichung",
+   "vor": "fw-fertig",
+   "ebene": 1,
+   "titel": "Deine Antworten zum öffentlichen Repo",
+   "status": "du",
+   "notiz": "Token, Commit-Name, Zustimmung, Startschuss"
+  },
+  {
+   "id": "fw-s8",
+   "projekt": "fw-veroeffentlichung",
+   "vor": "fw-fertig",
+   "ebene": 2,
+   "titel": "8 Umzug ins öffentliche Repo",
+   "status": "gesperrt",
+   "notiz": "dazu e2e „als Fremder“ wiederholen"
+  },
+  {
+   "id": "fw-s9",
+   "projekt": "fw-veroeffentlichung",
+   "vor": "fw-fertig",
+   "ebene": 3,
+   "titel": "9 Agent-Test mit echten Aufgaben",
+   "status": "offen"
+  },
+  {
+   "id": "fw-s10",
+   "projekt": "fw-veroeffentlichung",
+   "vor": "fw-fertig",
+   "ebene": 3,
+   "titel": "10 GitHub-Link und Lizenz auf der Webseite",
+   "status": "offen"
+  },
+  {
+   "id": "fw-geld",
+   "projekt": "fw-veroeffentlichung",
+   "vor": null,
+   "titel": "Was Geld kostet: Code-Signatur, Stores, Apple, Anwalt",
+   "status": "pausiert",
+   "notiz": "erst beim ersten Kunden"
+  },
+  {
+   "id": "fw-ios",
+   "projekt": "fw-veroeffentlichung",
+   "vor": null,
+   "titel": "iOS",
+   "status": "offen"
+  },
+  {
+   "id": "p-103",
+   "projekt": "projects",
+   "vor": "p0104",
+   "ebene": 1,
+   "titel": "0.1.103 auf test und stable, Schlüssel B angelegt",
+   "status": "fertig"
+  },
+  {
+   "id": "p-bau",
+   "projekt": "projects",
+   "vor": "p0104",
+   "ebene": 1,
+   "titel": "Bau 0.1.104 und Linux-Proben",
+   "status": "geplant",
+   "wer": "Leitstand Projects (PC)",
+   "notiz": "ab 15:15"
+  },
+  {
+   "id": "p-abnahme",
+   "projekt": "projects",
+   "vor": "p0104",
+   "ebene": 2,
+   "titel": "Abnahme auf dem Windows-PC",
+   "status": "geplant",
+   "notiz": "24.12. 07:00–07:45"
+  },
+  {
+   "id": "p-k2",
+   "projekt": "projects",
+   "vor": "p0105",
+   "ebene": 1,
+   "titel": "Downloadseite liest projects/stable/k2/latest.json",
+   "status": "offen",
+   "wer": "Webseiten-Agent"
+  },
+  {
+   "id": "p-schluessel",
+   "projekt": "projects",
+   "vor": "p0105",
+   "ebene": 2,
+   "titel": "Nur noch Update-Schlüssel B",
+   "status": "geplant"
+  },
+  {
+   "id": "p-pfade",
+   "projekt": "projects",
+   "vor": null,
+   "titel": "Nutzernamen aus den Quellpfaden entfernen",
+   "status": "offen"
+  }
+ ],
+ "fragen": [
+  {
+   "id": "q-farbregel",
+   "projekt": "assembler",
+   "gruppe": "heute",
+   "frist": "14:15",
+   "text": "Farbregel im Assembler (Blau nur für „läuft gerade“, sonst grau): Einspruch? Sonst landet sie.",
+   "wo": "YouTube-Video ansehen",
+   "tid": "d6e9d5cc-226a-499d-97ff-8e4d855af672"
+  },
+  {
+   "id": "q-aufraeumen",
+   "projekt": "fw-veroeffentlichung",
+   "gruppe": "heute",
+   "text": "Aufräumen freigeben: 27 Kopien Laptop, 19 PC, ~14 GB /mnt/daten. „ja, aufräumen“ an FINISH-FERNWORK genügt.",
+   "wo": "~/AgentWork/finish-fernwork/public-repo/AUFRAEUMLISTE.md",
+   "tid": "7c0e15a6-cd31-4221-82af-6f4116f53f16"
+  },
+  {
+   "id": "q-platte",
+   "projekt": "rechner",
+   "gruppe": "heute",
+   "frist": "13:30",
+   "text": "Laptop hat nur noch 37 GB frei, der größte Posten sind alte PhotoLab-Läufe (72 GB). Was darf weg? Frage kommt im 13:30-Bericht.",
+   "wo": "STABSCHEF",
+   "tid": "159b1655-7edd-4a1c-b9ac-e5b661fe4ea3"
+  },
+  {
+   "id": "q-f24",
+   "projekt": "builder",
+   "gruppe": "schnell",
+   "text": "F24 ergänzen: Dein Satz „Wenn ich…“ bricht ab.",
+   "wo": "-BUILDER-CHEF-",
+   "tid": "4d140322-f176-47e0-a392-14b97bf2fc55"
+  },
+  {
+   "id": "q-acrobat",
+   "projekt": "pdf",
+   "gruppe": "schnell",
+   "text": "Test-PDF in Acrobat Reader öffnen. Richtig: „nicht geändert, Identität unbekannt“. Falsch: „UNGÜLTIG“.",
+   "wo": "~/AgentWork/finish-fernwork/formen/fuer-florian/unterschrift-test-fuer-acrobat.pdf"
+  },
+  {
+   "id": "q-mapbox",
+   "projekt": "fw-veroeffentlichung",
+   "gruppe": "schnell",
+   "text": "Mapbox-Token beschränken, ca. 5 Minuten (Anleitung liegt bei).",
+   "wo": "~/AgentWork/finish-fernwork/public-repo/BERICHT.md"
+  },
+  {
+   "id": "q-commitname",
+   "projekt": "fw-veroeffentlichung",
+   "gruppe": "schnell",
+   "text": "Commit-Name fürs öffentliche Repo. Vorschlag: berg:work <noreply@bergwork.app>.",
+   "wo": "public-repo/BERICHT.md"
+  },
+  {
+   "id": "q-zustimmung",
+   "projekt": "fw-veroeffentlichung",
+   "gruppe": "schnell",
+   "text": "Zustimmung des zweiten Autors schriftlich ablegen.",
+   "wo": "public-repo/BERICHT.md"
+  },
+  {
+   "id": "q-testmail",
+   "projekt": "fw-veroeffentlichung",
+   "gruppe": "schnell",
+   "text": "Testmail von fremder Adresse an info@bergwork.app schicken.",
+   "wo": "rechtstexte/BERICHT.md"
+  },
+  {
+   "id": "q-rib",
+   "projekt": "builder",
+   "gruppe": "entscheiden",
+   "text": "Drei Fragen aus dem RIB-Abgleich: Messdaten auswerten, Draufsicht drehen, Zeichenraster.",
+   "wo": "~/AgentWork/HimmelCAD/Kritik-0220-1223/RIB-ABGLEICH.md"
+  },
+  {
+   "id": "q-bib",
+   "projekt": "builder",
+   "gruppe": "entscheiden",
+   "text": "Bibliothek: Mittelpunkte wie „Stammmitte“ mit Symbol des Gegenstands (40 Codes)? Punkte ohne Symbol 1 mm statt 0,5 mm? Empfehlung zweimal Ja.",
+   "wo": "Builder-Standardbibliothek und Revit-Parität",
+   "tid": "e7291c98-e8eb-45b3-ae89-0a3160e7fbff"
+  },
+  {
+   "id": "q-umbau",
+   "projekt": "builder",
+   "gruppe": "entscheiden",
+   "text": "Umbau: bei Musteraufträgen erst nachfragen? 26 abweichende Texte, Höhe der Viewing Box in 2D, Duplicate klickbar oder grau, Knopf „Frame“.",
+   "wo": "/mnt/daten/AgentWork/umbau-messung/stand.md",
+   "tid": "7b0e2b9b-2801-4b95-a2a9-95c9f6cc6b59"
+  },
+  {
+   "id": "q-sound",
+   "projekt": "soundtrack",
+   "gruppe": "entscheiden",
+   "text": "Klänge: ab Werk an und leise? Materialien einstellbar oder fest? „Musikalisch“ ja oder nein?",
+   "wo": "BRAINSTORM SOUNDTRACK",
+   "tid": "313a3217-f907-4476-9c05-dda4ab4d3074"
+  },
+  {
+   "id": "q-schichten",
+   "projekt": "hc-allgemein",
+   "gruppe": "entscheiden",
+   "text": "UI in drei Schichten statt „PhotoLab-UI voll vom Builder“? PhotoLab darf messen? Assembler gibt Akzentblau ab? Hülle vor Feldern und Panels?",
+   "wo": "~/AgentWork/HimmelCAD/ui-schichten/ui-schichten.html",
+   "tid": "db3da61d-7a4d-457b-8e63-5cdf8b21cd23"
+  },
+  {
+   "id": "q-photolab",
+   "projekt": "photolab",
+   "gruppe": "entscheiden",
+   "text": "PhotoLab: zuerst „Läufe brechen ab“ oder zuerst die UI? Meldungen nur in der Konsole wie im Builder?",
+   "wo": "Photolab",
+   "tid": "505ad245-549e-40e4-a41c-628d2119548b"
+  },
+  {
+   "id": "q-recht",
+   "projekt": "fw-veroeffentlichung",
+   "gruppe": "entscheiden",
+   "text": "Rechtstexte: Annahmen-Liste durchsehen. Entra (kosmetisch): zwei Rechte entfernen, Branding eintragen.",
+   "wo": "rechtstexte/BERICHT.md §2"
+  },
+  {
+   "id": "q-testwoche",
+   "projekt": "pdf",
+   "gruppe": "testen",
+   "text": "Testwoche auf echten Handys (4 Blocker), Akzenttaste (´ + o), Businessplan bearbeiten."
+  }
+ ],
+ "agents": [
+  {
+   "id": "c-builder",
+   "projekt": "builder",
+   "titel": "-BUILDER-CHEF-",
+   "tid": "4d140322-f176-47e0-a392-14b97bf2fc55",
+   "tut": "Landet alles auf main und veröffentlicht den Builder",
+   "lage": "wartet",
+   "wartet": "Landungen, dann 0.2.22",
+   "zuletzt": "11:51"
+  },
+  {
+   "id": "k-import",
+   "chef": "c-builder",
+   "projekt": "builder",
+   "titel": "Import bricht ab: Platzierung 31,8 mm",
+   "tid": "thread:delegated-task:command%3Amcp%3A3a6ab082-428e-4dfa-8795-ef515934c665%3Adelegate-task%3Aa13c7daa-fc73-4175-b1b3-72a5f2ad469a",
+   "tut": "Import-Einpassung",
+   "lage": "laeuft",
+   "wartet": "Landung ca. 12:10",
+   "zuletzt": "11:50"
+  },
+  {
+   "id": "k-auswahl",
+   "chef": "c-builder",
+   "projekt": "builder",
+   "titel": "Auswahl: Tab-Wechsel und DXF blau",
+   "tid": "thread:delegated-task:command%3Amcp%3A3a6ab082-428e-4dfa-8795-ef515934c665%3Adelegate-task%3A7d1db1ed-e3c1-4960-a26f-1e07bdcf7c78",
+   "tut": "3D-Kante (Pflicht), F07, danach F14",
+   "lage": "wartet",
+   "wartet": "Prüfung, UI-Platz",
+   "zuletzt": "11:37"
+  },
+  {
+   "id": "k-dxfblock",
+   "chef": "c-builder",
+   "projekt": "builder",
+   "titel": "DXF-Blöcke bei 0,0 angezeigt",
+   "tid": "thread:delegated-task:command%3Amcp%3A3a6ab082-428e-4dfa-8795-ef515934c665%3Adelegate-task%3Ad5f3fa23-0cc7-456f-a4f1-d7b1db00f0ce",
+   "tut": "Gelände-Fix",
+   "lage": "wartet",
+   "wartet": "Landung, ab 14:00 Paket B",
+   "zuletzt": "11:30"
+  },
+  {
+   "id": "k-dxflinie",
+   "chef": "c-builder",
+   "projekt": "builder",
+   "titel": "DXF-Linien unscharf",
+   "tid": "thread:delegated-task:command%3Amcp%3A3a6ab082-428e-4dfa-8795-ef515934c665%3Adelegate-task%3Adbb8174b-9169-4e16-a265-09340be2cfc9",
+   "tut": "Korrektur der Schriftprüfung",
+   "lage": "wartet",
+   "wartet": "Landung",
+   "zuletzt": "11:10"
+  },
+  {
+   "id": "k-fang",
+   "chef": "c-builder",
+   "projekt": "builder",
+   "titel": "Fang-Anzeige, Mittelpunkte, Cursor",
+   "tid": "thread:delegated-task:command%3Amcp%3A3a6ab082-428e-4dfa-8795-ef515934c665%3Adelegate-task%3Ab8cc0da8-3662-40e9-a8e4-f6d36e3595de",
+   "tut": "Rechtsklick-Prüfung läuft nochmal",
+   "lage": "wartet",
+   "wartet": "Lauf auf Oracle",
+   "zuletzt": "11:41"
+  },
+  {
+   "id": "k-tempo",
+   "chef": "c-builder",
+   "projekt": "builder",
+   "titel": "Zeichenwerkzeuge zu langsam",
+   "tid": "thread:delegated-task:command%3Amcp%3A3a6ab082-428e-4dfa-8795-ef515934c665%3Adelegate-task%3A59eee153-5121-4954-b64e-09fea941a458",
+   "tut": "F02 Tempo, Messskripte",
+   "lage": "wartet",
+   "wartet": "Platz in der Reihe",
+   "zuletzt": "10:34"
+  },
+  {
+   "id": "k-hilfspunkte",
+   "chef": "c-builder",
+   "projekt": "builder",
+   "titel": "Hilfspunkte und Fang",
+   "tid": "thread:delegated-task:command%3Amcp%3A3a6ab082-428e-4dfa-8795-ef515934c665%3Adelegate-task%3Aa858ae96-fe09-4fb7-921b-e4c3130c95a4",
+   "tut": "Beschriftung nach „Replace“",
+   "lage": "wartet",
+   "wartet": "Release-Commit",
+   "zuletzt": "11:52"
+  },
+  {
+   "id": "k-block",
+   "chef": "c-builder",
+   "projekt": "builder",
+   "titel": "Block drehen und spiegeln",
+   "tid": "thread:delegated-task:command%3Amcp%3A3a6ab082-428e-4dfa-8795-ef515934c665%3Adelegate-task%3Ab245ae42-8efa-4a0d-b625-13ffaeb1521f",
+   "tut": "Springende Ansicht, ab 14:00 graue Funktionen",
+   "lage": "wartet",
+   "wartet": "Typprüfung grün",
+   "zuletzt": "11:47"
+  },
+  {
+   "id": "k-infra",
+   "chef": "c-builder",
+   "projekt": "builder",
+   "titel": "Infra im Repo: Wettlauf, Rückfall, Nachtlauf",
+   "tid": "thread:delegated-task:command%3Amcp%3A3a6ab082-428e-4dfa-8795-ef515934c665%3Adelegate-task%3Ab39f680b-c0fe-499a-8e76-8dd7246267e7",
+   "tut": "Lande-Reihe, Zugflächen-Fix",
+   "lage": "wartet",
+   "wartet": "Beleg mit echten Klicks bis 12:15",
+   "zuletzt": "11:35"
+  },
+  {
+   "id": "c-umbau",
+   "projekt": "builder",
+   "titel": "BUILDER UMBAU",
+   "tid": "7b0e2b9b-2801-4b95-a2a9-95c9f6cc6b59",
+   "tut": "Grundgerüst umbauen, Phasen 0–3 fertig",
+   "lage": "wartet",
+   "wartet": "Kinder",
+   "zuletzt": "11:43"
+  },
+  {
+   "id": "k-uitest",
+   "chef": "c-umbau",
+   "projekt": "builder",
+   "titel": "Voller UI-Test unter 15 Minuten",
+   "tid": "thread:delegated-task:command%3Amcp%3Aaada864b-aaf0-43d5-9e7c-a6a655b39d63%3Adelegate-task%3A627a4b16-7980-4f73-b9b4-a0aa3bafc986",
+   "tut": "F01 Startfenster, danach F12",
+   "lage": "wartet",
+   "wartet": "Platz auf Oracle",
+   "zuletzt": "11:46"
+  },
+  {
+   "id": "k-modul",
+   "chef": "c-umbau",
+   "projekt": "builder",
+   "titel": "Umbau: Umzug in Modulordner per Skript",
+   "tid": "thread:delegated-task:command%3Amcp%3Ac1ddaaa8-88b0-44f9-b059-30fb0b334762%3Adelegate-task%3A94138b3d-b6f8-4869-b66f-b8d7751210b5",
+   "tut": "Schnelles Öffnen, library.read",
+   "lage": "laeuft",
+   "wartet": "Bau und Messung",
+   "zuletzt": "11:50"
+  },
+  {
+   "id": "k-szene",
+   "chef": "c-umbau",
+   "projekt": "builder",
+   "titel": "Umbau: Szene aus dem Viewport lösen",
+   "tid": "thread:delegated-task:command%3Amcp%3Ac1ddaaa8-88b0-44f9-b059-30fb0b334762%3Adelegate-task%3A3828e112-7813-418e-962f-693d3c1312da",
+   "tut": "Ziehen im Elementbaum",
+   "lage": "still",
+   "wartet": "UI-Platz",
+   "zuletzt": "10:15"
+  },
+  {
+   "id": "c-bib",
+   "projekt": "builder",
+   "titel": "Builder-Standardbibliothek und Revit-Parität",
+   "tid": "e7291c98-e8eb-45b3-ae89-0a3160e7fbff",
+   "tut": "Startbibliothek aus E18, Inhalt eingefroren",
+   "lage": "wartet",
+   "wartet": "Kinder",
+   "zuletzt": "11:49"
+  },
+  {
+   "id": "k-e18bib",
+   "chef": "c-bib",
+   "projekt": "builder",
+   "titel": "E18: Bibliothek in drei Tabs",
+   "tid": "thread:delegated-task:command%3Amcp%3Ad95cf53a-3373-4eb7-8d6f-1cd9293b352e%3Adelegate-task%3Ae18-bibliothek-1",
+   "tut": "Fix für hängende Prüfläufe, F04/F05/F08/F11",
+   "lage": "wartet",
+   "wartet": "Landung vor 12:30",
+   "zuletzt": "11:41"
+  },
+  {
+   "id": "k-e18schnitt",
+   "chef": "c-bib",
+   "projekt": "builder",
+   "titel": "E18: Schnittmuster an der Viewing Box",
+   "tid": "thread:delegated-task:command%3Amcp%3Ad95cf53a-3373-4eb7-8d6f-1cd9293b352e%3Adelegate-task%3Ae18-schnitt-1",
+   "tut": "Drittes Testpaket",
+   "lage": "wartet",
+   "wartet": "Import- und Ringpunkt-Landung",
+   "zuletzt": "11:49"
+  },
+  {
+   "id": "c-assembler",
+   "projekt": "assembler",
+   "titel": "YouTube-Video ansehen",
+   "tid": "d6e9d5cc-226a-499d-97ff-8e4d855af672",
+   "tut": "Eigentlich der Assembler-Thread: Shapr3D-Ablauf nachbauen",
+   "lage": "laeuft",
+   "wartet": "Windows-Test",
+   "zuletzt": "11:51"
+  },
+  {
+   "id": "c-sound",
+   "projekt": "soundtrack",
+   "titel": "Neues Soundtrack-Lied entwickeln",
+   "tid": "ceb29ea1-a8d0-4f76-90a4-69dd464304b9",
+   "tut": "Album überarbeiten",
+   "lage": "laeuft",
+   "wartet": "",
+   "zuletzt": "11:51"
+  },
+  {
+   "id": "k-astra",
+   "chef": "c-sound",
+   "projekt": "soundtrack",
+   "titel": "Astra hört alle Instrumente durch",
+   "tid": "thread:delegated-task:command%3Amcp%3A32cddb6c-9ce4-4871-8038-672ddc0e890e%3Adelegate-task%3A19f1cf6a-a7fa-4297-9492-f7a790187f41",
+   "tut": "115 Instrumenten-Proben anhören",
+   "lage": "laeuft",
+   "wartet": "",
+   "zuletzt": "11:50"
+  },
+  {
+   "id": "c-photolab",
+   "projekt": "photolab",
+   "titel": "Photolab",
+   "tid": "505ad245-549e-40e4-a41c-628d2119548b",
+   "tut": "ruht",
+   "lage": "ruht",
+   "wartet": "bis 24.12. 09:00",
+   "zuletzt": "18.12."
+  },
+  {
+   "id": "c-fernwork",
+   "projekt": "fw-veroeffentlichung",
+   "titel": "FINISH-FERNWORK",
+   "tid": "7c0e15a6-cd31-4221-82af-6f4116f53f16",
+   "tut": "Fernwork und berg:work release-fertig machen",
+   "lage": "wartet",
+   "wartet": "Kinder",
+   "zuletzt": "11:50"
+  },
+  {
+   "id": "k-text",
+   "chef": "c-fernwork",
+   "projekt": "pdf",
+   "titel": "Text ändern muss stimmen",
+   "tid": "thread:delegated-task:command%3Amcp%3Ab3cff468-c34a-414e-8e0f-247d619ee508%3Adelegate-task%3A4d0db605-4b53-4bde-b32d-9c5309b563f6",
+   "tut": "Textändern an 100 PDFs, schwere Seiten, Tempo",
+   "lage": "laeuft",
+   "wartet": "Messfenster 15:30",
+   "zuletzt": "11:50"
+  },
+  {
+   "id": "k-pdfium",
+   "chef": "c-fernwork",
+   "projekt": "pdf",
+   "titel": "PDFium: umrandeter Text wird dick",
+   "tid": "thread:delegated-task:command%3Amcp%3Aab0b0ad3-2290-4e9d-96c0-2a6cb735bd0f%3Adelegate-task%3Ab336beff-89cc-46b2-8e81-602192188905",
+   "tut": "Integriert die gemeinsame Landung",
+   "lage": "laeuft",
+   "wartet": "Zieh-Tests, critical, Unit",
+   "zuletzt": "11:51"
+  },
+  {
+   "id": "k-formen",
+   "chef": "c-fernwork",
+   "projekt": "pdf",
+   "titel": "Formen wie PowerPoint + Maßketten",
+   "tid": "thread:delegated-task:command%3Amcp%3Aab0b0ad3-2290-4e9d-96c0-2a6cb735bd0f%3Adelegate-task%3Aa6b719d3-3437-470a-826a-db07a4204549",
+   "tut": "Unterschriften, Sonderzeichen, Formularfeld",
+   "lage": "laeuft",
+   "wartet": "Plätze auf Oracle",
+   "zuletzt": "11:50"
+  },
+  {
+   "id": "k-public",
+   "chef": "c-fernwork",
+   "projekt": "fw-veroeffentlichung",
+   "titel": "Öffentliches Repo vorbereiten",
+   "tid": "thread:delegated-task:command%3Amcp%3A2fc9ce96-d8e7-41bb-bd25-11462f77bfe8%3Adelegate-task%3Ab8299cea-b0a5-49cd-b8b5-f010cb7317f0",
+   "tut": "Export ohne private Daten prüfen",
+   "lage": "wartet",
+   "wartet": "Export-Lauf, deine Antworten",
+   "zuletzt": "11:44"
+  },
+  {
+   "id": "k-fwumbau",
+   "chef": "c-fernwork",
+   "projekt": "pdf",
+   "titel": "HimmelCAD-Umbau auf Fernwork übertragen",
+   "tid": "thread:delegated-task:command%3Amcp%3A0a7ecdc7-331f-4b71-bf5b-bd6f676ee93e%3Adelegate-task%3A61b30aaa-8e67-43fa-aea6-07c706c7845d",
+   "tut": "Wiederholbarer Lauf mit 3 schweren Seiten",
+   "lage": "laeuft",
+   "wartet": "",
+   "zuletzt": "11:44"
+  },
+  {
+   "id": "c-projects",
+   "projekt": "projects",
+   "titel": "Leitstand Projects (PC)",
+   "tid": "mcp:launch:86a1643345edef0992fb1a455b60a641254fae5ce708712b74bed3035082cec9",
+   "env": "9fe7f243-551c-47ad-b611-8c82d4787534",
+   "tut": "Projects-Releases",
+   "lage": "ruht",
+   "wartet": "Bau 15:15",
+   "zuletzt": "09:56"
+  },
+  {
+   "id": "c-stabschef",
+   "projekt": "rechner",
+   "titel": "STABSCHEF",
+   "tid": "159b1655-7edd-4a1c-b9ac-e5b661fe4ea3",
+   "tut": "Verteilt die Rechner, Telegram-Berichte 07:30/13:30/19:30",
+   "lage": "laeuft",
+   "wartet": "",
+   "zuletzt": "11:51"
+  }
+ ]
+}
