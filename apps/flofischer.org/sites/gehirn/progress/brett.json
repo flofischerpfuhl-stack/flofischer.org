@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-23T19:30:57+01:00",
+ "stand": "2026-12-23T19:47:01+01:00",
  "env": "11f2da0d-e3f1-4e3b-9ff9-58f1ba7e359a",
  "repos": [
   {
@@ -1596,6 +1596,29 @@
    "tid": "7b0e2b9b-2801-4b95-a2a9-95c9f6cc6b59",
    "notiz": "Zwischenfazit 19:29",
    "erklaerung": "Dein Zwischenfazit zum Umbau: Er hat geholfen, aber bei Klicks in der Zeichnung sind alte Muster zurückgekehrt (zentrale Dateien wachsen, Regeln stehen mehrfach). Geplant ist gezieltes Nachbessern ohne neuen Großumbau: jede Funktion legt ihre Klicks selbst fest, Messen und Parallele ziehen um, eine Prüfung bremst weiteres Wachstum. Stand: geplant, startet nach deinem Auftrag zu Farben und Auswahl."
+  },
+  {
+   "id": "b-formate",
+   "projekt": "builder",
+   "vor": null,
+   "ebene": 1,
+   "titel": "DXF-Import und andere Formate: gegen unabhängige Referenz testen",
+   "status": "arbeit",
+   "wer": "CAD-Formate deterministisch testen",
+   "tid": "2cdf6f85-d646-49fe-9249-282ef6032a52",
+   "notiz": "dein Auftrag 19:34, erste Analyse 19:37",
+   "erklaerung": "Du wolltest wissen, warum wir noch an DXF-Import und -Export arbeiten, obwohl es als fertig galt, und wie andere Formate ohne teure Dauerläufe testbar werden. Bisher wurde nie gegen eine unabhängige Referenz gemessen, nur gegen eigene Testdateien. Eine erste Analyse liegt vor, der Vorschlag für eine echte Abnahme steht noch aus."
+  },
+  {
+   "id": "b-drehen",
+   "projekt": "builder",
+   "vor": null,
+   "ebene": 1,
+   "titel": "Punktsymbole drehen (Sinkkasten bündig am Fahrbahnrand), Text unterstreichen",
+   "status": "arbeit",
+   "wer": "Builder-Standardbibliothek",
+   "notiz": "dein Wunsch, Bilder aus dem echten Programm kommen vor dem Landen",
+   "erklaerung": "Du willst ein Punktsymbol wie einen Sinkkasten am Fahrbahnrand ausrichten können. Dazu kommt Text unterstreichen (einfach, doppelt, andere Farbe). Beides wird gerade gebaut; vor dem Landen auf den Hauptstand zeigt der Chef dir Bilder aus dem echten Programm."
   }
  ],
  "fragen": [
@@ -1726,6 +1749,16 @@
    "tid": "e2b8566e-fe70-4c53-89f0-04a246c35c4c",
    "frist": "19:00",
    "erklaerung": "Die Seite wurde nach deiner Kritik neu gestaltet, mit neutralem Dunkel und Farben je Status. Schau, ob sie jetzt auf den ersten Blick lesbar und hübsch ist."
+  },
+  {
+   "id": "q-gpu-messung",
+   "projekt": "photolab",
+   "gruppe": "entscheiden",
+   "text": "GPU-Tiefenkarten beschleunigen: Messung auf deiner Quadro (je Lauf ein paar Minuten, niedrige Priorität) freigeben?",
+   "wo": "PhotoLab Performance verbessern",
+   "tid": "2173a8d6-eb76-4b65-a7be-420bd64151c3",
+   "frist": "-",
+   "erklaerung": "Der Chef sagt, der aktuelle Fix spart nur wenige Prozent. Der größere Hebel liegt bei den Tiefenkarten auf der GPU (86–93 % der Zeit). Er will zuerst messen, welcher Teil des Shaders Leerlauf hat, und braucht dafür dein Ja."
   }
  ],
  "agents": [
@@ -1737,7 +1770,7 @@
    "tut": "Zweiter Bau 0.2.22 mit Altplan-Korrektur (~15 Uhr), Lande-Reihe für 0.2.23 wieder offen",
    "lage": "wartet",
    "wartet": "Landungen, dann 0.2.22",
-   "zuletzt": "19:30"
+   "zuletzt": "19:35"
   },
   {
    "id": "k-import",
@@ -1746,9 +1779,9 @@
    "titel": "Import bricht ab: Platzierung 31,8 mm",
    "tid": "thread:delegated-task:command%3Amcp%3A3a6ab082-428e-4dfa-8795-ef515934c665%3Adelegate-task%3Aa13c7daa-fc73-4175-b1b3-72a5f2ad469a",
    "tut": "Altplan-Korrektur: Werkzeuge messen gegen Plankoordinaten, Klicklauf ~13:45",
-   "lage": "still",
+   "lage": "laeuft",
    "wartet": "Landung ca. 12:10",
-   "zuletzt": "18:27"
+   "zuletzt": "19:35"
   },
   {
    "id": "k-dxfblock",
@@ -1759,7 +1792,7 @@
    "tut": "Geländefix gelandet, Klicklauf Gelände ab 14:00",
    "lage": "wartet",
    "wartet": "Landung, ab 14:00 Paket B",
-   "zuletzt": "19:28"
+   "zuletzt": "19:30"
   },
   {
    "id": "k-dxflinie",
@@ -1781,7 +1814,7 @@
    "tut": "Kern liest nach Undo/Verschieben nur geänderte Linien (nach 0.2.22)",
    "lage": "laeuft",
    "wartet": "Lauf auf Oracle",
-   "zuletzt": "18:40"
+   "zuletzt": "19:34"
   },
   {
    "id": "k-tempo",
@@ -1792,7 +1825,7 @@
    "tut": "Fenster zeichnet je Linie nur zweimal, UI-Abschnitte ab 14:05",
    "lage": "wartet",
    "wartet": "Platz in der Reihe",
-   "zuletzt": "19:13"
+   "zuletzt": "19:34"
   },
   {
    "id": "k-hilfspunkte",
@@ -1803,7 +1836,7 @@
    "tut": "8 Punkteingabe-Pakete grün, wartet auf Klickläufe nach 0.2.22",
    "lage": "wartet",
    "wartet": "Release-Commit",
-   "zuletzt": "19:16"
+   "zuletzt": "19:33"
   },
   {
    "id": "k-block",
@@ -1814,7 +1847,7 @@
    "tut": "Prüft 9 Pakete gemeinsam (graue Funktionen F25), Rechtwinkelzug und Bogenmitte zuerst",
    "lage": "wartet",
    "wartet": "Typprüfung grün",
-   "zuletzt": "18:53"
+   "zuletzt": "19:34"
   },
   {
    "id": "k-infra",
@@ -1835,7 +1868,7 @@
    "tut": "Gegenprüfung UI-Schichten/Symbole erledigt, F12 a) gelandet, Probe Firmenmanager-Fenster",
    "lage": "wartet",
    "wartet": "Kinder",
-   "zuletzt": "19:29"
+   "zuletzt": "19:34"
   },
   {
    "id": "k-uitest",
@@ -1846,7 +1879,7 @@
    "tut": "Probe Firmenmanager als eigenes Fenster: Rundgang wartet auf Platz, dann Bericht",
    "lage": "laeuft",
    "wartet": "Platz auf Oracle",
-   "zuletzt": "18:38"
+   "zuletzt": "19:32"
   },
   {
    "id": "k-modul",
@@ -1855,9 +1888,9 @@
    "titel": "Umbau: Umzug in Modulordner per Skript",
    "tid": "thread:delegated-task:command%3Amcp%3Ac1ddaaa8-88b0-44f9-b059-30fb0b334762%3Adelegate-task%3A94138b3d-b6f8-4869-b66f-b8d7751210b5",
    "tut": "library.read beschleunigen, misst Varianten abwechselnd",
-   "lage": "still",
+   "lage": "laeuft",
    "wartet": "Bau und Messung",
-   "zuletzt": "18:29"
+   "zuletzt": "19:34"
   },
   {
    "id": "k-szene",
@@ -1868,7 +1901,7 @@
    "tut": "Ziehen im Elementbaum landet (eine Prüfung rot), Ablagetest Firmenmanager ins Repo",
    "lage": "laeuft",
    "wartet": "Landung nach 0.2.22",
-   "zuletzt": "19:19"
+   "zuletzt": "19:33"
   },
   {
    "id": "c-bib",
@@ -1878,7 +1911,7 @@
    "tut": "Verlorene Layerklicks im Test, Bibliotheksspalten nach 0.2.22",
    "lage": "wartet",
    "wartet": "Kinder",
-   "zuletzt": "19:27"
+   "zuletzt": "19:33"
   },
   {
    "id": "k-e18bib",
@@ -1889,7 +1922,7 @@
    "tut": "Ursache der verlorenen Layerklicks belegt, meldet an Chef",
    "lage": "laeuft",
    "wartet": "Landung vor 12:30",
-   "zuletzt": "19:27"
+   "zuletzt": "19:34"
   },
   {
    "id": "k-e18schnitt",
@@ -1900,7 +1933,7 @@
    "tut": "Drittes Testpaket",
    "lage": "wartet",
    "wartet": "Import- und Ringpunkt-Landung",
-   "zuletzt": "13:49"
+   "zuletzt": "19:34"
   },
   {
    "id": "c-assembler",
@@ -1910,7 +1943,7 @@
    "tut": "Farbregel landet 14:15, danach Probe Terrasse/Fassade/Holzfläche",
    "lage": "wartet",
    "wartet": "Windows-Test",
-   "zuletzt": "19:29"
+   "zuletzt": "19:34"
   },
   {
    "id": "c-sound",
@@ -1951,7 +1984,7 @@
    "tut": "Absturz-Fix und gemeinsame Landung, danach Formen-Zweig",
    "lage": "wartet",
    "wartet": "Kinder",
-   "zuletzt": "19:25"
+   "zuletzt": "19:34"
   },
   {
    "id": "k-text",
@@ -1962,7 +1995,7 @@
    "tut": "Messlücke geschlossen, große Karte 1,3 s, Bericht mit beiden Zahlen",
    "lage": "laeuft",
    "wartet": "Messfenster 15:30",
-   "zuletzt": "19:29"
+   "zuletzt": "19:35"
   },
   {
    "id": "k-pdfium",
@@ -1984,7 +2017,7 @@
    "tut": "Pfeilspitzen, Buchstaben, Formularfeld in einem Zweig, wartet auf beide Landungen",
    "lage": "wartet",
    "wartet": "Plätze auf Oracle",
-   "zuletzt": "19:30"
+   "zuletzt": "19:32"
   },
   {
    "id": "k-public",
@@ -2027,7 +2060,7 @@
    "tut": "Lastverteilung alle 5 min, Vorrang für PDF-Absturz-Fix, PC-Platte bremst",
    "lage": "laeuft",
    "wartet": "",
-   "zuletzt": "19:30"
+   "zuletzt": "19:33"
   },
   {
    "id": "k-winpruefer",
@@ -2037,7 +2070,7 @@
    "tid": "thread:delegated-task:command%3Amcp%3A3a6ab082-428e-4dfa-8795-ef515934c665%3Adelegate-task%3A93db7b4f-2655-4229-9028-b534c2d0b3f4",
    "tut": "Windows-Abnahme 0.2.22: Altpläne 3× rot, Gelände grün, jetzt Startfenster bei 125 %",
    "lage": "laeuft",
-   "zuletzt": "19:27"
+   "zuletzt": "19:34"
   },
   {
    "id": "k-kritikpruefer",
@@ -2066,7 +2099,7 @@
    "tid": "313a3217-f907-4476-9c05-dda4ab4d3074",
    "tut": "Baut Player und Klänge selbst in den Builder ein (eigene Arbeitskopie)",
    "lage": "laeuft",
-   "zuletzt": "19:10"
+   "zuletzt": "19:33"
   },
   {
    "id": "c-bsphoto",
@@ -2085,7 +2118,7 @@
    "tid": "thread:delegated-task:command%3Amcp%3A607214f0-c41f-48cd-8662-cc35aeb56fdf%3Adelegate-task%3A1dcac53c-717d-424a-82ea-cd364bb0f2fc",
    "tut": "Prüf-Commit eingereiht (Platz 7), baut das gemeinsame Symbolpaket",
    "lage": "laeuft",
-   "zuletzt": "19:12"
+   "zuletzt": "19:35"
   },
   {
    "id": "k-huelle",
@@ -2125,7 +2158,7 @@
    "tid": "thread:delegated-task:command%3Amcp%3A3a6ab082-428e-4dfa-8795-ef515934c665%3Adelegate-task%3A7d1db1ed-e3c1-4960-a26f-1e07bdcf7c78",
    "tut": "Auswahl beim Tab-Wechsel und blaue DXF-Darstellung",
    "lage": "laeuft",
-   "zuletzt": "18:35"
+   "zuletzt": "19:34"
   },
   {
    "id": "k-pl-schutz",
@@ -2174,7 +2207,7 @@
    "tut": "3D-Fang, Befehle, Properties, Einstellungen: Plan geprüft, Reihenfolge mit Builder-Chef offen",
    "lage": "wartet",
    "wartet": "Absprache mit Builder-Chef",
-   "zuletzt": "19:29"
+   "zuletzt": "19:35"
   },
   {
    "id": "k-linienregel1",
@@ -2184,7 +2217,7 @@
    "tid": "thread:delegated-task:command%3Amcp%3A2e0f06e6-31cb-49a8-a092-b9051a6f44b7%3Adelegate-task%3Abbb5ff8d-33e5-4f29-947a-e4468bd7a81e",
    "tut": "Einheitliche Farben/Bedeutung der Linien und Griffe der Viewing Box",
    "lage": "laeuft",
-   "zuletzt": "19:30"
+   "zuletzt": "19:34"
   },
   {
    "id": "k-linienregel2",
@@ -2194,7 +2227,7 @@
    "tid": "thread:delegated-task:command%3Amcp%3A2e0f06e6-31cb-49a8-a092-b9051a6f44b7%3Adelegate-task%3A09bdacd8-eacc-4a21-b22a-a5c3cabf5518",
    "tut": "Neue Auswahl und Hover im Kern",
    "lage": "laeuft",
-   "zuletzt": "19:30"
+   "zuletzt": "19:34"
   },
   {
    "id": "k-linienregel3",
@@ -2204,7 +2237,16 @@
    "tid": "thread:delegated-task:command%3Amcp%3A2e0f06e6-31cb-49a8-a092-b9051a6f44b7%3Adelegate-task%3Aeeb149f1-1be1-422c-b415-2f13127fcb00",
    "tut": "Statusleiste und Symbolpunkt nach der einheitlichen Linienregel",
    "lage": "laeuft",
-   "zuletzt": "19:30"
+   "zuletzt": "19:32"
+  },
+  {
+   "id": "k-formate",
+   "projekt": "builder",
+   "titel": "CAD-Formate deterministisch testen",
+   "tid": "2cdf6f85-d646-49fe-9249-282ef6032a52",
+   "tut": "Untersucht, warum DXF-Import nie fertig wird, und wie alle Fremdformate gegen unabhängige Referenzen testbar werden",
+   "lage": "laeuft",
+   "zuletzt": "19:37"
   }
  ]
 }
