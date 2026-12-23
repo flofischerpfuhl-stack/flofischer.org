@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-23T13:18:33+01:00",
+ "stand": "2026-12-23T13:21:42+01:00",
  "env": "11f2da0d-e3f1-4e3b-9ff9-58f1ba7e359a",
  "repos": [
   {
@@ -845,9 +845,9 @@
    "vor": "st-album2",
    "ebene": 1,
    "titel": "10 Melodie-Skizzen (5 Pokémon, 5 John Williams)",
-   "status": "arbeit",
+   "status": "fertig",
    "erklaerung": "Du wolltest mehr Melodien, deshalb hat der Soundtrack-Agent zehn neue Stücke geschrieben: fünf im Stil früherer Pokémon-Spiele, fünf im Stil von John Williams. Astra hat sechs schon gehört; Schellen, Becken und Besen sind jetzt leiser, und der Zauberwalzer bekam eine neue Melodie, weil seine ersten vier Töne denen des Harry-Potter-Themas glichen. Die zehn kommen von selbst einzeln per Telegram, sobald sie aufgenommen sind; der volle Laptop kann das verzögern. Die überarbeiteten alten Stücke schickt er dir wie gewünscht nicht noch einmal.",
-   "notiz": "Schellen/Becken leiser, Zauberwalzer neu (glich dem Harry-Potter-Thema) · kommen einzeln per Telegram, sobald aufgenommen"
+   "notiz": "alle zehn per Telegram bei dir, Zauberwalzer (308) nur in alter Fassung von Astra gehört"
   },
   {
    "id": "st-neu",
@@ -883,9 +883,9 @@
    "vor": "pdf013",
    "ebene": 1,
    "titel": "Gemeinsame Landung: spätes Bild, Formen, Marker",
-   "status": "pruefung",
+   "status": "gelandet",
    "wer": "PDFium-Agent",
-   "notiz": "Prüfungen grün, läuft seit 13:01 am PC (Prüfungen vor dem Push), Laptop-Eintrag zurückgezogen",
+   "notiz": "seit 13:10 auf main, wartet auf Prüfung auf fernwork.net und den Absturz-Fix",
    "erklaerung": "Drei fertige Verbesserungen werden in einem Rutsch auf den Hauptstand übernommen („gemeinsame Landung“): das Bild nach Strg+Z kommt nicht mehr zu spät, Formen verhalten sich wie in PowerPoint, Unterstreichungen, Marker und Links wandern beim Textändern mit. Der Pflichttest und die 47 Zieh-Tests sind grün, offen sind noch die Unit-Tests (automatischer Testsatz) und der letzte Formen-Lauf. Für die Formen gilt eine Frist bis 13:15, sonst gehen die anderen beiden ohne sie raus. Alles muss vor 15:10 laufen, weil der Testrechner in der Cloud (Oracle) danach für die Tempo-Messung reserviert ist. Dahinter warten schon mehrere fertige Fixes, die erst nach dieser Landung dürfen."
   },
   {
@@ -1423,10 +1423,10 @@
    "vor": "b0223",
    "ebene": 1,
    "titel": "Datenverlust: Builder überschreibt PhotoLab-Projekte beim Öffnen",
-   "status": "offen",
+   "status": "arbeit",
    "wer": "BRAINSTORM PHOTOLAB",
    "tid": "db3da61d-7a4d-457b-8e63-5cdf8b21cd23",
-   "notiz": "gefunden 13:06 im Konzept Zusammenspiel · bis zum Fix kein echtes PhotoLab-Projekt im Builder öffnen",
+   "notiz": "ein Agent behebt es gerade: Builder lehnt fremde Ordner künftig ab; kommt nach dem Umbau fürs schnelle Öffnen, ältere eigene Pläne sollen weiter öffnen",
    "erklaerung": "Öffnet der Builder einen PhotoLab-Projektordner (.hcad), überschreibt er dessen Projektdatei ohne Meldung: In einer Probe an der Kopie eines echten Projekts wurde aus 68 Elementen ein leerer Plan. Die Oberfläche prüft vorher nur die Dateiendung, und beide Programme benutzen dieselbe Endung. Bis das behoben ist, solltest du kein echtes PhotoLab-Projekt im Builder öffnen. Vorschlag aus dem Konzept: Der Builder lehnt fremde Projekte ab, und PhotoLab bekommt eine eigene Endung. Wer es behebt, ist noch nicht festgelegt."
   },
   {
@@ -1647,6 +1647,15 @@
    "wo": "BRAINSTORM PHOTOLAB",
    "tid": "db3da61d-7a4d-457b-8e63-5cdf8b21cd23",
    "erklaerung": "Das Konzept fürs Zusammenspiel liegt unter HimmelCAD/ui-schichten/konzept-zusammenspiel.html. Die Empfehlungen: 1) beim neuen Builder-Plan aus PhotoLab vorab dichte Wolke, Oberflächenmodell, Ortho und Passpunkte, 2) Builder weist still auf neuere PhotoLab-Fassung hin, Übernahme nur auf Klick, 3) geänderte Assembler-Vorlagen ziehen gesetzte Objekte erst auf Klick nach, 4) für den Anfang feste Varianten, 5) erste Objekte Winkelstein, Schachtabdeckung, Straßenablauf, 6) PhotoLab bekommt eine eigene Endung (z. B. .hcphoto), 7) Agent arbeitet im Auftragsordner frei, außerhalb fragt er einmal, Löschen immer bestätigen. Ohne Antwort bleibt es beim Konzept."
+  },
+  {
+   "id": "q-melodien",
+   "projekt": "soundtrack",
+   "gruppe": "entscheiden",
+   "text": "Welche der zehn neuen Melodien gefallen dir? Daraus macht der Agent ganze Stücke. Bei 306 (E.T.), 309 (Star Wars) und 310 (Indiana Jones) klingt Astra zu nah am Vorbild; den Zauberwalzer (308) hat Astra nur in der alten Fassung gehört.",
+   "wo": "Neues Soundtrack-Lied entwickeln",
+   "tid": "ceb29ea1-a8d0-4f76-90a4-69dd464304b9",
+   "erklaerung": "Die zehn Melodie-Skizzen liegen alle bei dir auf Telegram (zusammen etwa elf Minuten). Dein Urteil entscheidet, aus welchen ganze Stücke werden. Zusätzlich solltest du bei den drei Williams-Stücken hören, ob sie dir zu nah am Original klingen."
   }
  ],
  "agents": [
@@ -1658,7 +1667,7 @@
    "tut": "Zweiter Bau 0.2.22 mit Altplan-Korrektur (~15 Uhr), Lande-Reihe für 0.2.23 wieder offen",
    "lage": "wartet",
    "wartet": "Landungen, dann 0.2.22",
-   "zuletzt": "13:05"
+   "zuletzt": "13:19"
   },
   {
    "id": "k-import",
@@ -1669,7 +1678,7 @@
    "tut": "Altplan-Korrektur: Werkzeuge messen gegen Plankoordinaten, Klicklauf ~13:45",
    "lage": "laeuft",
    "wartet": "Landung ca. 12:10",
-   "zuletzt": "13:09"
+   "zuletzt": "13:19"
   },
   {
    "id": "k-dxfblock",
@@ -1691,7 +1700,7 @@
    "tut": "Deckkraft für DXF-Flächen: Ansicht durchscheinend, Blatt/PDF voll schwarz",
    "lage": "laeuft",
    "wartet": "Landung",
-   "zuletzt": "13:10"
+   "zuletzt": "13:18"
   },
   {
    "id": "k-fang",
@@ -1702,7 +1711,7 @@
    "tut": "Kern liest nach Undo/Verschieben nur geänderte Linien (nach 0.2.22)",
    "lage": "laeuft",
    "wartet": "Lauf auf Oracle",
-   "zuletzt": "13:10"
+   "zuletzt": "13:19"
   },
   {
    "id": "k-tempo",
@@ -1724,7 +1733,7 @@
    "tut": "8 Punkteingabe-Pakete grün, wartet auf Klickläufe nach 0.2.22",
    "lage": "wartet",
    "wartet": "Release-Commit",
-   "zuletzt": "13:09"
+   "zuletzt": "13:19"
   },
   {
    "id": "k-block",
@@ -1735,7 +1744,7 @@
    "tut": "Prüft 9 Pakete gemeinsam (graue Funktionen F25), Rechtwinkelzug und Bogenmitte zuerst",
    "lage": "wartet",
    "wartet": "Typprüfung grün",
-   "zuletzt": "13:04"
+   "zuletzt": "13:16"
   },
   {
    "id": "k-infra",
@@ -1746,7 +1755,7 @@
    "tut": "Leere Doppel-Commits behoben, Mindestzahlen eingereiht, jetzt wackelnde Prüfungen",
    "lage": "laeuft",
    "wartet": "Beleg mit echten Klicks bis 12:15",
-   "zuletzt": "13:10"
+   "zuletzt": "13:19"
   },
   {
    "id": "c-umbau",
@@ -1756,7 +1765,7 @@
    "tut": "Gegenprüfung UI-Schichten/Symbole erledigt, F12 a) gelandet, Probe Firmenmanager-Fenster",
    "lage": "wartet",
    "wartet": "Kinder",
-   "zuletzt": "13:04"
+   "zuletzt": "13:18"
   },
   {
    "id": "k-uitest",
@@ -1767,7 +1776,7 @@
    "tut": "Probe Firmenmanager als eigenes Fenster: Rundgang wartet auf Platz, dann Bericht",
    "lage": "laeuft",
    "wartet": "Platz auf Oracle",
-   "zuletzt": "13:11"
+   "zuletzt": "13:12"
   },
   {
    "id": "k-modul",
@@ -1778,7 +1787,7 @@
    "tut": "library.read beschleunigen, misst Varianten abwechselnd",
    "lage": "laeuft",
    "wartet": "Bau und Messung",
-   "zuletzt": "13:10"
+   "zuletzt": "13:19"
   },
   {
    "id": "k-szene",
@@ -1789,7 +1798,7 @@
    "tut": "Ziehen im Elementbaum landet (eine Prüfung rot), Ablagetest Firmenmanager ins Repo",
    "lage": "laeuft",
    "wartet": "Landung nach 0.2.22",
-   "zuletzt": "13:10"
+   "zuletzt": "13:17"
   },
   {
    "id": "c-bib",
@@ -1810,7 +1819,7 @@
    "tut": "Ursache der verlorenen Layerklicks belegt, meldet an Chef",
    "lage": "laeuft",
    "wartet": "Landung vor 12:30",
-   "zuletzt": "13:08"
+   "zuletzt": "13:18"
   },
   {
    "id": "k-e18schnitt",
@@ -1841,7 +1850,7 @@
    "tut": "Album neu aufnehmen (eine Bahn, mehrere Stunden), 10 Melodien kommen einzeln per Telegram",
    "lage": "wartet",
    "wartet": "",
-   "zuletzt": "12:59"
+   "zuletzt": "13:19"
   },
   {
    "id": "k-astra",
@@ -1872,7 +1881,7 @@
    "tut": "Absturz-Fix und gemeinsame Landung, danach Formen-Zweig",
    "lage": "wartet",
    "wartet": "Kinder",
-   "zuletzt": "13:00"
+   "zuletzt": "13:16"
   },
   {
    "id": "k-text",
@@ -1883,7 +1892,7 @@
    "tut": "Messlücke geschlossen, große Karte 1,3 s, Bericht mit beiden Zahlen",
    "lage": "laeuft",
    "wartet": "Messfenster 15:30",
-   "zuletzt": "13:10"
+   "zuletzt": "13:19"
   },
   {
    "id": "k-pdfium",
@@ -1894,7 +1903,7 @@
    "tut": "Absturz-Fix in Prüfung mit Vorrang, gemeinsame Landung läuft am PC",
    "lage": "wartet",
    "wartet": "Zieh-Tests, critical, Unit",
-   "zuletzt": "13:04"
+   "zuletzt": "13:18"
   },
   {
    "id": "k-formen",
@@ -1905,7 +1914,7 @@
    "tut": "Pfeilspitzen, Buchstaben, Formularfeld in einem Zweig, wartet auf beide Landungen",
    "lage": "wartet",
    "wartet": "Plätze auf Oracle",
-   "zuletzt": "13:00"
+   "zuletzt": "13:15"
   },
   {
    "id": "k-public",
@@ -1927,7 +1936,7 @@
    "tut": "Acht Messläufe warten auf Oracle (Absturz, Speichern, große Karte)",
    "lage": "wartet",
    "wartet": "",
-   "zuletzt": "12:53"
+   "zuletzt": "13:18"
   },
   {
    "id": "c-projects",
@@ -1948,7 +1957,7 @@
    "tut": "Lastverteilung alle 5 min, Vorrang für PDF-Absturz-Fix, PC-Platte bremst",
    "lage": "laeuft",
    "wartet": "",
-   "zuletzt": "13:07"
+   "zuletzt": "13:17"
   },
   {
    "id": "k-winpruefer",
@@ -1958,7 +1967,7 @@
    "tid": "thread:delegated-task:command%3Amcp%3A3a6ab082-428e-4dfa-8795-ef515934c665%3Adelegate-task%3A93db7b4f-2655-4229-9028-b534c2d0b3f4",
    "tut": "Windows-Abnahme 0.2.22: Altpläne 3× rot, Gelände grün, jetzt Startfenster bei 125 %",
    "lage": "laeuft",
-   "zuletzt": "13:08"
+   "zuletzt": "13:19"
   },
   {
    "id": "k-kritikpruefer",
@@ -1969,7 +1978,7 @@
    "tut": "Kritikliste und Layer-Dreifachklick am Release-Kandidaten",
    "lage": "wartet",
    "wartet": "Platz am Laptop",
-   "zuletzt": "12:52"
+   "zuletzt": "13:19"
   },
   {
    "id": "c-luecken",
@@ -1978,7 +1987,7 @@
    "tid": "e60b8b21-d034-4df5-bf77-a2ddeb357431",
    "tut": "Untersucht Lücken: Statusleiste, Linienfarben, Auswahl/Hover, Cursor-Regression",
    "lage": "laeuft",
-   "zuletzt": "13:04"
+   "zuletzt": "13:09"
   },
   {
    "id": "c-bssound",
@@ -1987,7 +1996,7 @@
    "tid": "313a3217-f907-4476-9c05-dda4ab4d3074",
    "tut": "Baut Player und Klänge selbst in den Builder ein (eigene Arbeitskopie)",
    "lage": "laeuft",
-   "zuletzt": "13:11"
+   "zuletzt": "13:19"
   },
   {
    "id": "c-bsphoto",
@@ -1996,7 +2005,7 @@
    "tid": "db3da61d-7a4d-457b-8e63-5cdf8b21cd23",
    "tut": "Übernimmt PhotoLab: UI-Schichten, Symbolbibliothek, Altzweige, Konzepte Startbildschirm und Zusammenspiel",
    "lage": "laeuft",
-   "zuletzt": "13:07"
+   "zuletzt": "13:13"
   },
   {
    "id": "k-icons",
@@ -2006,7 +2015,7 @@
    "tid": "thread:delegated-task:command%3Amcp%3A607214f0-c41f-48cd-8662-cc35aeb56fdf%3Adelegate-task%3A1dcac53c-717d-424a-82ea-cd364bb0f2fc",
    "tut": "Prüf-Commit eingereiht (Platz 7), baut das gemeinsame Symbolpaket",
    "lage": "laeuft",
-   "zuletzt": "13:08"
+   "zuletzt": "13:15"
   },
   {
    "id": "k-huelle",
@@ -2016,7 +2025,7 @@
    "tid": "thread:delegated-task:command%3Amcp%3A607214f0-c41f-48cd-8662-cc35aeb56fdf%3Adelegate-task%3A07f0e240-ae55-4bc1-a0c5-df1a681d9118",
    "tut": "Dock-Bausteine gebaut, 37 Tests grün, jetzt Browser-Prüfung",
    "lage": "laeuft",
-   "zuletzt": "13:08"
+   "zuletzt": "13:19"
   },
   {
    "id": "k-altzweige",
@@ -2026,7 +2035,7 @@
    "tid": "thread:delegated-task:command%3Amcp%3A7e995f29-fea4-458c-b280-0136685acaef%3Adelegate-task%3A1a101527-1593-4a5b-bcd0-173596c77b0f",
    "tut": "DeDoDe, Laufzeit-Pakete, Quality Hybrid ohne UI; Linux-Probe grün, Landung ab 14:30",
    "lage": "laeuft",
-   "zuletzt": "13:10"
+   "zuletzt": "13:18"
   },
   {
    "id": "c-bwui",
@@ -2035,7 +2044,34 @@
    "tid": "8400084c-8750-4e64-87d0-c26ed0066bb1",
    "tut": "Dunkelmodus: Ist-Stand fotografieren, 2–3 Varianten zum Vergleich bauen",
    "lage": "laeuft",
-   "zuletzt": "13:09"
+   "zuletzt": "13:18"
+  },
+  {
+   "id": "k-auswahl",
+   "projekt": "builder",
+   "chef": "c-builder",
+   "titel": "Auswahl: Tab-Wechsel und DXF blau",
+   "tid": "thread:delegated-task:command%3Amcp%3A3a6ab082-428e-4dfa-8795-ef515934c665%3Adelegate-task%3A7d1db1ed-e3c1-4960-a26f-1e07bdcf7c78",
+   "tut": "Auswahl beim Tab-Wechsel und blaue DXF-Darstellung",
+   "lage": "laeuft"
+  },
+  {
+   "id": "k-pl-schutz",
+   "projekt": "builder",
+   "chef": "c-bsphoto",
+   "titel": "Builder überschreibt PhotoLab-Projekt beim Öffnen",
+   "tid": "thread:delegated-task:command%3Amcp%3Ac95a2aba-6de5-4d6b-93c8-b91f5dc93605%3Adelegate-task%3A5f5d4a45-6b56-4989-8424-84a9ebc6e49e",
+   "tut": "Builder lehnt Ordner ab, die kein Builder-Plan sind",
+   "lage": "laeuft"
+  },
+  {
+   "id": "k-pdfmarker",
+   "projekt": "pdf",
+   "chef": "c-fernwork",
+   "titel": "PDF: Unterstreichung, Marker und Links wandern mit",
+   "tid": "thread:delegated-task:command%3Amcp%3A1751a820-ac76-49fb-be24-ca559a4d999e%3Adelegate-task%3A7fc27f67-bb6a-4555-99da-bab002ba3df5",
+   "tut": "Unterstreichung, Marker und Links wandern mit dem Text",
+   "lage": "laeuft"
   }
  ]
 }
