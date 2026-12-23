@@ -785,3 +785,69 @@ mark {color:var(--accent); background:var(--selected); border-radius:3px}
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after {animation:none!important; transition:none!important; scroll-behavior:auto!important}
 }
+
+/* ---------- Rechner ---------- */
+.fleet {display:grid; grid-template-columns:repeat(auto-fill,minmax(min(100%,440px),1fr)); gap:16px; align-items:start}
+.machine {padding:20px 22px 22px; display:flex; flex-direction:column; gap:14px; min-width:0}
+.machine-head {display:flex; justify-content:space-between; align-items:flex-start; gap:12px}
+.machine-head h2 {font-size:17px; letter-spacing:-.02em; margin:0}
+.machine-head small {font-size:12px}
+.specs {display:flex; flex-wrap:wrap; gap:6px}
+.specs span {font-size:12px; color:var(--body); background:var(--layer); border:1px solid var(--line); border-radius:6px; padding:2px 8px; line-height:1.5}
+.machine-role {margin:0; color:var(--muted); font-size:13px; line-height:1.5}
+.machine-note,.machine-idle {margin:0; font-size:13px; color:var(--body); display:flex; gap:8px; align-items:flex-start; line-height:1.5}
+.machine-note .icon {flex:none; margin-top:2px; color:var(--amber)}
+.machine-idle {color:var(--muted)}
+.fleet-meter {display:flex; flex-direction:column; gap:6px}
+.meter-line {display:flex; justify-content:space-between; font-size:12px; color:var(--muted)}
+.meter-line b {color:var(--tone); font-weight:600}
+.meter-track {position:relative; height:6px; border-radius:99px; background:var(--track); overflow:visible}
+.meter-track i {position:absolute; inset:0 auto 0 0; border-radius:99px; background:var(--tone)}
+.meter-track em {position:absolute; top:-3px; bottom:-3px; width:1px; background:var(--strong-border)}
+.meter-facts {display:flex; gap:14px; flex-wrap:wrap; font-size:12px; color:var(--muted)}
+.fleet-block {border-top:1px solid var(--line); padding-top:12px; min-width:0}
+.fleet-block h3 {display:flex; align-items:baseline; gap:8px; flex-wrap:wrap; font-size:12px; font-weight:620; text-transform:uppercase; letter-spacing:.06em; color:var(--muted); margin:0 0 8px}
+.fleet-block h3>span {font-size:12px; letter-spacing:0; color:var(--sub); font-weight:500}
+.fleet-block h3 small {text-transform:none; letter-spacing:0; font-weight:450; margin-left:auto}
+.jobs {list-style:none; margin:0; padding:0; display:flex; flex-direction:column}
+.job {display:grid; grid-template-columns:96px minmax(0,1fr) auto; gap:4px 12px; align-items:baseline; padding:7px 0; font-size:13px}
+.job+.job {border-top:1px dashed var(--line)}
+.jobs.ordered {counter-reset:n var(--start,0)}
+.jobs.ordered[start="7"] {counter-reset:n 6}
+.jobs.ordered[start="6"] {counter-reset:n 5}
+.jobs.ordered .job {grid-template-columns:22px 96px minmax(0,1fr) auto}
+.jobs.ordered .job::before {counter-increment:n; content:counter(n); font-size:11px; color:var(--sub); font-variant-numeric:tabular-nums}
+.job-art {font-size:12px; color:var(--muted); font-weight:520}
+.job-main {display:flex; flex-direction:column; gap:2px; min-width:0}
+.job-name {color:var(--ink); font-weight:520; overflow-wrap:anywhere}
+.job-sub {display:flex; flex-wrap:wrap; gap:4px 8px; align-items:center; font-size:12px; color:var(--muted)}
+.job-tag {font-size:11px; color:var(--muted); border:1px solid var(--border); border-radius:99px; padding:0 7px; line-height:17px}
+.job-tag.strong {color:var(--active); border-color:color-mix(in srgb,var(--active) 40%,transparent)}
+.job-time {font-size:12px; color:var(--muted); white-space:nowrap; font-variant-numeric:tabular-nums}
+.more-jobs summary {display:flex; align-items:center; gap:6px; font-size:12.5px; color:var(--muted); cursor:pointer; padding:6px 0; list-style:none}
+.more-jobs summary::-webkit-details-marker {display:none}
+.more-jobs[open] summary .icon {transform:rotate(180deg)}
+.plan,.agenda ul {list-style:none; margin:0; padding:0; display:flex; flex-direction:column}
+.plan li,.agenda li {display:grid; grid-template-columns:96px minmax(0,1fr); gap:12px; padding:6px 0; font-size:13px; color:var(--body); align-items:baseline}
+.plan-time {font-size:12px; color:var(--ink); font-weight:560; font-variant-numeric:tabular-nums; white-space:nowrap}
+.fleet-lane {display:flex; gap:12px; align-items:flex-start; padding:14px 18px; margin-bottom:16px; font-size:13.5px; color:var(--body); line-height:1.55}
+.fleet-lane>.icon {flex:none; margin-top:2px; color:var(--active)}
+.fleet-lane small {display:block; margin-top:2px}
+.fleet-lane .mono,.mono {font-family:ui-monospace,"SF Mono",Menlo,monospace; font-size:12px}
+.agenda {margin-top:16px; padding:18px 22px}
+.agenda h2 {display:flex; align-items:center; gap:8px; font-size:15px; margin:0 0 10px}
+.agenda li {grid-template-columns:96px 150px minmax(0,1fr)}
+.agenda li+li,.plan li+li {border-top:1px dashed var(--line)}
+.agenda-where {color:var(--muted); font-size:12.5px}
+.agenda>small {display:block; margin-top:10px}
+@media(max-width:650px){
+  .machine {padding:16px}
+  .job,.jobs.ordered .job {grid-template-columns:minmax(0,1fr) auto}
+  .jobs.ordered .job::before {display:none}
+  .job-art {grid-column:1/-1}
+  .agenda {padding:16px}
+  .agenda li {grid-template-columns:84px minmax(0,1fr)}
+  .agenda-where {grid-column:2}
+  .agenda li>span:last-child {grid-column:2}
+  .plan li {grid-template-columns:84px minmax(0,1fr)}
+}

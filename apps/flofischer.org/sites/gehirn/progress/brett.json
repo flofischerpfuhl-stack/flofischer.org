@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-23T22:21:56+01:00",
+ "stand": "2026-12-23T22:25:09+01:00",
  "env": "11f2da0d-e3f1-4e3b-9ff9-58f1ba7e359a",
  "repos": [
   {
@@ -2300,5 +2300,520 @@
    "lage": "laeuft",
    "zuletzt": "22:13"
   }
- ]
+ ],
+ "rechner": {
+  "stand": "2026-12-23T22:25:05+01:00",
+  "maschinen": [
+   {
+    "id": "laptop",
+    "name": "Laptop",
+    "host": "thinkpad-flo",
+    "specs": [
+     "Intel i7-7820HQ",
+     "8 Threads",
+     "32 GB RAM",
+     "Intel HD 630 + Quadro M2200"
+    ],
+    "rolle": "Dein Arbeitsrechner. Entwicklung, alles mit Grafikkarte oder Browser, UI-Tests im unsichtbaren Fenster, Tempo-Messungen.",
+    "laeuft": [
+     {
+      "label": "umbau-commit",
+      "art": "Commit-Prüfung",
+      "bereich": "Builder-Umbau",
+      "name": "umbau commit",
+      "seit": "22:24"
+     },
+     {
+      "label": "wbf-p6-ui",
+      "art": "UI-Test",
+      "bereich": "Builder: weitere Funktionen",
+      "name": "wbf p6 ui",
+      "seit": "22:13",
+      "min": 11
+     }
+    ],
+    "wartet": [
+     {
+      "label": "e18-startmessung",
+      "art": "Messung",
+      "bereich": "Builder",
+      "name": "e18 startmessung",
+      "seit": "22:11",
+      "min": 13,
+      "allein": true
+     },
+     {
+      "label": "abnahme-kritik-cfwin4",
+      "art": "Abnahme",
+      "bereich": "Abnahme",
+      "name": "abnahme kritik cfwin4",
+      "seit": "22:14",
+      "min": 10,
+      "allein": true
+     },
+     {
+      "label": "photolab-bedienung",
+      "art": "Lauf",
+      "bereich": "PhotoLab",
+      "name": "photolab bedienung",
+      "seit": "22:21",
+      "min": 3
+     },
+     {
+      "label": "k0220-deckkraft-ganz100",
+      "art": "Messung",
+      "bereich": "Builder: Fixes aus deiner Kritik",
+      "name": "k0220 deckkraft ganz100",
+      "prio": "nachrang",
+      "seit": "15:09",
+      "min": 435,
+      "allein": true,
+      "reserviert": true
+     },
+     {
+      "label": "k0220-deckkraft-3d-splat",
+      "art": "Messung",
+      "bereich": "Builder: Fixes aus deiner Kritik",
+      "name": "k0220 deckkraft 3d splat",
+      "prio": "nachrang",
+      "seit": "20:19",
+      "min": 125,
+      "allein": true,
+      "reserviert": true
+     }
+    ],
+    "plan": [
+     {
+      "unit": "himmelcad-builder-ui-nightly",
+      "wann": "2026-12-24T01:00+01:00",
+      "wo": "laptop",
+      "text": "Builder: voller UI-Test auf dem aktuellen main",
+      "gestartet_von": "laptop"
+     },
+     {
+      "unit": "pl-gpu-v18-nacht",
+      "wann": "2026-12-24T01:00+01:00",
+      "wo": "laptop",
+      "text": "PhotoLab: GPU-Profil messen (30–40 min, nur wenn der Laptop ruhig ist)",
+      "gestartet_von": "laptop"
+     },
+     {
+      "unit": "fw-android-399-400c",
+      "wann": "2026-12-24T01:40+01:00",
+      "wo": "laptop",
+      "text": "PDF-Editor: Android-Test als Nachtlauf",
+      "gestartet_von": "laptop"
+     }
+    ],
+    "load5": 34.29,
+    "ram_frei": 14.2,
+    "platte_frei": 54,
+    "auslastung": 4.29,
+    "zustand": "überlastet"
+   },
+   {
+    "id": "pc",
+    "name": "PC",
+    "host": "flo-cachyos",
+    "specs": [
+     "AMD Ryzen 3 PRO 3200G",
+     "4 Threads",
+     "14 GB RAM",
+     "Radeon Vega 8"
+    ],
+    "rolle": "Läuft immer. Nachtläufe, Rust-Builds, Landungen über die Flotte, Brücke zu den Oracle-Maschinen, Autodeploy der Websites.",
+    "laeuft": [
+     {
+      "label": "flotte-k0224-import-frage",
+      "art": "Lauf",
+      "bereich": "",
+      "name": "flotte k0224 import frage",
+      "seit": "22:22",
+      "min": 2
+     }
+    ],
+    "wartet": [],
+    "plan": [
+     {
+      "unit": "git-sicherung-fernwork",
+      "wann": "2026-12-23T23:00+01:00",
+      "wo": "pc",
+      "text": "Fernwork: lokale Zweige sichern",
+      "gestartet_von": "pc"
+     },
+     {
+      "unit": "nucleon-nacht-an",
+      "wann": "2026-12-23T23:00+01:00",
+      "wo": "pc",
+      "text": "Proton-Dateiabgleich startet (läuft nur nachts)",
+      "gestartet_von": "pc"
+     },
+     {
+      "unit": "himmelcad-verify-nightly",
+      "wann": "2026-12-24T03:00+01:00",
+      "wo": "pc",
+      "text": "HimmelCAD: komplette Nachtprüfung des aktuellen main",
+      "gestartet_von": "pc"
+     },
+     {
+      "unit": "fernwork-smoke",
+      "wann": "2026-12-24T04:30+01:00",
+      "wo": "pc",
+      "text": "Fernwork: Grundfunktionen mit echten Dateien gegen fernwork.net",
+      "gestartet_von": "pc"
+     },
+     {
+      "unit": "nucleon-nacht-aus",
+      "wann": "2026-12-24T06:45+01:00",
+      "wo": "pc",
+      "text": "Proton-Dateiabgleich hält an",
+      "gestartet_von": "pc"
+     },
+     {
+      "unit": "himmelcad-assembler-release",
+      "wann": "2026-12-24T07:00+01:00",
+      "wo": "pc",
+      "text": "Assembler: neue Testversion bauen, falls sich etwas geändert hat",
+      "gestartet_von": "pc"
+     },
+     {
+      "unit": "projects-392-mess",
+      "wann": "2026-12-24T08:30+01:00",
+      "wo": "pc",
+      "text": "Projects: Messlauf 392",
+      "gestartet_von": "pc"
+     }
+    ],
+    "load5": 12.81,
+    "ram_frei": 7.0,
+    "platte_frei": 318,
+    "auslastung": 3.2,
+    "zustand": "überlastet"
+   },
+   {
+    "id": "oracle",
+    "name": "Oracle neu",
+    "host": "Cloud, Konto 2",
+    "specs": [
+     "AMD EPYC 9J14",
+     "16 Threads",
+     "48 GB RAM",
+     "nur CPU",
+     "200 GB Platte"
+    ],
+    "rolle": "HimmelCAD in der Cloud: Prüfungen vor dem Landen und UI-Tests. Hat einen eigenen Platz nur für Landungen.",
+    "laeuft": [
+     {
+      "label": "florian-stueck2-voll-1",
+      "art": "Lauf",
+      "bereich": "Builder: deine Wünsche",
+      "name": "florian stueck2 voll 1",
+      "min": 1,
+      "platz": "3"
+     },
+     {
+      "label": "k0224-reihenfolge",
+      "art": "Lauf",
+      "bereich": "Builder: Fixes aus deiner Kritik",
+      "name": "k0224 reihenfolge",
+      "min": 2,
+      "platz": "2"
+     },
+     {
+      "label": "land-push-k0220-ziehen-baum-",
+      "art": "Landung",
+      "bereich": "Builder: Fixes aus deiner Kritik",
+      "name": "k0220 ziehen baum",
+      "min": 20,
+      "platz": "land"
+     },
+     {
+      "label": "ui-umbau-eigene-aenderu-c11088",
+      "art": "UI-Test",
+      "bereich": "Builder-Umbau",
+      "name": "umbau eigene aenderu",
+      "min": 3,
+      "platz": "7"
+     },
+     {
+      "label": "k0220-fuellung3d-vorland",
+      "art": "Lauf",
+      "bereich": "Builder: Fixes aus deiner Kritik",
+      "name": "k0220 fuellung3d vorland",
+      "min": 41,
+      "platz": "1"
+     },
+     {
+      "label": "florian-logo-3",
+      "art": "Lauf",
+      "bereich": "Builder: deine Wünsche",
+      "name": "florian logo 3",
+      "min": 9,
+      "platz": "4"
+     }
+    ],
+    "wartet": [
+     {
+      "label": "dxf-umlaute",
+      "art": "Lauf",
+      "bereich": "",
+      "name": "dxf umlaute",
+      "min": 1
+     },
+     {
+      "label": "ui-linien-auswahl-wolke-996d23",
+      "art": "UI-Test",
+      "bereich": "Builder: Linienregel",
+      "name": "linien auswahl wolke",
+      "min": 1
+     },
+     {
+      "label": "ui-linien-nimmt-d1c58b",
+      "art": "UI-Test",
+      "bereich": "Builder: Linienregel",
+      "name": "linien nimmt",
+      "min": 10
+     },
+     {
+      "label": "ph-blind1",
+      "art": "Lauf",
+      "bereich": "",
+      "name": "ph blind1",
+      "min": 3
+     },
+     {
+      "label": "ui-umbau-firmenmanager-795f39",
+      "art": "UI-Test",
+      "bereich": "Builder-Umbau",
+      "name": "umbau firmenmanager",
+      "min": 44
+     },
+     {
+      "label": "ui-icons-liste1",
+      "art": "UI-Test",
+      "bereich": "Symbolbibliothek",
+      "name": "icons liste1",
+      "min": 53
+     },
+     {
+      "label": "ui-wbf-arten-59135b",
+      "art": "UI-Test",
+      "bereich": "Builder: weitere Funktionen",
+      "name": "wbf arten",
+      "min": 70
+     },
+     {
+      "label": "ui-k0224-transformation-138aca",
+      "art": "UI-Test",
+      "bereich": "Builder: Fixes aus deiner Kritik",
+      "name": "k0224 transformation",
+      "min": 74
+     },
+     {
+      "label": "ui-k0220-hoehen-7b8b80",
+      "art": "UI-Test",
+      "bereich": "Builder: Fixes aus deiner Kritik",
+      "name": "k0220 hoehen",
+      "min": 79
+     },
+     {
+      "label": "ui-HEAD-130b67",
+      "art": "UI-Test",
+      "bereich": "Builder",
+      "name": "HEAD",
+      "min": 82
+     }
+    ],
+    "plan": [],
+    "load5": 51.83,
+    "ram_frei": 31.8,
+    "platte_frei": 44,
+    "auslastung": 3.24,
+    "zustand": "überlastet",
+    "plaetze": 4
+   },
+   {
+    "id": "oracle-fw",
+    "name": "Oracle alt",
+    "host": "fw-test-e5",
+    "specs": [
+     "AMD EPYC 9J14",
+     "16 Threads",
+     "32 GB RAM",
+     "nur CPU",
+     "100 GB Platte"
+    ],
+    "rolle": "Fernwork- und Projects-Tests, dazu einige HimmelCAD-Plätze. Testkonto ohne Kosten, Oracle kann sie jederzeit einziehen.",
+    "laeuft": [
+     {
+      "label": "ui-wbf-p1-ui-08f9a0",
+      "art": "UI-Test",
+      "bereich": "Builder: weitere Funktionen",
+      "name": "wbf p1 ui",
+      "min": 4
+     },
+     {
+      "label": "ui-florian-textstriche-dd2902",
+      "art": "UI-Test",
+      "bereich": "Builder: deine Wünsche",
+      "name": "florian textstriche",
+      "min": 5
+     }
+    ],
+    "wartet": [],
+    "plan": [
+     {
+      "unit": "umbau-abdeckung-nacht",
+      "wann": "2026-12-24T01:00+01:00",
+      "wo": "oracle-fw",
+      "text": "Fernwork: Testabdeckung messen",
+      "gestartet_von": "pc"
+     },
+     {
+      "unit": "fernwork-nightly",
+      "wann": "2026-12-24T04:00+01:00",
+      "wo": "oracle-fw",
+      "text": "Fernwork: alle Tests des aktuellen main",
+      "gestartet_von": "pc"
+     },
+     {
+      "unit": "projects-409-oracle",
+      "wann": "2026-12-24T08:30+01:00",
+      "wo": "oracle-fw",
+      "text": "Projects: Testlauf 409",
+      "gestartet_von": "pc"
+     },
+     {
+      "unit": "fwp-regel4",
+      "wann": "2026-12-24T08:32+01:00",
+      "wo": "oracle-fw",
+      "text": "Projects: Regelprüfung nach Lauf 409",
+      "gestartet_von": "pc"
+     }
+    ],
+    "load5": 37.88,
+    "ram_frei": 13.7,
+    "platte_frei": 14,
+    "auslastung": 2.37,
+    "zustand": "überlastet",
+    "projects_frei": "3 von 3",
+    "fwschlange": [
+     {
+      "label": "spec pdf-history-order",
+      "art": "Fernwork-Test",
+      "min": 17,
+      "bereich": "PDF-Editor",
+      "name": "pdf history order"
+     },
+     {
+      "label": "spec pdf-topbar-menus-in",
+      "art": "Fernwork-Test",
+      "min": 17,
+      "bereich": "PDF-Editor",
+      "name": "pdf topbar menus in"
+     },
+     {
+      "label": "critical",
+      "art": "Fernwork-Test",
+      "min": 17,
+      "bereich": "Fernwork",
+      "name": "critical"
+     },
+     {
+      "label": "unit",
+      "art": "Fernwork-Test",
+      "min": 17,
+      "bereich": "Fernwork",
+      "name": "unit"
+     },
+     {
+      "label": "spec pdf-clipboard-e",
+      "art": "Fernwork-Test",
+      "min": 7,
+      "bereich": "PDF-Editor",
+      "name": "pdf clipboard e"
+     },
+     {
+      "label": "spec pdf-text-box-ov",
+      "art": "Fernwork-Test",
+      "min": 7,
+      "bereich": "PDF-Editor",
+      "name": "pdf text box ov"
+     },
+     {
+      "label": "critical",
+      "art": "Fernwork-Test",
+      "min": 7,
+      "bereich": "Fernwork",
+      "name": "critical"
+     },
+     {
+      "label": "spec pdf-drag-compos",
+      "art": "Fernwork-Test",
+      "min": 3,
+      "bereich": "PDF-Editor",
+      "name": "pdf drag compos"
+     },
+     {
+      "label": "spec pdf-drag-compos",
+      "art": "Fernwork-Test",
+      "min": 3,
+      "bereich": "PDF-Editor",
+      "name": "pdf drag compos"
+     }
+    ]
+   },
+   {
+    "id": "win",
+    "name": "Windows-Testrechner",
+    "host": "desktop-moj8tm0",
+    "specs": [
+     "Intel i5-6500T",
+     "4 Threads",
+     "8 GB RAM",
+     "Intel HD 530",
+     "Windows 11",
+     "langsame Leitung"
+    ],
+    "rolle": "Nur was Windows braucht: Installer, installierter Import, Abnahmen. Immer nur ein Auftrag zur Zeit.",
+    "laeuft": [
+     {
+      "label": "",
+      "art": "Abnahme",
+      "bereich": "",
+      "name": "(Prüfer im Auftrag BUILDER-CHEF): Probelauf Umbau-Test mit lokalem Feed, 23.12. bis etwa 22:30; installiert ist vorübergehend 0.2.21"
+     }
+    ],
+    "wartet": [],
+    "plan": [],
+    "ram_frei": 1.8,
+    "platte_frei": 14,
+    "zustand": "belegt",
+    "belegt": "ABNAHME (Prüfer im Auftrag BUILDER-CHEF): Probelauf Umbau-Test mit lokalem Feed, 23.12. bis etwa 22:30; installiert ist vorübergehend 0.2.21"
+   },
+   {
+    "id": "buero",
+    "name": "Büro-PC",
+    "host": "dein Rechner im Büro",
+    "specs": [
+     "Windows 11",
+     "AMD Radeon 740M"
+    ],
+    "rolle": "Hier testest du selbst die Testversionen. Kein Agent arbeitet darauf, deshalb gibt es keine Live-Werte.",
+    "laeuft": [],
+    "wartet": [],
+    "plan": [],
+    "zustand": "ohne Daten"
+   }
+  ],
+  "landezug": {
+   "spitze": "k0220-ziehen",
+   "seit": 23,
+   "pruefung": 1,
+   "wartend": 17,
+   "prueft": [
+    "k0220-ziehen"
+   ]
+  }
+ }
 }
