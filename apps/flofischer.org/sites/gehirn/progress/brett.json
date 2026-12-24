@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-24T10:40:59+01:00",
+ "stand": "2026-12-24T10:46:10+01:00",
  "env": "11f2da0d-e3f1-4e3b-9ff9-58f1ba7e359a",
  "repos": [
   {
@@ -1739,6 +1739,18 @@
    "tid": "4d140322-f176-47e0-a392-14b97bf2fc55",
    "notiz": "Pflicht vor deiner Testversion; Fix wird an einer Stelle gebaut, mit Klicktest und Vorrang in der Reihe; vermutlich auch in 0.2.22",
    "erklaerung": "Ist im Builder eine Rückfrage offen (z. B. „Save plan?“), wirken Tasten trotzdem auf den Plan dahinter: Entf löscht die Auswahl, Strg+D dupliziert, bei manchen Rückfragen gehen auch Strg+Z und Strg+S durch. Im schlimmsten Fall löscht man unbemerkt etwas und speichert den Plan so. Der Fix wird gerade gebaut und muss in deine Testversion."
+  },
+  {
+   "id": "b-export-ueberschreiben",
+   "projekt": "builder",
+   "vor": "b0223",
+   "ebene": 1,
+   "titel": "Zweiter Export überschreibt die Datei des ersten ohne Rückfrage",
+   "status": "eingereiht",
+   "wer": "-BUILDER-CHEF-",
+   "tid": "4d140322-f176-47e0-a392-14b97bf2fc55",
+   "notiz": "Pflicht vor deiner Testversion; Test steht seit 10:42 auf Platz 2 der Lande-Reihe, direkt hinter den Pflichtpunkten",
+   "erklaerung": "Wenn du zweimal exportierst, ersetzt der zweite Export bisher still die Datei des ersten. Das kann Arbeit kosten, deshalb soll der Builder vorher nachfragen. Der Fix kommt vor deiner Testversion; der Test dafür ist eingereiht (Platz 2 der Lande-Reihe)."
   }
  ],
  "fragen": [
@@ -1952,7 +1964,7 @@
    "tut": "Zweiter Bau 0.2.22 mit Altplan-Korrektur (~15 Uhr), Lande-Reihe für 0.2.23 wieder offen",
    "lage": "wartet",
    "wartet": "Landungen, dann 0.2.22",
-   "zuletzt": "10:40"
+   "zuletzt": "10:45"
   },
   {
    "id": "k-import",
@@ -1974,7 +1986,7 @@
    "tut": "Geländefix gelandet, Klicklauf Gelände ab 14:00",
    "lage": "wartet",
    "wartet": "Landung, ab 14:00 Paket B",
-   "zuletzt": "10:36"
+   "zuletzt": "10:42"
   },
   {
    "id": "k-dxflinie",
@@ -2007,7 +2019,7 @@
    "tut": "Fenster zeichnet je Linie nur zweimal, UI-Abschnitte ab 14:05",
    "lage": "wartet",
    "wartet": "Platz in der Reihe",
-   "zuletzt": "10:35"
+   "zuletzt": "10:42"
   },
   {
    "id": "k-hilfspunkte",
@@ -2029,7 +2041,7 @@
    "tut": "Prüft 9 Pakete gemeinsam (graue Funktionen F25), Rechtwinkelzug und Bogenmitte zuerst",
    "lage": "wartet",
    "wartet": "Typprüfung grün",
-   "zuletzt": "10:40"
+   "zuletzt": "10:44"
   },
   {
    "id": "k-infra",
@@ -2050,7 +2062,7 @@
    "tut": "Gegenprüfung UI-Schichten/Symbole erledigt, F12 a) gelandet, Probe Firmenmanager-Fenster",
    "lage": "wartet",
    "wartet": "Kinder",
-   "zuletzt": "10:35"
+   "zuletzt": "10:45"
   },
   {
    "id": "k-uitest",
@@ -2061,7 +2073,7 @@
    "tut": "Probe Firmenmanager als eigenes Fenster: Rundgang wartet auf Platz, dann Bericht",
    "lage": "laeuft",
    "wartet": "Platz auf Oracle",
-   "zuletzt": "10:39"
+   "zuletzt": "10:44"
   },
   {
    "id": "k-modul",
@@ -2072,7 +2084,7 @@
    "tut": "library.read beschleunigen, misst Varianten abwechselnd",
    "lage": "laeuft",
    "wartet": "Bau und Messung",
-   "zuletzt": "10:32"
+   "zuletzt": "10:44"
   },
   {
    "id": "k-szene",
@@ -2083,7 +2095,7 @@
    "tut": "Ziehen im Elementbaum landet (eine Prüfung rot), Ablagetest Firmenmanager ins Repo",
    "lage": "laeuft",
    "wartet": "Landung nach 0.2.22",
-   "zuletzt": "10:39"
+   "zuletzt": "10:41"
   },
   {
    "id": "c-bib",
@@ -2242,7 +2254,7 @@
    "tut": "Lastverteilung alle 5 min, Vorrang für PDF-Absturz-Fix, PC-Platte bremst",
    "lage": "laeuft",
    "wartet": "",
-   "zuletzt": "10:38"
+   "zuletzt": "10:42"
   },
   {
    "id": "k-winpruefer",
@@ -2409,7 +2421,7 @@
    "tid": "thread:delegated-task:command%3Amcp%3A2e0f06e6-31cb-49a8-a092-b9051a6f44b7%3Adelegate-task%3A09bdacd8-eacc-4a21-b22a-a5c3cabf5518",
    "tut": "Neue Auswahl und Hover im Kern",
    "lage": "laeuft",
-   "zuletzt": "10:40"
+   "zuletzt": "10:45"
   },
   {
    "id": "k-linienregel3",
@@ -2438,7 +2450,7 @@
    "tid": "thread:delegated-task:command%3Amcp%3Ae015f90c-7f7a-4bc1-a81a-a861cc2fd7dc%3Adelegate-task%3Ae18-layoutvorlagen-1",
    "tut": "Rahmen und Stempel im Hauptstand, DXF-Logo wird ergänzt, Blindprüfung läuft",
    "lage": "laeuft",
-   "zuletzt": "10:40"
+   "zuletzt": "10:43"
   },
   {
    "id": "k-klickregel",
@@ -2519,7 +2531,7 @@
    "tid": "thread:delegated-task:command%3Amcp%3A5b5dc1d6-6e6e-4672-a80a-e8920c3448a7%3Adelegate-task%3A733dcec7-77ca-438e-9816-5f05f4e3fee1",
    "tut": "Prüft Builder und PhotoLab in beiden Farbschemata mit den neuen Symbolen, wiederholt die eingebauten Fehler, prüft die Wortliste",
    "lage": "laeuft",
-   "zuletzt": "09:55"
+   "zuletzt": "10:44"
   },
   {
    "id": "k-bergwork-w2",
@@ -2542,7 +2554,7 @@
   }
  ],
  "rechner": {
-  "stand": "2026-12-24T10:40:40+01:00",
+  "stand": "2026-12-24T10:45:21+01:00",
   "maschinen": [
    {
     "id": "laptop",
@@ -2557,57 +2569,47 @@
     "rolle": "Dein Arbeitsrechner. Entwicklung, alles mit Grafikkarte oder Browser, UI-Tests im unsichtbaren Fenster, Tempo-Messungen.",
     "laeuft": [
      {
-      "label": "abnahme-kritik-41d-foto",
-      "art": "Abnahme",
+      "label": "abnahme-schraffur-tempo",
+      "art": "Tempo-Messung",
       "bereich": "Abnahme",
-      "name": "abnahme kritik 41d foto",
+      "name": "abnahme schraffur tempo",
       "prio": "vorrang",
-      "seit": "10:37",
-      "min": 3,
+      "seit": "10:41",
+      "min": 4,
       "allein": true
      },
-     {
-      "label": "abnahme-kritik-41d-foto",
-      "art": "Abnahme",
-      "bereich": "Abnahme",
-      "name": "abnahme kritik 41d foto",
-      "prio": "vorrang",
-      "seit": "10:37",
-      "min": 3,
-      "allein": true
-     },
-     {
-      "label": "abnahme-kritik-41d-foto  (ueberzaehlig)",
-      "art": "Abnahme",
-      "bereich": "Abnahme",
-      "name": "abnahme kritik 41d foto  (ueberzaehlig)",
-      "prio": "vorrang",
-      "seit": "10:37",
-      "min": 3,
-      "allein": true
-     },
-     {
-      "label": "abnahme-kritik-41d-foto  (ueberzaehlig)",
-      "art": "Abnahme",
-      "bereich": "Abnahme",
-      "name": "abnahme kritik 41d foto  (ueberzaehlig)",
-      "prio": "vorrang",
-      "seit": "10:37",
-      "min": 3,
-      "allein": true
-     }
-    ],
-    "wartet": [
      {
       "label": "abnahme-schraffur-tempo",
       "art": "Tempo-Messung",
       "bereich": "Abnahme",
       "name": "abnahme schraffur tempo",
       "prio": "vorrang",
-      "seit": "10:04",
-      "min": 36,
+      "seit": "10:41",
+      "min": 4,
       "allein": true
      },
+     {
+      "label": "abnahme-schraffur-tempo  (ueberzaehlig)",
+      "art": "Tempo-Messung",
+      "bereich": "Abnahme",
+      "name": "abnahme schraffur tempo  (ueberzaehlig)",
+      "prio": "vorrang",
+      "seit": "10:41",
+      "min": 4,
+      "allein": true
+     },
+     {
+      "label": "abnahme-schraffur-tempo  (ueberzaehlig)",
+      "art": "Tempo-Messung",
+      "bereich": "Abnahme",
+      "name": "abnahme schraffur tempo  (ueberzaehlig)",
+      "prio": "vorrang",
+      "seit": "10:41",
+      "min": 4,
+      "allein": true
+     }
+    ],
+    "wartet": [
      {
       "label": "abnahme-kritik-liste-1",
       "art": "Abnahme",
@@ -2615,7 +2617,7 @@
       "name": "abnahme kritik liste 1",
       "prio": "vorrang",
       "seit": "10:05",
-      "min": 35,
+      "min": 40,
       "allein": true
      },
      {
@@ -2625,7 +2627,7 @@
       "name": "abnahme kritik liste 2",
       "prio": "vorrang",
       "seit": "10:05",
-      "min": 35,
+      "min": 40,
       "allein": true
      },
      {
@@ -2635,7 +2637,7 @@
       "name": "abnahme kritik liste 3",
       "prio": "vorrang",
       "seit": "10:05",
-      "min": 35,
+      "min": 40,
       "allein": true
      },
      {
@@ -2645,7 +2647,7 @@
       "name": "abnahme kritik liste 4",
       "prio": "vorrang",
       "seit": "10:25",
-      "min": 15,
+      "min": 20,
       "allein": true
      },
      {
@@ -2655,7 +2657,7 @@
       "name": "abnahme kritik liste 5",
       "prio": "vorrang",
       "seit": "10:25",
-      "min": 15,
+      "min": 20,
       "allein": true
      },
      {
@@ -2665,17 +2667,16 @@
       "name": "abnahme kritik liste 6",
       "prio": "vorrang",
       "seit": "10:25",
-      "min": 15,
+      "min": 20,
       "allein": true
      },
      {
-      "label": "vorschau-hoehe-landung",
-      "art": "Lauf",
-      "bereich": "",
-      "name": "vorschau hoehe landung",
-      "prio": "vorrang",
-      "seit": "10:39",
-      "min": 1
+      "label": "disk-guard balance",
+      "art": "Wartung",
+      "bereich": "Plattenpflege",
+      "name": "disk guard balance",
+      "seit": "10:43",
+      "min": 2
      },
      {
       "label": "emulator-apk",
@@ -2683,7 +2684,7 @@
       "bereich": "",
       "name": "emulator apk",
       "seit": "01:40",
-      "min": 540,
+      "min": 545,
       "allein": true,
       "reserviert": true
      },
@@ -2693,7 +2694,7 @@
       "bereich": "",
       "name": "nachtrag lib",
       "seit": "09:56",
-      "min": 44,
+      "min": 49,
       "reserviert": true
      },
      {
@@ -2702,7 +2703,7 @@
       "bereich": "",
       "name": "public fremd wdh",
       "seit": "10:00",
-      "min": 40,
+      "min": 45,
       "reserviert": true
      },
      {
@@ -2711,7 +2712,7 @@
       "bereich": "",
       "name": "webseite pruefung",
       "seit": "10:03",
-      "min": 37,
+      "min": 42,
       "reserviert": true
      },
      {
@@ -2720,7 +2721,7 @@
       "bereich": "PhotoLab",
       "name": "photolab stapel2",
       "seit": "10:17",
-      "min": 23,
+      "min": 28,
       "reserviert": true
      },
      {
@@ -2730,7 +2731,7 @@
       "name": "k0220 deckkraft ganz100",
       "prio": "nachrang",
       "seit": "15:09",
-      "min": 1171,
+      "min": 1176,
       "allein": true,
       "reserviert": true
      },
@@ -2741,7 +2742,7 @@
       "name": "k0220 deckkraft 3d splat",
       "prio": "nachrang",
       "seit": "20:19",
-      "min": 861,
+      "min": 866,
       "allein": true,
       "reserviert": true
      },
@@ -2752,7 +2753,7 @@
       "name": "pl gpu v18 v18bench base",
       "prio": "nachrang",
       "seit": "09:20",
-      "min": 80,
+      "min": 85,
       "reserviert": true
      }
     ],
@@ -2760,7 +2761,7 @@
      {
       "unit": "himmelcad-sccache-waechter",
       "service": "himmelcad-sccache-waechter.service",
-      "wann": "2026-12-24T10:41+01:00",
+      "wann": "2026-12-24T10:46+01:00",
       "wo": "laptop",
       "text": "Geplanter Lauf: himmelcad sccache waechter",
       "gestartet_von": "laptop"
@@ -2775,28 +2776,12 @@
       "dauer": 99
      }
     ],
-    "load5": 21.99,
-    "ram_frei": 11.0,
+    "load5": 23.45,
+    "ram_frei": 11.9,
     "platte_frei": 53,
-    "auslastung": 2.75,
+    "auslastung": 2.93,
     "zustand": "überlastet",
     "kalender": [
-     {
-      "art": "Lauf",
-      "bereich": "",
-      "name": "bw dunkel tests",
-      "s": "2026-12-23T15:56+01:00",
-      "e": "2026-12-23T16:44+01:00",
-      "typ": "fertig"
-     },
-     {
-      "art": "Lauf",
-      "bereich": "PhotoLab",
-      "name": "photolab huelle c2",
-      "s": "2026-12-23T16:41+01:00",
-      "e": "2026-12-23T16:44+01:00",
-      "typ": "fertig"
-     },
      {
       "art": "Lauf",
       "bereich": "",
@@ -4075,55 +4060,63 @@
       "typ": "fertig"
      },
      {
-      "label": "abnahme-kritik-41d-foto",
       "art": "Abnahme",
       "bereich": "Abnahme",
       "name": "abnahme kritik 41d foto",
-      "prio": "vorrang",
-      "seit": "10:37",
-      "min": 3,
-      "allein": true,
       "s": "2026-12-24T10:37+01:00",
-      "e": "2026-12-24T10:43+01:00",
+      "e": "2026-12-24T10:41+01:00",
+      "typ": "fertig"
+     },
+     {
+      "label": "abnahme-schraffur-tempo",
+      "art": "Tempo-Messung",
+      "bereich": "Abnahme",
+      "name": "abnahme schraffur tempo",
+      "prio": "vorrang",
+      "seit": "10:41",
+      "min": 4,
+      "allein": true,
+      "s": "2026-12-24T10:41+01:00",
+      "e": "2026-12-24T10:50+01:00",
       "typ": "laeuft"
      },
      {
-      "label": "abnahme-kritik-41d-foto",
-      "art": "Abnahme",
+      "label": "abnahme-schraffur-tempo",
+      "art": "Tempo-Messung",
       "bereich": "Abnahme",
-      "name": "abnahme kritik 41d foto",
+      "name": "abnahme schraffur tempo",
       "prio": "vorrang",
-      "seit": "10:37",
-      "min": 3,
+      "seit": "10:41",
+      "min": 4,
       "allein": true,
-      "s": "2026-12-24T10:37+01:00",
-      "e": "2026-12-24T10:43+01:00",
+      "s": "2026-12-24T10:41+01:00",
+      "e": "2026-12-24T10:50+01:00",
       "typ": "laeuft"
      },
      {
-      "label": "abnahme-kritik-41d-foto  (ueberzaehlig)",
-      "art": "Abnahme",
+      "label": "abnahme-schraffur-tempo  (ueberzaehlig)",
+      "art": "Tempo-Messung",
       "bereich": "Abnahme",
-      "name": "abnahme kritik 41d foto  (ueberzaehlig)",
+      "name": "abnahme schraffur tempo  (ueberzaehlig)",
       "prio": "vorrang",
-      "seit": "10:37",
-      "min": 3,
+      "seit": "10:41",
+      "min": 4,
       "allein": true,
-      "s": "2026-12-24T10:37+01:00",
-      "e": "2026-12-24T10:43+01:00",
+      "s": "2026-12-24T10:41+01:00",
+      "e": "2026-12-24T10:50+01:00",
       "typ": "laeuft"
      },
      {
-      "label": "abnahme-kritik-41d-foto  (ueberzaehlig)",
-      "art": "Abnahme",
+      "label": "abnahme-schraffur-tempo  (ueberzaehlig)",
+      "art": "Tempo-Messung",
       "bereich": "Abnahme",
-      "name": "abnahme kritik 41d foto  (ueberzaehlig)",
+      "name": "abnahme schraffur tempo  (ueberzaehlig)",
       "prio": "vorrang",
-      "seit": "10:37",
-      "min": 3,
+      "seit": "10:41",
+      "min": 4,
       "allein": true,
-      "s": "2026-12-24T10:37+01:00",
-      "e": "2026-12-24T10:43+01:00",
+      "s": "2026-12-24T10:41+01:00",
+      "e": "2026-12-24T10:50+01:00",
       "typ": "laeuft"
      },
      {
@@ -4132,22 +4125,9 @@
       "bereich": "",
       "label": "himmelcad-sccache-waechter",
       "typ": "geplant",
-      "s": "2026-12-24T10:41+01:00",
-      "e": "2026-12-24T11:11+01:00",
+      "s": "2026-12-24T10:46+01:00",
+      "e": "2026-12-24T11:16+01:00",
       "dauer_bekannt": false
-     },
-     {
-      "label": "abnahme-schraffur-tempo",
-      "art": "Tempo-Messung",
-      "bereich": "Abnahme",
-      "name": "abnahme schraffur tempo",
-      "prio": "vorrang",
-      "seit": "10:04",
-      "min": 36,
-      "allein": true,
-      "s": "2026-12-24T10:43+01:00",
-      "e": "2026-12-24T10:52+01:00",
-      "typ": "geschaetzt"
      },
      {
       "label": "abnahme-kritik-liste-1",
@@ -4156,10 +4136,10 @@
       "name": "abnahme kritik liste 1",
       "prio": "vorrang",
       "seit": "10:05",
-      "min": 35,
+      "min": 40,
       "allein": true,
-      "s": "2026-12-24T10:52+01:00",
-      "e": "2026-12-24T10:57+01:00",
+      "s": "2026-12-24T10:50+01:00",
+      "e": "2026-12-24T10:55+01:00",
       "typ": "geschaetzt"
      },
      {
@@ -4169,10 +4149,10 @@
       "name": "abnahme kritik liste 2",
       "prio": "vorrang",
       "seit": "10:05",
-      "min": 35,
+      "min": 40,
       "allein": true,
-      "s": "2026-12-24T10:57+01:00",
-      "e": "2026-12-24T11:02+01:00",
+      "s": "2026-12-24T10:55+01:00",
+      "e": "2026-12-24T11:00+01:00",
       "typ": "geschaetzt"
      },
      {
@@ -4182,10 +4162,10 @@
       "name": "abnahme kritik liste 3",
       "prio": "vorrang",
       "seit": "10:05",
-      "min": 35,
+      "min": 40,
       "allein": true,
-      "s": "2026-12-24T11:02+01:00",
-      "e": "2026-12-24T11:07+01:00",
+      "s": "2026-12-24T11:00+01:00",
+      "e": "2026-12-24T11:05+01:00",
       "typ": "geschaetzt"
      },
      {
@@ -4195,10 +4175,10 @@
       "name": "abnahme kritik liste 4",
       "prio": "vorrang",
       "seit": "10:25",
-      "min": 15,
+      "min": 20,
       "allein": true,
-      "s": "2026-12-24T11:07+01:00",
-      "e": "2026-12-24T11:12+01:00",
+      "s": "2026-12-24T11:05+01:00",
+      "e": "2026-12-24T11:10+01:00",
       "typ": "geschaetzt"
      },
      {
@@ -4208,10 +4188,10 @@
       "name": "abnahme kritik liste 5",
       "prio": "vorrang",
       "seit": "10:25",
-      "min": 15,
+      "min": 20,
       "allein": true,
-      "s": "2026-12-24T11:12+01:00",
-      "e": "2026-12-24T11:17+01:00",
+      "s": "2026-12-24T11:10+01:00",
+      "e": "2026-12-24T11:14+01:00",
       "typ": "geschaetzt"
      },
      {
@@ -4221,22 +4201,21 @@
       "name": "abnahme kritik liste 6",
       "prio": "vorrang",
       "seit": "10:25",
-      "min": 15,
+      "min": 20,
       "allein": true,
-      "s": "2026-12-24T11:17+01:00",
-      "e": "2026-12-24T11:22+01:00",
+      "s": "2026-12-24T11:14+01:00",
+      "e": "2026-12-24T11:19+01:00",
       "typ": "geschaetzt"
      },
      {
-      "label": "vorschau-hoehe-landung",
-      "art": "Lauf",
-      "bereich": "",
-      "name": "vorschau hoehe landung",
-      "prio": "vorrang",
-      "seit": "10:39",
-      "min": 1,
-      "s": "2026-12-24T11:22+01:00",
-      "e": "2026-12-24T11:28+01:00",
+      "label": "disk-guard balance",
+      "art": "Wartung",
+      "bereich": "Plattenpflege",
+      "name": "disk guard balance",
+      "seit": "10:43",
+      "min": 2,
+      "s": "2026-12-24T11:19+01:00",
+      "e": "2026-12-24T11:29+01:00",
       "typ": "geschaetzt"
      },
      {
@@ -4269,32 +4248,33 @@
       "bereich": "",
       "name": "formen unit",
       "seit": "10:36",
-      "min": 4
+      "min": 9
      },
-     {
-      "label": "wt394-umbau",
-      "art": "Lauf",
-      "bereich": "Fernwork",
-      "name": "wt394 umbau",
-      "seit": "10:39",
-      "min": 1
-     }
-    ],
-    "wartet": [
      {
       "label": "fw-nach-landung",
       "art": "Lauf",
       "bereich": "Fernwork",
       "name": "fw nach landung",
-      "seit": "10:39",
-      "min": 1
+      "seit": "10:41",
+      "min": 4
+     }
+    ],
+    "wartet": [
+     {
+      "label": "projects-buendel-b",
+      "art": "Lauf",
+      "bereich": "Projects",
+      "name": "projects buendel b",
+      "prio": "nachrang",
+      "seit": "10:43",
+      "min": 2
      }
     ],
     "plan": [
      {
       "unit": "himmelcad-sccache-waechter",
       "service": "himmelcad-sccache-waechter.service",
-      "wann": "2026-12-24T10:41+01:00",
+      "wann": "2026-12-24T10:46+01:00",
       "wo": "pc",
       "text": "Geplanter Lauf: himmelcad sccache waechter",
       "gestartet_von": "pc"
@@ -4352,20 +4332,12 @@
       "gestartet_von": "pc"
      }
     ],
-    "load5": 10.5,
-    "ram_frei": 6.6,
+    "load5": 9.06,
+    "ram_frei": 8.8,
     "platte_frei": 269,
-    "auslastung": 2.62,
+    "auslastung": 2.27,
     "zustand": "überlastet",
     "kalender": [
-     {
-      "art": "Lauf",
-      "bereich": "",
-      "name": "formen unit",
-      "s": "2026-12-23T16:30+01:00",
-      "e": "2026-12-23T16:43+01:00",
-      "typ": "fertig"
-     },
      {
       "art": "Lauf",
       "bereich": "Fernwork",
@@ -5510,20 +5482,20 @@
       "bereich": "",
       "name": "formen unit",
       "seit": "10:36",
-      "min": 4,
+      "min": 9,
       "s": "2026-12-24T10:36+01:00",
-      "e": "2026-12-24T10:45+01:00",
+      "e": "2026-12-24T10:48+01:00",
       "typ": "laeuft"
      },
      {
-      "label": "wt394-umbau",
+      "label": "fw-nach-landung",
       "art": "Lauf",
       "bereich": "Fernwork",
-      "name": "wt394 umbau",
-      "seit": "10:39",
-      "min": 1,
-      "s": "2026-12-24T10:39+01:00",
-      "e": "2026-12-24T10:48+01:00",
+      "name": "fw nach landung",
+      "seit": "10:41",
+      "min": 4,
+      "s": "2026-12-24T10:41+01:00",
+      "e": "2026-12-24T10:51+01:00",
       "typ": "laeuft"
      },
      {
@@ -5532,19 +5504,20 @@
       "bereich": "",
       "label": "himmelcad-sccache-waechter",
       "typ": "geplant",
-      "s": "2026-12-24T10:41+01:00",
-      "e": "2026-12-24T11:11+01:00",
+      "s": "2026-12-24T10:46+01:00",
+      "e": "2026-12-24T11:16+01:00",
       "dauer_bekannt": false
      },
      {
-      "label": "fw-nach-landung",
+      "label": "projects-buendel-b",
       "art": "Lauf",
-      "bereich": "Fernwork",
-      "name": "fw nach landung",
-      "seit": "10:39",
-      "min": 1,
-      "s": "2026-12-24T10:45+01:00",
-      "e": "2026-12-24T10:56+01:00",
+      "bereich": "Projects",
+      "name": "projects buendel b",
+      "prio": "nachrang",
+      "seit": "10:43",
+      "min": 2,
+      "s": "2026-12-24T10:48+01:00",
+      "e": "2026-12-24T10:57+01:00",
       "typ": "geschaetzt"
      },
      {
@@ -5623,18 +5596,19 @@
     "rolle": "HimmelCAD in der Cloud: Prüfungen vor dem Landen und UI-Tests. Hat einen eigenen Platz nur für Landungen.",
     "laeuft": [
      {
-      "label": "florian-enter-einmal",
+      "label": "pl-v18copy-pins",
       "art": "Lauf",
-      "bereich": "Builder: deine Wünsche",
-      "name": "florian enter einmal",
-      "platz": "2"
+      "bereich": "PhotoLab",
+      "name": "pl v18copy pins",
+      "min": 11,
+      "platz": "1"
      },
      {
       "label": "k0224-buendelkern",
       "art": "Lauf",
       "bereich": "Builder: Fixes aus deiner Kritik",
       "name": "k0224 buendelkern",
-      "min": 14,
+      "min": 18,
       "platz": "3"
      },
      {
@@ -5642,7 +5616,7 @@
       "art": "Lauf",
       "bereich": "Builder: Fixes aus deiner Kritik",
       "name": "k0224 schraffurrand",
-      "min": 15,
+      "min": 19,
       "platz": "8"
      },
      {
@@ -5650,7 +5624,7 @@
       "art": "UI-Test",
       "bereich": "Builder: Fixes aus deiner Kritik",
       "name": "k0224 ein index",
-      "min": 16,
+      "min": 21,
       "platz": "7"
      },
      {
@@ -5658,80 +5632,108 @@
       "art": "Lauf",
       "bereich": "Builder: Fixes aus deiner Kritik",
       "name": "k0224 ein index",
-      "min": 18,
+      "min": 23,
       "platz": "4"
+     },
+     {
+      "label": "florian-enter-einmal",
+      "art": "Lauf",
+      "bereich": "Builder: deine Wünsche",
+      "name": "florian enter einmal",
+      "min": 4,
+      "platz": "2"
      },
      {
       "label": "land-push-vorschau-folgt-linie-k0224-linie-verloren-",
       "art": "Landung",
       "bereich": "",
       "name": "vorschau folgt linie k0224 linie verloren",
-      "min": 2,
+      "min": 7,
       "platz": "land"
-     },
-     {
-      "label": "pl-v18copy-pins",
-      "art": "Lauf",
-      "bereich": "PhotoLab",
-      "name": "pl v18copy pins",
-      "min": 6,
-      "platz": "1"
      }
     ],
     "wartet": [
      {
-      "label": "assembler-einpassen-karten",
-      "art": "Lauf",
+      "label": "ui-vorschau-folgt-rueck-modal",
+      "art": "UI-Test",
       "bereich": "",
-      "name": "assembler einpassen karten"
-     },
-     {
-      "label": "florian-bogen-ausduennen",
-      "art": "Lauf",
-      "bereich": "Builder: deine Wünsche",
-      "name": "florian bogen ausduennen",
-      "min": 10
+      "name": "vorschau folgt rueck modal"
      },
      {
       "label": "ui-umbau-feld-einheiten-25f80d",
       "art": "UI-Test",
       "bereich": "Builder-Umbau",
       "name": "umbau feld einheiten",
-      "min": 103
+      "min": 107
+     },
+     {
+      "label": "florian-hoehenlinien-1040",
+      "art": "Lauf",
+      "bereich": "Builder: deine Wünsche",
+      "name": "florian hoehenlinien 1040",
+      "min": 11
+     },
+     {
+      "label": "ui-photolab-huelle-feld-4bc077",
+      "art": "UI-Test",
+      "bereich": "PhotoLab",
+      "name": "photolab huelle feld",
+      "min": 11
      },
      {
       "label": "ui-umbau-ebenen-nachtra-4c3476",
       "art": "UI-Test",
       "bereich": "Builder-Umbau",
       "name": "umbau ebenen nachtra",
-      "min": 111
+      "min": 116
+     },
+     {
+      "label": "ui-vorschau-folgt-rueck-bc40ce",
+      "art": "UI-Test",
+      "bereich": "",
+      "name": "vorschau folgt rueck",
+      "min": 13
      },
      {
       "label": "ui-HEAD-18c5b9",
       "art": "UI-Test",
       "bereich": "Builder",
       "name": "HEAD",
-      "min": 129
+      "min": 134
      },
      {
       "label": "ui-k0224-rangfolge-lese-8781eb",
       "art": "UI-Test",
       "bereich": "Builder: Fixes aus deiner Kritik",
       "name": "k0224 rangfolge lese",
-      "min": 129
+      "min": 134
      },
      {
       "label": "ui-k0220-bildzaehler-f5bd75",
       "art": "UI-Test",
       "bereich": "Builder: Fixes aus deiner Kritik",
       "name": "k0220 bildzaehler",
-      "min": 143
+      "min": 148
      },
      {
-      "label": "ui-k0226-import-einmal-7cd037",
+      "label": "florian-bogen-ausduennen",
+      "art": "Lauf",
+      "bereich": "Builder: deine Wünsche",
+      "name": "florian bogen ausduennen",
+      "min": 15
+     },
+     {
+      "label": "layout-zwei",
+      "art": "Lauf",
+      "bereich": "Builder: Layoutvorlagen",
+      "name": "layout zwei",
+      "min": 2
+     },
+     {
+      "label": "ui-vorschau-folgt-warten-typen",
       "art": "UI-Test",
-      "bereich": "Builder: Fixes aus deiner Kritik",
-      "name": "k0226 import einmal",
+      "bereich": "",
+      "name": "vorschau folgt warten typen",
       "min": 2
      },
      {
@@ -5739,34 +5741,41 @@
       "art": "UI-Test",
       "bereich": "Builder",
       "name": "e18 symboldrehung",
-      "min": 21
+      "min": 25
      },
      {
       "label": "icons-register1",
       "art": "Lauf",
       "bereich": "Symbolbibliothek",
       "name": "icons register1",
-      "min": 28
+      "min": 33
      },
      {
       "label": "ui-klang-auslieferung-58a774",
       "art": "UI-Test",
       "bereich": "Soundtrack",
       "name": "klang auslieferung",
-      "min": 31
+      "min": 36
      },
      {
-      "label": "florian-hoehenlinien-1040",
+      "label": "assembler-einpassen-karten",
       "art": "Lauf",
-      "bereich": "Builder: deine Wünsche",
-      "name": "florian hoehenlinien 1040",
-      "min": 6
+      "bereich": "",
+      "name": "assembler einpassen karten",
+      "min": 4
      },
      {
-      "label": "ui-photolab-huelle-feld-4bc077",
+      "label": "ui-florian-ziel-1",
       "art": "UI-Test",
-      "bereich": "PhotoLab",
-      "name": "photolab huelle feld",
+      "bereich": "Builder: deine Wünsche",
+      "name": "florian ziel 1",
+      "min": 4
+     },
+     {
+      "label": "ui-k0226-import-einmal-7cd037",
+      "art": "UI-Test",
+      "bereich": "Builder: Fixes aus deiner Kritik",
+      "name": "k0226 import einmal",
       "min": 6
      },
      {
@@ -5774,28 +5783,21 @@
       "art": "UI-Test",
       "bereich": "Builder",
       "name": "HEAD",
-      "min": 61
+      "min": 66
      },
      {
       "label": "ui-feldpfeil-nachtrag-bea6ac",
       "art": "UI-Test",
       "bereich": "",
       "name": "feldpfeil nachtrag",
-      "min": 76
-     },
-     {
-      "label": "ui-vorschau-folgt-rueck-bc40ce",
-      "art": "UI-Test",
-      "bereich": "",
-      "name": "vorschau folgt rueck",
-      "min": 8
+      "min": 81
      }
     ],
     "plan": [],
-    "load5": 82.52,
-    "ram_frei": 29.3,
-    "platte_frei": 38,
-    "auslastung": 5.16,
+    "load5": 86.57,
+    "ram_frei": 26.1,
+    "platte_frei": 36,
+    "auslastung": 5.41,
     "zustand": "überlastet",
     "plaetze": 4,
     "kalender": [
@@ -5805,14 +5807,6 @@
       "name": "k0220 paket b7",
       "s": "2026-12-23T16:32+01:00",
       "e": "2026-12-23T17:15+01:00",
-      "typ": "fertig"
-     },
-     {
-      "art": "Lauf",
-      "bereich": "",
-      "name": "raumfolge",
-      "s": "2026-12-23T16:37+01:00",
-      "e": "2026-12-23T16:42+01:00",
       "typ": "fertig"
      },
      {
@@ -10497,10 +10491,10 @@
       "art": "Lauf",
       "bereich": "Builder: Fixes aus deiner Kritik",
       "name": "k0224 ein index",
-      "min": 18,
+      "min": 23,
       "platz": "4",
       "s": "2026-12-24T10:22+01:00",
-      "e": "2026-12-24T10:43+01:00",
+      "e": "2026-12-24T10:48+01:00",
       "typ": "laeuft"
      },
      {
@@ -10526,10 +10520,10 @@
       "art": "UI-Test",
       "bereich": "Builder: Fixes aus deiner Kritik",
       "name": "k0224 ein index",
-      "min": 16,
+      "min": 21,
       "platz": "7",
       "s": "2026-12-24T10:24+01:00",
-      "e": "2026-12-24T10:43+01:00",
+      "e": "2026-12-24T10:48+01:00",
       "typ": "laeuft"
      },
      {
@@ -10537,21 +10531,10 @@
       "art": "Lauf",
       "bereich": "Builder: Fixes aus deiner Kritik",
       "name": "k0224 schraffurrand",
-      "min": 15,
+      "min": 19,
       "platz": "8",
-      "s": "2026-12-24T10:25+01:00",
-      "e": "2026-12-24T10:49+01:00",
-      "typ": "laeuft"
-     },
-     {
-      "label": "k0224-buendelkern",
-      "art": "Lauf",
-      "bereich": "Builder: Fixes aus deiner Kritik",
-      "name": "k0224 buendelkern",
-      "min": 14,
-      "platz": "3",
       "s": "2026-12-24T10:26+01:00",
-      "e": "2026-12-24T10:43+01:00",
+      "e": "2026-12-24T10:50+01:00",
       "typ": "laeuft"
      },
      {
@@ -10562,6 +10545,17 @@
       "e": "2026-12-24T10:37+01:00",
       "typ": "fertig",
       "rot": true
+     },
+     {
+      "label": "k0224-buendelkern",
+      "art": "Lauf",
+      "bereich": "Builder: Fixes aus deiner Kritik",
+      "name": "k0224 buendelkern",
+      "min": 18,
+      "platz": "3",
+      "s": "2026-12-24T10:27+01:00",
+      "e": "2026-12-24T10:48+01:00",
+      "typ": "laeuft"
      },
      {
       "art": "Landung",
@@ -10580,14 +10574,30 @@
       "typ": "fertig"
      },
      {
+      "art": "UI-Test",
+      "bereich": "",
+      "name": "vorschau folgt warte",
+      "s": "2026-12-24T10:34+01:00",
+      "e": "2026-12-24T10:42+01:00",
+      "typ": "fertig"
+     },
+     {
+      "art": "UI-Test",
+      "bereich": "Symbolbibliothek",
+      "name": "icons blind3b",
+      "s": "2026-12-24T10:34+01:00",
+      "e": "2026-12-24T10:42+01:00",
+      "typ": "fertig"
+     },
+     {
       "label": "pl-v18copy-pins",
       "art": "Lauf",
       "bereich": "PhotoLab",
       "name": "pl v18copy pins",
-      "min": 6,
+      "min": 11,
       "platz": "1",
       "s": "2026-12-24T10:34+01:00",
-      "e": "2026-12-24T10:43+01:00",
+      "e": "2026-12-24T10:48+01:00",
       "typ": "laeuft"
      },
      {
@@ -10603,10 +10613,10 @@
       "art": "Landung",
       "bereich": "",
       "name": "vorschau folgt linie k0224 linie verloren",
-      "min": 2,
+      "min": 7,
       "platz": "land",
       "s": "2026-12-24T10:38+01:00",
-      "e": "2026-12-24T10:45+01:00",
+      "e": "2026-12-24T10:48+01:00",
       "typ": "laeuft"
      },
      {
@@ -10614,28 +10624,19 @@
       "art": "Lauf",
       "bereich": "Builder: deine Wünsche",
       "name": "florian enter einmal",
+      "min": 4,
       "platz": "2",
-      "s": "2026-12-24T10:40+01:00",
-      "e": "2026-12-24T10:49+01:00",
+      "s": "2026-12-24T10:41+01:00",
+      "e": "2026-12-24T10:50+01:00",
       "typ": "laeuft"
      },
      {
-      "label": "assembler-einpassen-karten",
-      "art": "Lauf",
+      "label": "ui-vorschau-folgt-rueck-modal",
+      "art": "UI-Test",
       "bereich": "",
-      "name": "assembler einpassen karten",
-      "s": "2026-12-24T10:43+01:00",
-      "e": "2026-12-24T10:52+01:00",
-      "typ": "geschaetzt"
-     },
-     {
-      "label": "florian-bogen-ausduennen",
-      "art": "Lauf",
-      "bereich": "Builder: deine Wünsche",
-      "name": "florian bogen ausduennen",
-      "min": 10,
-      "s": "2026-12-24T10:43+01:00",
-      "e": "2026-12-24T10:52+01:00",
+      "name": "vorschau folgt rueck modal",
+      "s": "2026-12-24T10:48+01:00",
+      "e": "2026-12-24T10:53+01:00",
       "typ": "geschaetzt"
      },
      {
@@ -10643,89 +10644,9 @@
       "art": "UI-Test",
       "bereich": "Builder-Umbau",
       "name": "umbau feld einheiten",
-      "min": 103,
-      "s": "2026-12-24T10:43+01:00",
-      "e": "2026-12-24T10:51+01:00",
-      "typ": "geschaetzt"
-     },
-     {
-      "label": "ui-umbau-ebenen-nachtra-4c3476",
-      "art": "UI-Test",
-      "bereich": "Builder-Umbau",
-      "name": "umbau ebenen nachtra",
-      "min": 111,
-      "s": "2026-12-24T10:43+01:00",
-      "e": "2026-12-24T11:01+01:00",
-      "typ": "geschaetzt"
-     },
-     {
-      "label": "ui-HEAD-18c5b9",
-      "art": "UI-Test",
-      "bereich": "Builder",
-      "name": "HEAD",
-      "min": 129,
-      "s": "2026-12-24T10:45+01:00",
-      "e": "2026-12-24T10:52+01:00",
-      "typ": "geschaetzt"
-     },
-     {
-      "label": "ui-k0224-rangfolge-lese-8781eb",
-      "art": "UI-Test",
-      "bereich": "Builder: Fixes aus deiner Kritik",
-      "name": "k0224 rangfolge lese",
-      "min": 129,
-      "s": "2026-12-24T10:49+01:00",
+      "min": 107,
+      "s": "2026-12-24T10:48+01:00",
       "e": "2026-12-24T10:56+01:00",
-      "typ": "geschaetzt"
-     },
-     {
-      "label": "ui-k0220-bildzaehler-f5bd75",
-      "art": "UI-Test",
-      "bereich": "Builder: Fixes aus deiner Kritik",
-      "name": "k0220 bildzaehler",
-      "min": 143,
-      "s": "2026-12-24T10:49+01:00",
-      "e": "2026-12-24T10:53+01:00",
-      "typ": "geschaetzt"
-     },
-     {
-      "label": "ui-k0226-import-einmal-7cd037",
-      "art": "UI-Test",
-      "bereich": "Builder: Fixes aus deiner Kritik",
-      "name": "k0226 import einmal",
-      "min": 2,
-      "s": "2026-12-24T10:51+01:00",
-      "e": "2026-12-24T10:59+01:00",
-      "typ": "geschaetzt"
-     },
-     {
-      "label": "ui-e18-symboldrehung-b28074",
-      "art": "UI-Test",
-      "bereich": "Builder",
-      "name": "e18 symboldrehung",
-      "min": 21,
-      "s": "2026-12-24T10:52+01:00",
-      "e": "2026-12-24T10:59+01:00",
-      "typ": "geschaetzt"
-     },
-     {
-      "label": "icons-register1",
-      "art": "Lauf",
-      "bereich": "Symbolbibliothek",
-      "name": "icons register1",
-      "min": 28,
-      "s": "2026-12-24T10:52+01:00",
-      "e": "2026-12-24T11:01+01:00",
-      "typ": "geschaetzt"
-     },
-     {
-      "label": "ui-klang-auslieferung-58a774",
-      "art": "UI-Test",
-      "bereich": "Soundtrack",
-      "name": "klang auslieferung",
-      "min": 31,
-      "s": "2026-12-24T10:52+01:00",
-      "e": "2026-12-24T11:00+01:00",
       "typ": "geschaetzt"
      },
      {
@@ -10733,9 +10654,9 @@
       "art": "Lauf",
       "bereich": "Builder: deine Wünsche",
       "name": "florian hoehenlinien 1040",
-      "min": 6,
-      "s": "2026-12-24T10:53+01:00",
-      "e": "2026-12-24T11:03+01:00",
+      "min": 11,
+      "s": "2026-12-24T10:48+01:00",
+      "e": "2026-12-24T10:57+01:00",
       "typ": "geschaetzt"
      },
      {
@@ -10743,29 +10664,19 @@
       "art": "UI-Test",
       "bereich": "PhotoLab",
       "name": "photolab huelle feld",
-      "min": 6,
-      "s": "2026-12-24T10:56+01:00",
-      "e": "2026-12-24T11:04+01:00",
+      "min": 11,
+      "s": "2026-12-24T10:48+01:00",
+      "e": "2026-12-24T10:55+01:00",
       "typ": "geschaetzt"
      },
      {
-      "label": "ui-HEAD-614cb2",
+      "label": "ui-umbau-ebenen-nachtra-4c3476",
       "art": "UI-Test",
-      "bereich": "Builder",
-      "name": "HEAD",
-      "min": 61,
-      "s": "2026-12-24T10:59+01:00",
+      "bereich": "Builder-Umbau",
+      "name": "umbau ebenen nachtra",
+      "min": 116,
+      "s": "2026-12-24T10:48+01:00",
       "e": "2026-12-24T11:05+01:00",
-      "typ": "geschaetzt"
-     },
-     {
-      "label": "ui-feldpfeil-nachtrag-bea6ac",
-      "art": "UI-Test",
-      "bereich": "",
-      "name": "feldpfeil nachtrag",
-      "min": 76,
-      "s": "2026-12-24T10:59+01:00",
-      "e": "2026-12-24T11:06+01:00",
       "typ": "geschaetzt"
      },
      {
@@ -10773,9 +10684,149 @@
       "art": "UI-Test",
       "bereich": "",
       "name": "vorschau folgt rueck",
-      "min": 8,
+      "min": 13,
+      "s": "2026-12-24T10:50+01:00",
+      "e": "2026-12-24T10:57+01:00",
+      "typ": "geschaetzt"
+     },
+     {
+      "label": "ui-HEAD-18c5b9",
+      "art": "UI-Test",
+      "bereich": "Builder",
+      "name": "HEAD",
+      "min": 134,
+      "s": "2026-12-24T10:50+01:00",
+      "e": "2026-12-24T10:56+01:00",
+      "typ": "geschaetzt"
+     },
+     {
+      "label": "ui-k0224-rangfolge-lese-8781eb",
+      "art": "UI-Test",
+      "bereich": "Builder: Fixes aus deiner Kritik",
+      "name": "k0224 rangfolge lese",
+      "min": 134,
+      "s": "2026-12-24T10:53+01:00",
+      "e": "2026-12-24T11:00+01:00",
+      "typ": "geschaetzt"
+     },
+     {
+      "label": "ui-k0220-bildzaehler-f5bd75",
+      "art": "UI-Test",
+      "bereich": "Builder: Fixes aus deiner Kritik",
+      "name": "k0220 bildzaehler",
+      "min": 148,
+      "s": "2026-12-24T10:55+01:00",
+      "e": "2026-12-24T10:59+01:00",
+      "typ": "geschaetzt"
+     },
+     {
+      "label": "florian-bogen-ausduennen",
+      "art": "Lauf",
+      "bereich": "Builder: deine Wünsche",
+      "name": "florian bogen ausduennen",
+      "min": 15,
+      "s": "2026-12-24T10:56+01:00",
+      "e": "2026-12-24T11:05+01:00",
+      "typ": "geschaetzt"
+     },
+     {
+      "label": "layout-zwei",
+      "art": "Lauf",
+      "bereich": "Builder: Layoutvorlagen",
+      "name": "layout zwei",
+      "min": 2,
+      "s": "2026-12-24T10:56+01:00",
+      "e": "2026-12-24T11:05+01:00",
+      "typ": "geschaetzt"
+     },
+     {
+      "label": "ui-vorschau-folgt-warten-typen",
+      "art": "UI-Test",
+      "bereich": "",
+      "name": "vorschau folgt warten typen",
+      "min": 2,
+      "s": "2026-12-24T10:57+01:00",
+      "e": "2026-12-24T11:04+01:00",
+      "typ": "geschaetzt"
+     },
+     {
+      "label": "ui-e18-symboldrehung-b28074",
+      "art": "UI-Test",
+      "bereich": "Builder",
+      "name": "e18 symboldrehung",
+      "min": 25,
+      "s": "2026-12-24T10:57+01:00",
+      "e": "2026-12-24T11:05+01:00",
+      "typ": "geschaetzt"
+     },
+     {
+      "label": "icons-register1",
+      "art": "Lauf",
+      "bereich": "Symbolbibliothek",
+      "name": "icons register1",
+      "min": 33,
+      "s": "2026-12-24T10:59+01:00",
+      "e": "2026-12-24T11:09+01:00",
+      "typ": "geschaetzt"
+     },
+     {
+      "label": "ui-klang-auslieferung-58a774",
+      "art": "UI-Test",
+      "bereich": "Soundtrack",
+      "name": "klang auslieferung",
+      "min": 36,
       "s": "2026-12-24T11:00+01:00",
       "e": "2026-12-24T11:07+01:00",
+      "typ": "geschaetzt"
+     },
+     {
+      "label": "assembler-einpassen-karten",
+      "art": "Lauf",
+      "bereich": "",
+      "name": "assembler einpassen karten",
+      "min": 4,
+      "s": "2026-12-24T11:04+01:00",
+      "e": "2026-12-24T11:14+01:00",
+      "typ": "geschaetzt"
+     },
+     {
+      "label": "ui-florian-ziel-1",
+      "art": "UI-Test",
+      "bereich": "Builder: deine Wünsche",
+      "name": "florian ziel 1",
+      "min": 4,
+      "s": "2026-12-24T11:05+01:00",
+      "e": "2026-12-24T11:12+01:00",
+      "typ": "geschaetzt"
+     },
+     {
+      "label": "ui-k0226-import-einmal-7cd037",
+      "art": "UI-Test",
+      "bereich": "Builder: Fixes aus deiner Kritik",
+      "name": "k0226 import einmal",
+      "min": 6,
+      "s": "2026-12-24T11:05+01:00",
+      "e": "2026-12-24T11:12+01:00",
+      "typ": "geschaetzt"
+     },
+     {
+      "label": "ui-HEAD-614cb2",
+      "art": "UI-Test",
+      "bereich": "Builder",
+      "name": "HEAD",
+      "min": 66,
+      "s": "2026-12-24T11:05+01:00",
+      "e": "2026-12-24T11:11+01:00",
+      "typ": "geschaetzt"
+     },
+     {
+      "label": "ui-feldpfeil-nachtrag-bea6ac",
+      "art": "UI-Test",
+      "bereich": "",
+      "name": "feldpfeil nachtrag",
+      "min": 81,
+      "s": "2026-12-24T11:05+01:00",
+      "e": "2026-12-24T11:13+01:00",
       "typ": "geschaetzt"
      }
     ]
@@ -10794,25 +10845,11 @@
     "rolle": "Fernwork- und Projects-Tests, dazu einige HimmelCAD-Plätze. Testkonto ohne Kosten, Oracle kann sie jederzeit einziehen.",
     "laeuft": [
      {
-      "label": "ui-vorschau-folgt-warte-d434b2",
-      "art": "UI-Test",
-      "bereich": "",
-      "name": "vorschau folgt warte",
-      "min": 6
-     },
-     {
       "label": "ui-k0220-hoehenlinien-c7389d",
       "art": "UI-Test",
       "bereich": "Builder: Fixes aus deiner Kritik",
       "name": "k0220 hoehenlinien",
-      "min": 6
-     },
-     {
-      "label": "ui-icons-blind3b",
-      "art": "UI-Test",
-      "bereich": "Symbolbibliothek",
-      "name": "icons blind3b",
-      "min": 7
+      "min": 11
      }
     ],
     "wartet": [],
@@ -10827,197 +10864,129 @@
       "dauer": 161
      }
     ],
-    "load5": 61.96,
-    "ram_frei": 17.4,
+    "load5": 40.57,
+    "ram_frei": 22.3,
     "platte_frei": 14,
-    "auslastung": 3.87,
+    "auslastung": 2.54,
     "zustand": "überlastet",
     "projects_frei": "2 von 3",
     "fwschlange": [
      {
-      "label": "projects-e2e messung-ursache-392",
-      "art": "Fernwork-Test",
-      "min": 7,
-      "bereich": "Fernwork",
-      "name": "messung ursache 392"
-     },
-     {
-      "label": "projects-e2e aeltere-mails-409",
-      "art": "Fernwork-Test",
-      "min": 5,
-      "bereich": "Fernwork",
-      "name": "aeltere mails 409"
-     },
-     {
       "label": "unit",
       "art": "Fernwork-Test",
-      "min": 1,
+      "min": 6,
       "bereich": "Fernwork",
       "name": "unit"
      },
      {
-      "label": "projects-e2e messung-ursache-392",
+      "label": "projects-e2e aeltere-mails-409",
       "art": "Fernwork-Test",
-      "min": 0,
+      "min": 1,
       "bereich": "Fernwork",
-      "name": "messung ursache 392"
-     },
-     {
-      "label": "projects-e2e messung-ursache-392",
-      "art": "Fernwork-Test",
-      "min": 0,
-      "bereich": "Fernwork",
-      "name": "messung ursache 392"
-     },
-     {
-      "label": "spec pdf-form-text-field",
-      "art": "Fernwork-Test",
-      "min": 47,
-      "bereich": "PDF-Editor",
-      "name": "pdf form text field"
+      "name": "aeltere mails 409"
      },
      {
       "label": "spec pdf-drag-compositio",
       "art": "Fernwork-Test",
-      "min": 31,
+      "min": 36,
       "bereich": "PDF-Editor",
       "name": "pdf drag compositio"
      },
      {
       "label": "spec pdf-typed-square-me",
       "art": "Fernwork-Test",
-      "min": 25,
+      "min": 29,
       "bereich": "PDF-Editor",
       "name": "pdf typed square me"
      },
      {
       "label": "critical",
       "art": "Fernwork-Test",
-      "min": 23,
+      "min": 27,
       "bereich": "Fernwork",
       "name": "critical"
      },
      {
       "label": "spec pdf-substitute",
       "art": "Fernwork-Test",
-      "min": 22,
+      "min": 27,
       "bereich": "PDF-Editor",
       "name": "pdf substitute"
      },
      {
       "label": "spec pdf-substitute",
       "art": "Fernwork-Test",
-      "min": 22,
+      "min": 27,
       "bereich": "PDF-Editor",
       "name": "pdf substitute"
      },
      {
       "label": "affected --specs",
       "art": "Fernwork-Test",
-      "min": 15,
+      "min": 20,
       "bereich": "Fernwork",
       "name": "  specs"
      }
     ],
     "kalender": [
      {
-      "label": "spec pdf-form-text-field",
-      "art": "Fernwork-Test",
-      "min": 47,
-      "bereich": "PDF-Editor",
-      "name": "pdf form text field",
-      "s": "2026-12-24T09:53+01:00",
-      "e": "2026-12-24T10:50+01:00",
-      "typ": "laeuft"
-     },
-     {
       "label": "spec pdf-drag-compositio",
       "art": "Fernwork-Test",
-      "min": 31,
+      "min": 36,
       "bereich": "PDF-Editor",
       "name": "pdf drag compositio",
       "s": "2026-12-24T10:09+01:00",
-      "e": "2026-12-24T10:50+01:00",
+      "e": "2026-12-24T10:55+01:00",
       "typ": "laeuft"
      },
      {
       "label": "spec pdf-typed-square-me",
       "art": "Fernwork-Test",
-      "min": 25,
+      "min": 29,
       "bereich": "PDF-Editor",
       "name": "pdf typed square me",
-      "s": "2026-12-24T10:15+01:00",
-      "e": "2026-12-24T10:50+01:00",
+      "s": "2026-12-24T10:16+01:00",
+      "e": "2026-12-24T10:55+01:00",
       "typ": "laeuft"
      },
      {
       "label": "critical",
       "art": "Fernwork-Test",
-      "min": 23,
+      "min": 27,
       "bereich": "Fernwork",
       "name": "critical",
-      "s": "2026-12-24T10:17+01:00",
-      "e": "2026-12-24T10:50+01:00",
+      "s": "2026-12-24T10:18+01:00",
+      "e": "2026-12-24T10:55+01:00",
       "typ": "laeuft"
      },
      {
       "label": "spec pdf-substitute",
       "art": "Fernwork-Test",
-      "min": 22,
+      "min": 27,
       "bereich": "PDF-Editor",
       "name": "pdf substitute",
       "s": "2026-12-24T10:18+01:00",
-      "e": "2026-12-24T10:50+01:00",
+      "e": "2026-12-24T10:55+01:00",
       "typ": "laeuft"
      },
      {
       "label": "spec pdf-substitute",
       "art": "Fernwork-Test",
-      "min": 22,
+      "min": 27,
       "bereich": "PDF-Editor",
       "name": "pdf substitute",
       "s": "2026-12-24T10:18+01:00",
-      "e": "2026-12-24T10:50+01:00",
+      "e": "2026-12-24T10:55+01:00",
       "typ": "laeuft"
      },
      {
       "label": "affected --specs",
       "art": "Fernwork-Test",
-      "min": 15,
+      "min": 20,
       "bereich": "Fernwork",
       "name": "  specs",
       "s": "2026-12-24T10:25+01:00",
-      "e": "2026-12-24T10:50+01:00",
-      "typ": "laeuft"
-     },
-     {
-      "label": "ui-icons-blind3b",
-      "art": "UI-Test",
-      "bereich": "Symbolbibliothek",
-      "name": "icons blind3b",
-      "min": 7,
-      "s": "2026-12-24T10:33+01:00",
-      "e": "2026-12-24T10:43+01:00",
-      "typ": "laeuft"
-     },
-     {
-      "label": "projects-e2e messung-ursache-392",
-      "art": "Fernwork-Test",
-      "min": 7,
-      "bereich": "Fernwork",
-      "name": "messung ursache 392",
-      "s": "2026-12-24T10:33+01:00",
-      "e": "2026-12-24T10:50+01:00",
-      "typ": "laeuft"
-     },
-     {
-      "label": "ui-vorschau-folgt-warte-d434b2",
-      "art": "UI-Test",
-      "bereich": "",
-      "name": "vorschau folgt warte",
-      "min": 6,
-      "s": "2026-12-24T10:34+01:00",
-      "e": "2026-12-24T10:44+01:00",
+      "e": "2026-12-24T10:55+01:00",
       "typ": "laeuft"
      },
      {
@@ -11025,49 +10994,29 @@
       "art": "UI-Test",
       "bereich": "Builder: Fixes aus deiner Kritik",
       "name": "k0220 hoehenlinien",
-      "min": 6,
+      "min": 11,
       "s": "2026-12-24T10:34+01:00",
       "e": "2026-12-24T10:49+01:00",
       "typ": "laeuft"
      },
      {
-      "label": "projects-e2e aeltere-mails-409",
-      "art": "Fernwork-Test",
-      "min": 5,
-      "bereich": "Fernwork",
-      "name": "aeltere mails 409",
-      "s": "2026-12-24T10:35+01:00",
-      "e": "2026-12-24T10:50+01:00",
-      "typ": "laeuft"
-     },
-     {
       "label": "unit",
       "art": "Fernwork-Test",
-      "min": 1,
+      "min": 6,
       "bereich": "Fernwork",
       "name": "unit",
       "s": "2026-12-24T10:39+01:00",
-      "e": "2026-12-24T10:50+01:00",
+      "e": "2026-12-24T10:55+01:00",
       "typ": "laeuft"
      },
      {
-      "label": "projects-e2e messung-ursache-392",
+      "label": "projects-e2e aeltere-mails-409",
       "art": "Fernwork-Test",
-      "min": 0,
+      "min": 1,
       "bereich": "Fernwork",
-      "name": "messung ursache 392",
-      "s": "2026-12-24T10:40+01:00",
-      "e": "2026-12-24T10:50+01:00",
-      "typ": "laeuft"
-     },
-     {
-      "label": "projects-e2e messung-ursache-392",
-      "art": "Fernwork-Test",
-      "min": 0,
-      "bereich": "Fernwork",
-      "name": "messung ursache 392",
-      "s": "2026-12-24T10:40+01:00",
-      "e": "2026-12-24T10:50+01:00",
+      "name": "aeltere mails 409",
+      "s": "2026-12-24T10:44+01:00",
+      "e": "2026-12-24T10:55+01:00",
       "typ": "laeuft"
      },
      {
@@ -11099,7 +11048,7 @@
     "wartet": [],
     "plan": [],
     "ram_frei": 4.0,
-    "platte_frei": 13,
+    "platte_frei": 14,
     "zustand": "frei",
     "kalender": []
    },
@@ -11121,13 +11070,11 @@
   ],
   "landezug": {
    "spitze": "k0224-linie-verloren",
-   "seit": 3,
-   "pruefung": 3,
-   "wartend": 5,
+   "seit": 8,
+   "pruefung": 1,
+   "wartend": 7,
    "prueft": [
-    "k0220-hoehen-kanten",
-    "k0224-linie-verloren",
-    "umbau-groessen-schleife"
+    "k0224-linie-verloren"
    ]
   }
  }
