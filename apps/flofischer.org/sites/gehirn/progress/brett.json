@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-24T20:55:57+01:00",
+ "stand": "2026-12-24T21:01:44+01:00",
  "env": "11f2da0d-e3f1-4e3b-9ff9-58f1ba7e359a",
  "repos": [
   {
@@ -1769,7 +1769,8 @@
    "in": "pdf-text",
    "titel": "Text verschwindet nach Strg+B (fett): erste Buchstaben fehlen",
    "status": "arbeit",
-   "erklaerung": "Im PDF-Editor gehen nach Strg+B die ersten getippten Buchstaben verloren. Der erste Fix hat den Test nicht bestanden (28 von 39 Durchläufen in Ordnung), eine Korrektur ist schon da. Bis 17 Uhr sind noch zwei vorgezogene Testläufe erlaubt, bleibt er rot, hält der Editor Tasten kurz zurück. Bis dahin nach Strg+B kurz warten, bevor du weitertippst."
+   "erklaerung": "Im PDF-Editor gehen nach Strg+B die ersten getippten Buchstaben verloren. Der erste Fix hat den Test nicht bestanden (28 von 39 Durchläufen in Ordnung), eine Korrektur ist schon da. Bis 17 Uhr sind noch zwei vorgezogene Testläufe erlaubt, bleibt er rot, hält der Editor Tasten kurz zurück. Bis dahin nach Strg+B kurz warten, bevor du weitertippst.",
+   "notiz": "Ausgangszahl vor den Fixes: ein Wort fett 20 von 180 Fällen ohne Fehler, 4 von 90 PDFs ganz fehlerfrei (Messung streng); Fixes fertig, Messung damit läuft (20:58)"
   },
   {
    "id": "b-vbox-singular",
@@ -1830,7 +1831,8 @@
    "in": "pdf-text",
    "titel": "Enter in einer Zeile: alte Zeile rutscht, Fett geht verloren",
    "status": "arbeit",
-   "erklaerung": "Bei Enter in einer Textzeile rutscht die alte Zeile etwas nach unten, und Fett geht manchmal verloren. Außerdem wurde einmal eine ganze Zeile fett, obwohl nur ein Wort geändert wurde. Beides ist verteilt und wird behoben."
+   "erklaerung": "Bei Enter in einer Textzeile rutscht die alte Zeile etwas nach unten, und Fett geht manchmal verloren. Außerdem wurde einmal eine ganze Zeile fett, obwohl nur ein Wort geändert wurde. Beides ist verteilt und wird behoben.",
+   "notiz": "Ausgangszahl vor den Fixes: Enter in einer Zeile 9 von 181 Fällen ohne Fehler, 0 von 91 PDFs ganz fehlerfrei (Messung streng); Fixes fertig, Messung damit läuft (20:58)"
   },
   {
    "id": "pdf-formspeichern",
@@ -1934,6 +1936,13 @@
    "tid": "e7291c98-e8eb-45b3-ae89-0a3160e7fbff",
    "notiz": "in der Testversion noch drin, Behebung nach der Testversion",
    "erklaerung": "Ändert zum Beispiel der Agent-Chat die Punktart, zeigt die Ansicht weiter das alte Aussehen. Der Fehler ist in der Testversion noch enthalten. Er soll nach der Testversion behoben werden."
+  },
+  {
+   "id": "pdf-fett-schrift",
+   "in": "pdf-text",
+   "titel": "Fett geht bei manchen Schriften gar nicht (z. B. Aptos, Standardschrift in Word)",
+   "status": "arbeit",
+   "erklaerung": "Bei manchen Schriften fehlt dem Editor eine fette Version, deshalb kommt nur der Hinweis, eine Schriftdatei hochzuladen. Das soll vor PDF 0.1.3 besser werden: Der Editor macht die vorhandenen Buchstaben einfach kräftiger, die Schrift bleibt dieselbe. Der Text-Agent probiert es an drei Dateien aus und zeigt das Bild, bevor es ganz eingebaut wird."
   }
  ],
  "fragen": [
@@ -2184,7 +2193,7 @@
    "tut": "Landereihe: 15 Pakete (knapp 3 Runden), Stand der Testversion 21:00, danach gut 1 Std. Endprüfung",
    "lage": "wartet",
    "wartet": "Landungen, dann 0.2.22",
-   "zuletzt": "20:52"
+   "zuletzt": "20:59"
   },
   {
    "id": "k-import",
@@ -2272,7 +2281,7 @@
    "tut": "Leere Doppel-Commits behoben, Mindestzahlen eingereiht, jetzt wackelnde Prüfungen",
    "lage": "laeuft",
    "wartet": "Beleg mit echten Klicks bis 12:15",
-   "zuletzt": "20:52"
+   "zuletzt": "20:59"
   },
   {
    "id": "c-umbau",
@@ -2398,7 +2407,7 @@
    "tut": "Absturz-Fix und gemeinsame Landung, danach Formen-Zweig",
    "lage": "wartet",
    "wartet": "Kinder",
-   "zuletzt": "20:48"
+   "zuletzt": "20:58"
   },
   {
    "id": "k-text",
@@ -2409,7 +2418,7 @@
    "tut": "Messlücke geschlossen, große Karte 1,3 s, Bericht mit beiden Zahlen",
    "lage": "laeuft",
    "wartet": "Messfenster 15:30",
-   "zuletzt": "20:54"
+   "zuletzt": "20:59"
   },
   {
    "id": "k-pdfium",
@@ -2420,7 +2429,7 @@
    "tut": "Absturz-Fix in Prüfung mit Vorrang, gemeinsame Landung läuft am PC",
    "lage": "wartet",
    "wartet": "Zieh-Tests, critical, Unit",
-   "zuletzt": "20:51"
+   "zuletzt": "20:56"
   },
   {
    "id": "k-formen",
@@ -2474,7 +2483,7 @@
    "tut": "Lastverteilung alle 5 min, Vorrang für PDF-Absturz-Fix, PC-Platte bremst",
    "lage": "laeuft",
    "wartet": "",
-   "zuletzt": "20:52"
+   "zuletzt": "20:59"
   },
   {
    "id": "k-winpruefer",
@@ -2484,7 +2493,7 @@
    "tid": "thread:delegated-task:command%3Amcp%3A3a6ab082-428e-4dfa-8795-ef515934c665%3Adelegate-task%3A93db7b4f-2655-4229-9028-b534c2d0b3f4",
    "tut": "Windows-Abnahme 0.2.22: Altpläne 3× rot, Gelände grün, jetzt Startfenster bei 125 %",
    "lage": "laeuft",
-   "zuletzt": "20:46"
+   "zuletzt": "20:58"
   },
   {
    "id": "k-kritikpruefer",
@@ -2495,7 +2504,7 @@
    "tut": "Kritikliste und Layer-Dreifachklick am Release-Kandidaten",
    "lage": "wartet",
    "wartet": "Platz am Laptop",
-   "zuletzt": "20:54"
+   "zuletzt": "20:56"
   },
   {
    "id": "c-luecken",
@@ -2790,7 +2799,7 @@
    "tid": "thread:delegated-task:command%3Amcp%3A5a4d5e06-8103-4c12-87d7-85183d737a8b%3Adelegate-task%3Ab7090ef8-b28e-443b-ad87-e8bf24d6626c",
    "tut": "PDF mobil: Zweittab, Zurück-Taste, Griffe",
    "lage": "laeuft",
-   "zuletzt": "20:54"
+   "zuletzt": "20:59"
   },
   {
    "id": "k-nachbau1",
@@ -2823,7 +2832,7 @@
    "tut": "Baut Gelände, Damm und Schnitte im Builder nach (Fehlersuche)",
    "lage": "wartet",
    "wartet": "wartet auf freien Platz am Laptop",
-   "zuletzt": "20:54"
+   "zuletzt": "20:57"
   },
   {
    "id": "k-asym-blind4",
@@ -2843,7 +2852,7 @@
    "tid": "thread:delegated-task:command%3Amcp%3Af6e2a8ee-55a8-41c4-9fce-9caef23d194d%3Adelegate-task%3A82f82c74-4fb5-4ead-a9f0-81ce4f4e9cf6",
    "tut": "Release-Pipeline für PDF, Image und Android",
    "lage": "laeuft",
-   "zuletzt": "20:21"
+   "zuletzt": "20:59"
   },
   {
    "id": "k-layout-blind2",
@@ -2877,7 +2886,7 @@
   }
  ],
  "rechner": {
-  "stand": "2026-12-24T20:55:36+01:00",
+  "stand": "2026-12-24T21:00:22+01:00",
   "maschinen": [
    {
     "id": "laptop",
@@ -2892,13 +2901,13 @@
     "rolle": "Dein Arbeitsrechner. Entwicklung, alles mit Grafikkarte oder Browser, UI-Tests im unsichtbaren Fenster, Tempo-Messungen.",
     "laeuft": [
      {
-      "label": "probe-altplaene-p18",
+      "label": "nachbau-1-end-b",
       "art": "Lauf",
       "bereich": "",
-      "name": "probe altplaene p18",
+      "name": "nachbau 1 end b",
       "prio": "vorrang",
-      "seit": "20:54",
-      "min": 1
+      "seit": "20:58",
+      "min": 2
      },
      {
       "label": "nachbau-2-endpaket",
@@ -2906,18 +2915,19 @@
       "bereich": "",
       "name": "nachbau 2 endpaket",
       "prio": "vorrang",
-      "seit": "20:55"
+      "seit": "20:55",
+      "min": 5
      }
     ],
     "wartet": [
      {
-      "label": "nachbau-1-end-b",
+      "label": "fw-handy-lint",
       "art": "Lauf",
-      "bereich": "",
-      "name": "nachbau 1 end b",
+      "bereich": "Fernwork",
+      "name": "fw handy lint",
       "prio": "vorrang",
-      "seit": "20:52",
-      "min": 3
+      "seit": "20:58",
+      "min": 2
      },
      {
       "label": "abnahme-kritik-liste-90",
@@ -2926,7 +2936,7 @@
       "name": "abnahme kritik liste 90",
       "prio": "vorrang",
       "seit": "20:54",
-      "min": 1
+      "min": 6
      },
      {
       "label": "nachbau-3-ende-2-neustart",
@@ -2935,7 +2945,7 @@
       "name": "nachbau 3 ende 2 neustart",
       "prio": "vorrang",
       "seit": "20:54",
-      "min": 1
+      "min": 6
      },
      {
       "label": "disk-guard balance",
@@ -2943,7 +2953,7 @@
       "bereich": "Plattenpflege",
       "name": "disk guard balance",
       "seit": "20:31",
-      "min": 24
+      "min": 29
      },
      {
       "label": "r36-namen",
@@ -2951,7 +2961,7 @@
       "bereich": "",
       "name": "r36 namen",
       "seit": "20:39",
-      "min": 16
+      "min": 21
      },
      {
       "label": "layoutvorlagen-nachpruefung",
@@ -2959,14 +2969,14 @@
       "bereich": "Builder: Layoutvorlagen",
       "name": "layoutvorlagen nachpruefung",
       "seit": "20:46",
-      "min": 9
+      "min": 14
      }
     ],
     "plan": [
      {
       "unit": "himmelcad-sccache-waechter",
       "service": "himmelcad-sccache-waechter.service",
-      "wann": "2026-12-24T20:56+01:00",
+      "wann": "2026-12-24T21:00+01:00",
       "wo": "laptop",
       "text": "Geplanter Lauf: himmelcad sccache waechter",
       "gestartet_von": "laptop"
@@ -3005,20 +3015,12 @@
       "gestartet_von": "laptop"
      }
     ],
-    "load5": 3.42,
-    "ram_frei": 16.5,
+    "load5": 3.03,
+    "ram_frei": 14.6,
     "platte_frei": 49,
-    "auslastung": 0.43,
+    "auslastung": 0.38,
     "zustand": "frei",
     "kalender": [
-     {
-      "art": "Lauf",
-      "bereich": "Builder: weitere Funktionen",
-      "name": "wbf p1 liste",
-      "s": "2026-12-24T02:37+01:00",
-      "e": "2026-12-24T02:56+01:00",
-      "typ": "fertig"
-     },
      {
       "art": "Abnahme",
       "bereich": "Abnahme",
@@ -4546,26 +4548,27 @@
       "typ": "fertig"
      },
      {
-      "label": "probe-altplaene-p18",
-      "art": "Lauf",
-      "bereich": "",
-      "name": "probe altplaene p18",
-      "prio": "vorrang",
-      "seit": "20:54",
-      "min": 1,
-      "s": "2026-12-24T20:54+01:00",
-      "e": "2026-12-24T20:59+01:00",
-      "typ": "laeuft"
-     },
-     {
       "label": "nachbau-2-endpaket",
       "art": "Lauf",
       "bereich": "",
       "name": "nachbau 2 endpaket",
       "prio": "vorrang",
       "seit": "20:55",
+      "min": 5,
       "s": "2026-12-24T20:55+01:00",
-      "e": "2026-12-24T21:00+01:00",
+      "e": "2026-12-24T21:03+01:00",
+      "typ": "laeuft"
+     },
+     {
+      "label": "nachbau-1-end-b",
+      "art": "Lauf",
+      "bereich": "",
+      "name": "nachbau 1 end b",
+      "prio": "vorrang",
+      "seit": "20:58",
+      "min": 2,
+      "s": "2026-12-24T20:58+01:00",
+      "e": "2026-12-24T21:03+01:00",
       "typ": "laeuft"
      },
      {
@@ -4574,20 +4577,20 @@
       "bereich": "",
       "label": "himmelcad-sccache-waechter",
       "typ": "geplant",
-      "s": "2026-12-24T20:56+01:00",
-      "e": "2026-12-24T21:26+01:00",
+      "s": "2026-12-24T21:00+01:00",
+      "e": "2026-12-24T21:30+01:00",
       "dauer_bekannt": false
      },
      {
-      "label": "nachbau-1-end-b",
+      "label": "fw-handy-lint",
       "art": "Lauf",
-      "bereich": "",
-      "name": "nachbau 1 end b",
+      "bereich": "Fernwork",
+      "name": "fw handy lint",
       "prio": "vorrang",
-      "seit": "20:52",
-      "min": 3,
-      "s": "2026-12-24T20:59+01:00",
-      "e": "2026-12-24T21:04+01:00",
+      "seit": "20:58",
+      "min": 2,
+      "s": "2026-12-24T21:03+01:00",
+      "e": "2026-12-24T21:22+01:00",
       "typ": "geschaetzt"
      },
      {
@@ -4597,9 +4600,9 @@
       "name": "abnahme kritik liste 90",
       "prio": "vorrang",
       "seit": "20:54",
-      "min": 1,
-      "s": "2026-12-24T21:00+01:00",
-      "e": "2026-12-24T21:05+01:00",
+      "min": 6,
+      "s": "2026-12-24T21:03+01:00",
+      "e": "2026-12-24T21:08+01:00",
       "typ": "geschaetzt"
      },
      {
@@ -4609,9 +4612,9 @@
       "name": "nachbau 3 ende 2 neustart",
       "prio": "vorrang",
       "seit": "20:54",
-      "min": 1,
-      "s": "2026-12-24T21:04+01:00",
-      "e": "2026-12-24T21:08+01:00",
+      "min": 6,
+      "s": "2026-12-24T21:08+01:00",
+      "e": "2026-12-24T21:13+01:00",
       "typ": "geschaetzt"
      },
      {
@@ -4620,9 +4623,9 @@
       "bereich": "Plattenpflege",
       "name": "disk guard balance",
       "seit": "20:31",
-      "min": 24,
-      "s": "2026-12-24T21:05+01:00",
-      "e": "2026-12-24T21:15+01:00",
+      "min": 29,
+      "s": "2026-12-24T21:13+01:00",
+      "e": "2026-12-24T21:23+01:00",
       "typ": "geschaetzt"
      },
      {
@@ -4631,9 +4634,9 @@
       "bereich": "",
       "name": "r36 namen",
       "seit": "20:39",
-      "min": 16,
-      "s": "2026-12-24T21:08+01:00",
-      "e": "2026-12-24T21:13+01:00",
+      "min": 21,
+      "s": "2026-12-24T21:22+01:00",
+      "e": "2026-12-24T21:27+01:00",
       "typ": "geschaetzt"
      },
      {
@@ -4642,9 +4645,9 @@
       "bereich": "Builder: Layoutvorlagen",
       "name": "layoutvorlagen nachpruefung",
       "seit": "20:46",
-      "min": 9,
-      "s": "2026-12-24T21:13+01:00",
-      "e": "2026-12-24T21:16+01:00",
+      "min": 14,
+      "s": "2026-12-24T21:23+01:00",
+      "e": "2026-12-24T21:26+01:00",
       "typ": "geschaetzt"
      },
      {
@@ -4702,20 +4705,36 @@
     "rolle": "Läuft immer. Nachtläufe, Rust-Builds, Landungen über die Flotte, Brücke zu den Oracle-Maschinen, Autodeploy der Websites.",
     "laeuft": [
      {
-      "label": "formen-unit",
+      "label": "flotte-job",
       "art": "Lauf",
       "bereich": "",
-      "name": "formen unit",
-      "seit": "20:45",
-      "min": 10
+      "name": "flotte job",
+      "seit": "20:55",
+      "min": 5
+     },
+     {
+      "label": "pdf-apk-test",
+      "art": "Lauf",
+      "bereich": "PDF-Editor",
+      "name": "pdf apk test",
+      "seit": "21:00"
      }
     ],
-    "wartet": [],
+    "wartet": [
+     {
+      "label": "npx tsc --noEmit -p tsconfig.json",
+      "art": "Prüfung",
+      "bereich": "",
+      "name": "npx tsc   noEmit  p tsconfig.json",
+      "seit": "20:59",
+      "min": 1
+     }
+    ],
     "plan": [
      {
       "unit": "himmelcad-sccache-waechter",
       "service": "himmelcad-sccache-waechter.service",
-      "wann": "2026-12-24T20:56+01:00",
+      "wann": "2026-12-24T21:00+01:00",
       "wo": "pc",
       "text": "Geplanter Lauf: himmelcad sccache waechter",
       "gestartet_von": "pc"
@@ -4723,7 +4742,7 @@
      {
       "unit": "git-sicherung-fernwork",
       "service": "git-sicherung-fernwork.service",
-      "wann": "2026-12-24T21:00+01:00",
+      "wann": "2026-12-24T22:00+01:00",
       "wo": "pc",
       "text": "Fernwork: lokale Zweige sichern",
       "gestartet_von": "pc"
@@ -4772,10 +4791,10 @@
       "gestartet_von": "pc"
      }
     ],
-    "load5": 9.52,
-    "ram_frei": 6.7,
+    "load5": 11.35,
+    "ram_frei": 7.8,
     "platte_frei": 248,
-    "auslastung": 2.38,
+    "auslastung": 2.84,
     "zustand": "überlastet",
     "kalender": [
      {
@@ -5901,14 +5920,32 @@
       "typ": "fertig"
      },
      {
-      "label": "formen-unit",
       "art": "Lauf",
       "bereich": "",
-      "name": "formen unit",
-      "seit": "20:45",
-      "min": 10,
-      "s": "2026-12-24T20:45+01:00",
-      "e": "2026-12-24T20:58+01:00",
+      "name": "flotte job",
+      "s": "2026-12-24T20:55+01:00",
+      "e": "2026-12-24T21:00+01:00",
+      "typ": "fertig"
+     },
+     {
+      "label": "flotte-job",
+      "art": "Lauf",
+      "bereich": "",
+      "name": "flotte job",
+      "seit": "20:55",
+      "min": 5,
+      "s": "2026-12-24T20:55+01:00",
+      "e": "2026-12-24T21:03+01:00",
+      "typ": "laeuft"
+     },
+     {
+      "label": "pdf-apk-test",
+      "art": "Lauf",
+      "bereich": "PDF-Editor",
+      "name": "pdf apk test",
+      "seit": "21:00",
+      "s": "2026-12-24T21:00+01:00",
+      "e": "2026-12-24T21:08+01:00",
       "typ": "laeuft"
      },
      {
@@ -5917,9 +5954,20 @@
       "bereich": "",
       "label": "himmelcad-sccache-waechter",
       "typ": "geplant",
-      "s": "2026-12-24T20:56+01:00",
-      "e": "2026-12-24T21:26+01:00",
+      "s": "2026-12-24T21:00+01:00",
+      "e": "2026-12-24T21:30+01:00",
       "dauer_bekannt": false
+     },
+     {
+      "label": "npx tsc --noEmit -p tsconfig.json",
+      "art": "Prüfung",
+      "bereich": "",
+      "name": "npx tsc   noEmit  p tsconfig.json",
+      "seit": "20:59",
+      "min": 1,
+      "s": "2026-12-24T21:03+01:00",
+      "e": "2026-12-24T21:09+01:00",
+      "typ": "geschaetzt"
      },
      {
       "art": "",
@@ -5927,8 +5975,8 @@
       "bereich": "",
       "label": "git-sicherung-fernwork",
       "typ": "geplant",
-      "s": "2026-12-24T21:00+01:00",
-      "e": "2026-12-24T21:30+01:00",
+      "s": "2026-12-24T22:00+01:00",
+      "e": "2026-12-24T22:30+01:00",
       "dauer_bekannt": false
      },
      {
@@ -5997,32 +6045,31 @@
     "rolle": "HimmelCAD in der Cloud: Prüfungen vor dem Landen und UI-Tests. Hat einen eigenen Platz nur für Landungen.",
     "laeuft": [
      {
+      "label": "k0220-fenster2-F4",
+      "art": "Lauf",
+      "bereich": "Builder: Fixes aus deiner Kritik",
+      "name": "k0220 fenster2 F4",
+      "min": 1,
+      "platz": "1"
+     },
+     {
       "label": "k0224-vorab-verify",
       "art": "Lauf",
       "bereich": "Builder: Fixes aus deiner Kritik",
       "name": "k0224 vorab verify",
-      "min": 195,
+      "min": 200,
       "platz": "3"
      }
     ],
     "wartet": [],
     "plan": [],
-    "load5": 2.53,
-    "ram_frei": 44.9,
+    "load5": 2.7,
+    "ram_frei": 41.7,
     "platte_frei": 48,
-    "auslastung": 0.16,
+    "auslastung": 0.17,
     "zustand": "frei",
     "plaetze": 4,
     "kalender": [
-     {
-      "art": "UI-Test",
-      "bereich": "Builder: Fixes aus deiner Kritik",
-      "name": "k0224 rangfolge lese",
-      "s": "2026-12-24T02:33+01:00",
-      "e": "2026-12-24T02:56+01:00",
-      "typ": "fertig",
-      "rot": true
-     },
      {
       "art": "Lauf",
       "bereich": "Builder: deine Wünsche",
@@ -6032,28 +6079,11 @@
       "typ": "fertig"
      },
      {
-      "art": "UI-Test",
-      "bereich": "Builder: Fixes aus deiner Kritik",
-      "name": "k0224 bild vor suche",
-      "s": "2026-12-24T02:52+01:00",
-      "e": "2026-12-24T02:59+01:00",
-      "typ": "fertig",
-      "rot": true
-     },
-     {
       "art": "Lauf",
       "bereich": "Builder: Linienregel",
       "name": "linien schleier lgpusw",
       "s": "2026-12-24T02:52+01:00",
       "e": "2026-12-24T03:06+01:00",
-      "typ": "fertig"
-     },
-     {
-      "art": "Landung",
-      "bereich": "",
-      "name": "browser layout stempel rahmen layout wieder",
-      "s": "2026-12-24T02:53+01:00",
-      "e": "2026-12-24T02:59+01:00",
       "typ": "fertig"
      },
      {
@@ -6078,14 +6108,6 @@
       "name": "layout stempel rahmen layout wieder",
       "s": "2026-12-24T02:54+01:00",
       "e": "2026-12-24T03:08+01:00",
-      "typ": "fertig"
-     },
-     {
-      "art": "Lauf",
-      "bereich": "Builder: Linienregel",
-      "name": "linien schleier lnode",
-      "s": "2026-12-24T02:57+01:00",
-      "e": "2026-12-24T03:00+01:00",
       "typ": "fertig"
      },
      {
@@ -9908,10 +9930,10 @@
       "art": "Lauf",
       "bereich": "Builder: Fixes aus deiner Kritik",
       "name": "k0224 vorab verify",
-      "min": 195,
+      "min": 200,
       "platz": "3",
       "s": "2026-12-24T17:40+01:00",
-      "e": "2026-12-24T20:58+01:00",
+      "e": "2026-12-24T21:03+01:00",
       "typ": "laeuft"
      },
      {
@@ -10439,6 +10461,17 @@
       "e": "2026-12-24T20:55+01:00",
       "typ": "fertig",
       "rot": true
+     },
+     {
+      "label": "k0220-fenster2-F4",
+      "art": "Lauf",
+      "bereich": "Builder: Fixes aus deiner Kritik",
+      "name": "k0220 fenster2 F4",
+      "min": 1,
+      "platz": "1",
+      "s": "2026-12-24T20:59+01:00",
+      "e": "2026-12-24T21:08+01:00",
+      "typ": "laeuft"
      }
     ]
    },
@@ -10454,7 +10487,14 @@
      "100 GB Platte"
     ],
     "rolle": "Fernwork- und Projects-Tests, dazu einige HimmelCAD-Plätze. Testkonto ohne Kosten, Oracle kann sie jederzeit einziehen.",
-    "laeuft": [],
+    "laeuft": [
+     {
+      "label": "seite-gruen",
+      "art": "Lauf",
+      "bereich": "",
+      "name": "seite gruen"
+     }
+    ],
     "wartet": [],
     "plan": [
      {
@@ -10467,54 +10507,75 @@
       "dauer": 161
      }
     ],
-    "load5": 12.55,
+    "load5": 15.36,
     "ram_frei": 16.6,
     "platte_frei": 16,
-    "auslastung": 0.78,
+    "auslastung": 0.96,
     "zustand": "ausgelastet",
-    "projects_frei": "2 von 3",
+    "projects_frei": "3 von 3",
     "fwschlange": [
-     {
-      "label": "affected --specs",
-      "art": "Fernwork-Test",
-      "min": 17,
-      "bereich": "Fernwork",
-      "name": "  specs"
-     },
      {
       "label": "affected",
       "art": "Fernwork-Test",
-      "min": 6,
+      "min": 11,
       "bereich": "Fernwork",
       "name": "affected"
      },
      {
       "label": "affected --specs",
       "art": "Fernwork-Test",
-      "min": 4,
+      "min": 9,
       "bereich": "Fernwork",
       "name": "  specs"
      },
      {
       "label": "affected --specs",
       "art": "Fernwork-Test",
-      "min": 4,
+      "min": 9,
       "bereich": "Fernwork",
       "name": "  specs"
      },
      {
-      "label": "spec zz-zweites-ziehen",
-      "art": "Fernwork-Test",
-      "min": 4,
-      "bereich": "Fernwork",
-      "name": "zz zweites ziehen"
-     },
-     {
       "label": "spec zz-handy-markieren",
       "art": "Fernwork-Test",
-      "min": 3,
+      "min": 8,
       "bereich": "Fernwork",
       "name": "zz handy markieren"
+     },
+     {
+      "label": "affected --specs",
+      "art": "Fernwork-Test",
+      "min": 5,
+      "bereich": "Fernwork",
+      "name": "  specs"
+     },
+     {
+      "label": "spec pdf-phone-double-tap",
+      "art": "Fernwork-Test",
+      "min": 1,
+      "bereich": "PDF-Editor",
+      "name": "pdf phone double tap"
+     },
+     {
+      "label": "spec pdf-phone-double-tap",
+      "art": "Fernwork-Test",
+      "min": 1,
+      "bereich": "PDF-Editor",
+      "name": "pdf phone double tap"
+     },
+     {
+      "label": "spec pdf-touch-drag-regression",
+      "art": "Fernwork-Test",
+      "min": 1,
+      "bereich": "PDF-Editor",
+      "name": "pdf touch drag regression"
+     },
+     {
+      "label": "spec pdf-touch-drag-regressio",
+      "art": "Fernwork-Test",
+      "min": 1,
+      "bereich": "PDF-Editor",
+      "name": "pdf touch drag regressio"
      },
      {
       "label": "affected --specs",
@@ -10526,63 +10587,102 @@
     ],
     "kalender": [
      {
-      "label": "affected --specs",
-      "art": "Fernwork-Test",
-      "min": 17,
-      "bereich": "Fernwork",
-      "name": "  specs",
-      "s": "2026-12-24T20:38+01:00",
-      "e": "2026-12-24T21:05+01:00",
-      "typ": "laeuft"
-     },
-     {
       "label": "affected",
       "art": "Fernwork-Test",
-      "min": 6,
+      "min": 11,
       "bereich": "Fernwork",
       "name": "affected",
       "s": "2026-12-24T20:49+01:00",
-      "e": "2026-12-24T21:05+01:00",
+      "e": "2026-12-24T21:10+01:00",
       "typ": "laeuft"
      },
      {
       "label": "affected --specs",
       "art": "Fernwork-Test",
-      "min": 4,
+      "min": 9,
       "bereich": "Fernwork",
       "name": "  specs",
       "s": "2026-12-24T20:51+01:00",
-      "e": "2026-12-24T21:05+01:00",
+      "e": "2026-12-24T21:10+01:00",
       "typ": "laeuft"
      },
      {
       "label": "affected --specs",
       "art": "Fernwork-Test",
-      "min": 4,
+      "min": 9,
       "bereich": "Fernwork",
       "name": "  specs",
       "s": "2026-12-24T20:51+01:00",
-      "e": "2026-12-24T21:05+01:00",
-      "typ": "laeuft"
-     },
-     {
-      "label": "spec zz-zweites-ziehen",
-      "art": "Fernwork-Test",
-      "min": 4,
-      "bereich": "Fernwork",
-      "name": "zz zweites ziehen",
-      "s": "2026-12-24T20:51+01:00",
-      "e": "2026-12-24T21:05+01:00",
+      "e": "2026-12-24T21:10+01:00",
       "typ": "laeuft"
      },
      {
       "label": "spec zz-handy-markieren",
       "art": "Fernwork-Test",
-      "min": 3,
+      "min": 8,
       "bereich": "Fernwork",
       "name": "zz handy markieren",
       "s": "2026-12-24T20:52+01:00",
-      "e": "2026-12-24T21:05+01:00",
+      "e": "2026-12-24T21:10+01:00",
+      "typ": "laeuft"
+     },
+     {
+      "label": "affected --specs",
+      "art": "Fernwork-Test",
+      "min": 5,
+      "bereich": "Fernwork",
+      "name": "  specs",
+      "s": "2026-12-24T20:55+01:00",
+      "e": "2026-12-24T21:10+01:00",
+      "typ": "laeuft"
+     },
+     {
+      "label": "spec pdf-phone-double-tap",
+      "art": "Fernwork-Test",
+      "min": 1,
+      "bereich": "PDF-Editor",
+      "name": "pdf phone double tap",
+      "s": "2026-12-24T20:59+01:00",
+      "e": "2026-12-24T21:10+01:00",
+      "typ": "laeuft"
+     },
+     {
+      "label": "spec pdf-phone-double-tap",
+      "art": "Fernwork-Test",
+      "min": 1,
+      "bereich": "PDF-Editor",
+      "name": "pdf phone double tap",
+      "s": "2026-12-24T20:59+01:00",
+      "e": "2026-12-24T21:10+01:00",
+      "typ": "laeuft"
+     },
+     {
+      "label": "spec pdf-touch-drag-regression",
+      "art": "Fernwork-Test",
+      "min": 1,
+      "bereich": "PDF-Editor",
+      "name": "pdf touch drag regression",
+      "s": "2026-12-24T20:59+01:00",
+      "e": "2026-12-24T21:10+01:00",
+      "typ": "laeuft"
+     },
+     {
+      "label": "spec pdf-touch-drag-regressio",
+      "art": "Fernwork-Test",
+      "min": 1,
+      "bereich": "PDF-Editor",
+      "name": "pdf touch drag regressio",
+      "s": "2026-12-24T20:59+01:00",
+      "e": "2026-12-24T21:10+01:00",
+      "typ": "laeuft"
+     },
+     {
+      "label": "seite-gruen",
+      "art": "Lauf",
+      "bereich": "",
+      "name": "seite gruen",
+      "s": "2026-12-24T21:00+01:00",
+      "e": "2026-12-24T21:04+01:00",
       "typ": "laeuft"
      },
      {
@@ -10591,8 +10691,8 @@
       "min": 0,
       "bereich": "Fernwork",
       "name": "  specs",
-      "s": "2026-12-24T20:55+01:00",
-      "e": "2026-12-24T21:05+01:00",
+      "s": "2026-12-24T21:00+01:00",
+      "e": "2026-12-24T21:10+01:00",
       "typ": "laeuft"
      },
      {
@@ -10630,7 +10730,7 @@
     ],
     "wartet": [],
     "plan": [],
-    "ram_frei": 3.2,
+    "ram_frei": 2.7,
     "platte_frei": 13,
     "zustand": "belegt",
     "belegt": "ABNAHME (Prüfer) im Auftrag BUILDER-CHEF: Testversion 0.2.23, ab 24.12. 20:32, bis Meldung win frei (voraussichtlich gegen 00:30)",
@@ -10654,7 +10754,7 @@
   ],
   "landezug": {
    "spitze": "umbau-lib-check-commit",
-   "seit": 31,
+   "seit": 36,
    "pruefung": 0,
    "wartend": 4,
    "prueft": []
