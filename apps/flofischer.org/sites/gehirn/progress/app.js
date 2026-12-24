@@ -941,7 +941,7 @@
       when(e.platz && e.platz !== 'land', `<span class="job-tag">Platz ${esc(e.platz)}</span>`),
       when(e.platz === 'land', '<span class="job-tag">Landeplatz</span>')].join('');
     const time = e.min == null ? '' : mode === 'laeuft' ? `seit ${minutes(e.min)}` : `wartet ${minutes(e.min)}`;
-    const sub = [e.art, e.bereich].filter(Boolean).map(esc).join(' · ');
+    const sub = [...new Set([e.art, e.bereich].filter(Boolean))].map(esc).join(' · ');
     return `<li class="job job-${mode}">
       <span class="job-main"><span class="job-name">${esc(e.name || e.label)}</span>
         ${when(sub || tags, `<span class="job-sub">${when(sub, `<span>${sub}</span>`)}${tags}</span>`)}</span>
@@ -1013,11 +1013,11 @@
       r.zustand === 'ohne Daten' ? 'Hier testest du selbst' :
       [running ? `${running} laufen` : 'nichts läuft', r.wartet.length ? `${r.wartet.length} warten` : ''].filter(Boolean).join(' · ');
     return `<button type="button" class="tile" data-jump="m-${esc(r.id)}" style="--mc:var(--m-${esc(r.id)})">
-      <span class="tile-head"><i class="mdot"></i><b>${esc(r.name)}</b></span>
+      <span class="tile-head"><i class="mdot"></i><b>${esc(r.name.replace(/-Testrechner$/, ''))}</b></span>
       <span class="tile-load tone-${tone}${pct > 100 ? ' over' : ''}">${pct == null ? '<small>keine Live-Werte</small>' :
         `<span class="meter-track"><i style="width:${Math.min(100, pct)}%"></i></span><em>${esc(loadText(r))}</em>`}</span>
       <span class="tile-counts">${esc(counts)}</span>
-      ${when(next, `<span class="tile-next">${icon('clock',13)}${esc(clock(next.wann))} ${esc(next.text)}</span>`)}
+      ${next ? `<span class="tile-next">${icon('clock',13)}${esc(clock(next.wann))} ${esc(next.text)}</span>` : ''}
     </button>`;
   }
   function agenda(ms) {

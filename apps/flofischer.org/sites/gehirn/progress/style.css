@@ -792,7 +792,7 @@ mark {color:var(--accent); background:var(--selected); border-radius:3px}
 .mdot {display:inline-block; width:9px; height:9px; border-radius:3px; background:var(--mc); flex:none}
 
 /* Übersichtsleiste */
-.fleet-strip {display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr)); gap:10px; margin-bottom:16px}
+.fleet-strip {display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,148px),1fr)); gap:10px; margin-bottom:16px}
 .tile {all:unset; box-sizing:border-box; cursor:pointer; position:relative; overflow:hidden; display:flex; flex-direction:column; gap:8px; padding:13px 14px 12px 16px;
   background:var(--surface); border:1px solid var(--border); border-radius:var(--rad); box-shadow:var(--shadow); transition:border-color .15s, transform .15s}
 .tile::before {content:""; position:absolute; inset:0 auto 0 0; width:4px; background:var(--mc)}
@@ -828,7 +828,7 @@ mark {color:var(--accent); background:var(--selected); border-radius:3px}
 .meter-line b {color:var(--tone); font-weight:620; font-variant-numeric:tabular-nums}
 .meter-track {position:relative; height:6px; border-radius:99px; background:var(--track); overflow:hidden}
 .meter-track i {position:absolute; inset:0 auto 0 0; border-radius:99px; background:var(--tone)}
-.over .meter-track i {background:repeating-linear-gradient(-45deg,var(--tone) 0 6px,color-mix(in srgb,var(--tone) 60%,transparent) 6px 12px)}
+.over .meter-track i {background:repeating-linear-gradient(-45deg,var(--tone) 0 6px,color-mix(in srgb,var(--tone) 72%,transparent) 6px 12px)}
 .meter-facts {display:flex; gap:4px 14px; flex-wrap:wrap; font-size:12px; color:var(--muted)}
 
 /* Listen */
