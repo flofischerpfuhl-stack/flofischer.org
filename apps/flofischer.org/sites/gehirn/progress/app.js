@@ -926,171 +926,119 @@
       d.toLocaleDateString('de-DE', {timeZone:'Europe/Berlin', weekday:'short', day:'numeric', month:'numeric'}) + ' ' + t;
   }
   const minutes = m => m == null ? '' : m < 60 ? `${m} min` : `${Math.floor(m / 60)} h ${m % 60 ? (m % 60) + ' min' : ''}`.trim();
+  const threadsOf = r => Number((r.specs.find(x => /Threads/.test(x)) || '').replace(/\D+/g, '')) || null;
+  function loadText(r) {
+    if (r.auslastung == null) return '';
+    const x = r.auslastung;
+    return x <= 1 ? `${Math.round(x * 100)} %` : `${x.toFixed(1).replace('.', ',')}× voll`;
+  }
   function job(e, mode) {
     const tags = [
-      when(e.allein, '<span class="job-tag" title="Braucht den ganzen Rechner, nichts läuft daneben">allein</span>'),
-      when(e.reserviert, '<span class="job-tag" title="Wartet bewusst auf ein ruhiges Zeitfenster">reserviert</span>'),
       when(e.prio === 'vorrang', '<span class="job-tag strong" title="Darf vor allen anderen Wartenden">Vorrang</span>'),
+      when(e.allein, '<span class="job-tag" title="Braucht den ganzen Rechner, nichts läuft daneben">allein</span>'),
+      when(e.reserviert, '<span class="job-tag" title="Wartet bewusst auf ein ruhiges Zeitfenster">ruhiges Fenster</span>'),
       when(e.prio === 'nachrang', '<span class="job-tag" title="Kommt erst, wenn sonst nichts wartet">Nachrang</span>'),
       when(e.platz && e.platz !== 'land', `<span class="job-tag">Platz ${esc(e.platz)}</span>`),
       when(e.platz === 'land', '<span class="job-tag">Landeplatz</span>')].join('');
-    const time = mode === 'laeuft' ? (e.min != null ? `seit ${minutes(e.min)}` : '') : (e.min != null ? `wartet ${minutes(e.min)}` : '');
-    return `<li class="job"><span class="job-art">${esc(e.art)}</span>
+    const time = e.min == null ? '' : mode === 'laeuft' ? `seit ${minutes(e.min)}` : `wartet ${minutes(e.min)}`;
+    const sub = [e.art, e.bereich].filter(Boolean).map(esc).join(' · ');
+    return `<li class="job job-${mode}">
       <span class="job-main"><span class="job-name">${esc(e.name || e.label)}</span>
-        ${when(e.bereich || tags, `<span class="job-sub">${esc(e.bereich)}${tags}</span>`)}</span>
+        ${when(sub || tags, `<span class="job-sub">${when(sub, `<span>${sub}</span>`)}${tags}</span>`)}</span>
       <span class="job-time">${esc(time)}</span></li>`;
   }
-  function jobList(title, list, mode, more = 6, hint = '') {
+  function moreList(key, rows, more, tag) {
+    if (rows.length <= more) return '';
+    return `<details class="more-jobs" data-keep="${esc(key)}"${ui.expanded.has(key) ? ' open' : ''}>
+      <summary>${icon('down',15)} ${rows.length - more} weitere</summary><${tag} class="${tag === 'ol' ? 'jobs ordered' : 'jobs'}" start="${more + 1}" style="--start:${more}">${rows.slice(more).join('')}</${tag}></details>`;
+  }
+  function jobList(id, title, list, mode, more = 4, hint = '') {
     if (!list?.length) return '';
     const rows = list.map(e => job(e, mode));
-    const ordered = mode === 'wartet' ? ' class="jobs ordered"' : ' class="jobs"';
-    const key = 'fleet-' + title;
-    return `<div class="fleet-block"><h3>${esc(title)} <span>${list.length}</span>${when(hint, `<small>${esc(hint)}</small>`)}</h3>
-      <ol${ordered}>${rows.slice(0, more).join('')}</ol>
-      ${when(rows.length > more, `<details class="more-jobs" data-keep="${esc(key)}"${ui.expanded.has(key) ? ' open' : ''}>
-        <summary>${icon('down',15)} ${rows.length - more} weitere</summary><ol${ordered} start="${more + 1}">${rows.slice(more).join('')}</ol></details>`)}
+    const tag = mode === 'wartet' ? 'ol' : 'ul';
+    return `<div class="fleet-block"><h3>${esc(title)} <span class="count">${list.length}</span>${when(hint, `<small>${esc(hint)}</small>`)}</h3>
+      <${tag} class="${tag === 'ol' ? 'jobs ordered' : 'jobs'}">${rows.slice(0, more).join('')}</${tag}>
+      ${moreList(`fleet-${id}-${mode}`, rows, more, tag)}
     </div>`;
   }
   function meter(r) {
     if (r.auslastung == null) return '';
-    const pct = Math.round(r.auslastung * 100), w = Math.min(100, pct / 2);
-    const tone = (fleetState[r.zustand] || ['', 'todo'])[1];
-    return `<div class="fleet-meter tone-${tone}" title="Last der letzten 5 Minuten: ${esc(r.load5)}">
-      <div class="meter-line"><span>Auslastung</span><b>${pct} %</b></div>
-      <div class="meter-track"><i style="width:${w}%"></i><em style="left:50%" aria-hidden="true"></em></div>
-      <div class="meter-facts">${when(r.ram_frei != null, `<span>${esc(String(r.ram_frei).replace('.', ','))} GB RAM frei</span>`)}${when(r.platte_frei != null, `<span>${esc(r.platte_frei)} GB Platte frei</span>`)}</div>
+    const pct = r.auslastung * 100, tone = (fleetState[r.zustand] || ['', 'todo'])[1];
+    const th = threadsOf(r);
+    const facts = [r.load5 != null && th ? `Last ${String(r.load5).replace('.', ',')} auf ${th} Threads` : '',
+      r.ram_frei != null ? `${String(r.ram_frei).replace('.', ',')} GB RAM frei` : '',
+      r.platte_frei != null ? `${r.platte_frei} GB Platte frei` : ''].filter(Boolean);
+    return `<div class="fleet-meter tone-${tone}${pct > 100 ? ' over' : ''}" title="Durchschnittliche Last der letzten 5 Minuten im Verhältnis zu den Threads. Über 100 % heißt: mehr Arbeit, als der Rechner gleichzeitig schafft.">
+      <div class="meter-line"><span>Auslastung</span><b>${esc(loadText(r))}</b></div>
+      <div class="meter-track"><i style="width:${Math.min(100, pct)}%"></i></div>
+      <div class="meter-facts">${facts.map(x => `<span>${esc(x)}</span>`).join('')}</div>
     </div>`;
   }
-  function machine(r) {
+  function planList(r) {
+    if (!r.plan?.length) return '';
+    const rows = r.plan.map(t => `<li><span class="plan-time">${esc(clock(t.wann))}</span><span>${esc(t.text)}</span></li>`);
+    return `<div class="fleet-block"><h3>Feste Termine <span class="count">${r.plan.length}</span></h3>
+      <ul class="plan">${rows.slice(0, 3).join('')}</ul>
+      ${when(rows.length > 3, `<details class="more-jobs" data-keep="fleet-${esc(r.id)}-plan"${ui.expanded.has(`fleet-${r.id}-plan`) ? ' open' : ''}>
+        <summary>${icon('down',15)} ${rows.length - 3} weitere</summary><ul class="plan">${rows.slice(3).join('')}</ul></details>`)}</div>`;
+  }
+  function stateChip(r) {
     const [stateName, tone] = fleetState[r.zustand] || [r.zustand || '–', 'todo'];
-    const plan = r.plan?.length ? `<div class="fleet-block"><h3>Geplant <span>${r.plan.length}</span></h3><ul class="plan">${r.plan.map(t =>
-      `<li><span class="plan-time">${esc(clock(t.wann))}</span><span>${esc(t.text)}${when(t.gestartet_von && t.gestartet_von !== r.id && t.wo === r.id, ' <small>· gestartet vom PC</small>')}</span></li>`).join('')}</ul></div>` : '';
-    const idle = false;
+    return `<span class="status tone-${tone}">${icon(tone === 'issue' ? 'issue' : tone === 'done' ? 'done' : tone === 'you' ? 'user' : 'activity', 14)}${esc(stateName)}</span>`;
+  }
+  function machine(r) {
+    const running = r.laeuft.filter(e => e.label || !r.belegt);
+    const idle = !running.length && !r.wartet.length && !r.fwschlange?.length && !r.belegt && r.zustand !== 'ohne Daten';
     return `<section class="machine panel" data-id="m-${esc(r.id)}" style="--mc:var(--m-${esc(r.id)})">
       <div class="machine-head">
-        <div><h2><i class="mdot"></i>${esc(r.name)}</h2><small>${esc(r.host)}</small></div>
-        <span class="status tone-${tone}">${icon(tone === 'issue' ? 'issue' : tone === 'done' ? 'done' : tone === 'you' ? 'user' : 'activity', 14)}${esc(stateName)}</span>
+        <div><h2><i class="mdot"></i>${esc(r.name)}</h2><small>${esc(r.host)} · ${r.specs.map(esc).join(' · ')}</small></div>
+        ${stateChip(r)}
       </div>
-      <div class="specs">${r.specs.map(x => `<span>${esc(x)}</span>`).join('')}</div>
       <p class="machine-role">${esc(r.rolle)}</p>
       ${meter(r)}
-      ${when(r.belegt, `<p class="machine-note">${icon('user',15)}${esc(r.belegt)}</p>`)}
-      ${jobList('Wartet, in dieser Reihenfolge', r.wartet, 'wartet', 6)}
-      ${jobList('Fernwork-Schlange', r.fwschlange, 'laeuft', 5, r.projects_frei ? `Projects-Plätze frei: ${r.projects_frei}` : '')}
-      ${when(idle, '<p class="machine-idle">Gerade läuft hier nichts aus den Schlangen.</p>')}
+      ${when(r.belegt, `<p class="machine-note">${icon('user',15)}<span><b>Gerade belegt:</b> ${esc(r.belegt)}</span></p>`)}
+      ${jobList(r.id, 'Läuft jetzt', running, 'laeuft')}
+      ${jobList(r.id, 'Wartet, in dieser Reihenfolge', r.wartet, 'wartet')}
+      ${jobList(r.id + '-fw', 'Fernwork-Schlange', r.fwschlange, 'laeuft', 4, r.projects_frei ? `Projects-Plätze frei: ${r.projects_frei}` : '')}
+      ${when(idle, '<p class="machine-idle">Gerade läuft hier nichts.</p>')}
+      ${planList(r)}
     </section>`;
   }
-
-  // Kalender: eine Spalte je Rechner in seiner Farbe. Fertig = gefüllt, läuft = gestrichelt bis jetzt+Schätzung,
-  // geschätzt = schraffiert (Reihenfolge der Schlange mit typischer Dauer), Zeitplan = Rahmen (feste Timer).
-  const HOUR = 52;
-  const CAL_IDS = ['laptop', 'pc', 'oracle', 'oracle-fw', 'win'];
-  const dayKey = d => d.toLocaleDateString('sv-SE', {timeZone:'Europe/Berlin'});
-  const hm = d => d.toLocaleTimeString('de-DE', {timeZone:'Europe/Berlin', hour:'2-digit', minute:'2-digit'});
-  function berlinMidnight(offset) {
-    const key = dayKey(new Date(Date.now() + offset * 864e5));
-    const [y, m, d] = key.split('-').map(Number);
-    const noon = new Date(Date.UTC(y, m - 1, d, 12));
-    const off = new Date(noon.toLocaleString('en-US', {timeZone:'Europe/Berlin'})) - new Date(noon.toLocaleString('en-US', {timeZone:'UTC'}));
-    return new Date(Date.UTC(y, m - 1, d) - off);
+  function tile(r) {
+    const running = r.laeuft.filter(e => e.label || !r.belegt).length + (r.fwschlange?.length || 0);
+    const next = (r.plan || [])[0];
+    const pct = r.auslastung == null ? null : r.auslastung * 100;
+    const tone = (fleetState[r.zustand] || ['', 'todo'])[1];
+    const counts = r.belegt ? 'Belegt durch eine Abnahme' :
+      r.zustand === 'ohne Daten' ? 'Hier testest du selbst' :
+      [running ? `${running} laufen` : 'nichts läuft', r.wartet.length ? `${r.wartet.length} warten` : ''].filter(Boolean).join(' · ');
+    return `<button type="button" class="tile" data-jump="m-${esc(r.id)}" style="--mc:var(--m-${esc(r.id)})">
+      <span class="tile-head"><i class="mdot"></i><b>${esc(r.name)}</b></span>
+      <span class="tile-load tone-${tone}${pct > 100 ? ' over' : ''}">${pct == null ? '<small>keine Live-Werte</small>' :
+        `<span class="meter-track"><i style="width:${Math.min(100, pct)}%"></i></span><em>${esc(loadText(r))}</em>`}</span>
+      <span class="tile-counts">${esc(counts)}</span>
+      ${when(next, `<span class="tile-next">${icon('clock',13)}${esc(clock(next.wann))} ${esc(next.text)}</span>`)}
+    </button>`;
   }
-  const typName = {fertig:'Fertig', laeuft:'Läuft gerade', geschaetzt:'Wartet, geschätzt', geplant:'Fester Zeitplan'};
-  function layout(evs) {
-    evs.sort((a, b) => a.t0 - b.t0 || b.t1 - a.t1);
-    let cluster = [], end = -1;
-    const flush = () => {
-      const lanes = [];
-      cluster.forEach(e => {
-        let i = lanes.findIndex(t => t <= e.t0);
-        if (i < 0) { i = lanes.length; lanes.push(0); }
-        lanes[i] = e.t1; e.lane = i;
-      });
-      cluster.forEach(e => { e.lanes = lanes.length; });
-      cluster = [];
-    };
-    evs.forEach(e => { if (e.t0 >= end && cluster.length) flush(); cluster.push(e); end = Math.max(end, e.t1); });
-    if (cluster.length) flush();
-    return evs;
-  }
-  let calEvents = [];
-  function calendar(f) {
-    const offset = ui.calDay || 0;
-    const d0 = berlinMidnight(offset), d1 = new Date(d0.getTime() + 864e5);
-    const ms = f.maschinen.filter(r => CAL_IDS.includes(r.id));
-    calEvents = [];
-    const cols = ms.map(r => {
-      const evs = layout((r.kalender || []).map(x => ({...x, a: new Date(x.s), b: new Date(x.e)}))
-        .filter(x => x.b > d0 && x.a < d1)
-        .map(x => ({...x, t0: Math.max(0, (x.a - d0) / 36e5), t1: Math.min(24, (x.b - d0) / 36e5), rid: r.id})));
-      const html = evs.map(e => {
-        const k = calEvents.push({...e, machine: r.name}) - 1;
-        const top = e.t0 * HOUR, h = Math.max(3, (e.t1 - e.t0) * HOUR - 1);
-        const w = 100 / e.lanes, l = e.lane * w;
-        const text = h >= 34 ? `<b>${esc(e.name)}</b><span>${hm(e.a)}${e.typ === 'laeuft' ? ' – jetzt' : '–' + hm(e.b)}</span>` : h >= 17 ? `<b>${esc(e.name)}</b>` : '';
-        return `<button type="button" class="ev ev-${e.typ}${e.rot ? ' ev-rot' : ''}${ui.calSel === k ? ' sel' : ''}" data-ev="${k}"
-          style="top:${top.toFixed(1)}px;height:${h.toFixed(1)}px;left:calc(${l}% + 2px);width:calc(${w}% - 4px)"
-          title="${esc(`${typName[e.typ]}${e.art ? ' · ' + e.art : ''} · ${e.name} · ${hm(e.a)}–${hm(e.b)}`)}">${text}</button>`;
-      }).join('');
-      const [st, tone] = fleetState[r.zustand] || ['–', 'todo'];
-      const weight = Math.min(3, Math.max(1, Math.max(0, ...evs.map(e => e.lanes)) / 2.5));
-      const nRun = r.laeuft.filter(e => e.label).length + (r.fwschlange?.length || 0);
-      return {r, weight, head: `<div class="cal-col-head" style="--mc:var(--m-${esc(r.id)})"><span class="cal-name"><i class="mdot"></i>${esc(r.name)}</span>
-          <small><span class="tone-${tone}" style="color:var(--tone)">${esc(st)}</span> · ${nRun} laufen · ${r.wartet.length} warten</small></div>`,
-        body: `<div class="cal-col" style="--mc:var(--m-${esc(r.id)})">${html}</div>`};
+  function agenda(ms) {
+    const all = ms.flatMap(r => (r.plan || []).map(t => ({...t, r}))).sort((a, b) => a.wann.localeCompare(b.wann));
+    if (!all.length) return '';
+    const day = x => new Date(x).toLocaleDateString('de-DE', {timeZone:'Europe/Berlin'});
+    const today = day(Date.now()), tomorrow = day(Date.now() + 864e5);
+    const groups = [];
+    all.forEach(t => {
+      const d = day(t.wann);
+      if (!groups.length || groups.at(-1).d !== d) groups.push({d, items:[]});
+      groups.at(-1).items.push(t);
     });
-    const now = new Date(), nowY = (now - d0) / 36e5 * HOUR;
-    const showNow = now >= d0 && now < d1;
-    const hours = Array.from({length: 24}, (_, i) => `<div class="cal-hour" style="top:${i * HOUR}px"><span>${String(i).padStart(2, '0')}:00</span></div>`).join('');
-    const title = d0.toLocaleDateString('de-DE', {timeZone:'Europe/Berlin', weekday:'long', day:'numeric', month:'long'});
-    const rel = {'-1':'Gestern', 0:'Heute', 1:'Morgen'}[offset] || '';
-    const sel = calEvents[ui.calSel];
-    const detail = sel ? `<div class="cal-detail" style="--mc:var(--m-${esc(sel.rid)})"><i class="mdot"></i><b>${esc(sel.machine)}</b>
-        <span>${esc(typName[sel.typ])}</span>${when(sel.art, `<span>${esc(sel.art)}</span>`)}<span class="cal-detail-name">${esc(sel.name)}</span>
-        ${when(sel.bereich, `<span>${esc(sel.bereich)}</span>`)}<span>${hm(sel.a)}–${hm(sel.b)}${sel.typ === 'laeuft' ? ' (Ende geschätzt)' : sel.typ === 'geplant' && !sel.dauer_bekannt ? ' (Dauer unbekannt)' : ''}</span>
-        ${when(sel.rot, '<span class="tone-issue" style="color:var(--tone)">endete rot</span>')}${when(sel.label && sel.label !== sel.name, `<code>${esc(sel.label)}</code>`)}
-        <button type="button" class="icon-btn" data-cal="zu" aria-label="Details schließen">${icon('close', 15)}</button></div>`
-      : '<div class="cal-detail empty-detail">Tipp: Klick auf einen Block zeigt, was genau dort läuft.</div>';
-    return `<section class="cal panel">
-      <div class="cal-bar">
-        <button type="button" class="cal-today" data-cal="0"${offset === 0 ? ' aria-pressed="true"' : ''}>Heute</button>
-        <button type="button" class="icon-btn" data-cal="-1" aria-label="Tag zurück"${offset <= -1 ? ' disabled' : ''}>${icon('left', 17)}</button>
-        <button type="button" class="icon-btn" data-cal="+1" aria-label="Tag vor"${offset >= 1 ? ' disabled' : ''}>${icon('right', 17)}</button>
-        <h2>${esc(title)}${when(rel && offset !== 0, ` <span>${rel}</span>`)}</h2>
-        <div class="cal-legend"><span class="lg lg-fertig">fertig</span><span class="lg lg-laeuft">läuft</span><span class="lg lg-geschaetzt">wartet (geschätzt)</span><span class="lg lg-geplant">fester Zeitplan</span></div>
-      </div>
-      ${detail}
-      <div class="cal-scroll" id="cal-scroll">
-        <div class="cal-grid" style="--cols:${cols.length};--tpl:${cols.map(c => `minmax(${Math.round(150 * c.weight)}px,${c.weight.toFixed(2)}fr)`).join(' ')};--minw:${Math.round(cols.reduce((n, c) => n + 150 * c.weight, 0))}px">
-          <div class="cal-corner"></div>${cols.map(c => c.head).join('')}
-          <div class="cal-times" style="height:${24 * HOUR}px">${hours}</div>
-          <div class="cal-cols" style="height:${24 * HOUR}px">${hours.replace(/<span>.*?<\/span>/g, '')}${cols.map(c => c.body).join('')}
-            ${when(showNow, `<div class="cal-now" style="top:${nowY.toFixed(1)}px"><span>${hm(now)}</span></div>`)}</div>
-        </div>
-      </div>
-    </section>`;
+    const hm = x => new Date(x).toLocaleTimeString('de-DE', {timeZone:'Europe/Berlin', hour:'2-digit', minute:'2-digit'});
+    const dayName = g => g.d === today ? 'Heute' : g.d === tomorrow ? 'Morgen' :
+      new Date(g.items[0].wann).toLocaleDateString('de-DE', {timeZone:'Europe/Berlin', weekday:'long', day:'numeric', month:'numeric'});
+    return `<section class="agenda panel"><h2>${icon('calendar',17)} Feste Termine der nächsten 36 Stunden</h2>
+      ${groups.map(g => `<h3>${esc(dayName(g))}</h3><ul>${g.items.map(t =>
+        `<li style="--mc:var(--m-${esc(t.r.id)})"><span class="plan-time">${esc(hm(t.wann))}</span><span class="agenda-where"><i class="mdot"></i>${esc(t.r.name)}</span><span>${esc(t.text)}</span></li>`).join('')}</ul>`).join('')}
+      <small>Feste Zeiten aus den Timern auf Laptop und PC. Alles andere läuft der Reihe nach, sobald ein Platz frei ist.</small></section>`;
   }
-  function fleetAfter() {
-    const sc = $('cal-scroll');
-    if (!sc) return;
-    if (ui.calScroll != null && ui.calKeep === (ui.calDay || 0)) sc.scrollTop = ui.calScroll;
-    else {
-      const d0 = berlinMidnight(ui.calDay || 0), h = (Date.now() - d0) / 36e5;
-      sc.scrollTop = Math.max(0, ((ui.calDay || 0) === 0 ? h - 2.5 : 6) * HOUR);
-    }
-    ui.calKeep = ui.calDay || 0;
-    sc.addEventListener('scroll', () => { ui.calScroll = sc.scrollTop; }, {passive:true});
-  }
-  $('inhalt').addEventListener('click', e => {
-    const ev = e.target.closest('[data-ev]'), c = e.target.closest('[data-cal]');
-    if (!ev && !c) return;
-    if (ev) ui.calSel = ui.calSel === +ev.dataset.ev ? null : +ev.dataset.ev;
-    else if (c.dataset.cal === 'zu') ui.calSel = null;
-    else {
-      ui.calDay = c.dataset.cal === '0' ? 0 : Math.max(-1, Math.min(1, (ui.calDay || 0) + +c.dataset.cal));
-      ui.calSel = null; ui.calScroll = null;
-    }
-    renderBody();
-  });
   function fleet() {
     const f = data.rechner;
     if (!f) return heading('Rechner') + empty('Für die Rechner liegt noch kein Stand vor.', 'rechner');
@@ -1101,18 +1049,20 @@
     const waiting = ms.reduce((n, r) => n + r.wartet.length, 0);
     const sub = `Stand ${at}${age > 20 ? ` (vor ${minutes(age)})` : ''} · ${label(running, 'Lauf aktiv', 'Läufe aktiv')} · ${waiting} warten · für alle Projekte`;
     const lz = f.landezug;
-    const lane = lz ? `<div class="fleet-lane panel">${icon('layers',18)}<div><b>Landezug:</b> ${label(lz.wartend ?? 0, 'Änderung wartet', 'Änderungen warten')} darauf, auf main übernommen zu werden.
+    const lane = lz ? `<div class="fleet-lane panel">${icon('layers',18)}<div><b>Landezug:</b> ${lz.wartend ? label(lz.wartend, 'Änderung wartet', 'Änderungen warten') + ' darauf, auf main übernommen zu werden.' : 'Keine Änderung wartet aufs Landen.'}
       ${when(lz.spitze, ` Gerade an der Reihe: <span class="mono">${esc(lz.spitze)}</span>${when(lz.seit != null, ` (seit ${minutes(lz.seit)})`)}.`)}
       <small>Jede Änderung wird vor dem Landen auf Oracle neu geprüft, immer eine nach der anderen.</small></div></div>` : '';
-    const name = Object.fromEntries(ms.map(r => [r.id, r.name]));
-    const all = ms.flatMap(r => (r.plan || []).map(t => ({...t, wo: r.id}))).sort((a, b) => a.wann.localeCompare(b.wann));
-    const agenda = all.length ? `<section class="agenda panel"><h2>${icon('calendar',17)} Zeitplan der nächsten 36 Stunden</h2><ul>${all.map(t =>
-      `<li><span class="plan-time">${esc(clock(t.wann))}</span><span class="agenda-where">${esc(name[t.wo] || t.wo)}</span><span>${esc(t.text)}</span></li>`).join('')}</ul>
-      <small>Feste Zeiten aus den Timern auf Laptop und PC. Alles andere läuft der Reihe nach, sobald ein Platz frei ist.</small></section>` : '';
-    const quiet = ms.flatMap(r => r.wartet.filter(e => e.reserviert).map(e => ({...e, m: r.name})));
-    const quietNote = quiet.length ? `<p class="fleet-quiet">${icon('moon',15)}<span><b>Warten auf ein ruhiges Fenster</b> (im Kalender ohne Zeit): ${quiet.map(e => `${esc(e.name)} <small>(${esc(e.m)})</small>`).join(' · ')}</span></p>` : '';
-    return heading('Rechner', '', sub) + calendar(f) + quietNote + lane + '<h2 class="fleet-sub">Die Rechner</h2>' + `<div class="fleet">${ms.map(machine).join('')}</div>`;
+    return heading('Rechner', '', sub) + `<div class="fleet-strip">${ms.map(tile).join('')}</div>` + lane +
+      `<div class="fleet">${ms.map(machine).join('')}</div>` + agenda(ms);
   }
+  document.addEventListener('click', e => {
+    const t = e.target.closest('[data-jump]');
+    if (!t) return;
+    const target = document.querySelector(`[data-id="${t.dataset.jump}"]`);
+    if (!target) return;
+    target.scrollIntoView({behavior:'smooth', block:'start'});
+    target.classList.remove('located'); void target.offsetWidth; target.classList.add('located');
+  });
   const renderers = {timeline, kanban, antworten: answers, agents, rechner: fleet};
   function boardPosition() {
     const board = $('inhalt').querySelector('.board');
@@ -1126,7 +1076,6 @@
     $('inhalt').innerHTML = renderers[ui.view](s);
     wireLegend();
     agentControl();
-    if (ui.view === 'rechner') fleetAfter();
     const next = $('inhalt').querySelector('.board');
     if (next && position) {
       next.scrollLeft = position.x;
