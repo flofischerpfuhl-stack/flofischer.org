@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-25T23:20:19+01:00",
+ "stand": "2026-12-25T23:35:42+01:00",
  "env": "11f2da0d-e3f1-4e3b-9ff9-58f1ba7e359a",
  "repos": [
   {
@@ -2646,7 +2646,7 @@
    "tut": "Landereihe: 15 Pakete (knapp 3 Runden), Stand der Testversion 21:00, danach gut 1 Std. Endprüfung",
    "lage": "wartet",
    "wartet": "Landungen, dann 0.2.22",
-   "zuletzt": "23:19"
+   "zuletzt": "23:32"
   },
   {
    "id": "k-import",
@@ -2668,7 +2668,7 @@
    "tut": "Geländefix gelandet, Klicklauf Gelände ab 14:00",
    "lage": "wartet",
    "wartet": "Landung, ab 14:00 Paket B",
-   "zuletzt": "23:20"
+   "zuletzt": "23:31"
   },
   {
    "id": "k-dxflinie",
@@ -2688,9 +2688,9 @@
    "titel": "Fang-Anzeige, Mittelpunkte, Cursor",
    "tid": "thread:delegated-task:command%3Amcp%3A3a6ab082-428e-4dfa-8795-ef515934c665%3Adelegate-task%3Ab8cc0da8-3662-40e9-a8e4-f6d36e3595de",
    "tut": "Kern liest nach Undo/Verschieben nur geänderte Linien (nach 0.2.22)",
-   "lage": "still",
+   "lage": "laeuft",
    "wartet": "Lauf auf Oracle",
-   "zuletzt": "16:04"
+   "zuletzt": "23:32"
   },
   {
    "id": "k-tempo",
@@ -2817,7 +2817,7 @@
    "titel": "YouTube-Video ansehen",
    "tid": "d6e9d5cc-226a-499d-97ff-8e4d855af672",
    "tut": "Lizenz gelandet 01:56; Materialien und Schatten fertig geprüft; baut Scan-Import aus PhotoLab",
-   "lage": "laeuft",
+   "lage": "still",
    "zuletzt": "22:22",
    "wartet": "dein Zeichen für win und Landungen"
   },
@@ -2860,7 +2860,7 @@
    "tut": "Absturz-Fix und gemeinsame Landung, danach Formen-Zweig",
    "lage": "wartet",
    "wartet": "Kinder",
-   "zuletzt": "22:40"
+   "zuletzt": "23:28"
   },
   {
    "id": "k-text",
@@ -2936,7 +2936,7 @@
    "tut": "Lastverteilung alle 5 min, Vorrang für PDF-Absturz-Fix, PC-Platte bremst",
    "lage": "laeuft",
    "wartet": "",
-   "zuletzt": "23:14"
+   "zuletzt": "23:29"
   },
   {
    "id": "k-winpruefer",
@@ -3305,7 +3305,7 @@
    "tid": "thread:delegated-task:command%3Amcp%3Af6e2a8ee-55a8-41c4-9fce-9caef23d194d%3Adelegate-task%3A82f82c74-4fb5-4ead-a9f0-81ce4f4e9cf6",
    "tut": "Release-Pipeline für PDF, Image und Android",
    "lage": "laeuft",
-   "zuletzt": "23:17"
+   "zuletzt": "23:30"
   },
   {
    "id": "k-layout-blind2",
@@ -3414,7 +3414,7 @@
    "tid": "thread:delegated-task:command%3Amcp%3A66bba472-4409-4e5a-b22f-58183f3dd2b6%3Adelegate-task%3Aa6cbdb6f-fe3a-427e-952e-e8390af073a7",
    "tut": "Vereinheitlicht Eingabefelder mit Vorschlag und Suche",
    "lage": "laeuft",
-   "zuletzt": "23:14"
+   "zuletzt": "23:35"
   },
   {
    "id": "k-opus-review",
@@ -3428,7 +3428,7 @@
   }
  ],
  "rechner": {
-  "stand": "2026-12-25T23:20:13+01:00",
+  "stand": "2026-12-25T23:35:36+01:00",
   "maschinen": [
    {
     "id": "laptop",
@@ -3447,8 +3447,8 @@
       "art": "Lauf",
       "bereich": "",
       "name": "emulator apk sitzung probe",
-      "seit": "23:17",
-      "min": 3,
+      "seit": "23:31",
+      "min": 4,
       "allein": true
      },
      {
@@ -3456,8 +3456,8 @@
       "art": "Lauf",
       "bereich": "",
       "name": "emulator apk sitzung probe",
-      "seit": "23:17",
-      "min": 3,
+      "seit": "23:31",
+      "min": 4,
       "allein": true
      },
      {
@@ -3465,8 +3465,8 @@
       "art": "Lauf",
       "bereich": "",
       "name": "emulator apk sitzung probe  (ueberzaehlig)",
-      "seit": "23:17",
-      "min": 3,
+      "seit": "23:31",
+      "min": 4,
       "allein": true
      },
      {
@@ -3474,17 +3474,38 @@
       "art": "Lauf",
       "bereich": "",
       "name": "emulator apk sitzung probe  (ueberzaehlig)",
-      "seit": "23:17",
-      "min": 3,
+      "seit": "23:31",
+      "min": 4,
       "allein": true
      }
     ],
-    "wartet": [],
+    "wartet": [
+     {
+      "label": "uie-maus-224",
+      "art": "Lauf",
+      "bereich": "",
+      "name": "uie maus 224",
+      "prio": "vorrang",
+      "seit": "23:30",
+      "min": 5,
+      "reserviert": true
+     },
+     {
+      "label": "uie-maus-225",
+      "art": "Lauf",
+      "bereich": "",
+      "name": "uie maus 225",
+      "prio": "vorrang",
+      "seit": "23:30",
+      "min": 5,
+      "reserviert": true
+     }
+    ],
     "plan": [
      {
       "unit": "himmelcad-sccache-waechter",
       "service": "himmelcad-sccache-waechter.service",
-      "wann": "2026-12-25T23:20+01:00",
+      "wann": "2026-12-25T23:35+01:00",
       "wo": "laptop",
       "text": "Geplanter Lauf: himmelcad sccache waechter",
       "gestartet_von": "laptop"
@@ -3515,21 +3536,12 @@
       "gestartet_von": "laptop"
      }
     ],
-    "load5": 2.0,
-    "ram_frei": 15.2,
+    "load5": 2.15,
+    "ram_frei": 15.0,
     "platte_frei": 34,
-    "auslastung": 0.25,
+    "auslastung": 0.27,
     "zustand": "frei",
     "kalender": [
-     {
-      "art": "Lauf",
-      "bereich": "",
-      "name": "android pdfmobil 22",
-      "s": "2026-12-25T05:24+01:00",
-      "e": "2026-12-25T05:33+01:00",
-      "typ": "fertig",
-      "rot": true
-     },
      {
       "art": "Lauf",
       "bereich": "",
@@ -4438,15 +4450,23 @@
       "typ": "fertig"
      },
      {
+      "art": "Lauf",
+      "bereich": "",
+      "name": "emulator apk sitzung probe",
+      "s": "2026-12-25T23:17+01:00",
+      "e": "2026-12-25T23:26+01:00",
+      "typ": "fertig"
+     },
+     {
       "label": "emulator-apk-sitzung-probe",
       "art": "Lauf",
       "bereich": "",
       "name": "emulator apk sitzung probe",
-      "seit": "23:17",
-      "min": 3,
+      "seit": "23:31",
+      "min": 4,
       "allein": true,
-      "s": "2026-12-25T23:17+01:00",
-      "e": "2026-12-25T23:23+01:00",
+      "s": "2026-12-25T23:31+01:00",
+      "e": "2026-12-25T23:38+01:00",
       "typ": "laeuft"
      },
      {
@@ -4454,11 +4474,11 @@
       "art": "Lauf",
       "bereich": "",
       "name": "emulator apk sitzung probe",
-      "seit": "23:17",
-      "min": 3,
+      "seit": "23:31",
+      "min": 4,
       "allein": true,
-      "s": "2026-12-25T23:17+01:00",
-      "e": "2026-12-25T23:23+01:00",
+      "s": "2026-12-25T23:31+01:00",
+      "e": "2026-12-25T23:38+01:00",
       "typ": "laeuft"
      },
      {
@@ -4466,11 +4486,11 @@
       "art": "Lauf",
       "bereich": "",
       "name": "emulator apk sitzung probe  (ueberzaehlig)",
-      "seit": "23:17",
-      "min": 3,
+      "seit": "23:31",
+      "min": 4,
       "allein": true,
-      "s": "2026-12-25T23:17+01:00",
-      "e": "2026-12-25T23:23+01:00",
+      "s": "2026-12-25T23:31+01:00",
+      "e": "2026-12-25T23:38+01:00",
       "typ": "laeuft"
      },
      {
@@ -4478,11 +4498,11 @@
       "art": "Lauf",
       "bereich": "",
       "name": "emulator apk sitzung probe  (ueberzaehlig)",
-      "seit": "23:17",
-      "min": 3,
+      "seit": "23:31",
+      "min": 4,
       "allein": true,
-      "s": "2026-12-25T23:17+01:00",
-      "e": "2026-12-25T23:23+01:00",
+      "s": "2026-12-25T23:31+01:00",
+      "e": "2026-12-25T23:38+01:00",
       "typ": "laeuft"
      },
      {
@@ -4491,8 +4511,8 @@
       "bereich": "",
       "label": "himmelcad-sccache-waechter",
       "typ": "geplant",
-      "s": "2026-12-25T23:20+01:00",
-      "e": "2026-12-25T23:50+01:00",
+      "s": "2026-12-25T23:35+01:00",
+      "e": "2026-12-26T00:05+01:00",
       "dauer_bekannt": false
      },
      {
@@ -4544,7 +4564,7 @@
      {
       "unit": "himmelcad-sccache-waechter",
       "service": "himmelcad-sccache-waechter.service",
-      "wann": "2026-12-25T23:20+01:00",
+      "wann": "2026-12-25T23:35+01:00",
       "wo": "pc",
       "text": "Geplanter Lauf: himmelcad sccache waechter",
       "gestartet_von": "pc"
@@ -4552,17 +4572,9 @@
      {
       "unit": "fernwork-betroffen",
       "service": "fernwork-betroffen.service",
-      "wann": "2026-12-25T23:21+01:00",
+      "wann": "2026-12-25T23:37+01:00",
       "wo": "pc",
       "text": "Geplanter Lauf: fernwork betroffen",
-      "gestartet_von": "pc"
-     },
-     {
-      "unit": "textmessung-nacht3",
-      "service": "textmessung-nacht3.service",
-      "wann": "2026-12-25T23:35+01:00",
-      "wo": "pc",
-      "text": "Geplanter Lauf: textmessung nacht3",
       "gestartet_von": "pc"
      },
      {
@@ -4616,10 +4628,10 @@
       "gestartet_von": "pc"
      }
     ],
-    "load5": 0.33,
-    "ram_frei": 8.5,
+    "load5": 1.04,
+    "ram_frei": 8.0,
     "platte_frei": 222,
-    "auslastung": 0.08,
+    "auslastung": 0.26,
     "zustand": "frei",
     "kalender": [
      {
@@ -5488,8 +5500,8 @@
       "bereich": "",
       "label": "himmelcad-sccache-waechter",
       "typ": "geplant",
-      "s": "2026-12-25T23:20+01:00",
-      "e": "2026-12-25T23:50+01:00",
+      "s": "2026-12-25T23:35+01:00",
+      "e": "2026-12-26T00:05+01:00",
       "dauer_bekannt": false
      },
      {
@@ -5498,18 +5510,8 @@
       "bereich": "",
       "label": "fernwork-betroffen",
       "typ": "geplant",
-      "s": "2026-12-25T23:21+01:00",
-      "e": "2026-12-25T23:51+01:00",
-      "dauer_bekannt": false
-     },
-     {
-      "art": "",
-      "name": "Geplanter Lauf: textmessung nacht3",
-      "bereich": "",
-      "label": "textmessung-nacht3",
-      "typ": "geplant",
-      "s": "2026-12-25T23:35+01:00",
-      "e": "2026-12-26T00:05+01:00",
+      "s": "2026-12-25T23:37+01:00",
+      "e": "2026-12-26T00:07+01:00",
       "dauer_bekannt": false
      },
      {
@@ -5588,72 +5590,23 @@
     "rolle": "HimmelCAD in der Cloud: Prüfungen vor dem Landen und UI-Tests. Hat einen eigenen Platz nur für Landungen.",
     "laeuft": [
      {
-      "label": "ui-uie-ab6",
+      "label": "ui-florian-libkern-1",
       "art": "UI-Test",
-      "bereich": "",
-      "name": "uie ab6",
-      "min": 3,
-      "platz": "1"
+      "bereich": "Builder: deine Wünsche",
+      "name": "florian libkern 1",
+      "min": 8,
+      "platz": "2"
      }
     ],
     "wartet": [],
     "plan": [],
-    "load5": 15.44,
-    "ram_frei": 40.8,
+    "load5": 11.79,
+    "ram_frei": 43.3,
     "platte_frei": 35,
-    "auslastung": 0.96,
+    "auslastung": 0.74,
     "zustand": "ausgelastet",
     "plaetze": 4,
     "kalender": [
-     {
-      "art": "UI-Test",
-      "bereich": "Builder: deine Wünsche",
-      "name": "florian drei zusammen 1",
-      "s": "2026-12-25T05:06+01:00",
-      "e": "2026-12-25T05:23+01:00",
-      "typ": "fertig"
-     },
-     {
-      "art": "Lauf",
-      "bereich": "",
-      "name": "schwenk schnell",
-      "s": "2026-12-25T05:14+01:00",
-      "e": "2026-12-25T05:25+01:00",
-      "typ": "fertig"
-     },
-     {
-      "art": "Lauf",
-      "bereich": "",
-      "name": "pt o crate",
-      "s": "2026-12-25T05:17+01:00",
-      "e": "2026-12-25T05:25+01:00",
-      "typ": "fertig"
-     },
-     {
-      "art": "Lauf",
-      "bereich": "",
-      "name": "pt o klick",
-      "s": "2026-12-25T05:26+01:00",
-      "e": "2026-12-25T05:34+01:00",
-      "typ": "fertig"
-     },
-     {
-      "art": "Lauf",
-      "bereich": "",
-      "name": "schwenk gpu",
-      "s": "2026-12-25T05:27+01:00",
-      "e": "2026-12-25T05:31+01:00",
-      "typ": "fertig",
-      "rot": true
-     },
-     {
-      "art": "Tempo-Messung",
-      "bereich": "Builder: deine Wünsche",
-      "name": "florian tempo kern",
-      "s": "2026-12-25T05:27+01:00",
-      "e": "2026-12-25T05:32+01:00",
-      "typ": "fertig"
-     },
      {
       "art": "UI-Test",
       "bereich": "Builder: deine Wünsche",
@@ -7896,14 +7849,38 @@
       "typ": "fertig"
      },
      {
-      "label": "ui-uie-ab6",
       "art": "UI-Test",
       "bereich": "",
       "name": "uie ab6",
-      "min": 3,
-      "platz": "1",
-      "s": "2026-12-25T23:17+01:00",
-      "e": "2026-12-25T23:23+01:00",
+      "s": "2026-12-25T23:16+01:00",
+      "e": "2026-12-25T23:20+01:00",
+      "typ": "fertig"
+     },
+     {
+      "art": "UI-Test",
+      "bereich": "Builder: deine Wünsche",
+      "name": "florian namen 1",
+      "s": "2026-12-25T23:20+01:00",
+      "e": "2026-12-25T23:26+01:00",
+      "typ": "fertig"
+     },
+     {
+      "art": "UI-Test",
+      "bereich": "",
+      "name": "uie ab7",
+      "s": "2026-12-25T23:24+01:00",
+      "e": "2026-12-25T23:28+01:00",
+      "typ": "fertig"
+     },
+     {
+      "label": "ui-florian-libkern-1",
+      "art": "UI-Test",
+      "bereich": "Builder: deine Wünsche",
+      "name": "florian libkern 1",
+      "min": 8,
+      "platz": "2",
+      "s": "2026-12-25T23:27+01:00",
+      "e": "2026-12-25T23:38+01:00",
       "typ": "laeuft"
      }
     ]
@@ -7933,13 +7910,32 @@
       "dauer": 284
      }
     ],
-    "load5": 8.96,
-    "ram_frei": 29.6,
+    "load5": 1.09,
+    "ram_frei": 25.5,
     "platte_frei": 26,
-    "auslastung": 0.56,
+    "auslastung": 0.07,
     "zustand": "frei",
     "projects_frei": "3 von 3",
+    "fwschlange": [
+     {
+      "label": "spec pdf-real-text-e",
+      "art": "Fernwork-Test",
+      "min": 0,
+      "bereich": "PDF-Editor",
+      "name": "pdf real text e"
+     }
+    ],
     "kalender": [
+     {
+      "label": "spec pdf-real-text-e",
+      "art": "Fernwork-Test",
+      "min": 0,
+      "bereich": "PDF-Editor",
+      "name": "pdf real text e",
+      "s": "2026-12-25T23:35+01:00",
+      "e": "2026-12-25T23:45+01:00",
+      "typ": "laeuft"
+     },
      {
       "art": "",
       "name": "Fernwork: alle Tests des aktuellen main",
