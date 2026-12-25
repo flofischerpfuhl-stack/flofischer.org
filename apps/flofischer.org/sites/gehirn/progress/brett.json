@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-26T00:05:43+01:00",
+ "stand": "2026-12-26T00:25:29+01:00",
  "env": "11f2da0d-e3f1-4e3b-9ff9-58f1ba7e359a",
  "repos": [
   {
@@ -2658,7 +2658,7 @@
    "tut": "Landereihe: 15 Pakete (knapp 3 Runden), Stand der Testversion 21:00, danach gut 1 Std. Endprüfung",
    "lage": "wartet",
    "wartet": "Landungen, dann 0.2.22",
-   "zuletzt": "23:57"
+   "zuletzt": "00:19"
   },
   {
    "id": "k-import",
@@ -2680,7 +2680,7 @@
    "tut": "Geländefix gelandet, Klicklauf Gelände ab 14:00",
    "lage": "wartet",
    "wartet": "Landung, ab 14:00 Paket B",
-   "zuletzt": "23:31"
+   "zuletzt": "00:21"
   },
   {
    "id": "k-dxflinie",
@@ -2872,7 +2872,7 @@
    "tut": "Absturz-Fix und gemeinsame Landung, danach Formen-Zweig",
    "lage": "wartet",
    "wartet": "Kinder",
-   "zuletzt": "00:05"
+   "zuletzt": "00:25"
   },
   {
    "id": "k-text",
@@ -2948,7 +2948,7 @@
    "tut": "Lastverteilung alle 5 min, Vorrang für PDF-Absturz-Fix, PC-Platte bremst",
    "lage": "laeuft",
    "wartet": "",
-   "zuletzt": "00:05"
+   "zuletzt": "00:14"
   },
   {
    "id": "k-winpruefer",
@@ -3426,7 +3426,7 @@
    "tid": "thread:delegated-task:command%3Amcp%3A66bba472-4409-4e5a-b22f-58183f3dd2b6%3Adelegate-task%3Aa6cbdb6f-fe3a-427e-952e-e8390af073a7",
    "tut": "Vereinheitlicht Eingabefelder mit Vorschlag und Suche",
    "lage": "laeuft",
-   "zuletzt": "00:04"
+   "zuletzt": "00:20"
   },
   {
    "id": "k-opus-review",
@@ -3440,7 +3440,7 @@
   }
  ],
  "rechner": {
-  "stand": "2026-12-26T00:05:34+01:00",
+  "stand": "2026-12-26T00:25:22+01:00",
   "maschinen": [
    {
     "id": "laptop",
@@ -3453,13 +3453,23 @@
      "Intel HD 630 + Quadro M2200"
     ],
     "rolle": "Dein Arbeitsrechner. Entwicklung, alles mit Grafikkarte oder Browser, UI-Tests im unsichtbaren Fenster, Tempo-Messungen.",
-    "laeuft": [],
+    "laeuft": [
+     {
+      "label": "profil-gkprof83",
+      "art": "Lauf",
+      "bereich": "",
+      "name": "profil gkprof83",
+      "prio": "nachrang",
+      "seit": "00:23",
+      "min": 2
+     }
+    ],
     "wartet": [],
     "plan": [
      {
       "unit": "himmelcad-sccache-waechter",
       "service": "himmelcad-sccache-waechter.service",
-      "wann": "2026-12-26T00:06+01:00",
+      "wann": "2026-12-26T00:26+01:00",
       "wo": "laptop",
       "text": "Geplanter Lauf: himmelcad sccache waechter",
       "gestartet_von": "laptop"
@@ -3472,6 +3482,14 @@
       "text": "Builder: voller UI-Test auf dem aktuellen main",
       "gestartet_von": "laptop",
       "dauer": 1
+     },
+     {
+      "unit": "laptop-emulator-0710",
+      "service": "laptop-emulator-0710.service",
+      "wann": "2026-12-26T07:10+01:00",
+      "wo": "laptop",
+      "text": "Geplanter Lauf: laptop emulator 0710",
+      "gestartet_von": "laptop"
      },
      {
       "unit": "fw-vormittag-sitzung",
@@ -3498,36 +3516,12 @@
       "gestartet_von": "laptop"
      }
     ],
-    "load5": 2.57,
-    "ram_frei": 19.0,
+    "load5": 0.95,
+    "ram_frei": 16.8,
     "platte_frei": 34,
-    "auslastung": 0.32,
+    "auslastung": 0.12,
     "zustand": "frei",
     "kalender": [
-     {
-      "art": "Lauf",
-      "bereich": "",
-      "name": "schwenk reihe",
-      "s": "2026-12-25T05:54+01:00",
-      "e": "2026-12-25T06:05+01:00",
-      "typ": "fertig"
-     },
-     {
-      "art": "Lauf",
-      "bereich": "",
-      "name": "schwenk bilder",
-      "s": "2026-12-25T06:06+01:00",
-      "e": "2026-12-25T06:18+01:00",
-      "typ": "fertig"
-     },
-     {
-      "art": "Lauf",
-      "bereich": "",
-      "name": "kern kaltstart",
-      "s": "2026-12-25T06:18+01:00",
-      "e": "2026-12-25T06:24+01:00",
-      "typ": "fertig"
-     },
      {
       "art": "Lauf",
       "bereich": "",
@@ -4428,13 +4422,25 @@
       "typ": "fertig"
      },
      {
+      "label": "profil-gkprof83",
+      "art": "Lauf",
+      "bereich": "",
+      "name": "profil gkprof83",
+      "prio": "nachrang",
+      "seit": "00:23",
+      "min": 2,
+      "s": "2026-12-26T00:23+01:00",
+      "e": "2026-12-26T00:28+01:00",
+      "typ": "laeuft"
+     },
+     {
       "art": "",
       "name": "Geplanter Lauf: himmelcad sccache waechter",
       "bereich": "",
       "label": "himmelcad-sccache-waechter",
       "typ": "geplant",
-      "s": "2026-12-26T00:06+01:00",
-      "e": "2026-12-26T00:36+01:00",
+      "s": "2026-12-26T00:26+01:00",
+      "e": "2026-12-26T00:56+01:00",
       "dauer_bekannt": false
      },
      {
@@ -4446,6 +4452,16 @@
       "s": "2026-12-26T01:00+01:00",
       "e": "2026-12-26T01:01+01:00",
       "dauer_bekannt": true
+     },
+     {
+      "art": "",
+      "name": "Geplanter Lauf: laptop emulator 0710",
+      "bereich": "",
+      "label": "laptop-emulator-0710",
+      "typ": "geplant",
+      "s": "2026-12-26T07:10+01:00",
+      "e": "2026-12-26T07:40+01:00",
+      "dauer_bekannt": false
      },
      {
       "art": "",
@@ -4496,7 +4512,7 @@
      {
       "unit": "himmelcad-sccache-waechter",
       "service": "himmelcad-sccache-waechter.service",
-      "wann": "2026-12-26T00:05+01:00",
+      "wann": "2026-12-26T00:25+01:00",
       "wo": "pc",
       "text": "Geplanter Lauf: himmelcad sccache waechter",
       "gestartet_von": "pc"
@@ -4504,7 +4520,7 @@
      {
       "unit": "fernwork-betroffen",
       "service": "fernwork-betroffen.service",
-      "wann": "2026-12-26T00:07+01:00",
+      "wann": "2026-12-26T00:25+01:00",
       "wo": "pc",
       "text": "Geplanter Lauf: fernwork betroffen",
       "gestartet_von": "pc"
@@ -4560,44 +4576,12 @@
       "gestartet_von": "pc"
      }
     ],
-    "load5": 0.14,
-    "ram_frei": 8.0,
+    "load5": 0.17,
+    "ram_frei": 8.1,
     "platte_frei": 223,
     "auslastung": 0.04,
     "zustand": "frei",
     "kalender": [
-     {
-      "art": "Lauf",
-      "bereich": "",
-      "name": "formen unit",
-      "s": "2026-12-25T05:59+01:00",
-      "e": "2026-12-25T06:12+01:00",
-      "typ": "fertig"
-     },
-     {
-      "art": "Lauf",
-      "bereich": "",
-      "name": "textfehler unit",
-      "s": "2026-12-25T06:05+01:00",
-      "e": "2026-12-25T06:08+01:00",
-      "typ": "fertig"
-     },
-     {
-      "art": "Lauf",
-      "bereich": "Fernwork",
-      "name": "fw nach landung",
-      "s": "2026-12-25T06:08+01:00",
-      "e": "2026-12-25T06:18+01:00",
-      "typ": "fertig"
-     },
-     {
-      "art": "Lauf",
-      "bereich": "",
-      "name": "formen unit",
-      "s": "2026-12-25T06:12+01:00",
-      "e": "2026-12-25T06:22+01:00",
-      "typ": "fertig"
-     },
      {
       "art": "Lauf",
       "bereich": "Fernwork",
@@ -5398,8 +5382,8 @@
       "bereich": "",
       "label": "himmelcad-sccache-waechter",
       "typ": "geplant",
-      "s": "2026-12-26T00:05+01:00",
-      "e": "2026-12-26T00:35+01:00",
+      "s": "2026-12-26T00:25+01:00",
+      "e": "2026-12-26T00:55+01:00",
       "dauer_bekannt": false
      },
      {
@@ -5408,8 +5392,8 @@
       "bereich": "",
       "label": "fernwork-betroffen",
       "typ": "geplant",
-      "s": "2026-12-26T00:07+01:00",
-      "e": "2026-12-26T00:37+01:00",
+      "s": "2026-12-26T00:25+01:00",
+      "e": "2026-12-26T00:55+01:00",
       "dauer_bekannt": false
      },
      {
@@ -5492,93 +5476,19 @@
       "art": "UI-Test",
       "bereich": "",
       "name": "einheitlich voll",
-      "min": 12,
+      "min": 32,
       "platz": "1"
-     },
-     {
-      "label": "ui-florian-libkern-1",
-      "art": "UI-Test",
-      "bereich": "Builder: deine Wünsche",
-      "name": "florian libkern 1",
-      "min": 38,
-      "platz": "2"
      }
     ],
     "wartet": [],
     "plan": [],
-    "load5": 22.43,
-    "ram_frei": 31.5,
-    "platte_frei": 35,
-    "auslastung": 1.4,
+    "load5": 24.5,
+    "ram_frei": 40.5,
+    "platte_frei": 37,
+    "auslastung": 1.53,
     "zustand": "überlastet",
     "plaetze": 4,
     "kalender": [
-     {
-      "art": "Lauf",
-      "bereich": "Builder: Fixes aus deiner Kritik",
-      "name": "k0220 gpu neu",
-      "s": "2026-12-25T05:53+01:00",
-      "e": "2026-12-25T06:09+01:00",
-      "typ": "fertig"
-     },
-     {
-      "art": "UI-Test",
-      "bereich": "Builder: deine Wünsche",
-      "name": "florian mass vorscha",
-      "s": "2026-12-25T06:01+01:00",
-      "e": "2026-12-25T06:05+01:00",
-      "typ": "fertig",
-      "rot": true
-     },
-     {
-      "art": "Lauf",
-      "bereich": "",
-      "name": "pt o bild3",
-      "s": "2026-12-25T06:04+01:00",
-      "e": "2026-12-25T06:12+01:00",
-      "typ": "fertig"
-     },
-     {
-      "art": "Tempo-Messung",
-      "bereich": "Builder: deine Wünsche",
-      "name": "florian tempo voll",
-      "s": "2026-12-25T06:07+01:00",
-      "e": "2026-12-25T06:17+01:00",
-      "typ": "fertig"
-     },
-     {
-      "art": "Lauf",
-      "bereich": "",
-      "name": "schwenk s2 pruef",
-      "s": "2026-12-25T06:10+01:00",
-      "e": "2026-12-25T06:18+01:00",
-      "typ": "fertig",
-      "rot": true
-     },
-     {
-      "art": "Lauf",
-      "bereich": "",
-      "name": "pt o selbst",
-      "s": "2026-12-25T06:14+01:00",
-      "e": "2026-12-25T06:18+01:00",
-      "typ": "fertig"
-     },
-     {
-      "art": "Tempo-Messung",
-      "bereich": "Builder: deine Wünsche",
-      "name": "florian tempo ausfall",
-      "s": "2026-12-25T06:18+01:00",
-      "e": "2026-12-25T06:24+01:00",
-      "typ": "fertig"
-     },
-     {
-      "art": "UI-Test",
-      "bereich": "",
-      "name": "schwenk schnell",
-      "s": "2026-12-25T06:19+01:00",
-      "e": "2026-12-25T06:23+01:00",
-      "typ": "fertig"
-     },
      {
       "art": "Lauf",
       "bereich": "",
@@ -7699,15 +7609,12 @@
       "typ": "fertig"
      },
      {
-      "label": "ui-florian-libkern-1",
       "art": "UI-Test",
       "bereich": "Builder: deine Wünsche",
       "name": "florian libkern 1",
-      "min": 38,
-      "platz": "2",
       "s": "2026-12-25T23:27+01:00",
-      "e": "2026-12-26T00:08+01:00",
-      "typ": "laeuft"
+      "e": "2026-12-26T00:12+01:00",
+      "typ": "fertig"
      },
      {
       "art": "Lauf",
@@ -7722,11 +7629,19 @@
       "art": "UI-Test",
       "bereich": "",
       "name": "einheitlich voll",
-      "min": 12,
+      "min": 32,
       "platz": "1",
       "s": "2026-12-25T23:53+01:00",
       "e": "2026-12-26T00:43+01:00",
       "typ": "laeuft"
+     },
+     {
+      "art": "UI-Test",
+      "bereich": "Builder: deine Wünsche",
+      "name": "florian wasmnamen 1",
+      "s": "2026-12-26T00:13+01:00",
+      "e": "2026-12-26T00:19+01:00",
+      "typ": "fertig"
      }
     ]
    },
@@ -7755,10 +7670,10 @@
       "dauer": 284
      }
     ],
-    "load5": 12.48,
-    "ram_frei": 22.1,
-    "platte_frei": 25,
-    "auslastung": 0.78,
+    "load5": 20.55,
+    "ram_frei": 20.5,
+    "platte_frei": 24,
+    "auslastung": 1.28,
     "zustand": "ausgelastet",
     "projects_frei": "3 von 3",
     "kalender": [
@@ -7790,7 +7705,7 @@
     "laeuft": [],
     "wartet": [],
     "plan": [],
-    "ram_frei": 4.2,
+    "ram_frei": 4.0,
     "platte_frei": 13,
     "zustand": "frei",
     "kalender": []
