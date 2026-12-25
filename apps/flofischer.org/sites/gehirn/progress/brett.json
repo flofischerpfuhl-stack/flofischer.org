@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-25T21:20:30+01:00",
+ "stand": "2026-12-25T21:35:56+01:00",
  "env": "11f2da0d-e3f1-4e3b-9ff9-58f1ba7e359a",
  "repos": [
   {
@@ -2647,7 +2647,7 @@
    "tut": "Landereihe: 15 Pakete (knapp 3 Runden), Stand der Testversion 21:00, danach gut 1 Std. Endprüfung",
    "lage": "wartet",
    "wartet": "Landungen, dann 0.2.22",
-   "zuletzt": "21:19"
+   "zuletzt": "21:31"
   },
   {
    "id": "k-import",
@@ -2745,7 +2745,7 @@
    "tut": "Testversion steht fest: 0.2.23 seit 20:07, Windows- und Linux-Bau laufen; bis ca. Mitternacht landet nichts mehr, voller Test läuft noch",
    "lage": "wartet",
    "wartet": "Zweiter Durchlauf 19:07: 3762 Prüfungen, nur eine rot (weißer Ausschnitt im neuen Layout, Klärung bis 22:30); Windows-Prüfung heute Nacht",
-   "zuletzt": "20:14"
+   "zuletzt": "21:25"
   },
   {
    "id": "k-uitest",
@@ -2756,7 +2756,7 @@
    "tut": "Probe Firmenmanager als eigenes Fenster: Rundgang wartet auf Platz, dann Bericht",
    "lage": "laeuft",
    "wartet": "Platz auf Oracle",
-   "zuletzt": "21:19"
+   "zuletzt": "21:25"
   },
   {
    "id": "k-modul",
@@ -2788,7 +2788,7 @@
    "tut": "Verlorene Layerklicks im Test, Bibliotheksspalten nach 0.2.22",
    "lage": "wartet",
    "wartet": "Kinder",
-   "zuletzt": "17:53"
+   "zuletzt": "21:31"
   },
   {
    "id": "k-e18bib",
@@ -2937,7 +2937,7 @@
    "tut": "Lastverteilung alle 5 min, Vorrang für PDF-Absturz-Fix, PC-Platte bremst",
    "lage": "laeuft",
    "wartet": "",
-   "zuletzt": "21:15"
+   "zuletzt": "21:32"
   },
   {
    "id": "k-winpruefer",
@@ -3113,8 +3113,8 @@
    "titel": "Linienregel P5+P3: Statusleiste und Symbolpunkt",
    "tid": "thread:delegated-task:command%3Amcp%3A2e0f06e6-31cb-49a8-a092-b9051a6f44b7%3Adelegate-task%3Aeeb149f1-1be1-422c-b415-2f13127fcb00",
    "tut": "Statusleiste und Symbolpunkt nach der einheitlichen Linienregel",
-   "lage": "still",
-   "zuletzt": "11:54"
+   "lage": "laeuft",
+   "zuletzt": "21:30"
   },
   {
    "id": "k-formate",
@@ -3132,8 +3132,8 @@
    "titel": "Layoutvorlagen ab Werk: Rahmen, Stempel, Logo, Projektdaten",
    "tid": "thread:delegated-task:command%3Amcp%3Ae015f90c-7f7a-4bc1-a81a-a861cc2fd7dc%3Adelegate-task%3Ae18-layoutvorlagen-1",
    "tut": "Rahmen und Stempel im Hauptstand, DXF-Logo wird ergänzt, Blindprüfung läuft",
-   "lage": "still",
-   "zuletzt": "17:53"
+   "lage": "laeuft",
+   "zuletzt": "21:35"
   },
   {
    "id": "k-klickregel",
@@ -3414,8 +3414,8 @@
    "titel": "Einheitliche Felder: Vorschlag und Suche im ganzen Builder",
    "tid": "thread:delegated-task:command%3Amcp%3A66bba472-4409-4e5a-b22f-58183f3dd2b6%3Adelegate-task%3Aa6cbdb6f-fe3a-427e-952e-e8390af073a7",
    "tut": "Vereinheitlicht Eingabefelder mit Vorschlag und Suche",
-   "lage": "still",
-   "zuletzt": "18:28"
+   "lage": "laeuft",
+   "zuletzt": "21:32"
   },
   {
    "id": "k-opus-review",
@@ -3429,7 +3429,7 @@
   }
  ],
  "rechner": {
-  "stand": "2026-12-25T21:20:24+01:00",
+  "stand": "2026-12-25T21:35:43+01:00",
   "maschinen": [
    {
     "id": "laptop",
@@ -3442,13 +3442,22 @@
      "Intel HD 630 + Quadro M2200"
     ],
     "rolle": "Dein Arbeitsrechner. Entwicklung, alles mit Grafikkarte oder Browser, UI-Tests im unsichtbaren Fenster, Tempo-Messungen.",
-    "laeuft": [],
+    "laeuft": [
+     {
+      "label": "v1-klick",
+      "art": "Lauf",
+      "bereich": "",
+      "name": "v1 klick",
+      "seit": "21:32",
+      "min": 3
+     }
+    ],
     "wartet": [],
     "plan": [
      {
       "unit": "himmelcad-sccache-waechter",
       "service": "himmelcad-sccache-waechter.service",
-      "wann": "2026-12-25T21:20+01:00",
+      "wann": "2026-12-25T21:36+01:00",
       "wo": "laptop",
       "text": "Geplanter Lauf: himmelcad sccache waechter",
       "gestartet_von": "laptop"
@@ -3487,29 +3496,12 @@
       "gestartet_von": "laptop"
      }
     ],
-    "load5": 0.25,
-    "ram_frei": 18.1,
+    "load5": 8.35,
+    "ram_frei": 15.1,
     "platte_frei": 35,
-    "auslastung": 0.03,
-    "zustand": "frei",
+    "auslastung": 1.04,
+    "zustand": "ausgelastet",
     "kalender": [
-     {
-      "art": "Lauf",
-      "bereich": "",
-      "name": "android pdfmobil 15",
-      "s": "2026-12-25T03:16+01:00",
-      "e": "2026-12-25T03:23+01:00",
-      "typ": "fertig",
-      "rot": true
-     },
-     {
-      "art": "Abnahme",
-      "bereich": "Abnahme",
-      "name": "abnahme kritik liste 127",
-      "s": "2026-12-25T03:23+01:00",
-      "e": "2026-12-25T03:32+01:00",
-      "typ": "fertig"
-     },
      {
       "art": "Lauf",
       "bereich": "",
@@ -4476,13 +4468,24 @@
       "typ": "fertig"
      },
      {
+      "label": "v1-klick",
+      "art": "Lauf",
+      "bereich": "",
+      "name": "v1 klick",
+      "seit": "21:32",
+      "min": 3,
+      "s": "2026-12-25T21:32+01:00",
+      "e": "2026-12-25T21:38+01:00",
+      "typ": "laeuft"
+     },
+     {
       "art": "",
       "name": "Geplanter Lauf: himmelcad sccache waechter",
       "bereich": "",
       "label": "himmelcad-sccache-waechter",
       "typ": "geplant",
-      "s": "2026-12-25T21:20+01:00",
-      "e": "2026-12-25T21:50+01:00",
+      "s": "2026-12-25T21:36+01:00",
+      "e": "2026-12-25T22:06+01:00",
       "dauer_bekannt": false
      },
      {
@@ -4544,7 +4547,7 @@
      {
       "unit": "himmelcad-sccache-waechter",
       "service": "himmelcad-sccache-waechter.service",
-      "wann": "2026-12-25T21:20+01:00",
+      "wann": "2026-12-25T21:36+01:00",
       "wo": "pc",
       "text": "Geplanter Lauf: himmelcad sccache waechter",
       "gestartet_von": "pc"
@@ -4552,7 +4555,7 @@
      {
       "unit": "fernwork-betroffen",
       "service": "fernwork-betroffen.service",
-      "wann": "2026-12-25T21:23+01:00",
+      "wann": "2026-12-25T21:38+01:00",
       "wo": "pc",
       "text": "Geplanter Lauf: fernwork betroffen",
       "gestartet_von": "pc"
@@ -4657,20 +4660,12 @@
       "gestartet_von": "pc"
      }
     ],
-    "load5": 0.44,
-    "ram_frei": 8.4,
-    "platte_frei": 223,
-    "auslastung": 0.11,
+    "load5": 0.55,
+    "ram_frei": 8.3,
+    "platte_frei": 221,
+    "auslastung": 0.14,
     "zustand": "frei",
     "kalender": [
-     {
-      "art": "Lauf",
-      "bereich": "",
-      "name": "formen unit",
-      "s": "2026-12-25T03:13+01:00",
-      "e": "2026-12-25T03:24+01:00",
-      "typ": "fertig"
-     },
      {
       "art": "Lauf",
       "bereich": "",
@@ -5561,8 +5556,8 @@
       "bereich": "",
       "label": "himmelcad-sccache-waechter",
       "typ": "geplant",
-      "s": "2026-12-25T21:20+01:00",
-      "e": "2026-12-25T21:50+01:00",
+      "s": "2026-12-25T21:36+01:00",
+      "e": "2026-12-25T22:06+01:00",
       "dauer_bekannt": false
      },
      {
@@ -5571,8 +5566,8 @@
       "bereich": "",
       "label": "fernwork-betroffen",
       "typ": "geplant",
-      "s": "2026-12-25T21:23+01:00",
-      "e": "2026-12-25T21:53+01:00",
+      "s": "2026-12-25T21:38+01:00",
+      "e": "2026-12-25T22:08+01:00",
       "dauer_bekannt": false
      },
      {
@@ -5711,57 +5706,23 @@
     "rolle": "HimmelCAD in der Cloud: Prüfungen vor dem Landen und UI-Tests. Hat einen eigenen Platz nur für Landungen.",
     "laeuft": [
      {
-      "label": "ui-umbau-pruefungen-war-7f1372",
+      "label": "ui-einheitlich-voll-6ed9c7",
       "art": "UI-Test",
-      "bereich": "Builder-Umbau",
-      "name": "umbau pruefungen war",
-      "min": 1,
-      "platz": "1"
-     },
-     {
-      "label": "linux-paket-ce8ad6527",
-      "art": "Lauf",
       "bereich": "",
-      "name": "linux paket ce8ad6527",
-      "min": 11,
-      "platz": "3"
+      "name": "einheitlich voll",
+      "min": 4,
+      "platz": "1"
      }
     ],
     "wartet": [],
     "plan": [],
-    "load5": 10.81,
-    "ram_frei": 36.0,
-    "platte_frei": 33,
-    "auslastung": 0.68,
+    "load5": 20.44,
+    "ram_frei": 33.2,
+    "platte_frei": 35,
+    "auslastung": 1.28,
     "zustand": "ausgelastet",
     "plaetze": 4,
     "kalender": [
-     {
-      "art": "UI-Test",
-      "bereich": "Builder: deine Wünsche",
-      "name": "florian duplicate ba",
-      "s": "2026-12-25T03:19+01:00",
-      "e": "2026-12-25T03:24+01:00",
-      "typ": "fertig",
-      "rot": true
-     },
-     {
-      "art": "UI-Test",
-      "bereich": "Builder: deine Wünsche",
-      "name": "florian griff kreis 2",
-      "s": "2026-12-25T03:21+01:00",
-      "e": "2026-12-25T03:31+01:00",
-      "typ": "fertig"
-     },
-     {
-      "art": "Lauf",
-      "bereich": "",
-      "name": "assembler schnitt25a",
-      "s": "2026-12-25T03:27+01:00",
-      "e": "2026-12-25T03:32+01:00",
-      "typ": "fertig",
-      "rot": true
-     },
      {
       "art": "Lauf",
       "bereich": "Builder: deine Wünsche",
@@ -8137,25 +8098,22 @@
       "typ": "fertig"
      },
      {
-      "label": "linux-paket-ce8ad6527",
       "art": "Lauf",
       "bereich": "",
       "name": "linux paket ce8ad6527",
-      "min": 11,
-      "platz": "3",
       "s": "2026-12-25T21:09+01:00",
-      "e": "2026-12-25T21:23+01:00",
-      "typ": "laeuft"
+      "e": "2026-12-25T21:27+01:00",
+      "typ": "fertig"
      },
      {
-      "label": "ui-umbau-pruefungen-war-7f1372",
+      "label": "ui-einheitlich-voll-6ed9c7",
       "art": "UI-Test",
-      "bereich": "Builder-Umbau",
-      "name": "umbau pruefungen war",
-      "min": 1,
+      "bereich": "",
+      "name": "einheitlich voll",
+      "min": 4,
       "platz": "1",
-      "s": "2026-12-25T21:19+01:00",
-      "e": "2026-12-25T21:26+01:00",
+      "s": "2026-12-25T21:31+01:00",
+      "e": "2026-12-25T21:38+01:00",
       "typ": "laeuft"
      }
     ]
@@ -8185,32 +8143,13 @@
       "dauer": 284
      }
     ],
-    "load5": 0.29,
-    "ram_frei": 28.3,
-    "platte_frei": 22,
-    "auslastung": 0.02,
+    "load5": 7.54,
+    "ram_frei": 21.1,
+    "platte_frei": 24,
+    "auslastung": 0.47,
     "zustand": "frei",
     "projects_frei": "3 von 3",
-    "fwschlange": [
-     {
-      "label": "spec zz",
-      "art": "Fernwork-Test",
-      "min": 0,
-      "bereich": "Fernwork",
-      "name": "zz"
-     }
-    ],
     "kalender": [
-     {
-      "label": "spec zz",
-      "art": "Fernwork-Test",
-      "min": 0,
-      "bereich": "Fernwork",
-      "name": "zz",
-      "s": "2026-12-25T21:20+01:00",
-      "e": "2026-12-25T21:30+01:00",
-      "typ": "laeuft"
-     },
      {
       "art": "",
       "name": "Fernwork: alle Tests des aktuellen main",
@@ -8246,7 +8185,7 @@
     ],
     "wartet": [],
     "plan": [],
-    "ram_frei": 3.0,
+    "ram_frei": 2.8,
     "platte_frei": 12,
     "zustand": "belegt",
     "belegt": "BUILDER-CHEF 0.2.25: Abnahme laeuft seit 20:37, bis etwa 22:30 (Leitstand 25.12.; frei ab gruener Abnahme)",
