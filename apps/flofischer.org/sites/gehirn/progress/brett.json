@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-25T23:50:26+01:00",
+ "stand": "2026-12-26T00:05:43+01:00",
  "env": "11f2da0d-e3f1-4e3b-9ff9-58f1ba7e359a",
  "repos": [
   {
@@ -2658,7 +2658,7 @@
    "tut": "Landereihe: 15 Pakete (knapp 3 Runden), Stand der Testversion 21:00, danach gut 1 Std. Endprüfung",
    "lage": "wartet",
    "wartet": "Landungen, dann 0.2.22",
-   "zuletzt": "23:50"
+   "zuletzt": "23:57"
   },
   {
    "id": "k-import",
@@ -2765,7 +2765,7 @@
    "titel": "Voller UI-Test unter 15 Minuten",
    "tid": "thread:delegated-task:command%3Amcp%3Aaada864b-aaf0-43d5-9e7c-a6a655b39d63%3Adelegate-task%3A627a4b16-7980-4f73-b9b4-a0aa3bafc986",
    "tut": "Probe Firmenmanager als eigenes Fenster: Rundgang wartet auf Platz, dann Bericht",
-   "lage": "laeuft",
+   "lage": "still",
    "wartet": "Platz auf Oracle",
    "zuletzt": "23:04"
   },
@@ -2872,7 +2872,7 @@
    "tut": "Absturz-Fix und gemeinsame Landung, danach Formen-Zweig",
    "lage": "wartet",
    "wartet": "Kinder",
-   "zuletzt": "23:28"
+   "zuletzt": "00:05"
   },
   {
    "id": "k-text",
@@ -2948,7 +2948,7 @@
    "tut": "Lastverteilung alle 5 min, Vorrang für PDF-Absturz-Fix, PC-Platte bremst",
    "lage": "laeuft",
    "wartet": "",
-   "zuletzt": "23:47"
+   "zuletzt": "00:05"
   },
   {
    "id": "k-winpruefer",
@@ -3317,7 +3317,7 @@
    "tid": "thread:delegated-task:command%3Amcp%3Af6e2a8ee-55a8-41c4-9fce-9caef23d194d%3Adelegate-task%3A82f82c74-4fb5-4ead-a9f0-81ce4f4e9cf6",
    "tut": "Release-Pipeline für PDF, Image und Android",
    "lage": "laeuft",
-   "zuletzt": "23:48"
+   "zuletzt": "00:05"
   },
   {
    "id": "k-layout-blind2",
@@ -3426,7 +3426,7 @@
    "tid": "thread:delegated-task:command%3Amcp%3A66bba472-4409-4e5a-b22f-58183f3dd2b6%3Adelegate-task%3Aa6cbdb6f-fe3a-427e-952e-e8390af073a7",
    "tut": "Vereinheitlicht Eingabefelder mit Vorschlag und Suche",
    "lage": "laeuft",
-   "zuletzt": "23:49"
+   "zuletzt": "00:04"
   },
   {
    "id": "k-opus-review",
@@ -3440,7 +3440,7 @@
   }
  ],
  "rechner": {
-  "stand": "2026-12-25T23:50:07+01:00",
+  "stand": "2026-12-26T00:05:34+01:00",
   "maschinen": [
    {
     "id": "laptop",
@@ -3453,60 +3453,13 @@
      "Intel HD 630 + Quadro M2200"
     ],
     "rolle": "Dein Arbeitsrechner. Entwicklung, alles mit Grafikkarte oder Browser, UI-Tests im unsichtbaren Fenster, Tempo-Messungen.",
-    "laeuft": [
-     {
-      "label": "emulator-apk-sitzung-probe",
-      "art": "Lauf",
-      "bereich": "",
-      "name": "emulator apk sitzung probe",
-      "seit": "23:49",
-      "min": 1,
-      "allein": true
-     },
-     {
-      "label": "emulator-apk-sitzung-probe",
-      "art": "Lauf",
-      "bereich": "",
-      "name": "emulator apk sitzung probe",
-      "seit": "23:49",
-      "min": 1,
-      "allein": true
-     },
-     {
-      "label": "emulator-apk-sitzung-probe  (ueberzaehlig)",
-      "art": "Lauf",
-      "bereich": "",
-      "name": "emulator apk sitzung probe  (ueberzaehlig)",
-      "seit": "23:49",
-      "min": 1,
-      "allein": true
-     },
-     {
-      "label": "emulator-apk-sitzung-probe  (ueberzaehlig)",
-      "art": "Lauf",
-      "bereich": "",
-      "name": "emulator apk sitzung probe  (ueberzaehlig)",
-      "seit": "23:49",
-      "min": 1,
-      "allein": true
-     }
-    ],
-    "wartet": [
-     {
-      "label": "uie-bau",
-      "art": "Lauf",
-      "bereich": "",
-      "name": "uie bau",
-      "prio": "vorrang",
-      "seit": "23:49",
-      "min": 1
-     }
-    ],
+    "laeuft": [],
+    "wartet": [],
     "plan": [
      {
       "unit": "himmelcad-sccache-waechter",
       "service": "himmelcad-sccache-waechter.service",
-      "wann": "2026-12-25T23:50+01:00",
+      "wann": "2026-12-26T00:06+01:00",
       "wo": "laptop",
       "text": "Geplanter Lauf: himmelcad sccache waechter",
       "gestartet_von": "laptop"
@@ -3519,6 +3472,14 @@
       "text": "Builder: voller UI-Test auf dem aktuellen main",
       "gestartet_von": "laptop",
       "dauer": 1
+     },
+     {
+      "unit": "fw-vormittag-sitzung",
+      "service": "fw-vormittag-sitzung.service",
+      "wann": "2026-12-26T07:15+01:00",
+      "wo": "laptop",
+      "text": "Geplanter Lauf: fw vormittag sitzung",
+      "gestartet_von": "laptop"
      },
      {
       "unit": "fw-probe-sa-linux",
@@ -3537,20 +3498,12 @@
       "gestartet_von": "laptop"
      }
     ],
-    "load5": 4.07,
-    "ram_frei": 15.6,
+    "load5": 2.57,
+    "ram_frei": 19.0,
     "platte_frei": 34,
-    "auslastung": 0.51,
+    "auslastung": 0.32,
     "zustand": "frei",
     "kalender": [
-     {
-      "art": "Lauf",
-      "bereich": "",
-      "name": "android pdfmobil 23",
-      "s": "2026-12-25T05:45+01:00",
-      "e": "2026-12-25T05:54+01:00",
-      "typ": "fertig"
-     },
      {
       "art": "Lauf",
       "bereich": "",
@@ -4459,52 +4412,20 @@
       "typ": "fertig"
      },
      {
-      "label": "emulator-apk-sitzung-probe",
       "art": "Lauf",
       "bereich": "",
       "name": "emulator apk sitzung probe",
-      "seit": "23:49",
-      "min": 1,
-      "allein": true,
       "s": "2026-12-25T23:49+01:00",
-      "e": "2026-12-25T23:55+01:00",
-      "typ": "laeuft"
+      "e": "2026-12-25T23:54+01:00",
+      "typ": "fertig"
      },
      {
-      "label": "emulator-apk-sitzung-probe",
       "art": "Lauf",
       "bereich": "",
       "name": "emulator apk sitzung probe",
-      "seit": "23:49",
-      "min": 1,
-      "allein": true,
-      "s": "2026-12-25T23:49+01:00",
-      "e": "2026-12-25T23:55+01:00",
-      "typ": "laeuft"
-     },
-     {
-      "label": "emulator-apk-sitzung-probe  (ueberzaehlig)",
-      "art": "Lauf",
-      "bereich": "",
-      "name": "emulator apk sitzung probe  (ueberzaehlig)",
-      "seit": "23:49",
-      "min": 1,
-      "allein": true,
-      "s": "2026-12-25T23:49+01:00",
-      "e": "2026-12-25T23:54+01:00",
-      "typ": "laeuft"
-     },
-     {
-      "label": "emulator-apk-sitzung-probe  (ueberzaehlig)",
-      "art": "Lauf",
-      "bereich": "",
-      "name": "emulator apk sitzung probe  (ueberzaehlig)",
-      "seit": "23:49",
-      "min": 1,
-      "allein": true,
-      "s": "2026-12-25T23:49+01:00",
-      "e": "2026-12-25T23:54+01:00",
-      "typ": "laeuft"
+      "s": "2026-12-25T23:56+01:00",
+      "e": "2026-12-26T00:04+01:00",
+      "typ": "fertig"
      },
      {
       "art": "",
@@ -4512,21 +4433,9 @@
       "bereich": "",
       "label": "himmelcad-sccache-waechter",
       "typ": "geplant",
-      "s": "2026-12-25T23:50+01:00",
-      "e": "2026-12-26T00:20+01:00",
+      "s": "2026-12-26T00:06+01:00",
+      "e": "2026-12-26T00:36+01:00",
       "dauer_bekannt": false
-     },
-     {
-      "label": "uie-bau",
-      "art": "Lauf",
-      "bereich": "",
-      "name": "uie bau",
-      "prio": "vorrang",
-      "seit": "23:49",
-      "min": 1,
-      "s": "2026-12-25T23:54+01:00",
-      "e": "2026-12-26T00:00+01:00",
-      "typ": "geschaetzt"
      },
      {
       "art": "",
@@ -4537,6 +4446,16 @@
       "s": "2026-12-26T01:00+01:00",
       "e": "2026-12-26T01:01+01:00",
       "dauer_bekannt": true
+     },
+     {
+      "art": "",
+      "name": "Geplanter Lauf: fw vormittag sitzung",
+      "bereich": "",
+      "label": "fw-vormittag-sitzung",
+      "typ": "geplant",
+      "s": "2026-12-26T07:15+01:00",
+      "e": "2026-12-26T07:45+01:00",
+      "dauer_bekannt": false
      },
      {
       "art": "",
@@ -4577,7 +4496,7 @@
      {
       "unit": "himmelcad-sccache-waechter",
       "service": "himmelcad-sccache-waechter.service",
-      "wann": "2026-12-25T23:50+01:00",
+      "wann": "2026-12-26T00:05+01:00",
       "wo": "pc",
       "text": "Geplanter Lauf: himmelcad sccache waechter",
       "gestartet_von": "pc"
@@ -4585,7 +4504,7 @@
      {
       "unit": "fernwork-betroffen",
       "service": "fernwork-betroffen.service",
-      "wann": "2026-12-25T23:52+01:00",
+      "wann": "2026-12-26T00:07+01:00",
       "wo": "pc",
       "text": "Geplanter Lauf: fernwork betroffen",
       "gestartet_von": "pc"
@@ -4593,7 +4512,7 @@
      {
       "unit": "git-sicherung-fernwork",
       "service": "git-sicherung-fernwork.service",
-      "wann": "2026-12-26T00:00+01:00",
+      "wann": "2026-12-26T01:00+01:00",
       "wo": "pc",
       "text": "Fernwork: lokale Zweige sichern",
       "gestartet_von": "pc"
@@ -4641,38 +4560,12 @@
       "gestartet_von": "pc"
      }
     ],
-    "load5": 0.66,
-    "ram_frei": 7.8,
+    "load5": 0.14,
+    "ram_frei": 8.0,
     "platte_frei": 223,
-    "auslastung": 0.17,
+    "auslastung": 0.04,
     "zustand": "frei",
     "kalender": [
-     {
-      "art": "Lauf",
-      "bereich": "",
-      "name": "textfehler stuecke",
-      "s": "2026-12-25T05:40+01:00",
-      "e": "2026-12-25T05:59+01:00",
-      "typ": "fertig",
-      "rot": true
-     },
-     {
-      "art": "Lauf",
-      "bereich": "",
-      "name": "textfehler unit stuecke",
-      "s": "2026-12-25T05:40+01:00",
-      "e": "2026-12-25T05:59+01:00",
-      "typ": "fertig",
-      "rot": true
-     },
-     {
-      "art": "Lauf",
-      "bereich": "",
-      "name": "landen",
-      "s": "2026-12-25T05:59+01:00",
-      "e": "2026-12-25T06:05+01:00",
-      "typ": "fertig"
-     },
      {
       "art": "Lauf",
       "bereich": "",
@@ -5505,8 +5398,8 @@
       "bereich": "",
       "label": "himmelcad-sccache-waechter",
       "typ": "geplant",
-      "s": "2026-12-25T23:50+01:00",
-      "e": "2026-12-26T00:20+01:00",
+      "s": "2026-12-26T00:05+01:00",
+      "e": "2026-12-26T00:35+01:00",
       "dauer_bekannt": false
      },
      {
@@ -5515,8 +5408,8 @@
       "bereich": "",
       "label": "fernwork-betroffen",
       "typ": "geplant",
-      "s": "2026-12-25T23:52+01:00",
-      "e": "2026-12-26T00:22+01:00",
+      "s": "2026-12-26T00:07+01:00",
+      "e": "2026-12-26T00:37+01:00",
       "dauer_bekannt": false
      },
      {
@@ -5525,8 +5418,8 @@
       "bereich": "",
       "label": "git-sicherung-fernwork",
       "typ": "geplant",
-      "s": "2026-12-26T00:00+01:00",
-      "e": "2026-12-26T00:30+01:00",
+      "s": "2026-12-26T01:00+01:00",
+      "e": "2026-12-26T01:30+01:00",
       "dauer_bekannt": false
      },
      {
@@ -5595,100 +5488,37 @@
     "rolle": "HimmelCAD in der Cloud: Prüfungen vor dem Landen und UI-Tests. Hat einen eigenen Platz nur für Landungen.",
     "laeuft": [
      {
-      "label": "uie-p3-end",
-      "art": "Lauf",
+      "label": "ui-einheitlich-voll-4202e3",
+      "art": "UI-Test",
       "bereich": "",
-      "name": "uie p3 end",
+      "name": "einheitlich voll",
+      "min": 12,
       "platz": "1"
-     },
-     {
-      "label": "land-push-browser-florian-loslassen-fremder-druck-ui-einheitlich-",
-      "art": "Landung",
-      "bereich": "",
-      "name": "browser florian loslassen fremder druck ui einheitlich",
-      "min": 1,
-      "platz": "10"
-     },
-     {
-      "label": "land-push-florian-loslassen-fremder-druck-ui-einheitlich-",
-      "art": "Landung",
-      "bereich": "Builder: deine Wünsche",
-      "name": "florian loslassen fremder druck ui einheitlich",
-      "min": 1,
-      "platz": "land"
      },
      {
       "label": "ui-florian-libkern-1",
       "art": "UI-Test",
       "bereich": "Builder: deine Wünsche",
       "name": "florian libkern 1",
-      "min": 22,
+      "min": 38,
       "platz": "2"
      }
     ],
     "wartet": [],
     "plan": [],
-    "load5": 12.35,
-    "ram_frei": 32.8,
+    "load5": 22.43,
+    "ram_frei": 31.5,
     "platte_frei": 35,
-    "auslastung": 0.77,
-    "zustand": "ausgelastet",
+    "auslastung": 1.4,
+    "zustand": "überlastet",
     "plaetze": 4,
     "kalender": [
-     {
-      "art": "Lauf",
-      "bereich": "",
-      "name": "pt o release",
-      "s": "2026-12-25T05:43+01:00",
-      "e": "2026-12-25T06:01+01:00",
-      "typ": "fertig"
-     },
-     {
-      "art": "UI-Test",
-      "bereich": "Builder: deine Wünsche",
-      "name": "florian absetzen tem",
-      "s": "2026-12-25T05:45+01:00",
-      "e": "2026-12-25T05:52+01:00",
-      "typ": "fertig"
-     },
-     {
-      "art": "Lauf",
-      "bereich": "Builder: Fixes aus deiner Kritik",
-      "name": "k0220 gpu alt",
-      "s": "2026-12-25T05:48+01:00",
-      "e": "2026-12-25T05:52+01:00",
-      "typ": "fertig"
-     },
-     {
-      "art": "Lauf",
-      "bereich": "",
-      "name": "schwenk gpu ganz s1",
-      "s": "2026-12-25T05:49+01:00",
-      "e": "2026-12-25T05:52+01:00",
-      "typ": "fertig"
-     },
      {
       "art": "Lauf",
       "bereich": "Builder: Fixes aus deiner Kritik",
       "name": "k0220 gpu neu",
       "s": "2026-12-25T05:53+01:00",
       "e": "2026-12-25T06:09+01:00",
-      "typ": "fertig"
-     },
-     {
-      "art": "Tempo-Messung",
-      "bereich": "Builder: deine Wünsche",
-      "name": "florian tempo unit",
-      "s": "2026-12-25T05:54+01:00",
-      "e": "2026-12-25T05:57+01:00",
-      "typ": "fertig"
-     },
-     {
-      "art": "Lauf",
-      "bereich": "",
-      "name": "schwenk gpu ganz s2",
-      "s": "2026-12-25T05:54+01:00",
-      "e": "2026-12-25T06:00+01:00",
       "typ": "fertig"
      },
      {
@@ -7873,10 +7703,10 @@
       "art": "UI-Test",
       "bereich": "Builder: deine Wünsche",
       "name": "florian libkern 1",
-      "min": 22,
+      "min": 38,
       "platz": "2",
-      "s": "2026-12-25T23:28+01:00",
-      "e": "2026-12-25T23:53+01:00",
+      "s": "2026-12-25T23:27+01:00",
+      "e": "2026-12-26T00:08+01:00",
       "typ": "laeuft"
      },
      {
@@ -7888,35 +7718,14 @@
       "typ": "fertig"
      },
      {
-      "label": "land-push-browser-florian-loslassen-fremder-druck-ui-einheitlich-",
-      "art": "Landung",
+      "label": "ui-einheitlich-voll-4202e3",
+      "art": "UI-Test",
       "bereich": "",
-      "name": "browser florian loslassen fremder druck ui einheitlich",
-      "min": 1,
-      "platz": "10",
-      "s": "2026-12-25T23:49+01:00",
-      "e": "2026-12-25T23:55+01:00",
-      "typ": "laeuft"
-     },
-     {
-      "label": "land-push-florian-loslassen-fremder-druck-ui-einheitlich-",
-      "art": "Landung",
-      "bereich": "Builder: deine Wünsche",
-      "name": "florian loslassen fremder druck ui einheitlich",
-      "min": 1,
-      "platz": "land",
-      "s": "2026-12-25T23:49+01:00",
-      "e": "2026-12-25T23:55+01:00",
-      "typ": "laeuft"
-     },
-     {
-      "label": "uie-p3-end",
-      "art": "Lauf",
-      "bereich": "",
-      "name": "uie p3 end",
+      "name": "einheitlich voll",
+      "min": 12,
       "platz": "1",
-      "s": "2026-12-25T23:50+01:00",
-      "e": "2026-12-25T23:57+01:00",
+      "s": "2026-12-25T23:53+01:00",
+      "e": "2026-12-26T00:43+01:00",
       "typ": "laeuft"
      }
     ]
@@ -7946,10 +7755,10 @@
       "dauer": 284
      }
     ],
-    "load5": 16.83,
-    "ram_frei": 22.8,
+    "load5": 12.48,
+    "ram_frei": 22.1,
     "platte_frei": 25,
-    "auslastung": 1.05,
+    "auslastung": 0.78,
     "zustand": "ausgelastet",
     "projects_frei": "3 von 3",
     "kalender": [
@@ -8003,13 +7812,11 @@
    }
   ],
   "landezug": {
-   "spitze": "florian-loslassen-fremder-druck",
-   "seit": 2,
-   "pruefung": 1,
+   "spitze": "-",
+   "seit": 0,
+   "pruefung": 0,
    "wartend": 0,
-   "prueft": [
-    "florian-loslassen-fremder-druck"
-   ]
+   "prueft": []
   }
  },
  "zuletzt": [
