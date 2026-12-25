@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-25T20:25:30+01:00",
+ "stand": "2026-12-25T20:50:19+01:00",
  "env": "11f2da0d-e3f1-4e3b-9ff9-58f1ba7e359a",
  "repos": [
   {
@@ -2647,7 +2647,7 @@
    "tut": "Landereihe: 15 Pakete (knapp 3 Runden), Stand der Testversion 21:00, danach gut 1 Std. Endprüfung",
    "lage": "wartet",
    "wartet": "Landungen, dann 0.2.22",
-   "zuletzt": "20:25"
+   "zuletzt": "20:44"
   },
   {
    "id": "k-import",
@@ -2702,7 +2702,7 @@
    "tut": "Fenster zeichnet je Linie nur zweimal, UI-Abschnitte ab 14:05",
    "lage": "wartet",
    "wartet": "Platz in der Reihe",
-   "zuletzt": "20:02"
+   "zuletzt": "20:41"
   },
   {
    "id": "k-hilfspunkte",
@@ -2756,7 +2756,7 @@
    "tut": "Probe Firmenmanager als eigenes Fenster: Rundgang wartet auf Platz, dann Bericht",
    "lage": "laeuft",
    "wartet": "Platz auf Oracle",
-   "zuletzt": "20:20"
+   "zuletzt": "20:45"
   },
   {
    "id": "k-modul",
@@ -2937,7 +2937,7 @@
    "tut": "Lastverteilung alle 5 min, Vorrang für PDF-Absturz-Fix, PC-Platte bremst",
    "lage": "laeuft",
    "wartet": "",
-   "zuletzt": "20:15"
+   "zuletzt": "20:44"
   },
   {
    "id": "k-winpruefer",
@@ -2947,7 +2947,7 @@
    "tid": "thread:delegated-task:command%3Amcp%3A3a6ab082-428e-4dfa-8795-ef515934c665%3Adelegate-task%3A93db7b4f-2655-4229-9028-b534c2d0b3f4",
    "tut": "Windows-Abnahme 0.2.22: Altpläne 3× rot, Gelände grün, jetzt Startfenster bei 125 %",
    "lage": "laeuft",
-   "zuletzt": "20:25"
+   "zuletzt": "20:49"
   },
   {
    "id": "k-kritikpruefer",
@@ -3034,7 +3034,7 @@
    "titel": "Auswahl: Tab-Wechsel und DXF blau",
    "tid": "thread:delegated-task:command%3Amcp%3A3a6ab082-428e-4dfa-8795-ef515934c665%3Adelegate-task%3A7d1db1ed-e3c1-4960-a26f-1e07bdcf7c78",
    "tut": "Auswahl beim Tab-Wechsel und blaue DXF-Darstellung",
-   "lage": "laeuft",
+   "lage": "still",
    "zuletzt": "19:36"
   },
   {
@@ -3394,7 +3394,7 @@
    "titel": "Layout neu durchdenken (Vorschlag für Florian)",
    "tid": "thread:delegated-task:command%3Amcp%3A66bba472-4409-4e5a-b22f-58183f3dd2b6%3Adelegate-task%3Ab6dda07a-5930-49af-9662-4f30fae24e6e",
    "tut": "Entwirft einen Vorschlag zum Layoutfenster",
-   "lage": "laeuft",
+   "lage": "still",
    "zuletzt": "19:27"
   },
   {
@@ -3429,7 +3429,7 @@
   }
  ],
  "rechner": {
-  "stand": "2026-12-25T20:25:24+01:00",
+  "stand": "2026-12-25T20:50:13+01:00",
   "maschinen": [
    {
     "id": "laptop",
@@ -3442,13 +3442,23 @@
      "Intel HD 630 + Quadro M2200"
     ],
     "rolle": "Dein Arbeitsrechner. Entwicklung, alles mit Grafikkarte oder Browser, UI-Tests im unsichtbaren Fenster, Tempo-Messungen.",
-    "laeuft": [],
+    "laeuft": [
+     {
+      "label": "w280",
+      "art": "Lauf",
+      "bereich": "",
+      "name": "w280",
+      "prio": "nachrang",
+      "seit": "20:49",
+      "min": 1
+     }
+    ],
     "wartet": [],
     "plan": [
      {
       "unit": "himmelcad-sccache-waechter",
       "service": "himmelcad-sccache-waechter.service",
-      "wann": "2026-12-25T20:26+01:00",
+      "wann": "2026-12-25T20:50+01:00",
       "wo": "laptop",
       "text": "Geplanter Lauf: himmelcad sccache waechter",
       "gestartet_von": "laptop"
@@ -3487,28 +3497,12 @@
       "gestartet_von": "laptop"
      }
     ],
-    "load5": 1.82,
-    "ram_frei": 18.1,
+    "load5": 0.95,
+    "ram_frei": 16.7,
     "platte_frei": 35,
-    "auslastung": 0.23,
+    "auslastung": 0.12,
     "zustand": "frei",
     "kalender": [
-     {
-      "art": "Lauf",
-      "bereich": "",
-      "name": "android pdfmobil 12",
-      "s": "2026-12-25T02:27+01:00",
-      "e": "2026-12-25T02:31+01:00",
-      "typ": "fertig"
-     },
-     {
-      "art": "Abnahme",
-      "bereich": "Abnahme",
-      "name": "abnahme kritik liste 123",
-      "s": "2026-12-25T02:31+01:00",
-      "e": "2026-12-25T02:43+01:00",
-      "typ": "fertig"
-     },
      {
       "art": "Abnahme",
       "bereich": "Abnahme",
@@ -4524,13 +4518,33 @@
       "typ": "fertig"
      },
      {
+      "art": "Lauf",
+      "bereich": "",
+      "name": "w278",
+      "s": "2026-12-25T20:41+01:00",
+      "e": "2026-12-25T20:44+01:00",
+      "typ": "fertig"
+     },
+     {
+      "label": "w280",
+      "art": "Lauf",
+      "bereich": "",
+      "name": "w280",
+      "prio": "nachrang",
+      "seit": "20:49",
+      "min": 1,
+      "s": "2026-12-25T20:49+01:00",
+      "e": "2026-12-25T20:54+01:00",
+      "typ": "laeuft"
+     },
+     {
       "art": "",
       "name": "Geplanter Lauf: himmelcad sccache waechter",
       "bereich": "",
       "label": "himmelcad-sccache-waechter",
       "typ": "geplant",
-      "s": "2026-12-25T20:26+01:00",
-      "e": "2026-12-25T20:56+01:00",
+      "s": "2026-12-25T20:50+01:00",
+      "e": "2026-12-25T21:20+01:00",
       "dauer_bekannt": false
      },
      {
@@ -4586,23 +4600,13 @@
      "Radeon Vega 8"
     ],
     "rolle": "Läuft immer. Nachtläufe, Rust-Builds, Landungen über die Flotte, Brücke zu den Oracle-Maschinen, Autodeploy der Websites.",
-    "laeuft": [
-     {
-      "label": "builder-release-test",
-      "art": "Lauf",
-      "bereich": "",
-      "name": "builder release test",
-      "prio": "vorrang",
-      "seit": "20:18",
-      "min": 7
-     }
-    ],
+    "laeuft": [],
     "wartet": [],
     "plan": [
      {
       "unit": "himmelcad-sccache-waechter",
       "service": "himmelcad-sccache-waechter.service",
-      "wann": "2026-12-25T20:26+01:00",
+      "wann": "2026-12-25T20:50+01:00",
       "wo": "pc",
       "text": "Geplanter Lauf: himmelcad sccache waechter",
       "gestartet_von": "pc"
@@ -4610,7 +4614,7 @@
      {
       "unit": "fernwork-betroffen",
       "service": "fernwork-betroffen.service",
-      "wann": "2026-12-25T20:28+01:00",
+      "wann": "2026-12-25T20:52+01:00",
       "wo": "pc",
       "text": "Geplanter Lauf: fernwork betroffen",
       "gestartet_von": "pc"
@@ -4715,44 +4719,12 @@
       "gestartet_von": "pc"
      }
     ],
-    "load5": 2.19,
-    "ram_frei": 5.5,
+    "load5": 0.58,
+    "ram_frei": 8.8,
     "platte_frei": 223,
-    "auslastung": 0.55,
+    "auslastung": 0.14,
     "zustand": "frei",
     "kalender": [
-     {
-      "art": "Lauf",
-      "bereich": "",
-      "name": "formen unit",
-      "s": "2026-12-25T02:21+01:00",
-      "e": "2026-12-25T02:30+01:00",
-      "typ": "fertig"
-     },
-     {
-      "art": "Lauf",
-      "bereich": "",
-      "name": "landen",
-      "s": "2026-12-25T02:28+01:00",
-      "e": "2026-12-25T02:34+01:00",
-      "typ": "fertig"
-     },
-     {
-      "art": "Lauf",
-      "bereich": "",
-      "name": "formen unit",
-      "s": "2026-12-25T02:31+01:00",
-      "e": "2026-12-25T02:43+01:00",
-      "typ": "fertig"
-     },
-     {
-      "art": "Lauf",
-      "bereich": "Fernwork",
-      "name": "fw nach landung",
-      "s": "2026-12-25T02:36+01:00",
-      "e": "2026-12-25T02:46+01:00",
-      "typ": "fertig"
-     },
      {
       "art": "Lauf",
       "bereich": "",
@@ -5638,16 +5610,12 @@
       "typ": "fertig"
      },
      {
-      "label": "builder-release-test",
       "art": "Lauf",
       "bereich": "",
       "name": "builder release test",
-      "prio": "vorrang",
-      "seit": "20:18",
-      "min": 7,
       "s": "2026-12-25T20:18+01:00",
-      "e": "2026-12-25T20:28+01:00",
-      "typ": "laeuft"
+      "e": "2026-12-25T20:34+01:00",
+      "typ": "fertig"
      },
      {
       "art": "",
@@ -5655,8 +5623,8 @@
       "bereich": "",
       "label": "himmelcad-sccache-waechter",
       "typ": "geplant",
-      "s": "2026-12-25T20:26+01:00",
-      "e": "2026-12-25T20:56+01:00",
+      "s": "2026-12-25T20:50+01:00",
+      "e": "2026-12-25T21:20+01:00",
       "dauer_bekannt": false
      },
      {
@@ -5665,8 +5633,8 @@
       "bereich": "",
       "label": "fernwork-betroffen",
       "typ": "geplant",
-      "s": "2026-12-25T20:28+01:00",
-      "e": "2026-12-25T20:58+01:00",
+      "s": "2026-12-25T20:52+01:00",
+      "e": "2026-12-25T21:22+01:00",
       "dauer_bekannt": false
      },
      {
@@ -5809,46 +5777,26 @@
       "art": "UI-Test",
       "bereich": "",
       "name": "v0225 voll",
-      "min": 5,
+      "min": 30,
       "platz": "3"
      }
     ],
-    "wartet": [],
+    "wartet": [
+     {
+      "label": "ui-umbau-trim-diag-0c2e65",
+      "art": "UI-Test",
+      "bereich": "Builder-Umbau",
+      "name": "umbau trim diag"
+     }
+    ],
     "plan": [],
-    "load5": 25.26,
-    "ram_frei": 36.3,
+    "load5": 22.16,
+    "ram_frei": 37.5,
     "platte_frei": 34,
-    "auslastung": 1.58,
+    "auslastung": 1.39,
     "zustand": "überlastet",
     "plaetze": 1,
     "kalender": [
-     {
-      "art": "Lauf",
-      "bereich": "",
-      "name": "assembler material25f",
-      "s": "2026-12-25T02:18+01:00",
-      "e": "2026-12-25T02:26+01:00",
-      "typ": "fertig",
-      "rot": true
-     },
-     {
-      "art": "Lauf",
-      "bereich": "Builder: deine Wünsche",
-      "name": "florian fremder plan nacht",
-      "s": "2026-12-25T02:26+01:00",
-      "e": "2026-12-25T02:32+01:00",
-      "typ": "fertig",
-      "rot": true
-     },
-     {
-      "art": "UI-Test",
-      "bereich": "",
-      "name": "nach layout funde",
-      "s": "2026-12-25T02:35+01:00",
-      "e": "2026-12-25T02:39+01:00",
-      "typ": "fertig",
-      "rot": true
-     },
      {
       "art": "UI-Test",
       "bereich": "Builder: deine Wünsche",
@@ -5856,15 +5804,6 @@
       "s": "2026-12-25T02:37+01:00",
       "e": "2026-12-25T03:00+01:00",
       "typ": "fertig"
-     },
-     {
-      "art": "UI-Test",
-      "bereich": "",
-      "name": "nach layout gitter",
-      "s": "2026-12-25T02:40+01:00",
-      "e": "2026-12-25T02:46+01:00",
-      "typ": "fertig",
-      "rot": true
      },
      {
       "art": "Lauf",
@@ -8295,11 +8234,28 @@
       "art": "UI-Test",
       "bereich": "",
       "name": "v0225 voll",
-      "min": 5,
+      "min": 30,
       "platz": "3",
       "s": "2026-12-25T20:20+01:00",
-      "e": "2026-12-25T20:28+01:00",
+      "e": "2026-12-25T20:53+01:00",
       "typ": "laeuft"
+     },
+     {
+      "art": "UI-Test",
+      "bereich": "Builder-Umbau",
+      "name": "umbau trim alt",
+      "s": "2026-12-25T20:45+01:00",
+      "e": "2026-12-25T20:48+01:00",
+      "typ": "fertig"
+     },
+     {
+      "label": "ui-umbau-trim-diag-0c2e65",
+      "art": "UI-Test",
+      "bereich": "Builder-Umbau",
+      "name": "umbau trim diag",
+      "s": "2026-12-25T20:53+01:00",
+      "e": "2026-12-25T21:00+01:00",
+      "typ": "geschaetzt"
      }
     ]
    },
@@ -8328,10 +8284,10 @@
       "dauer": 284
      }
     ],
-    "load5": 11.06,
-    "ram_frei": 19.8,
-    "platte_frei": 21,
-    "auslastung": 0.69,
+    "load5": 13.36,
+    "ram_frei": 26.1,
+    "platte_frei": 22,
+    "auslastung": 0.83,
     "zustand": "ausgelastet",
     "projects_frei": "3 von 3",
     "kalender": [
@@ -8365,15 +8321,15 @@
       "label": "",
       "art": "Lauf",
       "bereich": "",
-      "name": "BUILDER-CHEF 0.2.25: Vorprobe laeuft (93db7b4f), Abnahme etwa 20:35 bis 22:30 (Leitstand 25.12. 20:17; frei ab gruener Abnahme)"
+      "name": "BUILDER-CHEF 0.2.25: Abnahme laeuft seit 20:37, bis etwa 22:30 (Leitstand 25.12.; frei ab gruener Abnahme)"
      }
     ],
     "wartet": [],
     "plan": [],
-    "ram_frei": 4.1,
+    "ram_frei": 3.8,
     "platte_frei": 12,
     "zustand": "belegt",
-    "belegt": "BUILDER-CHEF 0.2.25: Vorprobe laeuft (93db7b4f), Abnahme etwa 20:35 bis 22:30 (Leitstand 25.12. 20:17; frei ab gruener Abnahme)",
+    "belegt": "BUILDER-CHEF 0.2.25: Abnahme laeuft seit 20:37, bis etwa 22:30 (Leitstand 25.12.; frei ab gruener Abnahme)",
     "kalender": []
    },
    {
