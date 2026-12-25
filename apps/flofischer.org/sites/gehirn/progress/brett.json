@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-25T18:15:34+01:00",
+ "stand": "2026-12-25T18:31:01+01:00",
  "env": "11f2da0d-e3f1-4e3b-9ff9-58f1ba7e359a",
  "repos": [
   {
@@ -2623,7 +2623,7 @@
    "tut": "Landereihe: 15 Pakete (knapp 3 Runden), Stand der Testversion 21:00, danach gut 1 Std. Endprüfung",
    "lage": "wartet",
    "wartet": "Landungen, dann 0.2.22",
-   "zuletzt": "18:15"
+   "zuletzt": "18:28"
   },
   {
    "id": "k-import",
@@ -2913,7 +2913,7 @@
    "tut": "Lastverteilung alle 5 min, Vorrang für PDF-Absturz-Fix, PC-Platte bremst",
    "lage": "laeuft",
    "wartet": "",
-   "zuletzt": "18:15"
+   "zuletzt": "18:28"
   },
   {
    "id": "k-winpruefer",
@@ -3360,7 +3360,7 @@
    "titel": "Punktwolken: Fehler beheben und neu durchdenken",
    "tid": "thread:delegated-task:command%3Amcp%3A66bba472-4409-4e5a-b22f-58183f3dd2b6%3Adelegate-task%3Aa0c93031-eeac-49f5-8701-05a441c4826a",
    "tut": "Behebt Punktwolken-Fehler (gelbe Bodenpunkte u. a.) und denkt die Logik neu durch",
-   "lage": "laeuft",
+   "lage": "still",
    "zuletzt": "17:17"
   },
   {
@@ -3391,7 +3391,7 @@
    "tid": "thread:delegated-task:command%3Amcp%3A66bba472-4409-4e5a-b22f-58183f3dd2b6%3Adelegate-task%3Aa6cbdb6f-fe3a-427e-952e-e8390af073a7",
    "tut": "Vereinheitlicht Eingabefelder mit Vorschlag und Suche",
    "lage": "laeuft",
-   "zuletzt": "18:11"
+   "zuletzt": "18:28"
   },
   {
    "id": "k-opus-review",
@@ -3405,7 +3405,7 @@
   }
  ],
  "rechner": {
-  "stand": "2026-12-25T18:15:28+01:00",
+  "stand": "2026-12-25T18:30:55+01:00",
   "maschinen": [
    {
     "id": "laptop",
@@ -3418,22 +3418,13 @@
      "Intel HD 630 + Quadro M2200"
     ],
     "rolle": "Dein Arbeitsrechner. Entwicklung, alles mit Grafikkarte oder Browser, UI-Tests im unsichtbaren Fenster, Tempo-Messungen.",
-    "laeuft": [
-     {
-      "label": "uie-lab",
-      "art": "Lauf",
-      "bereich": "",
-      "name": "uie lab",
-      "seit": "18:09",
-      "min": 6
-     }
-    ],
+    "laeuft": [],
     "wartet": [],
     "plan": [
      {
       "unit": "himmelcad-sccache-waechter",
       "service": "himmelcad-sccache-waechter.service",
-      "wann": "2026-12-25T18:15+01:00",
+      "wann": "2026-12-25T18:31+01:00",
       "wo": "laptop",
       "text": "Geplanter Lauf: himmelcad sccache waechter",
       "gestartet_von": "laptop"
@@ -3472,20 +3463,12 @@
       "gestartet_von": "laptop"
      }
     ],
-    "load5": 1.45,
-    "ram_frei": 18.2,
+    "load5": 1.91,
+    "ram_frei": 19.2,
     "platte_frei": 35,
-    "auslastung": 0.18,
+    "auslastung": 0.24,
     "zustand": "frei",
     "kalender": [
-     {
-      "art": "Lauf",
-      "bereich": "",
-      "name": "emulator apk 399",
-      "s": "2026-12-25T00:21+01:00",
-      "e": "2026-12-25T00:29+01:00",
-      "typ": "fertig"
-     },
      {
       "art": "Lauf",
       "bereich": "",
@@ -4513,15 +4496,12 @@
       "typ": "fertig"
      },
      {
-      "label": "uie-lab",
       "art": "Lauf",
       "bereich": "",
       "name": "uie lab",
-      "seit": "18:09",
-      "min": 6,
       "s": "2026-12-25T18:09+01:00",
-      "e": "2026-12-25T18:21+01:00",
-      "typ": "laeuft"
+      "e": "2026-12-25T18:25+01:00",
+      "typ": "fertig"
      },
      {
       "art": "",
@@ -4529,8 +4509,8 @@
       "bereich": "",
       "label": "himmelcad-sccache-waechter",
       "typ": "geplant",
-      "s": "2026-12-25T18:15+01:00",
-      "e": "2026-12-25T18:45+01:00",
+      "s": "2026-12-25T18:31+01:00",
+      "e": "2026-12-25T19:01+01:00",
       "dauer_bekannt": false
      },
      {
@@ -4592,7 +4572,7 @@
      {
       "unit": "himmelcad-sccache-waechter",
       "service": "himmelcad-sccache-waechter.service",
-      "wann": "2026-12-25T18:16+01:00",
+      "wann": "2026-12-25T18:31+01:00",
       "wo": "pc",
       "text": "Geplanter Lauf: himmelcad sccache waechter",
       "gestartet_von": "pc"
@@ -4600,7 +4580,7 @@
      {
       "unit": "fernwork-betroffen",
       "service": "fernwork-betroffen.service",
-      "wann": "2026-12-25T18:16+01:00",
+      "wann": "2026-12-25T18:31+01:00",
       "wo": "pc",
       "text": "Geplanter Lauf: fernwork betroffen",
       "gestartet_von": "pc"
@@ -4697,36 +4677,12 @@
       "gestartet_von": "pc"
      }
     ],
-    "load5": 0.66,
+    "load5": 0.25,
     "ram_frei": 8.8,
     "platte_frei": 224,
-    "auslastung": 0.17,
+    "auslastung": 0.06,
     "zustand": "frei",
     "kalender": [
-     {
-      "art": "Lauf",
-      "bereich": "Fernwork",
-      "name": "fw nach landung",
-      "s": "2026-12-25T00:05+01:00",
-      "e": "2026-12-25T00:16+01:00",
-      "typ": "fertig"
-     },
-     {
-      "art": "Lauf",
-      "bereich": "",
-      "name": "formen unit",
-      "s": "2026-12-25T00:12+01:00",
-      "e": "2026-12-25T00:26+01:00",
-      "typ": "fertig"
-     },
-     {
-      "art": "Landung",
-      "bereich": "",
-      "name": "fang blockkreis k0224 neuzeichnen",
-      "s": "2026-12-25T00:16+01:00",
-      "e": "2026-12-25T00:27+01:00",
-      "typ": "fertig"
-     },
      {
       "art": "Lauf",
       "bereich": "",
@@ -5740,8 +5696,8 @@
       "bereich": "",
       "label": "himmelcad-sccache-waechter",
       "typ": "geplant",
-      "s": "2026-12-25T18:16+01:00",
-      "e": "2026-12-25T18:46+01:00",
+      "s": "2026-12-25T18:31+01:00",
+      "e": "2026-12-25T19:01+01:00",
       "dauer_bekannt": false
      },
      {
@@ -5750,8 +5706,8 @@
       "bereich": "",
       "label": "fernwork-betroffen",
       "typ": "geplant",
-      "s": "2026-12-25T18:16+01:00",
-      "e": "2026-12-25T18:46+01:00",
+      "s": "2026-12-25T18:31+01:00",
+      "e": "2026-12-25T19:01+01:00",
       "dauer_bekannt": false
      },
      {
@@ -5884,50 +5840,19 @@
       "art": "UI-Test",
       "bereich": "",
       "name": "probe1830 voll",
+      "min": 16,
       "platz": "3"
      }
     ],
     "wartet": [],
     "plan": [],
-    "load5": 3.23,
-    "ram_frei": 38.3,
-    "platte_frei": 35,
-    "auslastung": 0.2,
-    "zustand": "frei",
+    "load5": 17.19,
+    "ram_frei": 34.1,
+    "platte_frei": 34,
+    "auslastung": 1.07,
+    "zustand": "ausgelastet",
     "plaetze": 1,
     "kalender": [
-     {
-      "art": "Tempo-Messung",
-      "bereich": "",
-      "name": "fang blockkreis tempo",
-      "s": "2026-12-25T00:11+01:00",
-      "e": "2026-12-25T00:22+01:00",
-      "typ": "fertig"
-     },
-     {
-      "art": "Landung",
-      "bereich": "",
-      "name": "browser fang blockkreis k0224 neuzeichnen",
-      "s": "2026-12-25T00:14+01:00",
-      "e": "2026-12-25T00:18+01:00",
-      "typ": "fertig"
-     },
-     {
-      "art": "Landung",
-      "bereich": "",
-      "name": "fang blockkreis k0224 neuzeichnen",
-      "s": "2026-12-25T00:14+01:00",
-      "e": "2026-12-25T00:19+01:00",
-      "typ": "fertig"
-     },
-     {
-      "art": "Lauf",
-      "bereich": "Builder: Layoutvorlagen",
-      "name": "layout blattwechsel e2e",
-      "s": "2026-12-25T00:14+01:00",
-      "e": "2026-12-25T00:20+01:00",
-      "typ": "fertig"
-     },
      {
       "art": "Landung",
       "bereich": "",
@@ -8434,9 +8359,10 @@
       "art": "UI-Test",
       "bereich": "",
       "name": "probe1830 voll",
+      "min": 16,
       "platz": "3",
-      "s": "2026-12-25T18:15+01:00",
-      "e": "2026-12-25T18:22+01:00",
+      "s": "2026-12-25T18:14+01:00",
+      "e": "2026-12-25T18:33+01:00",
       "typ": "laeuft"
      }
     ]
@@ -8466,17 +8392,17 @@
       "dauer": 284
      }
     ],
-    "load5": 30.07,
-    "ram_frei": 19.7,
+    "load5": 28.75,
+    "ram_frei": 18.9,
     "platte_frei": 19,
-    "auslastung": 1.88,
+    "auslastung": 1.8,
     "zustand": "überlastet",
     "projects_frei": "3 von 3",
     "fwschlange": [
      {
       "label": "spec pdf-font-fallb",
       "art": "Fernwork-Test",
-      "min": 15,
+      "min": 30,
       "bereich": "PDF-Editor",
       "name": "pdf font fallb"
      }
@@ -8485,11 +8411,11 @@
      {
       "label": "spec pdf-font-fallb",
       "art": "Fernwork-Test",
-      "min": 15,
+      "min": 30,
       "bereich": "PDF-Editor",
       "name": "pdf font fallb",
       "s": "2026-12-25T18:00+01:00",
-      "e": "2026-12-25T18:25+01:00",
+      "e": "2026-12-25T18:40+01:00",
       "typ": "laeuft"
      },
      {
