@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-25T16:01:05+01:00",
+ "stand": "2026-12-25T16:05:54+01:00",
  "env": "11f2da0d-e3f1-4e3b-9ff9-58f1ba7e359a",
  "repos": [
   {
@@ -1912,7 +1912,7 @@
    "status": "geplant",
    "wer": "Builder-Standardbibliothek",
    "tid": "e7291c98-e8eb-45b3-ae89-0a3160e7fbff",
-   "notiz": "deine Kritik 22:16; du hast 02:25 Ja zu 1 und 2 gesagt; alles fürs Layout ist fertig und durchgeklickt, gelandet wird erst nach deinem Test",
+   "notiz": "deine Kritik 22:16; du hast 02:25 Ja zu 1 und 2 gesagt; Layout-Umbau seit 16:03 auf main und in der Version für morgen früh; Copy und Mirror lassen einen Ausschnitt liegen (mit Meldung); Esc-Korrektur steht noch in der Reihe; ganzer Weg bis PDF wird heute Nacht am fertigen Paket geprüft",
    "erklaerung": "Du hast gemerkt, dass dein Layout-Konzept nicht richtig umgesetzt ist: Planinhalte (Legende, Koordinatengitter) sollen wie normale Elemente im Layoutfenster funktionieren, und Firmenname und Variablen sollen über die f{}-Felder mit Bergwork Projects geteilt werden. Der Chef hat die Arbeit in zwei getrennte Teile aufgeteilt. Stand: vorbereitet, nichts kommt ins Programm, bevor du Ja sagst."
   },
   {
@@ -2277,6 +2277,18 @@
    "tid": "4d140322-f176-47e0-a392-14b97bf2fc55",
    "notiz": "Hänger nach jeder Linie im Testplan fast weg: statt ca. 1,5 s nur 0,05–0,12 s (einmal 0,34 s, wird geklärt); Blatt stimmt bei vielen Zufallsabfolgen mit dem Plan überein. Es fehlen Messung am großen Lageplan und Klicktest; wenn beide gut sind, kommt es heute Nacht in die 0.2.25 (14:35)",
    "erklaerung": "Beim Zeichnen mit offenem Layoutfenster hakt der Plan nach jeder Linie spürbar. Ohne Layoutfenster fällt es kaum auf. Der Fehler wird mit Vorrang gemessen und behoben, damit die Korrektur in deiner nächsten Testversion dabei ist."
+  },
+  {
+   "id": "b-zoomall",
+   "projekt": "builder",
+   "vor": "b0223",
+   "ebene": 1,
+   "titel": "„Zoom all“ zeigt bei reinem Punktplan nur einen Punkt",
+   "status": "arbeit",
+   "wer": "BUILDER UMBAU",
+   "tid": "7b0e2b9b-2801-4b95-a2a9-95c9f6cc6b59",
+   "notiz": "Fund im Probelauf 16:04; Fix beauftragt, fertig bis 17:45, spätestens 21:00; Windows-Prüfung morgen früh",
+   "erklaerung": "Besteht ein Plan nur aus Punkten (z. B. nach dem Import einer Punktdatei), zeigt „Zoom all“ beim ersten Druck nur einen Punkt. Ursache ist eine Änderung von heute, die eine weit entfernte Wolke beheben sollte. Die Korrektur ist beauftragt und wird bis spätestens 21:00 erwartet."
   }
  ],
  "fragen": [
@@ -2611,7 +2623,7 @@
    "tut": "Landereihe: 15 Pakete (knapp 3 Runden), Stand der Testversion 21:00, danach gut 1 Std. Endprüfung",
    "lage": "wartet",
    "wartet": "Landungen, dann 0.2.22",
-   "zuletzt": "16:00"
+   "zuletzt": "16:05"
   },
   {
    "id": "k-import",
@@ -2620,7 +2632,7 @@
    "titel": "Import bricht ab: Platzierung 31,8 mm",
    "tid": "thread:delegated-task:command%3Amcp%3A3a6ab082-428e-4dfa-8795-ef515934c665%3Adelegate-task%3Aa13c7daa-fc73-4175-b1b3-72a5f2ad469a",
    "tut": "Altplan-Korrektur: Werkzeuge messen gegen Plankoordinaten, Klicklauf ~13:45",
-   "lage": "laeuft",
+   "lage": "still",
    "wartet": "Landung ca. 12:10",
    "zuletzt": "15:02"
   },
@@ -2655,7 +2667,7 @@
    "tut": "Kern liest nach Undo/Verschieben nur geänderte Linien (nach 0.2.22)",
    "lage": "laeuft",
    "wartet": "Lauf auf Oracle",
-   "zuletzt": "15:54"
+   "zuletzt": "16:04"
   },
   {
    "id": "k-tempo",
@@ -2666,7 +2678,7 @@
    "tut": "Fenster zeichnet je Linie nur zweimal, UI-Abschnitte ab 14:05",
    "lage": "wartet",
    "wartet": "Platz in der Reihe",
-   "zuletzt": "15:03"
+   "zuletzt": "16:05"
   },
   {
    "id": "k-hilfspunkte",
@@ -2697,7 +2709,7 @@
    "titel": "Infra im Repo: Wettlauf, Rückfall, Nachtlauf",
    "tid": "thread:delegated-task:command%3Amcp%3A3a6ab082-428e-4dfa-8795-ef515934c665%3Adelegate-task%3Ab39f680b-c0fe-499a-8e76-8dd7246267e7",
    "tut": "Leere Doppel-Commits behoben, Mindestzahlen eingereiht, jetzt wackelnde Prüfungen",
-   "lage": "laeuft",
+   "lage": "still",
    "wartet": "Beleg mit echten Klicks bis 12:15",
    "zuletzt": "15:03"
   },
@@ -2709,7 +2721,7 @@
    "tut": "Testversion steht fest: 0.2.23 seit 20:07, Windows- und Linux-Bau laufen; bis ca. Mitternacht landet nichts mehr, voller Test läuft noch",
    "lage": "wartet",
    "wartet": "Kinder",
-   "zuletzt": "15:09"
+   "zuletzt": "16:04"
   },
   {
    "id": "k-uitest",
@@ -2720,7 +2732,7 @@
    "tut": "Probe Firmenmanager als eigenes Fenster: Rundgang wartet auf Platz, dann Bericht",
    "lage": "laeuft",
    "wartet": "Platz auf Oracle",
-   "zuletzt": "15:18"
+   "zuletzt": "16:04"
   },
   {
    "id": "k-modul",
@@ -2752,7 +2764,7 @@
    "tut": "Verlorene Layerklicks im Test, Bibliotheksspalten nach 0.2.22",
    "lage": "wartet",
    "wartet": "Kinder",
-   "zuletzt": "15:25"
+   "zuletzt": "16:03"
   },
   {
    "id": "k-e18bib",
@@ -2782,7 +2794,7 @@
    "titel": "YouTube-Video ansehen",
    "tid": "d6e9d5cc-226a-499d-97ff-8e4d855af672",
    "tut": "Lizenz gelandet 01:56; Materialien und Schatten fertig geprüft; baut Scan-Import aus PhotoLab",
-   "lage": "laeuft",
+   "lage": "still",
    "zuletzt": "15:02",
    "wartet": "dein Zeichen für win und Landungen"
   },
@@ -2825,7 +2837,7 @@
    "tut": "Absturz-Fix und gemeinsame Landung, danach Formen-Zweig",
    "lage": "wartet",
    "wartet": "Kinder",
-   "zuletzt": "16:00"
+   "zuletzt": "16:04"
   },
   {
    "id": "k-text",
@@ -2847,7 +2859,7 @@
    "tut": "Absturz-Fix in Prüfung mit Vorrang, gemeinsame Landung läuft am PC",
    "lage": "wartet",
    "wartet": "Zieh-Tests, critical, Unit",
-   "zuletzt": "15:55"
+   "zuletzt": "16:04"
   },
   {
    "id": "k-formen",
@@ -2858,7 +2870,7 @@
    "tut": "Pfeilspitzen, Buchstaben, Formularfeld in einem Zweig, wartet auf beide Landungen",
    "lage": "wartet",
    "wartet": "Plätze auf Oracle",
-   "zuletzt": "16:00"
+   "zuletzt": "16:02"
   },
   {
    "id": "k-public",
@@ -2901,7 +2913,7 @@
    "tut": "Lastverteilung alle 5 min, Vorrang für PDF-Absturz-Fix, PC-Platte bremst",
    "lage": "laeuft",
    "wartet": "",
-   "zuletzt": "15:58"
+   "zuletzt": "16:04"
   },
   {
    "id": "k-winpruefer",
@@ -2999,7 +3011,7 @@
    "tid": "thread:delegated-task:command%3Amcp%3A3a6ab082-428e-4dfa-8795-ef515934c665%3Adelegate-task%3A7d1db1ed-e3c1-4960-a26f-1e07bdcf7c78",
    "tut": "Auswahl beim Tab-Wechsel und blaue DXF-Darstellung",
    "lage": "laeuft",
-   "zuletzt": "16:00"
+   "zuletzt": "16:03"
   },
   {
    "id": "k-pl-schutz",
@@ -3097,7 +3109,7 @@
    "tid": "thread:delegated-task:command%3Amcp%3Ae015f90c-7f7a-4bc1-a81a-a861cc2fd7dc%3Adelegate-task%3Ae18-layoutvorlagen-1",
    "tut": "Rahmen und Stempel im Hauptstand, DXF-Logo wird ergänzt, Blindprüfung läuft",
    "lage": "laeuft",
-   "zuletzt": "15:08"
+   "zuletzt": "16:02"
   },
   {
    "id": "k-klickregel",
@@ -3359,7 +3371,7 @@
    "tid": "thread:delegated-task:command%3Amcp%3A66bba472-4409-4e5a-b22f-58183f3dd2b6%3Adelegate-task%3Ab6dda07a-5930-49af-9662-4f30fae24e6e",
    "tut": "Entwirft einen Vorschlag zum Layoutfenster",
    "lage": "laeuft",
-   "zuletzt": "16:00"
+   "zuletzt": "16:01"
   },
   {
    "id": "k-ansichten-neu",
@@ -3369,7 +3381,7 @@
    "tid": "thread:delegated-task:command%3Amcp%3A66bba472-4409-4e5a-b22f-58183f3dd2b6%3Adelegate-task%3A934722fd-8309-4ab7-b7c4-194a95125c7b",
    "tut": "Entwirft einen Vorschlag zu mehreren Ansichten",
    "lage": "laeuft",
-   "zuletzt": "16:00"
+   "zuletzt": "16:05"
   },
   {
    "id": "k-felder-einheitlich",
@@ -3379,7 +3391,7 @@
    "tid": "thread:delegated-task:command%3Amcp%3A66bba472-4409-4e5a-b22f-58183f3dd2b6%3Adelegate-task%3Aa6cbdb6f-fe3a-427e-952e-e8390af073a7",
    "tut": "Vereinheitlicht Eingabefelder mit Vorschlag und Suche",
    "lage": "laeuft",
-   "zuletzt": "16:00"
+   "zuletzt": "16:05"
   },
   {
    "id": "k-opus-review",
@@ -3393,7 +3405,7 @@
   }
  ],
  "rechner": {
-  "stand": "2026-12-25T16:00:50+01:00",
+  "stand": "2026-12-25T16:05:39+01:00",
   "maschinen": [
    {
     "id": "laptop",
@@ -3412,7 +3424,7 @@
      {
       "unit": "himmelcad-sccache-waechter",
       "service": "himmelcad-sccache-waechter.service",
-      "wann": "2026-12-25T16:01+01:00",
+      "wann": "2026-12-25T16:06+01:00",
       "wo": "laptop",
       "text": "Geplanter Lauf: himmelcad sccache waechter",
       "gestartet_von": "laptop"
@@ -3451,11 +3463,11 @@
       "gestartet_von": "laptop"
      }
     ],
-    "load5": 4.33,
-    "ram_frei": 18.3,
-    "platte_frei": 34,
-    "auslastung": 0.54,
-    "zustand": "frei",
+    "load5": 6.02,
+    "ram_frei": 18.5,
+    "platte_frei": 35,
+    "auslastung": 0.75,
+    "zustand": "ausgelastet",
     "kalender": [
      {
       "art": "Lauf",
@@ -4598,8 +4610,8 @@
       "bereich": "",
       "label": "himmelcad-sccache-waechter",
       "typ": "geplant",
-      "s": "2026-12-25T16:01+01:00",
-      "e": "2026-12-25T16:31+01:00",
+      "s": "2026-12-25T16:06+01:00",
+      "e": "2026-12-25T16:36+01:00",
       "dauer_bekannt": false
      },
      {
@@ -4657,30 +4669,28 @@
     "rolle": "Läuft immer. Nachtläufe, Rust-Builds, Landungen über die Flotte, Brücke zu den Oracle-Maschinen, Autodeploy der Websites.",
     "laeuft": [
      {
-      "label": "formen-unit",
-      "art": "Lauf",
-      "bereich": "",
-      "name": "formen unit",
-      "seit": "15:55",
-      "min": 5
-     }
-    ],
-    "wartet": [
-     {
       "label": "fw-nach-landung",
       "art": "Lauf",
       "bereich": "Fernwork",
       "name": "fw nach landung",
-      "seit": "15:58",
-      "min": 2,
-      "reserviert": true
+      "seit": "16:01",
+      "min": 4
+     },
+     {
+      "label": "formen-unit",
+      "art": "Lauf",
+      "bereich": "",
+      "name": "formen unit",
+      "seit": "16:01",
+      "min": 4
      }
     ],
+    "wartet": [],
     "plan": [
      {
       "unit": "himmelcad-sccache-waechter",
       "service": "himmelcad-sccache-waechter.service",
-      "wann": "2026-12-25T16:01+01:00",
+      "wann": "2026-12-25T16:06+01:00",
       "wo": "pc",
       "text": "Geplanter Lauf: himmelcad sccache waechter",
       "gestartet_von": "pc"
@@ -4688,7 +4698,7 @@
      {
       "unit": "fernwork-betroffen",
       "service": "fernwork-betroffen.service",
-      "wann": "2026-12-25T16:01+01:00",
+      "wann": "2026-12-25T16:07+01:00",
       "wo": "pc",
       "text": "Geplanter Lauf: fernwork betroffen",
       "gestartet_von": "pc"
@@ -4785,20 +4795,12 @@
       "gestartet_von": "pc"
      }
     ],
-    "load5": 8.24,
-    "ram_frei": 8.5,
-    "platte_frei": 218,
-    "auslastung": 2.06,
+    "load5": 7.55,
+    "ram_frei": 8.3,
+    "platte_frei": 217,
+    "auslastung": 1.89,
     "zustand": "überlastet",
     "kalender": [
-     {
-      "art": "Lauf",
-      "bereich": "Fernwork",
-      "name": "fw nach landung",
-      "s": "2026-12-24T21:57+01:00",
-      "e": "2026-12-24T22:04+01:00",
-      "typ": "fertig"
-     },
      {
       "art": "Lauf",
       "bereich": "Fernwork",
@@ -5880,14 +5882,25 @@
       "typ": "fertig"
      },
      {
+      "label": "fw-nach-landung",
+      "art": "Lauf",
+      "bereich": "Fernwork",
+      "name": "fw nach landung",
+      "seit": "16:01",
+      "min": 4,
+      "s": "2026-12-25T16:01+01:00",
+      "e": "2026-12-25T16:12+01:00",
+      "typ": "laeuft"
+     },
+     {
       "label": "formen-unit",
       "art": "Lauf",
       "bereich": "",
       "name": "formen unit",
-      "seit": "15:55",
-      "min": 5,
-      "s": "2026-12-25T15:55+01:00",
-      "e": "2026-12-25T16:06+01:00",
+      "seit": "16:01",
+      "min": 4,
+      "s": "2026-12-25T16:01+01:00",
+      "e": "2026-12-25T16:12+01:00",
       "typ": "laeuft"
      },
      {
@@ -5896,8 +5909,8 @@
       "bereich": "",
       "label": "himmelcad-sccache-waechter",
       "typ": "geplant",
-      "s": "2026-12-25T16:01+01:00",
-      "e": "2026-12-25T16:31+01:00",
+      "s": "2026-12-25T16:06+01:00",
+      "e": "2026-12-25T16:36+01:00",
       "dauer_bekannt": false
      },
      {
@@ -5906,8 +5919,8 @@
       "bereich": "",
       "label": "fernwork-betroffen",
       "typ": "geplant",
-      "s": "2026-12-25T16:01+01:00",
-      "e": "2026-12-25T16:31+01:00",
+      "s": "2026-12-25T16:07+01:00",
+      "e": "2026-12-25T16:37+01:00",
       "dauer_bekannt": false
      },
      {
@@ -6036,46 +6049,39 @@
     "rolle": "HimmelCAD in der Cloud: Prüfungen vor dem Landen und UI-Tests. Hat einen eigenen Platz nur für Landungen.",
     "laeuft": [
      {
-      "label": "land-push-fang-ruhe",
+      "label": "land-push-k0225-blatt-abgleich",
       "art": "Landung",
-      "bereich": "",
-      "name": "fang ruhe",
+      "bereich": "Builder: Fixes aus deiner Kritik",
+      "name": "k0225 blatt abgleich",
+      "min": 1,
       "platz": "land"
      },
      {
-      "label": "land-push-browser-fang-ruhe",
-      "art": "Landung",
+      "label": "ui-lande-stand-beim-lad-690844",
+      "art": "UI-Test",
       "bereich": "",
-      "name": "browser fang ruhe",
-      "min": 1,
-      "platz": "10"
+      "name": "lande stand beim lad",
+      "min": 2,
+      "platz": "1"
      },
      {
       "label": "ui-probe1515-voll-fd3fdd",
       "art": "UI-Test",
       "bereich": "",
       "name": "probe1515 voll",
-      "min": 45,
+      "min": 50,
       "platz": "4"
      }
     ],
     "wartet": [],
     "plan": [],
-    "load5": 60.08,
-    "ram_frei": 27.8,
+    "load5": 50.6,
+    "ram_frei": 27.4,
     "platte_frei": 32,
-    "auslastung": 3.75,
+    "auslastung": 3.16,
     "zustand": "überlastet",
     "plaetze": 4,
     "kalender": [
-     {
-      "art": "UI-Test",
-      "bereich": "PhotoLab",
-      "name": "photolab huelle stap",
-      "s": "2026-12-24T21:59+01:00",
-      "e": "2026-12-24T22:04+01:00",
-      "typ": "fertig"
-     },
      {
       "art": "UI-Test",
       "bereich": "",
@@ -8655,10 +8661,10 @@
       "art": "UI-Test",
       "bereich": "",
       "name": "probe1515 voll",
-      "min": 45,
+      "min": 50,
       "platz": "4",
       "s": "2026-12-25T15:15+01:00",
-      "e": "2026-12-25T16:03+01:00",
+      "e": "2026-12-25T16:08+01:00",
       "typ": "laeuft"
      },
      {
@@ -8764,24 +8770,33 @@
       "typ": "fertig"
      },
      {
-      "label": "land-push-browser-fang-ruhe",
       "art": "Landung",
       "bereich": "",
       "name": "browser fang ruhe",
-      "min": 1,
-      "platz": "10",
       "s": "2026-12-25T15:59+01:00",
-      "e": "2026-12-25T16:07+01:00",
+      "e": "2026-12-25T16:02+01:00",
+      "typ": "fertig"
+     },
+     {
+      "label": "ui-lande-stand-beim-lad-690844",
+      "art": "UI-Test",
+      "bereich": "",
+      "name": "lande stand beim lad",
+      "min": 2,
+      "platz": "1",
+      "s": "2026-12-25T16:03+01:00",
+      "e": "2026-12-25T16:22+01:00",
       "typ": "laeuft"
      },
      {
-      "label": "land-push-fang-ruhe",
+      "label": "land-push-k0225-blatt-abgleich",
       "art": "Landung",
-      "bereich": "",
-      "name": "fang ruhe",
+      "bereich": "Builder: Fixes aus deiner Kritik",
+      "name": "k0225 blatt abgleich",
+      "min": 1,
       "platz": "land",
-      "s": "2026-12-25T16:00+01:00",
-      "e": "2026-12-25T16:08+01:00",
+      "s": "2026-12-25T16:04+01:00",
+      "e": "2026-12-25T16:14+01:00",
       "typ": "laeuft"
      }
     ]
@@ -8811,10 +8826,10 @@
       "dauer": 284
      }
     ],
-    "load5": 10.88,
-    "ram_frei": 27.2,
-    "platte_frei": 22,
-    "auslastung": 0.68,
+    "load5": 14.32,
+    "ram_frei": 22.5,
+    "platte_frei": 21,
+    "auslastung": 0.9,
     "zustand": "ausgelastet",
     "projects_frei": "3 von 3",
     "kalender": [
@@ -8868,12 +8883,12 @@
    }
   ],
   "landezug": {
-   "spitze": "fang-ruhe",
+   "spitze": "k0225-blatt-abgleich",
    "seit": 2,
    "pruefung": 1,
    "wartend": 2,
    "prueft": [
-    "fang-ruhe"
+    "k0225-blatt-abgleich"
    ]
   }
  },
