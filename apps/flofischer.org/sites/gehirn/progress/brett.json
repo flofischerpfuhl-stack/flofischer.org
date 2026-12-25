@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-25T19:05:35+01:00",
+ "stand": "2026-12-25T19:10:53+01:00",
  "env": "11f2da0d-e3f1-4e3b-9ff9-58f1ba7e359a",
  "repos": [
   {
@@ -2289,6 +2289,18 @@
    "tid": "7b0e2b9b-2801-4b95-a2a9-95c9f6cc6b59",
    "notiz": "Fund im Probelauf 16:04; Fix beauftragt, fertig bis 17:45, spätestens 21:00; Windows-Prüfung morgen früh",
    "erklaerung": "Besteht ein Plan nur aus Punkten (z. B. nach dem Import einer Punktdatei), zeigt „Zoom all“ beim ersten Druck nur einen Punkt. Ursache ist eine Änderung von heute, die eine weit entfernte Wolke beheben sollte. Die Korrektur ist beauftragt und wird bis spätestens 21:00 erwartet."
+  },
+  {
+   "id": "b-import-schliessen",
+   "projekt": "builder",
+   "vor": "b0223",
+   "ebene": 1,
+   "titel": "Falsche Meldung „Import failed“, wenn man den Plan gleich nach dem Import schließt",
+   "status": "arbeit",
+   "wer": "-BUILDER-CHEF-",
+   "tid": "4d140322-f176-47e0-a392-14b97bf2fc55",
+   "notiz": "Ursache gefunden (19:10): Programm wartet nach dem Speichern auf das Neuzeichnen; Korrektur gebaut, zum Landen bereit bis 21:30, kommt dann in die 0.2.25",
+   "erklaerung": "Schließt man einen Plan genau in dem Moment, in dem ein frisch fertiger Import noch angezeigt wird, meldet der Builder fälschlich, der Import sei gescheitert. Gespeichert ist er trotzdem. Die Korrektur ist gebaut, die Prüfungen laufen; sie soll bis 21:30 landen und in die 0.2.25 kommen."
   }
  ],
  "fragen": [
@@ -2623,7 +2635,7 @@
    "tut": "Landereihe: 15 Pakete (knapp 3 Runden), Stand der Testversion 21:00, danach gut 1 Std. Endprüfung",
    "lage": "wartet",
    "wartet": "Landungen, dann 0.2.22",
-   "zuletzt": "19:05"
+   "zuletzt": "19:10"
   },
   {
    "id": "k-import",
@@ -2720,8 +2732,8 @@
    "tid": "7b0e2b9b-2801-4b95-a2a9-95c9f6cc6b59",
    "tut": "Testversion steht fest: 0.2.23 seit 20:07, Windows- und Linux-Bau laufen; bis ca. Mitternacht landet nichts mehr, voller Test läuft noch",
    "lage": "wartet",
-   "wartet": "Kinder",
-   "zuletzt": "17:42"
+   "wartet": "Zweiter Durchlauf 19:07: 3762 Prüfungen, nur eine rot (weißer Ausschnitt im neuen Layout, Klärung bis 22:30); Windows-Prüfung heute Nacht",
+   "zuletzt": "19:07"
   },
   {
    "id": "k-uitest",
@@ -2732,7 +2744,7 @@
    "tut": "Probe Firmenmanager als eigenes Fenster: Rundgang wartet auf Platz, dann Bericht",
    "lage": "laeuft",
    "wartet": "Platz auf Oracle",
-   "zuletzt": "19:05"
+   "zuletzt": "19:10"
   },
   {
    "id": "k-modul",
@@ -2913,7 +2925,7 @@
    "tut": "Lastverteilung alle 5 min, Vorrang für PDF-Absturz-Fix, PC-Platte bremst",
    "lage": "laeuft",
    "wartet": "",
-   "zuletzt": "19:01"
+   "zuletzt": "19:06"
   },
   {
    "id": "k-winpruefer",
@@ -3010,8 +3022,8 @@
    "titel": "Auswahl: Tab-Wechsel und DXF blau",
    "tid": "thread:delegated-task:command%3Amcp%3A3a6ab082-428e-4dfa-8795-ef515934c665%3Adelegate-task%3A7d1db1ed-e3c1-4960-a26f-1e07bdcf7c78",
    "tut": "Auswahl beim Tab-Wechsel und blaue DXF-Darstellung",
-   "lage": "still",
-   "zuletzt": "17:35"
+   "lage": "laeuft",
+   "zuletzt": "19:10"
   },
   {
    "id": "k-pl-schutz",
@@ -3370,8 +3382,8 @@
    "titel": "Layout neu durchdenken (Vorschlag für Florian)",
    "tid": "thread:delegated-task:command%3Amcp%3A66bba472-4409-4e5a-b22f-58183f3dd2b6%3Adelegate-task%3Ab6dda07a-5930-49af-9662-4f30fae24e6e",
    "tut": "Entwirft einen Vorschlag zum Layoutfenster",
-   "lage": "still",
-   "zuletzt": "18:01"
+   "lage": "laeuft",
+   "zuletzt": "19:09"
   },
   {
    "id": "k-ansichten-neu",
@@ -3405,7 +3417,7 @@
   }
  ],
  "rechner": {
-  "stand": "2026-12-25T19:05:29+01:00",
+  "stand": "2026-12-25T19:10:34+01:00",
   "maschinen": [
    {
     "id": "laptop",
@@ -3424,7 +3436,7 @@
      {
       "unit": "himmelcad-sccache-waechter",
       "service": "himmelcad-sccache-waechter.service",
-      "wann": "2026-12-25T19:06+01:00",
+      "wann": "2026-12-25T19:11+01:00",
       "wo": "laptop",
       "text": "Geplanter Lauf: himmelcad sccache waechter",
       "gestartet_von": "laptop"
@@ -3463,20 +3475,12 @@
       "gestartet_von": "laptop"
      }
     ],
-    "load5": 0.17,
-    "ram_frei": 19.2,
+    "load5": 0.67,
+    "ram_frei": 18.8,
     "platte_frei": 35,
-    "auslastung": 0.02,
+    "auslastung": 0.08,
     "zustand": "frei",
     "kalender": [
-     {
-      "art": "Lauf",
-      "bereich": "",
-      "name": "android pdfmobil 1",
-      "s": "2026-12-25T01:00+01:00",
-      "e": "2026-12-25T01:08+01:00",
-      "typ": "fertig"
-     },
      {
       "art": "Lauf",
       "bereich": "",
@@ -4466,8 +4470,8 @@
       "bereich": "",
       "label": "himmelcad-sccache-waechter",
       "typ": "geplant",
-      "s": "2026-12-25T19:06+01:00",
-      "e": "2026-12-25T19:36+01:00",
+      "s": "2026-12-25T19:11+01:00",
+      "e": "2026-12-25T19:41+01:00",
       "dauer_bekannt": false
      },
      {
@@ -4529,7 +4533,7 @@
      {
       "unit": "himmelcad-sccache-waechter",
       "service": "himmelcad-sccache-waechter.service",
-      "wann": "2026-12-25T19:06+01:00",
+      "wann": "2026-12-25T19:11+01:00",
       "wo": "pc",
       "text": "Geplanter Lauf: himmelcad sccache waechter",
       "gestartet_von": "pc"
@@ -4626,10 +4630,10 @@
       "dauer": 5
      }
     ],
-    "load5": 1.61,
-    "ram_frei": 8.9,
+    "load5": 1.28,
+    "ram_frei": 8.8,
     "platte_frei": 223,
-    "auslastung": 0.4,
+    "auslastung": 0.32,
     "zustand": "frei",
     "kalender": [
      {
@@ -4638,22 +4642,6 @@
       "name": "builder release test",
       "s": "2026-12-25T00:43+01:00",
       "e": "2026-12-25T01:16+01:00",
-      "typ": "fertig"
-     },
-     {
-      "art": "Lauf",
-      "bereich": "",
-      "name": "formen unit",
-      "s": "2026-12-25T00:56+01:00",
-      "e": "2026-12-25T01:08+01:00",
-      "typ": "fertig"
-     },
-     {
-      "art": "Lauf",
-      "bereich": "Fernwork",
-      "name": "fw nach landung",
-      "s": "2026-12-25T00:57+01:00",
-      "e": "2026-12-25T01:09+01:00",
       "typ": "fertig"
      },
      {
@@ -5603,8 +5591,8 @@
       "bereich": "",
       "label": "himmelcad-sccache-waechter",
       "typ": "geplant",
-      "s": "2026-12-25T19:06+01:00",
-      "e": "2026-12-25T19:36+01:00",
+      "s": "2026-12-25T19:11+01:00",
+      "e": "2026-12-25T19:41+01:00",
       "dauer_bekannt": false
      },
      {
@@ -5731,13 +5719,22 @@
      "200 GB Platte"
     ],
     "rolle": "HimmelCAD in der Cloud: Prüfungen vor dem Landen und UI-Tests. Hat einen eigenen Platz nur für Landungen.",
-    "laeuft": [],
+    "laeuft": [
+     {
+      "label": "ui-k0225-blatt-messen-0ade0b",
+      "art": "UI-Test",
+      "bereich": "Builder: Fixes aus deiner Kritik",
+      "name": "k0225 blatt messen",
+      "min": 1,
+      "platz": "1"
+     }
+    ],
     "wartet": [],
     "plan": [],
-    "load5": 9.29,
-    "ram_frei": 43.0,
+    "load5": 6.54,
+    "ram_frei": 35.9,
     "platte_frei": 34,
-    "auslastung": 0.58,
+    "auslastung": 0.41,
     "zustand": "frei",
     "plaetze": 4,
     "kalender": [
@@ -8210,6 +8207,17 @@
       "e": "2026-12-25T19:02+01:00",
       "typ": "fertig",
       "rot": true
+     },
+     {
+      "label": "ui-k0225-blatt-messen-0ade0b",
+      "art": "UI-Test",
+      "bereich": "Builder: Fixes aus deiner Kritik",
+      "name": "k0225 blatt messen",
+      "min": 1,
+      "platz": "1",
+      "s": "2026-12-25T19:09+01:00",
+      "e": "2026-12-25T19:16+01:00",
+      "typ": "laeuft"
      }
     ]
    },
@@ -8238,17 +8246,17 @@
       "dauer": 284
      }
     ],
-    "load5": 27.25,
-    "ram_frei": 19.9,
+    "load5": 29.62,
+    "ram_frei": 20.5,
     "platte_frei": 20,
-    "auslastung": 1.7,
+    "auslastung": 1.85,
     "zustand": "überlastet",
     "projects_frei": "3 von 3",
     "fwschlange": [
      {
       "label": "affected",
       "art": "Fernwork-Test",
-      "min": 6,
+      "min": 11,
       "bereich": "Fernwork",
       "name": "affected"
      }
@@ -8257,11 +8265,11 @@
      {
       "label": "affected",
       "art": "Fernwork-Test",
-      "min": 6,
+      "min": 11,
       "bereich": "Fernwork",
       "name": "affected",
       "s": "2026-12-25T18:59+01:00",
-      "e": "2026-12-25T19:15+01:00",
+      "e": "2026-12-25T19:20+01:00",
       "typ": "laeuft"
      },
      {
