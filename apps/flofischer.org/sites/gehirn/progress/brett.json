@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-25T02:05:19+01:00",
+ "stand": "2026-12-25T02:24:14+01:00",
  "env": "11f2da0d-e3f1-4e3b-9ff9-58f1ba7e359a",
  "repos": [
   {
@@ -84,14 +84,6 @@
    "erklaerung": "Die Version nach 0.2.22, noch ohne Termin. Hinein kommt alles, was heute fertig wurde, aber bewusst nicht mehr in 0.2.22 sollte: Fensterlage je Bildschirm (F12, erster Teil, seit 13:03 im Hauptstand), Ziehen im Elementbaum, schnelles Öffnen und Strg+Z, feste Spalten in der Bibliotheksliste und schnellere Zeichenwerkzeuge. Dazu kommt der Rest deiner Kritik (F02, F04-Rest, F14, F25). Die Warteschlange für den Hauptstand ist seit etwa 13:00 wieder offen, die Pakete werden jetzt nacheinander übernommen. Einen Termin legt der Chef erst nach 0.2.22 fest."
   },
   {
-   "id": "a-next",
-   "projekt": "assembler",
-   "titel": "Assembler: nächste Fassung",
-   "wann": "frühestens heute 14:15",
-   "reihe": 1,
-   "erklaerung": "Mit der nächsten Fassung bekommt der Assembler die neue Farbregel (Blau nur noch für „läuft gerade“, sonst Grau) und danach ein zweites kleines Paket: Ein gespeichertes Projekt heißt dann wie seine Datei statt „Untitled“, und schnell losgelassene Zeilen beim Ziehen gehen sicher nicht mehr verloren. Beide Pakete sind fertig geprüft und grün. Die Farbregel landet um 14:15 von selbst, wenn du nicht vorher widersprichst, das zweite Paket direkt danach. Auf der Website siehst du sie frühestens ab etwa 15:15, weil der PC vorher die neue Builder-Version baut."
-  },
-  {
    "id": "pl-test",
    "projekt": "photolab",
    "titel": "PhotoLab Testversion",
@@ -138,6 +130,14 @@
    "wann": "frühestens 27.12.",
    "reihe": 2,
    "erklaerung": "Projects 0.1.105 ist die erste Version, die nur noch mit dem neuen Update-Schlüssel B unterschrieben ist. Sie kommt frühestens am 27.12., weil zwischen 0.1.104 und 0.1.105 mindestens ein Tag liegen soll, damit alle Installationen die Brücke 0.1.104 bekommen. Vorher muss die Downloadseite auf die neue Update-Adresse umgestellt sein. Den genauen Termin legt der Release-Thread fest."
+  },
+  {
+   "id": "a-0137",
+   "projekt": "assembler",
+   "reihe": 1,
+   "titel": "Assembler: nächste Fassung (nach 0.1.36)",
+   "wann": "Desktop-Bau 25.12. 07:00, Rest nach deinem Builder-Test",
+   "erklaerung": "Seit dem 24.12. um 13:56 ist Assembler 0.1.36 auf der Download-Seite, mit Farbregel, Projektname aus dem Dateinamen, Rohren und Pipette. Fertig ist der Assembler damit nicht. Die nächste Fassung kommt in zwei Schritten. Der Desktop-Bau um 07:00 auf dem PC nimmt die Lizenz-Unterlagen mit, die seit 01:56 auf main sind. Materialien mit Schatten, der Scan-Import aus PhotoLab und Musik und Klänge sind fertig gebaut oder fast fertig. Sie dürfen aber erst nach deinem Builder-Test landen, damit die Prüfrechner frei für den Builder bleiben. Danach muss jemand die neue Desktop-Version einmal auf Windows durchklicken. Die 0.1.36 hat dort noch niemand geprüft."
   }
  ],
  "items": [
@@ -651,38 +651,6 @@
    "wer": "Infra-Kind",
    "erklaerung": "Am Vormittag gab es den Verdacht, das Fenster „Control points“ (Punktwolke) lasse sich nicht schließen, weil eine Punktwolken-Prüfung abbrach. Inzwischen ist das geklärt: Das Schließen-Kreuz hat immer funktioniert. Der echte Fehler war, dass bei großen Fenstern Klicks und Ziehen am Fensterkopf über Logo und Projektnamen der Titelleiste nicht ankamen. Das ist im Stand für 0.2.22 behoben. Warum die Punktwolken-Prüfung abbrach, klärt der Infra-Agent nur, falls sie im vollen Test wieder rot wird.",
    "notiz": "Kreuz ging immer · echter Fehler (Fensterkopf) in 0.2.22 behoben"
-  },
-  {
-   "id": "a-test",
-   "projekt": "assembler",
-   "vor": "a-next",
-   "ebene": 1,
-   "titel": "Pflichttest Windows: Update 0.1.1 → 0.1.31, Platte, Wand, Speichern",
-   "status": "fertig",
-   "wer": "YouTube-Video ansehen",
-   "tid": "d6e9d5cc-226a-499d-97ff-8e4d855af672",
-   "erklaerung": "Der Pflichttest auf dem Windows-Rechner ist bestanden: Eine alte Assembler-Fassung 0.1.1 hat sich dort selbst auf 0.1.31 aktualisiert, danach hat der Agent eine Bodenplatte gezeichnet, eine Wand hochgezogen, gespeichert, geschlossen und wieder geöffnet, und alles war noch da. Damit ist belegt, dass Windows-Nutzer das Update bekommen und ihre Arbeit nicht verlieren. Dabei fiel nur ein kleiner Fehler auf (Projekt hieß nach dem Speichern weiter „Untitled“), der ist schon behoben und kommt mit dem nächsten Paket. Nur den Windows-eigenen Speichern-Dialog hat der Test übersprungen.",
-   "notiz": "bestanden: 0.1.1 → 0.1.31, Platte, Wand, Speichern, Wiederöffnen"
-  },
-  {
-   "id": "a-farbe",
-   "projekt": "assembler",
-   "vor": "a-next",
-   "ebene": 1,
-   "titel": "Farbregel: Blau nur für „läuft gerade“",
-   "status": "gelandet",
-   "notiz": "in Assembler 0.1.33 für Windows: Blau nur noch für „läuft gerade“",
-   "erklaerung": "Im Assembler sollen Farben nur noch etwas bedeuten: Blau zeigt ausschließlich, dass gerade etwas läuft (das gleiche Blau wie der Fortschrittsbalken im Builder), alles andere ist grau. Das setzt deine Kritik vom 22.12. um, dass die Oberfläche zu bunt war. Die Regel ist gebaut und hat die volle Prüfung mit 849 Tests bestanden. Du musst nur etwas tun, wenn du sie NICHT willst: Dann bis 14:15 dem Assembler-Agenten schreiben, sonst landet sie automatisch."
-  },
-  {
-   "id": "a-farbe-land",
-   "projekt": "assembler",
-   "vor": "a-next",
-   "ebene": 2,
-   "titel": "Farbregel landen",
-   "status": "gelandet",
-   "notiz": "Prüfung grün, startet 14:15 von selbst; auf der Website ab ca. 15:15",
-   "erklaerung": "„Landen“ heißt: Die fertige Farbregel kommt in den gemeinsamen Hauptstand des Codes und damit in die nächste Fassung. Die volle Prüfung ist schon grün, der Agent hat das Landen für 14:15 fest eingeplant (vorher ist der Cloud-Rechner für den Builder reserviert). Direkt danach landet das zweite Paket mit Projektname und Ablegen von Zeilen. Danach dauert es noch etwa eine Stunde, bis du es auf der Website siehst."
   },
   {
    "id": "a-fenster",
@@ -1267,18 +1235,6 @@
    "erklaerung": "In den Programmdateien von Projects für Linux und Windows stehen über tausend Pfade aus deinem Benutzerordner am Bau-PC, die Rust für Fehlermeldungen mit einbaut. Das ist kein Geheimnis, verrät aber deinen Benutzernamen. Sie zu entfernen ändert die Bau-Einstellungen für jede Abhängigkeit, deshalb empfiehlt der Release-Thread, es nicht in 0.1.104 zu machen, sondern frühestens in 0.1.105. Noch niemand zugeteilt."
   },
   {
-   "id": "a-projektname",
-   "projekt": "assembler",
-   "vor": "a-next",
-   "ebene": 2,
-   "titel": "Projektname aus dem Dateinamen, sicheres Ablegen beim Ziehen",
-   "status": "gelandet",
-   "wer": "YouTube-Video ansehen",
-   "tid": "d6e9d5cc-226a-499d-97ff-8e4d855af672",
-   "notiz": "in 0.1.33: Projekt heißt wie seine Datei",
-   "erklaerung": "Zwei kleine Verbesserungen im Assembler: Ein neues Projekt heißt jetzt so wie seine Datei statt „Untitled“, und beim Ziehen von Teilen wird nichts mehr an einer falschen Stelle abgelegt. Das Paket hat die volle Prüfung bestanden und wird direkt nach der Farbregel ab 14:15 übernommen. Du musst nichts tun."
-  },
-  {
    "id": "hc-agentchat",
    "projekt": "hc-allgemein",
    "vor": null,
@@ -1706,18 +1662,6 @@
    "erklaerung": "Ist im Builder eine Layerzeile oder ein Bibliothekseintrag aktiv, kann die Entf-Taste stattdessen das löschen, was im Plan gewählt ist, ohne nachzufragen. Strg+Z holt es zurück. Der Fix soll heute Vormittag auf den Hauptstand kommen."
   },
   {
-   "id": "a-rohre",
-   "projekt": "assembler",
-   "vor": "a-next",
-   "ebene": 1,
-   "titel": "Rohre entlang Kanten und Linien, Pipette im Farbeditor",
-   "status": "gelandet",
-   "wer": "-BUILDER-CHEF-",
-   "tid": "4d140322-f176-47e0-a392-14b97bf2fc55",
-   "notiz": "seit 09:16 auf main, auf der Website noch nicht gesehen · heute folgt noch die Spur mit eigenen Materialien",
-   "erklaerung": "Der Assembler zieht Rohre jetzt direkt an Kanten oder gezeichneten Linien entlang, voll oder hohl. Im Farbeditor übernimmt eine Pipette die Farbe einer anderen Fläche. Beides ist auf dem Hauptstand gelandet, auf der Website noch nicht sichtbar."
-  },
-  {
    "id": "r-kanontafel",
    "projekt": "rechner",
    "vor": null,
@@ -1948,13 +1892,13 @@
   {
    "id": "a-musik",
    "projekt": "assembler",
-   "vor": null,
-   "ebene": 1,
+   "vor": "a-0137",
+   "ebene": 2,
    "titel": "Musik und Soundeffekte in der Assembler-Desktopversion",
-   "status": "arbeit",
+   "status": "eingereiht",
    "wer": "BRAINSTORM SOUNDTRACK",
    "tid": "313a3217-f907-4476-9c05-dda4ab4d3074",
-   "notiz": "Agent „Klang im Assembler-Desktop“ baut es seit 22:02: gleicher Player wie im Builder, neue Effekte (Körper, Boolesche Operationen, Abrunden, Druckexport); landet erst nach 0.2.23",
+   "notiz": "fertig gebaut, Prüfungen auf Oracle grün, wartet aufs Einreihen beim BUILDER-CHEF; auf Windows noch nicht getestet",
    "erklaerung": "Florian will die Musik auch in der Desktopversion des Assemblers haben, vielleicht mit zusätzlichen Soundeffekten. Bisher läuft Musik nur im Builder. Er hat den Wunsch um 21:59 im Soundtrack-Thread geäußert; noch nichts gebaut."
   },
   {
@@ -1972,14 +1916,14 @@
   {
    "id": "a-lizenz",
    "projekt": "assembler",
-   "vor": null,
+   "vor": "a-0137",
    "ebene": 1,
-   "titel": "Lizenz absichern (Assembler)",
-   "status": "arbeit",
+   "titel": "Lizenz absichern: Bauanleitung und Quellen des CAD-Kerns mitliefern",
+   "status": "gelandet",
    "wer": "YouTube-Video ansehen",
    "tid": "d6e9d5cc-226a-499d-97ff-8e4d855af672",
-   "notiz": "dein Auftrag 22:25: gleich als nächstes, Agent fängt jetzt an",
-   "erklaerung": "Die Lizenzfrage beim Assembler soll rechtlich sicher geklärt sein, bevor es weitergeht. Das hast du am 24.12. um 22:25 als Nächstes beauftragt. Der Agent hat damit gerade begonnen."
+   "notiz": "seit 01:56 auf main (970bd90f97), Website live, Desktop zieht um 07:00 nach",
+   "erklaerung": "Der Assembler liefert einen veränderten CAD-Kern aus. Dessen Lizenz verlangt, dass wir unsere Änderungen, die Bauanleitung und die Quellen mitgeben. Auf der Website war das schon so, in der Windows-Version fehlte es seit 0.1.0. Außerdem lagen die Quellen nur auf fremden Servern. Jetzt liegen alle sieben Quellpakete auf unserem eigenen Server, Installer und Website bringen Bauanleitung und Quellenliste mit, und eine Sperre verhindert künftig jede Version, in der etwas davon fehlt. Die ganze Testreihe war grün (1552 Tests). Eine Prüfung durch einen Anwalt ersetzt das nicht. Die kommt vor dem ersten zahlenden Büro."
   },
   {
    "id": "a-ki-bauteil",
@@ -2056,14 +2000,14 @@
   {
    "id": "a-material",
    "projekt": "assembler",
-   "vor": null,
-   "ebene": 1,
-   "titel": "Materiallücken im Assembler schließen",
-   "status": "arbeit",
+   "vor": "a-0137",
+   "ebene": 2,
+   "titel": "Materiallücken schließen: Relief, Rauheit, Export und Sonnenschatten",
+   "status": "pruefung",
    "wer": "YouTube-Video ansehen",
    "tid": "d6e9d5cc-226a-499d-97ff-8e4d855af672",
-   "notiz": "dein Auftrag 22:43: zuerst die Materiallücken, dann die KI; Programmieren sofort, große Prüfungen warten auf Freigabe heute Nacht",
-   "erklaerung": "Im Assembler fehlen noch einige Materialien. Florian hat um 22:43 entschieden, das vor der KI-Funktion zu erledigen. Der Agent baut es jetzt, nur die großen Prüfläufe warten bis heute Nacht auf die Freigabe."
+   "notiz": "Tests grün (1554), Bilder aus dem echten Programm geprüft; landet erst nach deinem Builder-Test",
+   "erklaerung": "Eigene Materialien aus einer GLB-Datei zeigen jetzt neben der Farbe auch Relief und matte oder glänzende Stellen. Beim Export nach GLB und USDZ gehen diese Bilder mit, und sie liegen auf allen Seiten richtig herum statt gespiegelt. Der Schatten fällt jetzt wie bei Shapr3D in Sonnenrichtung auf den Boden, Glas wirft keinen massiven Schatten mehr. Die Tests sind grün, und der Agent hat Bilder aus dem echten Programm angesehen. Landen darf es erst nach deinem Builder-Test. Materialien aus USDZ lesen fällt weg, das kann Shapr3D auch nicht."
   },
   {
    "id": "a-bauteilplan",
@@ -2100,6 +2044,41 @@
    "tid": "7b0e2b9b-2801-4b95-a2a9-95c9f6cc6b59",
    "notiz": "dein Hinweis 23:06; 23:09 du: Vorschlag darf bleiben, aber null wichtig, ganz nach hinten. Kleiner Fix nur, falls beim Import still ein Punkt verloren geht, und nur wenn er 0.2.24 nicht aufhält",
    "erklaerung": "Der Builder schlägt beim CSV-Import die Bedeutung der Spalten selbst vor. Du hast gefragt, ob nicht der Nutzer festlegen soll, ob eine Kopfzeile da ist und wie die Spalten übernommen werden. Der Vorschlag bleibt wie er ist, das Thema ist bewusst ganz nach hinten geschoben. Nur ein möglicher stiller Punktverlust beim Import würde noch einen kleinen Fix bekommen."
+  },
+  {
+   "id": "a-desktop-bau",
+   "projekt": "assembler",
+   "vor": "a-0137",
+   "ebene": 1,
+   "status": "geplant",
+   "wer": "YouTube-Video ansehen",
+   "tid": "d6e9d5cc-226a-499d-97ff-8e4d855af672",
+   "titel": "Desktop-Version neu bauen (25.12. 07:00)",
+   "notiz": "Bau gestern 19:00 abgebrochen, jetzt mit bis zu 5 Versuchen",
+   "erklaerung": "Die Desktop-Version des Assemblers hängt hinter der Website her. Der automatische Bau am 24.12. um 19:00 brach nach 13 Sekunden ab, weil sich zwei Abläufe beim Holen des Codes in die Quere kamen. Am Assembler selbst lag es nicht. Der Bau versucht es jetzt bis zu fünfmal. Der nächste Lauf ist heute um 07:00 auf dem PC und bringt die Lizenz-Unterlagen mit. Der Agent sieht danach in das fertige Paket."
+  },
+  {
+   "id": "a-scan",
+   "projekt": "assembler",
+   "vor": "a-0137",
+   "ebene": 2,
+   "status": "arbeit",
+   "wer": "YouTube-Video ansehen",
+   "tid": "d6e9d5cc-226a-499d-97ff-8e4d855af672",
+   "titel": "Scan-Import aus PhotoLab (Paket ins Fenster ziehen)",
+   "notiz": "Assembler-Seite gebaut, eigene Tests grün; Knopf „Send to Assembler“ in PhotoLab kommt in einigen Tagen",
+   "erklaerung": "Der erste Schritt zu „aus Foto, Video oder Scan ein bearbeitbares Bauteil“. PhotoLab schreibt künftig ein Paket mit dem Scan als Netz in Millimetern, maßstäblichen Ansichten von oben, vorn und der Seite und Fotos samt Kameraposition. Der Assembler nimmt es per Ziehen ins Fenster oder über File › Import an. Er rechnet den Maßstab selbst nach und warnt, wenn die Messungen nicht zusammenpassen; beim Autoteil hätte er 7,65 % Abweichung gemeldet. Die Assembler-Seite ist gebaut und besteht ihre eigenen Tests. Den Knopf in PhotoLab baut die PhotoLab-Spur, realistisch in einigen Tagen."
+  },
+  {
+   "id": "a-win-pruefen",
+   "projekt": "assembler",
+   "vor": "a-0137",
+   "ebene": 3,
+   "status": "offen",
+   "wer": "YouTube-Video ansehen",
+   "tid": "d6e9d5cc-226a-499d-97ff-8e4d855af672",
+   "titel": "Neue Desktop-Version auf Windows durchklicken",
+   "erklaerung": "Die Desktop-Version 0.1.36 hat auf Windows noch niemand durchgeklickt, und die nächste kommt mit Lizenz, Materialien und Klang dazu. Sobald sie gebaut ist, soll ein Agent sie auf dem Windows-Testrechner installieren und die wichtigsten Abläufe einmal durchgehen. Erst dann ist sie wirklich fertig."
   }
  ],
  "fragen": [
@@ -2369,7 +2348,7 @@
    "tut": "Landereihe: 15 Pakete (knapp 3 Runden), Stand der Testversion 21:00, danach gut 1 Std. Endprüfung",
    "lage": "wartet",
    "wartet": "Landungen, dann 0.2.22",
-   "zuletzt": "02:02"
+   "zuletzt": "02:19"
   },
   {
    "id": "k-import",
@@ -2391,7 +2370,7 @@
    "tut": "Geländefix gelandet, Klicklauf Gelände ab 14:00",
    "lage": "wartet",
    "wartet": "Landung, ab 14:00 Paket B",
-   "zuletzt": "02:02"
+   "zuletzt": "02:19"
   },
   {
    "id": "k-dxflinie",
@@ -2413,7 +2392,7 @@
    "tut": "Kern liest nach Undo/Verschieben nur geänderte Linien (nach 0.2.22)",
    "lage": "laeuft",
    "wartet": "Lauf auf Oracle",
-   "zuletzt": "02:01"
+   "zuletzt": "02:13"
   },
   {
    "id": "k-tempo",
@@ -2457,7 +2436,7 @@
    "tut": "Leere Doppel-Commits behoben, Mindestzahlen eingereiht, jetzt wackelnde Prüfungen",
    "lage": "laeuft",
    "wartet": "Beleg mit echten Klicks bis 12:15",
-   "zuletzt": "01:45"
+   "zuletzt": "02:18"
   },
   {
    "id": "c-umbau",
@@ -2510,7 +2489,7 @@
    "tut": "Verlorene Layerklicks im Test, Bibliotheksspalten nach 0.2.22",
    "lage": "wartet",
    "wartet": "Kinder",
-   "zuletzt": "01:12"
+   "zuletzt": "02:19"
   },
   {
    "id": "k-e18bib",
@@ -2539,10 +2518,9 @@
    "projekt": "assembler",
    "titel": "YouTube-Video ansehen",
    "tid": "d6e9d5cc-226a-499d-97ff-8e4d855af672",
-   "tut": "Farbregel landet 14:15, danach Probe Terrasse/Fassade/Holzfläche",
-   "lage": "wartet",
-   "wartet": "Windows-Test",
-   "zuletzt": "02:01"
+   "tut": "Lizenz gelandet 01:56; Materialien und Schatten fertig geprüft; baut Scan-Import aus PhotoLab",
+   "lage": "laeuft",
+   "zuletzt": "02:17"
   },
   {
    "id": "c-sound",
@@ -2583,7 +2561,7 @@
    "tut": "Absturz-Fix und gemeinsame Landung, danach Formen-Zweig",
    "lage": "wartet",
    "wartet": "Kinder",
-   "zuletzt": "02:03"
+   "zuletzt": "02:17"
   },
   {
    "id": "k-text",
@@ -2594,7 +2572,7 @@
    "tut": "Messlücke geschlossen, große Karte 1,3 s, Bericht mit beiden Zahlen",
    "lage": "laeuft",
    "wartet": "Messfenster 15:30",
-   "zuletzt": "02:03"
+   "zuletzt": "02:19"
   },
   {
    "id": "k-pdfium",
@@ -2605,7 +2583,7 @@
    "tut": "Absturz-Fix in Prüfung mit Vorrang, gemeinsame Landung läuft am PC",
    "lage": "wartet",
    "wartet": "Zieh-Tests, critical, Unit",
-   "zuletzt": "02:03"
+   "zuletzt": "02:20"
   },
   {
    "id": "k-formen",
@@ -2616,7 +2594,7 @@
    "tut": "Pfeilspitzen, Buchstaben, Formularfeld in einem Zweig, wartet auf beide Landungen",
    "lage": "wartet",
    "wartet": "Plätze auf Oracle",
-   "zuletzt": "01:51"
+   "zuletzt": "02:13"
   },
   {
    "id": "k-public",
@@ -2659,7 +2637,7 @@
    "tut": "Lastverteilung alle 5 min, Vorrang für PDF-Absturz-Fix, PC-Platte bremst",
    "lage": "laeuft",
    "wartet": "",
-   "zuletzt": "01:57"
+   "zuletzt": "02:18"
   },
   {
    "id": "k-winpruefer",
@@ -2680,7 +2658,7 @@
    "tut": "Kritikliste und Layer-Dreifachklick am Release-Kandidaten",
    "lage": "wartet",
    "wartet": "Platz am Laptop",
-   "zuletzt": "00:58"
+   "zuletzt": "02:17"
   },
   {
    "id": "c-luecken",
@@ -2726,8 +2704,8 @@
    "titel": "PhotoLab-Hülle angedockt nach Entwurf",
    "tid": "thread:delegated-task:command%3Amcp%3A607214f0-c41f-48cd-8662-cc35aeb56fdf%3Adelegate-task%3A07f0e240-ae55-4bc1-a0c5-df1a681d9118",
    "tut": "Dock-Bausteine gebaut, 37 Tests grün, jetzt Browser-Prüfung",
-   "lage": "still",
-   "zuletzt": "00:18"
+   "lage": "laeuft",
+   "zuletzt": "02:17"
   },
   {
    "id": "k-altzweige",
@@ -2854,7 +2832,7 @@
    "titel": "Layoutvorlagen ab Werk: Rahmen, Stempel, Logo, Projektdaten",
    "tid": "thread:delegated-task:command%3Amcp%3Ae015f90c-7f7a-4bc1-a81a-a861cc2fd7dc%3Adelegate-task%3Ae18-layoutvorlagen-1",
    "tut": "Rahmen und Stempel im Hauptstand, DXF-Logo wird ergänzt, Blindprüfung läuft",
-   "lage": "laeuft",
+   "lage": "still",
    "zuletzt": "01:12"
   },
   {
@@ -2975,7 +2953,7 @@
    "tid": "thread:delegated-task:command%3Amcp%3A5a4d5e06-8103-4c12-87d7-85183d737a8b%3Adelegate-task%3Ab7090ef8-b28e-443b-ad87-e8bf24d6626c",
    "tut": "PDF mobil: Zweittab, Zurück-Taste, Griffe",
    "lage": "laeuft",
-   "zuletzt": "02:03"
+   "zuletzt": "02:17"
   },
   {
    "id": "k-nachbau1",
@@ -3028,7 +3006,7 @@
    "tid": "thread:delegated-task:command%3Amcp%3Af6e2a8ee-55a8-41c4-9fce-9caef23d194d%3Adelegate-task%3A82f82c74-4fb5-4ead-a9f0-81ce4f4e9cf6",
    "tut": "Release-Pipeline für PDF, Image und Android",
    "lage": "laeuft",
-   "zuletzt": "02:02"
+   "zuletzt": "02:17"
   },
   {
    "id": "k-layout-blind2",
@@ -3066,7 +3044,7 @@
    "chef": "c-bssound",
    "titel": "Klang im Assembler-Desktop",
    "tid": "thread:delegated-task:command%3Amcp%3Aa90b179f-83e4-43cc-b330-420b2fcf2b1e%3Adelegate-task%3A20281d68-0ba6-40bf-9ede-dbadfa69060a",
-   "tut": "Baut Musik und Soundeffekte in die Assembler-Desktopversion; landet erst nach 0.2.23",
+   "tut": "Musik, Player und Modellierklänge fertig, Oracle grün; wartet aufs Einreihen beim BUILDER-CHEF",
    "lage": "still",
    "zuletzt": "23:46"
   },
@@ -3091,7 +3069,7 @@
   }
  ],
  "rechner": {
-  "stand": "2026-12-25T02:05:11+01:00",
+  "stand": "2026-12-25T02:20:10+01:00",
   "maschinen": [
    {
     "id": "laptop",
@@ -3106,58 +3084,76 @@
     "rolle": "Dein Arbeitsrechner. Entwicklung, alles mit Grafikkarte oder Browser, UI-Tests im unsichtbaren Fenster, Tempo-Messungen.",
     "laeuft": [
      {
-      "label": "android-pdfmobil-9",
+      "label": "android-pdfmobil-11",
       "art": "Lauf",
       "bereich": "",
-      "name": "android pdfmobil 9",
-      "seit": "01:59",
-      "min": 6,
+      "name": "android pdfmobil 11",
+      "seit": "02:16",
+      "min": 4,
       "allein": true
      },
      {
-      "label": "android-pdfmobil-9",
+      "label": "android-pdfmobil-11",
       "art": "Lauf",
       "bereich": "",
-      "name": "android pdfmobil 9",
-      "seit": "01:59",
-      "min": 6,
+      "name": "android pdfmobil 11",
+      "seit": "02:16",
+      "min": 4,
       "allein": true
      },
      {
-      "label": "android-pdfmobil-9  (ueberzaehlig)",
+      "label": "android-pdfmobil-11  (ueberzaehlig)",
       "art": "Lauf",
       "bereich": "",
-      "name": "android pdfmobil 9  (ueberzaehlig)",
-      "seit": "01:59",
-      "min": 6,
+      "name": "android pdfmobil 11  (ueberzaehlig)",
+      "seit": "02:16",
+      "min": 4,
       "allein": true
      },
      {
-      "label": "android-pdfmobil-9  (ueberzaehlig)",
+      "label": "android-pdfmobil-11  (ueberzaehlig)",
       "art": "Lauf",
       "bereich": "",
-      "name": "android pdfmobil 9  (ueberzaehlig)",
-      "seit": "01:59",
-      "min": 6,
+      "name": "android pdfmobil 11  (ueberzaehlig)",
+      "seit": "02:16",
+      "min": 4,
       "allein": true
      }
     ],
-    "wartet": [],
+    "wartet": [
+     {
+      "label": "abnahme-kritik-liste-121",
+      "art": "Abnahme",
+      "bereich": "Abnahme",
+      "name": "abnahme kritik liste 121",
+      "prio": "vorrang",
+      "seit": "02:17",
+      "min": 3
+     },
+     {
+      "label": "e18-florianweg",
+      "art": "Lauf",
+      "bereich": "Builder",
+      "name": "e18 florianweg",
+      "seit": "02:17",
+      "min": 3
+     }
+    ],
     "plan": [
      {
       "unit": "himmelcad-sccache-waechter",
       "service": "himmelcad-sccache-waechter.service",
-      "wann": "2026-12-25T02:05+01:00",
+      "wann": "2026-12-25T02:20+01:00",
       "wo": "laptop",
       "text": "Geplanter Lauf: himmelcad sccache waechter",
       "gestartet_von": "laptop"
      },
      {
-      "unit": "fw-fenster-notweg3",
-      "service": "fw-fenster-notweg3.service",
+      "unit": "fw-fenster-notweg4",
+      "service": "fw-fenster-notweg4.service",
       "wann": "2026-12-25T02:42+01:00",
       "wo": "laptop",
-      "text": "Geplanter Lauf: fw fenster notweg3",
+      "text": "Geplanter Lauf: fw fenster notweg4",
       "gestartet_von": "laptop"
      },
      {
@@ -3170,36 +3166,12 @@
       "dauer": 1
      }
     ],
-    "load5": 6.44,
-    "ram_frei": 13.0,
+    "load5": 4.98,
+    "ram_frei": 13.2,
     "platte_frei": 45,
-    "auslastung": 0.81,
+    "auslastung": 0.62,
     "zustand": "ausgelastet",
     "kalender": [
-     {
-      "art": "Lauf",
-      "bereich": "PhotoLab",
-      "name": "pl gpu v18 v18new base",
-      "s": "2026-12-24T08:01+01:00",
-      "e": "2026-12-24T08:05+01:00",
-      "typ": "fertig"
-     },
-     {
-      "art": "Abnahme",
-      "bereich": "Abnahme",
-      "name": "abnahme kritik 6ea nach2",
-      "s": "2026-12-24T08:07+01:00",
-      "e": "2026-12-24T08:10+01:00",
-      "typ": "fertig"
-     },
-     {
-      "art": "Abnahme",
-      "bereich": "Abnahme",
-      "name": "abnahme kritik f7 6ea 1",
-      "s": "2026-12-24T08:10+01:00",
-      "e": "2026-12-24T08:13+01:00",
-      "typ": "fertig"
-     },
      {
       "art": "Abnahme",
       "bereich": "Abnahme",
@@ -4739,51 +4711,67 @@
       "typ": "fertig"
      },
      {
-      "label": "android-pdfmobil-9",
       "art": "Lauf",
       "bereich": "",
       "name": "android pdfmobil 9",
-      "seit": "01:59",
-      "min": 6,
-      "allein": true,
       "s": "2026-12-25T01:59+01:00",
-      "e": "2026-12-25T02:08+01:00",
+      "e": "2026-12-25T02:05+01:00",
+      "typ": "fertig"
+     },
+     {
+      "art": "Lauf",
+      "bereich": "",
+      "name": "android pdfmobil 10",
+      "s": "2026-12-25T02:07+01:00",
+      "e": "2026-12-25T02:13+01:00",
+      "typ": "fertig"
+     },
+     {
+      "label": "android-pdfmobil-11",
+      "art": "Lauf",
+      "bereich": "",
+      "name": "android pdfmobil 11",
+      "seit": "02:16",
+      "min": 4,
+      "allein": true,
+      "s": "2026-12-25T02:16+01:00",
+      "e": "2026-12-25T02:23+01:00",
       "typ": "laeuft"
      },
      {
-      "label": "android-pdfmobil-9",
+      "label": "android-pdfmobil-11",
       "art": "Lauf",
       "bereich": "",
-      "name": "android pdfmobil 9",
-      "seit": "01:59",
-      "min": 6,
+      "name": "android pdfmobil 11",
+      "seit": "02:16",
+      "min": 4,
       "allein": true,
-      "s": "2026-12-25T01:59+01:00",
-      "e": "2026-12-25T02:08+01:00",
+      "s": "2026-12-25T02:16+01:00",
+      "e": "2026-12-25T02:23+01:00",
       "typ": "laeuft"
      },
      {
-      "label": "android-pdfmobil-9  (ueberzaehlig)",
+      "label": "android-pdfmobil-11  (ueberzaehlig)",
       "art": "Lauf",
       "bereich": "",
-      "name": "android pdfmobil 9  (ueberzaehlig)",
-      "seit": "01:59",
-      "min": 6,
+      "name": "android pdfmobil 11  (ueberzaehlig)",
+      "seit": "02:16",
+      "min": 4,
       "allein": true,
-      "s": "2026-12-25T01:59+01:00",
-      "e": "2026-12-25T02:08+01:00",
+      "s": "2026-12-25T02:16+01:00",
+      "e": "2026-12-25T02:23+01:00",
       "typ": "laeuft"
      },
      {
-      "label": "android-pdfmobil-9  (ueberzaehlig)",
+      "label": "android-pdfmobil-11  (ueberzaehlig)",
       "art": "Lauf",
       "bereich": "",
-      "name": "android pdfmobil 9  (ueberzaehlig)",
-      "seit": "01:59",
-      "min": 6,
+      "name": "android pdfmobil 11  (ueberzaehlig)",
+      "seit": "02:16",
+      "min": 4,
       "allein": true,
-      "s": "2026-12-25T01:59+01:00",
-      "e": "2026-12-25T02:08+01:00",
+      "s": "2026-12-25T02:16+01:00",
+      "e": "2026-12-25T02:23+01:00",
       "typ": "laeuft"
      },
      {
@@ -4792,15 +4780,38 @@
       "bereich": "",
       "label": "himmelcad-sccache-waechter",
       "typ": "geplant",
-      "s": "2026-12-25T02:05+01:00",
-      "e": "2026-12-25T02:35+01:00",
+      "s": "2026-12-25T02:20+01:00",
+      "e": "2026-12-25T02:50+01:00",
       "dauer_bekannt": false
      },
      {
+      "label": "abnahme-kritik-liste-121",
+      "art": "Abnahme",
+      "bereich": "Abnahme",
+      "name": "abnahme kritik liste 121",
+      "prio": "vorrang",
+      "seit": "02:17",
+      "min": 3,
+      "s": "2026-12-25T02:23+01:00",
+      "e": "2026-12-25T02:28+01:00",
+      "typ": "geschaetzt"
+     },
+     {
+      "label": "e18-florianweg",
+      "art": "Lauf",
+      "bereich": "Builder",
+      "name": "e18 florianweg",
+      "seit": "02:17",
+      "min": 3,
+      "s": "2026-12-25T02:23+01:00",
+      "e": "2026-12-25T02:28+01:00",
+      "typ": "geschaetzt"
+     },
+     {
       "art": "",
-      "name": "Geplanter Lauf: fw fenster notweg3",
+      "name": "Geplanter Lauf: fw fenster notweg4",
       "bereich": "",
-      "label": "fw-fenster-notweg3",
+      "label": "fw-fenster-notweg4",
       "typ": "geplant",
       "s": "2026-12-25T02:42+01:00",
       "e": "2026-12-25T03:12+01:00",
@@ -4831,12 +4842,21 @@
     "rolle": "Läuft immer. Nachtläufe, Rust-Builds, Landungen über die Flotte, Brücke zu den Oracle-Maschinen, Autodeploy der Websites.",
     "laeuft": [
      {
-      "label": "flotte-asm-scan-klein",
+      "label": "buendel-d-pc",
       "art": "Lauf",
       "bereich": "",
-      "name": "flotte asm scan klein",
-      "seit": "01:56",
-      "min": 9
+      "name": "buendel d pc",
+      "prio": "nachrang",
+      "seit": "02:19",
+      "min": 1
+     },
+     {
+      "label": "formen-unit",
+      "art": "Lauf",
+      "bereich": "",
+      "name": "formen unit",
+      "seit": "02:09",
+      "min": 11
      }
     ],
     "wartet": [],
@@ -4844,17 +4864,9 @@
      {
       "unit": "fernwork-betroffen",
       "service": "fernwork-betroffen.service",
-      "wann": "2026-12-25T02:05+01:00",
+      "wann": "2026-12-25T02:21+01:00",
       "wo": "pc",
       "text": "Geplanter Lauf: fernwork betroffen",
-      "gestartet_von": "pc"
-     },
-     {
-      "unit": "himmelcad-sccache-waechter",
-      "service": "himmelcad-sccache-waechter.service",
-      "wann": "2026-12-25T02:06+01:00",
-      "wo": "pc",
-      "text": "Geplanter Lauf: himmelcad sccache waechter",
       "gestartet_von": "pc"
      },
      {
@@ -4908,37 +4920,12 @@
       "gestartet_von": "pc"
      }
     ],
-    "load5": 15.6,
-    "ram_frei": 8.8,
-    "platte_frei": 239,
-    "auslastung": 3.9,
+    "load5": 12.27,
+    "ram_frei": 7.1,
+    "platte_frei": 240,
+    "auslastung": 3.07,
     "zustand": "überlastet",
     "kalender": [
-     {
-      "art": "Lauf",
-      "bereich": "",
-      "name": "public export bauen",
-      "s": "2026-12-24T08:05+01:00",
-      "e": "2026-12-24T08:09+01:00",
-      "typ": "fertig",
-      "rot": true
-     },
-     {
-      "art": "Lauf",
-      "bereich": "Builder-Umbau",
-      "name": "umbau wettlauf",
-      "s": "2026-12-24T08:08+01:00",
-      "e": "2026-12-24T08:16+01:00",
-      "typ": "fertig"
-     },
-     {
-      "art": "Lauf",
-      "bereich": "",
-      "name": "public export bauen",
-      "s": "2026-12-24T08:16+01:00",
-      "e": "2026-12-24T08:20+01:00",
-      "typ": "fertig"
-     },
      {
       "art": "Lauf",
       "bereich": "",
@@ -6109,14 +6096,34 @@
       "typ": "fertig"
      },
      {
-      "label": "flotte-asm-scan-klein",
+      "art": "Lauf",
+      "bereich": "Fernwork",
+      "name": "fw nach landung",
+      "s": "2026-12-25T02:06+01:00",
+      "e": "2026-12-25T02:17+01:00",
+      "typ": "fertig"
+     },
+     {
+      "label": "formen-unit",
       "art": "Lauf",
       "bereich": "",
-      "name": "flotte asm scan klein",
-      "seit": "01:56",
-      "min": 9,
-      "s": "2026-12-25T01:56+01:00",
-      "e": "2026-12-25T02:08+01:00",
+      "name": "formen unit",
+      "seit": "02:09",
+      "min": 11,
+      "s": "2026-12-25T02:09+01:00",
+      "e": "2026-12-25T02:23+01:00",
+      "typ": "laeuft"
+     },
+     {
+      "label": "buendel-d-pc",
+      "art": "Lauf",
+      "bereich": "",
+      "name": "buendel d pc",
+      "prio": "nachrang",
+      "seit": "02:19",
+      "min": 1,
+      "s": "2026-12-25T02:19+01:00",
+      "e": "2026-12-25T02:27+01:00",
       "typ": "laeuft"
      },
      {
@@ -6125,18 +6132,8 @@
       "bereich": "",
       "label": "fernwork-betroffen",
       "typ": "geplant",
-      "s": "2026-12-25T02:05+01:00",
-      "e": "2026-12-25T02:35+01:00",
-      "dauer_bekannt": false
-     },
-     {
-      "art": "",
-      "name": "Geplanter Lauf: himmelcad sccache waechter",
-      "bereich": "",
-      "label": "himmelcad-sccache-waechter",
-      "typ": "geplant",
-      "s": "2026-12-25T02:06+01:00",
-      "e": "2026-12-25T02:36+01:00",
+      "s": "2026-12-25T02:21+01:00",
+      "e": "2026-12-25T02:51+01:00",
       "dauer_bekannt": false
      },
      {
@@ -6215,19 +6212,27 @@
     "rolle": "HimmelCAD in der Cloud: Prüfungen vor dem Landen und UI-Tests. Hat einen eigenen Platz nur für Landungen.",
     "laeuft": [
      {
-      "label": "ui-florian-luecke-1",
-      "art": "UI-Test",
-      "bereich": "Builder: deine Wünsche",
-      "name": "florian luecke 1",
+      "label": "assembler-material25f",
+      "art": "Lauf",
+      "bereich": "",
+      "name": "assembler material25f",
       "min": 1,
-      "platz": "4"
+      "platz": "3"
+     },
+     {
+      "label": "k0220-dk-P2",
+      "art": "Lauf",
+      "bereich": "Builder: Fixes aus deiner Kritik",
+      "name": "k0220 dk P2",
+      "min": 169,
+      "platz": "2"
      },
      {
       "label": "k0220-dk-P3",
       "art": "Lauf",
       "bereich": "Builder: Fixes aus deiner Kritik",
       "name": "k0220 dk P3",
-      "min": 154,
+      "min": 169,
       "platz": "3"
      },
      {
@@ -6235,23 +6240,23 @@
       "art": "Lauf",
       "bereich": "Builder: Fixes aus deiner Kritik",
       "name": "k0220 dk P1",
-      "min": 155,
+      "min": 170,
       "platz": "1"
      },
      {
-      "label": "k0220-dk-P2",
+      "label": "florian-parameter-b-nacht",
       "art": "Lauf",
-      "bereich": "Builder: Fixes aus deiner Kritik",
-      "name": "k0220 dk P2",
-      "min": 155,
-      "platz": "2"
+      "bereich": "Builder: deine Wünsche",
+      "name": "florian parameter b nacht",
+      "min": 2,
+      "platz": "1"
      },
      {
-      "label": "fang-zerlegung",
-      "art": "Lauf",
+      "label": "fang-tempo-kurz",
+      "art": "Tempo-Messung",
       "bereich": "",
-      "name": "fang zerlegung",
-      "min": 5,
+      "name": "fang tempo kurz",
+      "min": 2,
       "platz": "2"
      },
      {
@@ -6259,35 +6264,19 @@
       "art": "Lauf",
       "bereich": "Builder: Fixes aus deiner Kritik",
       "name": "k0224 vorab verify",
-      "min": 505,
-      "platz": "3"
-     },
-     {
-      "label": "assembler-material25a",
-      "art": "Lauf",
-      "bereich": "",
-      "name": "assembler material25a",
-      "min": 6,
+      "min": 520,
       "platz": "3"
      }
     ],
     "wartet": [],
     "plan": [],
-    "load5": 23.44,
-    "ram_frei": 37.1,
-    "platte_frei": 44,
-    "auslastung": 1.47,
+    "load5": 23.07,
+    "ram_frei": 28.0,
+    "platte_frei": 41,
+    "auslastung": 1.44,
     "zustand": "überlastet",
     "plaetze": 4,
     "kalender": [
-     {
-      "art": "UI-Test",
-      "bereich": "Builder: Fixes aus deiner Kritik",
-      "name": "k0224 ein index",
-      "s": "2026-12-24T07:44+01:00",
-      "e": "2026-12-24T08:09+01:00",
-      "typ": "fertig"
-     },
      {
       "art": "Lauf",
       "bereich": "",
@@ -6297,63 +6286,12 @@
       "typ": "fertig"
      },
      {
-      "art": "Landung",
-      "bereich": "Builder: deine Wünsche",
-      "name": "florian entf parameter k0224 doppelklick",
-      "s": "2026-12-24T07:53+01:00",
-      "e": "2026-12-24T08:09+01:00",
-      "typ": "fertig"
-     },
-     {
-      "art": "UI-Test",
-      "bereich": "Builder: Layoutvorlagen",
-      "name": "layout plan ui",
-      "s": "2026-12-24T07:55+01:00",
-      "e": "2026-12-24T08:06+01:00",
-      "typ": "fertig",
-      "rot": true
-     },
-     {
-      "art": "UI-Test",
-      "bereich": "Builder-Umbau",
-      "name": "umbau feld einheiten",
-      "s": "2026-12-24T07:57+01:00",
-      "e": "2026-12-24T08:05+01:00",
-      "typ": "fertig",
-      "rot": true
-     },
-     {
       "art": "Lauf",
       "bereich": "Builder: Fixes aus deiner Kritik",
       "name": "k0224 schraffurrand",
       "s": "2026-12-24T08:00+01:00",
       "e": "2026-12-24T08:26+01:00",
       "typ": "fertig"
-     },
-     {
-      "art": "Lauf",
-      "bereich": "Builder: deine Wünsche",
-      "name": "florian hoehenlinien test",
-      "s": "2026-12-24T08:02+01:00",
-      "e": "2026-12-24T08:06+01:00",
-      "typ": "fertig"
-     },
-     {
-      "art": "Lauf",
-      "bereich": "Builder: Fixes aus deiner Kritik",
-      "name": "k0225 import hinweis",
-      "s": "2026-12-24T08:08+01:00",
-      "e": "2026-12-24T08:13+01:00",
-      "typ": "fertig"
-     },
-     {
-      "art": "UI-Test",
-      "bereich": "Builder: Layoutvorlagen",
-      "name": "layout plan ui",
-      "s": "2026-12-24T08:09+01:00",
-      "e": "2026-12-24T08:13+01:00",
-      "typ": "fertig",
-      "rot": true
      },
      {
       "art": "Lauf",
@@ -8836,10 +8774,10 @@
       "art": "Lauf",
       "bereich": "Builder: Fixes aus deiner Kritik",
       "name": "k0224 vorab verify",
-      "min": 505,
+      "min": 520,
       "platz": "3",
       "s": "2026-12-24T17:40+01:00",
-      "e": "2026-12-25T02:08+01:00",
+      "e": "2026-12-25T02:23+01:00",
       "typ": "laeuft"
      },
      {
@@ -9833,21 +9771,10 @@
       "art": "Lauf",
       "bereich": "Builder: Fixes aus deiner Kritik",
       "name": "k0220 dk P1",
-      "min": 155,
+      "min": 170,
       "platz": "1",
       "s": "2026-12-24T23:30+01:00",
-      "e": "2026-12-25T02:08+01:00",
-      "typ": "laeuft"
-     },
-     {
-      "label": "k0220-dk-P2",
-      "art": "Lauf",
-      "bereich": "Builder: Fixes aus deiner Kritik",
-      "name": "k0220 dk P2",
-      "min": 155,
-      "platz": "2",
-      "s": "2026-12-24T23:30+01:00",
-      "e": "2026-12-25T02:08+01:00",
+      "e": "2026-12-25T02:23+01:00",
       "typ": "laeuft"
      },
      {
@@ -9859,14 +9786,25 @@
       "typ": "fertig"
      },
      {
+      "label": "k0220-dk-P2",
+      "art": "Lauf",
+      "bereich": "Builder: Fixes aus deiner Kritik",
+      "name": "k0220 dk P2",
+      "min": 169,
+      "platz": "2",
+      "s": "2026-12-24T23:31+01:00",
+      "e": "2026-12-25T02:23+01:00",
+      "typ": "laeuft"
+     },
+     {
       "label": "k0220-dk-P3",
       "art": "Lauf",
       "bereich": "Builder: Fixes aus deiner Kritik",
       "name": "k0220 dk P3",
-      "min": 154,
+      "min": 169,
       "platz": "3",
       "s": "2026-12-24T23:31+01:00",
-      "e": "2026-12-25T02:08+01:00",
+      "e": "2026-12-25T02:23+01:00",
       "typ": "laeuft"
      },
      {
@@ -10044,6 +9982,15 @@
       "typ": "fertig"
      },
      {
+      "art": "Lauf",
+      "bereich": "",
+      "name": "assembler material25a",
+      "s": "2026-12-25T01:58+01:00",
+      "e": "2026-12-25T02:05+01:00",
+      "typ": "fertig",
+      "rot": true
+     },
+     {
       "art": "UI-Test",
       "bereich": "Builder: deine Wünsche",
       "name": "florian parameter b",
@@ -10052,36 +9999,53 @@
       "typ": "fertig"
      },
      {
-      "label": "assembler-material25a",
-      "art": "Lauf",
-      "bereich": "",
-      "name": "assembler material25a",
-      "min": 6,
-      "platz": "3",
-      "s": "2026-12-25T01:59+01:00",
-      "e": "2026-12-25T02:08+01:00",
-      "typ": "laeuft"
-     },
-     {
-      "label": "fang-zerlegung",
       "art": "Lauf",
       "bereich": "",
       "name": "fang zerlegung",
-      "min": 5,
-      "platz": "2",
       "s": "2026-12-25T02:00+01:00",
-      "e": "2026-12-25T02:08+01:00",
-      "typ": "laeuft"
+      "e": "2026-12-25T02:06+01:00",
+      "typ": "fertig",
+      "rot": true
      },
      {
-      "label": "ui-florian-luecke-1",
       "art": "UI-Test",
       "bereich": "Builder: deine Wünsche",
       "name": "florian luecke 1",
+      "s": "2026-12-25T02:03+01:00",
+      "e": "2026-12-25T02:17+01:00",
+      "typ": "fertig"
+     },
+     {
+      "label": "florian-parameter-b-nacht",
+      "art": "Lauf",
+      "bereich": "Builder: deine Wünsche",
+      "name": "florian parameter b nacht",
+      "min": 2,
+      "platz": "1",
+      "s": "2026-12-25T02:18+01:00",
+      "e": "2026-12-25T02:26+01:00",
+      "typ": "laeuft"
+     },
+     {
+      "label": "fang-tempo-kurz",
+      "art": "Tempo-Messung",
+      "bereich": "",
+      "name": "fang tempo kurz",
+      "min": 2,
+      "platz": "2",
+      "s": "2026-12-25T02:18+01:00",
+      "e": "2026-12-25T02:41+01:00",
+      "typ": "laeuft"
+     },
+     {
+      "label": "assembler-material25f",
+      "art": "Lauf",
+      "bereich": "",
+      "name": "assembler material25f",
       "min": 1,
-      "platz": "4",
-      "s": "2026-12-25T02:04+01:00",
-      "e": "2026-12-25T02:11+01:00",
+      "platz": "3",
+      "s": "2026-12-25T02:19+01:00",
+      "e": "2026-12-25T02:27+01:00",
       "typ": "laeuft"
      }
     ]
@@ -10111,81 +10075,115 @@
       "dauer": 161
      }
     ],
-    "load5": 15.23,
-    "ram_frei": 14.9,
-    "platte_frei": 16,
-    "auslastung": 0.95,
+    "load5": 11.73,
+    "ram_frei": 17.7,
+    "platte_frei": 17,
+    "auslastung": 0.73,
     "zustand": "ausgelastet",
-    "projects_frei": "2 von 3",
+    "projects_frei": "3 von 3",
     "fwschlange": [
+     {
+      "label": "affected --specs",
+      "art": "Fernwork-Test",
+      "min": 16,
+      "bereich": "Fernwork",
+      "name": "  specs"
+     },
+     {
+      "label": "affected --specs",
+      "art": "Fernwork-Test",
+      "min": 9,
+      "bereich": "Fernwork",
+      "name": "  specs"
+     },
      {
       "label": "spec zz-walk",
       "art": "Fernwork-Test",
-      "min": 5,
+      "min": 3,
       "bereich": "Fernwork",
       "name": "zz walk"
      },
      {
-      "label": "affected --specs",
+      "label": "projects",
       "art": "Fernwork-Test",
-      "min": 1,
+      "min": 0,
       "bereich": "Fernwork",
-      "name": "  specs"
+      "name": "projects"
      },
      {
-      "label": "affected --specs",
+      "label": "spec pdf-line-of-pieces-many-s",
       "art": "Fernwork-Test",
-      "min": 41,
-      "bereich": "Fernwork",
-      "name": "  specs"
+      "min": 0,
+      "bereich": "PDF-Editor",
+      "name": "pdf line of pieces many s"
      },
      {
-      "label": "spec live-edit-operation",
+      "label": "spec pdf-line-of-pieces-many-s",
       "art": "Fernwork-Test",
-      "min": 18,
-      "bereich": "Fernwork",
-      "name": "live edit operation"
+      "min": 0,
+      "bereich": "PDF-Editor",
+      "name": "pdf line of pieces many s"
      }
     ],
     "kalender": [
      {
       "label": "affected --specs",
       "art": "Fernwork-Test",
-      "min": 41,
+      "min": 16,
       "bereich": "Fernwork",
       "name": "  specs",
-      "s": "2026-12-25T01:24+01:00",
-      "e": "2026-12-25T02:15+01:00",
-      "typ": "laeuft"
-     },
-     {
-      "label": "spec live-edit-operation",
-      "art": "Fernwork-Test",
-      "min": 18,
-      "bereich": "Fernwork",
-      "name": "live edit operation",
-      "s": "2026-12-25T01:47+01:00",
-      "e": "2026-12-25T02:15+01:00",
-      "typ": "laeuft"
-     },
-     {
-      "label": "spec zz-walk",
-      "art": "Fernwork-Test",
-      "min": 5,
-      "bereich": "Fernwork",
-      "name": "zz walk",
-      "s": "2026-12-25T02:00+01:00",
-      "e": "2026-12-25T02:15+01:00",
+      "s": "2026-12-25T02:04+01:00",
+      "e": "2026-12-25T02:30+01:00",
       "typ": "laeuft"
      },
      {
       "label": "affected --specs",
       "art": "Fernwork-Test",
-      "min": 1,
+      "min": 9,
       "bereich": "Fernwork",
       "name": "  specs",
-      "s": "2026-12-25T02:04+01:00",
-      "e": "2026-12-25T02:15+01:00",
+      "s": "2026-12-25T02:11+01:00",
+      "e": "2026-12-25T02:30+01:00",
+      "typ": "laeuft"
+     },
+     {
+      "label": "spec zz-walk",
+      "art": "Fernwork-Test",
+      "min": 3,
+      "bereich": "Fernwork",
+      "name": "zz walk",
+      "s": "2026-12-25T02:17+01:00",
+      "e": "2026-12-25T02:30+01:00",
+      "typ": "laeuft"
+     },
+     {
+      "label": "projects",
+      "art": "Fernwork-Test",
+      "min": 0,
+      "bereich": "Fernwork",
+      "name": "projects",
+      "s": "2026-12-25T02:20+01:00",
+      "e": "2026-12-25T02:30+01:00",
+      "typ": "laeuft"
+     },
+     {
+      "label": "spec pdf-line-of-pieces-many-s",
+      "art": "Fernwork-Test",
+      "min": 0,
+      "bereich": "PDF-Editor",
+      "name": "pdf line of pieces many s",
+      "s": "2026-12-25T02:20+01:00",
+      "e": "2026-12-25T02:30+01:00",
+      "typ": "laeuft"
+     },
+     {
+      "label": "spec pdf-line-of-pieces-many-s",
+      "art": "Fernwork-Test",
+      "min": 0,
+      "bereich": "PDF-Editor",
+      "name": "pdf line of pieces many s",
+      "s": "2026-12-25T02:20+01:00",
+      "e": "2026-12-25T02:30+01:00",
       "typ": "laeuft"
      },
      {
@@ -10223,8 +10221,8 @@
     ],
     "wartet": [],
     "plan": [],
-    "ram_frei": 3.0,
-    "platte_frei": 10,
+    "ram_frei": 1.1,
+    "platte_frei": 9,
     "zustand": "belegt",
     "belegt": "ABNAHME (Prüfer) im Auftrag BUILDER-CHEF: Testversion 0.2.24, ab 25.12. 01:13, bis Meldung win frei (voraussichtlich gegen 02:30)",
     "kalender": []
@@ -10247,10 +10245,16 @@
   ],
   "landezug": {
    "spitze": "photolab-stapel",
-   "seit": 9,
+   "seit": 24,
    "pruefung": 0,
    "wartend": 2,
    "prueft": []
   }
- }
+ },
+ "zuletzt": [
+  {
+   "titel": "a-next",
+   "wann": "2026-12-25T02:23:26+01:00"
+  }
+ ]
 }
