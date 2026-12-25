@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-25T19:40:50+01:00",
+ "stand": "2026-12-25T20:00:22+01:00",
  "env": "11f2da0d-e3f1-4e3b-9ff9-58f1ba7e359a",
  "repos": [
   {
@@ -2647,7 +2647,7 @@
    "tut": "Landereihe: 15 Pakete (knapp 3 Runden), Stand der Testversion 21:00, danach gut 1 Std. Endprüfung",
    "lage": "wartet",
    "wartet": "Landungen, dann 0.2.22",
-   "zuletzt": "19:39"
+   "zuletzt": "19:59"
   },
   {
    "id": "k-import",
@@ -2702,7 +2702,7 @@
    "tut": "Fenster zeichnet je Linie nur zweimal, UI-Abschnitte ab 14:05",
    "lage": "wartet",
    "wartet": "Platz in der Reihe",
-   "zuletzt": "16:06"
+   "zuletzt": "19:58"
   },
   {
    "id": "k-hilfspunkte",
@@ -2745,7 +2745,7 @@
    "tut": "Testversion steht fest: 0.2.23 seit 20:07, Windows- und Linux-Bau laufen; bis ca. Mitternacht landet nichts mehr, voller Test läuft noch",
    "lage": "wartet",
    "wartet": "Zweiter Durchlauf 19:07: 3762 Prüfungen, nur eine rot (weißer Ausschnitt im neuen Layout, Klärung bis 22:30); Windows-Prüfung heute Nacht",
-   "zuletzt": "19:37"
+   "zuletzt": "19:47"
   },
   {
    "id": "k-uitest",
@@ -2756,7 +2756,7 @@
    "tut": "Probe Firmenmanager als eigenes Fenster: Rundgang wartet auf Platz, dann Bericht",
    "lage": "laeuft",
    "wartet": "Platz auf Oracle",
-   "zuletzt": "19:37"
+   "zuletzt": "19:47"
   },
   {
    "id": "k-modul",
@@ -2861,7 +2861,7 @@
    "tut": "Absturz-Fix und gemeinsame Landung, danach Formen-Zweig",
    "lage": "wartet",
    "wartet": "Kinder",
-   "zuletzt": "18:46"
+   "zuletzt": "19:52"
   },
   {
    "id": "k-text",
@@ -2872,7 +2872,7 @@
    "tut": "Messlücke geschlossen, große Karte 1,3 s, Bericht mit beiden Zahlen",
    "lage": "laeuft",
    "wartet": "Messfenster 15:30",
-   "zuletzt": "19:39"
+   "zuletzt": "19:52"
   },
   {
    "id": "k-pdfium",
@@ -2883,7 +2883,7 @@
    "tut": "Absturz-Fix in Prüfung mit Vorrang, gemeinsame Landung läuft am PC",
    "lage": "wartet",
    "wartet": "Zieh-Tests, critical, Unit",
-   "zuletzt": "16:37"
+   "zuletzt": "19:46"
   },
   {
    "id": "k-formen",
@@ -2937,7 +2937,7 @@
    "tut": "Lastverteilung alle 5 min, Vorrang für PDF-Absturz-Fix, PC-Platte bremst",
    "lage": "laeuft",
    "wartet": "",
-   "zuletzt": "19:35"
+   "zuletzt": "20:00"
   },
   {
    "id": "k-winpruefer",
@@ -2947,7 +2947,7 @@
    "tid": "thread:delegated-task:command%3Amcp%3A3a6ab082-428e-4dfa-8795-ef515934c665%3Adelegate-task%3A93db7b4f-2655-4229-9028-b534c2d0b3f4",
    "tut": "Windows-Abnahme 0.2.22: Altpläne 3× rot, Gelände grün, jetzt Startfenster bei 125 %",
    "lage": "laeuft",
-   "zuletzt": "19:40"
+   "zuletzt": "20:00"
   },
   {
    "id": "k-kritikpruefer",
@@ -3429,7 +3429,7 @@
   }
  ],
  "rechner": {
-  "stand": "2026-12-25T19:40:33+01:00",
+  "stand": "2026-12-25T20:00:15+01:00",
   "maschinen": [
    {
     "id": "laptop",
@@ -3444,48 +3444,23 @@
     "rolle": "Dein Arbeitsrechner. Entwicklung, alles mit Grafikkarte oder Browser, UI-Tests im unsichtbaren Fenster, Tempo-Messungen.",
     "laeuft": [
      {
-      "label": "w264",
+      "label": "w271",
       "art": "Lauf",
       "bereich": "",
-      "name": "w264",
-      "prio": "vorrang",
-      "seit": "19:39",
-      "min": 1
-     },
-     {
-      "label": "w266",
-      "art": "Lauf",
-      "bereich": "",
-      "name": "w266",
-      "prio": "vorrang",
-      "seit": "19:40"
+      "name": "w271",
+      "prio": "nachrang",
+      "seit": "19:58",
+      "min": 2
      }
     ],
-    "wartet": [
-     {
-      "label": "w267",
-      "art": "Lauf",
-      "bereich": "",
-      "name": "w267",
-      "prio": "vorrang",
-      "seit": "19:40"
-     }
-    ],
+    "wartet": [],
     "plan": [
      {
       "unit": "himmelcad-sccache-waechter",
       "service": "himmelcad-sccache-waechter.service",
-      "wann": "2026-12-25T19:41+01:00",
+      "wann": "2026-12-25T20:00+01:00",
       "wo": "laptop",
       "text": "Geplanter Lauf: himmelcad sccache waechter",
-      "gestartet_von": "laptop"
-     },
-     {
-      "unit": "frage-erinnerung-cli-proxy-t3--8cdc65f1",
-      "service": "frage-erinnerung-cli-proxy-t3--8cdc65f1.service",
-      "wann": "2026-12-25T19:41+01:00",
-      "wo": "laptop",
-      "text": "Geplanter Lauf: frage erinnerung cli proxy t3  8cdc65f1",
       "gestartet_von": "laptop"
      },
      {
@@ -3522,28 +3497,12 @@
       "gestartet_von": "laptop"
      }
     ],
-    "load5": 2.45,
-    "ram_frei": 14.1,
+    "load5": 4.25,
+    "ram_frei": 16.9,
     "platte_frei": 35,
-    "auslastung": 0.31,
+    "auslastung": 0.53,
     "zustand": "frei",
     "kalender": [
-     {
-      "art": "Lauf",
-      "bereich": "",
-      "name": "android pdfmobil 7",
-      "s": "2026-12-25T01:40+01:00",
-      "e": "2026-12-25T01:46+01:00",
-      "typ": "fertig"
-     },
-     {
-      "art": "Lauf",
-      "bereich": "",
-      "name": "android pdfmobil 8",
-      "s": "2026-12-25T01:49+01:00",
-      "e": "2026-12-25T01:55+01:00",
-      "typ": "fertig"
-     },
      {
       "art": "Lauf",
       "bereich": "",
@@ -4495,26 +4454,63 @@
       "typ": "fertig"
      },
      {
-      "label": "w264",
       "art": "Lauf",
       "bereich": "",
       "name": "w264",
-      "prio": "vorrang",
-      "seit": "19:39",
-      "min": 1,
       "s": "2026-12-25T19:39+01:00",
-      "e": "2026-12-25T19:45+01:00",
-      "typ": "laeuft"
+      "e": "2026-12-25T19:43+01:00",
+      "typ": "fertig"
      },
      {
-      "label": "w266",
       "art": "Lauf",
       "bereich": "",
       "name": "w266",
-      "prio": "vorrang",
-      "seit": "19:40",
       "s": "2026-12-25T19:40+01:00",
-      "e": "2026-12-25T19:46+01:00",
+      "e": "2026-12-25T19:44+01:00",
+      "typ": "fertig"
+     },
+     {
+      "art": "Lauf",
+      "bereich": "",
+      "name": "w267",
+      "s": "2026-12-25T19:43+01:00",
+      "e": "2026-12-25T19:49+01:00",
+      "typ": "fertig"
+     },
+     {
+      "art": "Lauf",
+      "bereich": "",
+      "name": "w268",
+      "s": "2026-12-25T19:44+01:00",
+      "e": "2026-12-25T19:48+01:00",
+      "typ": "fertig"
+     },
+     {
+      "art": "Lauf",
+      "bereich": "",
+      "name": "w269",
+      "s": "2026-12-25T19:48+01:00",
+      "e": "2026-12-25T19:51+01:00",
+      "typ": "fertig"
+     },
+     {
+      "art": "Lauf",
+      "bereich": "",
+      "name": "w270",
+      "s": "2026-12-25T19:53+01:00",
+      "e": "2026-12-25T19:58+01:00",
+      "typ": "fertig"
+     },
+     {
+      "label": "w271",
+      "art": "Lauf",
+      "bereich": "",
+      "name": "w271",
+      "prio": "nachrang",
+      "seit": "19:58",
+      "min": 2,
+      "s": "2026-12-25T19:58+01:00",
+      "e": "2026-12-25T20:03+01:00",
       "typ": "laeuft"
      },
      {
@@ -4523,30 +4519,9 @@
       "bereich": "",
       "label": "himmelcad-sccache-waechter",
       "typ": "geplant",
-      "s": "2026-12-25T19:41+01:00",
-      "e": "2026-12-25T20:11+01:00",
+      "s": "2026-12-25T20:00+01:00",
+      "e": "2026-12-25T20:30+01:00",
       "dauer_bekannt": false
-     },
-     {
-      "art": "",
-      "name": "Geplanter Lauf: frage erinnerung cli proxy t3  8cdc65f1",
-      "bereich": "",
-      "label": "frage-erinnerung-cli-proxy-t3--8cdc65f1",
-      "typ": "geplant",
-      "s": "2026-12-25T19:41+01:00",
-      "e": "2026-12-25T20:11+01:00",
-      "dauer_bekannt": false
-     },
-     {
-      "label": "w267",
-      "art": "Lauf",
-      "bereich": "",
-      "name": "w267",
-      "prio": "vorrang",
-      "seit": "19:40",
-      "s": "2026-12-25T19:45+01:00",
-      "e": "2026-12-25T19:51+01:00",
-      "typ": "geschaetzt"
      },
      {
       "art": "",
@@ -4609,7 +4584,7 @@
       "name": "builder release test",
       "prio": "vorrang",
       "seit": "19:36",
-      "min": 4
+      "min": 24
      }
     ],
     "wartet": [],
@@ -4617,7 +4592,7 @@
      {
       "unit": "himmelcad-sccache-waechter",
       "service": "himmelcad-sccache-waechter.service",
-      "wann": "2026-12-25T19:41+01:00",
+      "wann": "2026-12-25T20:01+01:00",
       "wo": "pc",
       "text": "Geplanter Lauf: himmelcad sccache waechter",
       "gestartet_von": "pc"
@@ -4625,7 +4600,7 @@
      {
       "unit": "git-sicherung-fernwork",
       "service": "git-sicherung-fernwork.service",
-      "wann": "2026-12-25T20:00+01:00",
+      "wann": "2026-12-25T21:00+01:00",
       "wo": "pc",
       "text": "Fernwork: lokale Zweige sichern",
       "gestartet_von": "pc"
@@ -4672,11 +4647,11 @@
       "gestartet_von": "pc"
      },
      {
-      "unit": "textmessung-nacht2",
-      "service": "textmessung-nacht2.service",
+      "unit": "textmessung-nacht3",
+      "service": "textmessung-nacht3.service",
       "wann": "2026-12-25T23:35+01:00",
       "wo": "pc",
-      "text": "Geplanter Lauf: textmessung nacht2",
+      "text": "Geplanter Lauf: textmessung nacht3",
       "gestartet_von": "pc"
      },
      {
@@ -4714,37 +4689,12 @@
       "dauer": 5
      }
     ],
-    "load5": 2.38,
-    "ram_frei": 7.2,
-    "platte_frei": 222,
-    "auslastung": 0.59,
-    "zustand": "frei",
+    "load5": 5.13,
+    "ram_frei": 8.7,
+    "platte_frei": 223,
+    "auslastung": 1.28,
+    "zustand": "ausgelastet",
     "kalender": [
-     {
-      "art": "Lauf",
-      "bereich": "Fernwork",
-      "name": "fw nach landung",
-      "s": "2026-12-25T01:34+01:00",
-      "e": "2026-12-25T01:45+01:00",
-      "typ": "fertig"
-     },
-     {
-      "art": "Lauf",
-      "bereich": "",
-      "name": "formen unit",
-      "s": "2026-12-25T01:46+01:00",
-      "e": "2026-12-25T01:56+01:00",
-      "typ": "fertig"
-     },
-     {
-      "art": "Lauf",
-      "bereich": "",
-      "name": "flotte asm scan klein",
-      "s": "2026-12-25T01:56+01:00",
-      "e": "2026-12-25T01:59+01:00",
-      "typ": "fertig",
-      "rot": true
-     },
      {
       "art": "Lauf",
       "bereich": "",
@@ -5652,10 +5602,26 @@
       "name": "builder release test",
       "prio": "vorrang",
       "seit": "19:36",
-      "min": 4,
+      "min": 24,
       "s": "2026-12-25T19:36+01:00",
-      "e": "2026-12-25T19:45+01:00",
+      "e": "2026-12-25T20:03+01:00",
       "typ": "laeuft"
+     },
+     {
+      "art": "Lauf",
+      "bereich": "",
+      "name": "textfehler unit klein58",
+      "s": "2026-12-25T19:48+01:00",
+      "e": "2026-12-25T19:51+01:00",
+      "typ": "fertig"
+     },
+     {
+      "art": "Lauf",
+      "bereich": "",
+      "name": "textfehler unit klein59",
+      "s": "2026-12-25T19:51+01:00",
+      "e": "2026-12-25T19:55+01:00",
+      "typ": "fertig"
      },
      {
       "art": "",
@@ -5663,8 +5629,8 @@
       "bereich": "",
       "label": "himmelcad-sccache-waechter",
       "typ": "geplant",
-      "s": "2026-12-25T19:41+01:00",
-      "e": "2026-12-25T20:11+01:00",
+      "s": "2026-12-25T20:01+01:00",
+      "e": "2026-12-25T20:31+01:00",
       "dauer_bekannt": false
      },
      {
@@ -5673,8 +5639,8 @@
       "bereich": "",
       "label": "git-sicherung-fernwork",
       "typ": "geplant",
-      "s": "2026-12-25T20:00+01:00",
-      "e": "2026-12-25T20:30+01:00",
+      "s": "2026-12-25T21:00+01:00",
+      "e": "2026-12-25T21:30+01:00",
       "dauer_bekannt": false
      },
      {
@@ -5729,9 +5695,9 @@
      },
      {
       "art": "",
-      "name": "Geplanter Lauf: textmessung nacht2",
+      "name": "Geplanter Lauf: textmessung nacht3",
       "bereich": "",
-      "label": "textmessung-nacht2",
+      "label": "textmessung-nacht3",
       "typ": "geplant",
       "s": "2026-12-25T23:35+01:00",
       "e": "2026-12-26T00:05+01:00",
@@ -5793,57 +5759,23 @@
     "rolle": "HimmelCAD in der Cloud: Prüfungen vor dem Landen und UI-Tests. Hat einen eigenen Platz nur für Landungen.",
     "laeuft": [
      {
-      "label": "ui-umbau-pruefungen-war-22f096",
-      "art": "UI-Test",
-      "bereich": "Builder-Umbau",
-      "name": "umbau pruefungen war",
-      "min": 4,
-      "platz": "1"
+      "label": "land-push-import-leerer-plan",
+      "art": "Landung",
+      "bereich": "",
+      "name": "import leerer plan",
+      "min": 1,
+      "platz": "land"
      }
     ],
     "wartet": [],
     "plan": [],
-    "load5": 16.85,
-    "ram_frei": 37.5,
-    "platte_frei": 34,
-    "auslastung": 1.05,
+    "load5": 10.11,
+    "ram_frei": 33.3,
+    "platte_frei": 35,
+    "auslastung": 0.63,
     "zustand": "ausgelastet",
-    "plaetze": 4,
+    "plaetze": 1,
     "kalender": [
-     {
-      "art": "Lauf",
-      "bereich": "",
-      "name": "assembler lizenz25a",
-      "s": "2026-12-25T01:40+01:00",
-      "e": "2026-12-25T01:46+01:00",
-      "typ": "fertig",
-      "rot": true
-     },
-     {
-      "art": "UI-Test",
-      "bereich": "Builder: deine Wünsche",
-      "name": "florian beide 1225",
-      "s": "2026-12-25T01:40+01:00",
-      "e": "2026-12-25T01:58+01:00",
-      "typ": "fertig",
-      "rot": true
-     },
-     {
-      "art": "Lauf",
-      "bereich": "",
-      "name": "fang fuellung ecke",
-      "s": "2026-12-25T01:47+01:00",
-      "e": "2026-12-25T01:54+01:00",
-      "typ": "fertig"
-     },
-     {
-      "art": "Landung",
-      "bereich": "",
-      "name": "assembler lizenz 1224 assembler lizenz 1224",
-      "s": "2026-12-25T01:51+01:00",
-      "e": "2026-12-25T01:56+01:00",
-      "typ": "fertig"
-     },
      {
       "art": "Lauf",
       "bereich": "",
@@ -8321,14 +8253,31 @@
       "typ": "fertig"
      },
      {
-      "label": "ui-umbau-pruefungen-war-22f096",
       "art": "UI-Test",
       "bereich": "Builder-Umbau",
       "name": "umbau pruefungen war",
-      "min": 4,
-      "platz": "1",
       "s": "2026-12-25T19:36+01:00",
-      "e": "2026-12-25T19:45+01:00",
+      "e": "2026-12-25T19:41+01:00",
+      "typ": "fertig",
+      "rot": true
+     },
+     {
+      "art": "UI-Test",
+      "bereich": "",
+      "name": "import leerer plan",
+      "s": "2026-12-25T19:49+01:00",
+      "e": "2026-12-25T19:56+01:00",
+      "typ": "fertig"
+     },
+     {
+      "label": "land-push-import-leerer-plan",
+      "art": "Landung",
+      "bereich": "",
+      "name": "import leerer plan",
+      "min": 1,
+      "platz": "land",
+      "s": "2026-12-25T19:59+01:00",
+      "e": "2026-12-25T20:06+01:00",
       "typ": "laeuft"
      }
     ]
@@ -8358,32 +8307,13 @@
       "dauer": 284
      }
     ],
-    "load5": 3.0,
-    "ram_frei": 28.2,
+    "load5": 23.44,
+    "ram_frei": 25.9,
     "platte_frei": 22,
-    "auslastung": 0.19,
-    "zustand": "frei",
+    "auslastung": 1.47,
+    "zustand": "überlastet",
     "projects_frei": "3 von 3",
-    "fwschlange": [
-     {
-      "label": "affected",
-      "art": "Fernwork-Test",
-      "min": 41,
-      "bereich": "Fernwork",
-      "name": "affected"
-     }
-    ],
     "kalender": [
-     {
-      "label": "affected",
-      "art": "Fernwork-Test",
-      "min": 41,
-      "bereich": "Fernwork",
-      "name": "affected",
-      "s": "2026-12-25T18:59+01:00",
-      "e": "2026-12-25T19:50+01:00",
-      "typ": "laeuft"
-     },
      {
       "art": "",
       "name": "Fernwork: alle Tests des aktuellen main",
@@ -8414,7 +8344,7 @@
       "label": "",
       "art": "Lauf",
       "bereich": "",
-      "name": "BUILDER-CHEF 0.2.25 Abnahme, ab 21:30 bis etwa 23:00 (Leitstand 25.12. 19:36; frei ab gruener Abnahme)"
+      "name": "BUILDER-CHEF 0.2.25 Abnahme, ab 21:30 bis 23:30 (Leitstand 25.12. 20:01; frei ab gruener Abnahme)"
      }
     ],
     "wartet": [],
@@ -8422,7 +8352,7 @@
     "ram_frei": 4.3,
     "platte_frei": 13,
     "zustand": "belegt",
-    "belegt": "BUILDER-CHEF 0.2.25 Abnahme, ab 21:30 bis etwa 23:00 (Leitstand 25.12. 19:36; frei ab gruener Abnahme)",
+    "belegt": "BUILDER-CHEF 0.2.25 Abnahme, ab 21:30 bis 23:30 (Leitstand 25.12. 20:01; frei ab gruener Abnahme)",
     "kalender": []
    },
    {
@@ -8442,11 +8372,13 @@
    }
   ],
   "landezug": {
-   "spitze": "-",
-   "seit": 0,
-   "pruefung": 0,
+   "spitze": "import-leerer-plan",
+   "seit": 2,
+   "pruefung": 1,
    "wartend": 0,
-   "prueft": []
+   "prueft": [
+    "import-leerer-plan"
+   ]
   }
  },
  "zuletzt": [
