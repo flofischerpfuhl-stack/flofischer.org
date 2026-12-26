@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-26T01:55:29+01:00",
+ "stand": "2026-12-26T02:10:40+01:00",
  "env": "11f2da0d-e3f1-4e3b-9ff9-58f1ba7e359a",
  "repos": [
   {
@@ -2658,7 +2658,7 @@
    "tut": "Landereihe: 15 Pakete (knapp 3 Runden), Stand der Testversion 21:00, danach gut 1 Std. Endprüfung",
    "lage": "wartet",
    "wartet": "Landungen, dann 0.2.22",
-   "zuletzt": "01:54"
+   "zuletzt": "02:05"
   },
   {
    "id": "k-import",
@@ -2702,7 +2702,7 @@
    "tut": "Kern liest nach Undo/Verschieben nur geänderte Linien (nach 0.2.22)",
    "lage": "laeuft",
    "wartet": "Lauf auf Oracle",
-   "zuletzt": "01:54"
+   "zuletzt": "02:04"
   },
   {
    "id": "k-tempo",
@@ -2767,7 +2767,7 @@
    "tut": "Probe Firmenmanager als eigenes Fenster: Rundgang wartet auf Platz, dann Bericht",
    "lage": "laeuft",
    "wartet": "Platz auf Oracle",
-   "zuletzt": "01:53"
+   "zuletzt": "02:08"
   },
   {
    "id": "k-modul",
@@ -2830,7 +2830,7 @@
    "tid": "d6e9d5cc-226a-499d-97ff-8e4d855af672",
    "tut": "Lizenz gelandet 01:56; Materialien und Schatten fertig geprüft; baut Scan-Import aus PhotoLab",
    "lage": "laeuft",
-   "zuletzt": "01:54",
+   "zuletzt": "02:10",
    "wartet": "dein Zeichen für win und Landungen"
   },
   {
@@ -2872,7 +2872,7 @@
    "tut": "Absturz-Fix und gemeinsame Landung, danach Formen-Zweig",
    "lage": "wartet",
    "wartet": "Kinder",
-   "zuletzt": "01:43"
+   "zuletzt": "02:09"
   },
   {
    "id": "k-text",
@@ -2948,7 +2948,7 @@
    "tut": "Lastverteilung alle 5 min, Vorrang für PDF-Absturz-Fix, PC-Platte bremst",
    "lage": "laeuft",
    "wartet": "",
-   "zuletzt": "01:45"
+   "zuletzt": "02:00"
   },
   {
    "id": "k-winpruefer",
@@ -2987,7 +2987,7 @@
    "tid": "313a3217-f907-4476-9c05-dda4ab4d3074",
    "tut": "Baut Player und Klänge selbst in den Builder ein (eigene Arbeitskopie)",
    "lage": "laeuft",
-   "zuletzt": "01:33"
+   "zuletzt": "02:06"
   },
   {
    "id": "c-bsphoto",
@@ -2996,7 +2996,7 @@
    "tid": "db3da61d-7a4d-457b-8e63-5cdf8b21cd23",
    "tut": "Übernimmt PhotoLab: UI-Schichten, Symbolbibliothek, Altzweige, Konzepte Startbildschirm und Zusammenspiel",
    "lage": "laeuft",
-   "zuletzt": "01:49"
+   "zuletzt": "02:03"
   },
   {
    "id": "k-icons",
@@ -3386,7 +3386,7 @@
    "tid": "thread:delegated-task:command%3Amcp%3A3cd8cdd2-d32f-4593-bf3f-40bc1e73da03%3Adelegate-task%3A45b7d82f-7568-4a80-8d5a-9b9b7c8d1963",
    "tut": "Fünf Abbruchursachen behoben, wartet auf Einbau nach deinem Test; Messung auf dem PC mit echter Grafikkarte ca. 11:15; danach Mesh und Textur bei knappem Speicher, abgebrochenes Mesh fortsetzbar",
    "lage": "laeuft",
-   "zuletzt": "01:44"
+   "zuletzt": "01:59"
   },
   {
    "id": "k-punktwolken",
@@ -3426,7 +3426,7 @@
    "tid": "thread:delegated-task:command%3Amcp%3A66bba472-4409-4e5a-b22f-58183f3dd2b6%3Adelegate-task%3Aa6cbdb6f-fe3a-427e-952e-e8390af073a7",
    "tut": "Vereinheitlicht Eingabefelder mit Vorschlag und Suche",
    "lage": "laeuft",
-   "zuletzt": "01:54"
+   "zuletzt": "02:04"
   },
   {
    "id": "k-opus-review",
@@ -3440,7 +3440,7 @@
   }
  ],
  "rechner": {
-  "stand": "2026-12-26T01:55:19+01:00",
+  "stand": "2026-12-26T02:10:28+01:00",
   "maschinen": [
    {
     "id": "laptop",
@@ -3455,12 +3455,20 @@
     "rolle": "Dein Arbeitsrechner. Entwicklung, alles mit Grafikkarte oder Browser, UI-Tests im unsichtbaren Fenster, Tempo-Messungen.",
     "laeuft": [
      {
-      "label": "fang-druck-vorher",
+      "label": "pdf-journal-ui-baseline",
+      "art": "UI-Test",
+      "bereich": "PDF-Editor",
+      "name": "pdf journal ui baseline",
+      "seit": "02:08",
+      "min": 2
+     },
+     {
+      "label": "fang-druck",
       "art": "Lauf",
       "bereich": "",
-      "name": "fang druck vorher",
-      "seit": "01:54",
-      "min": 1
+      "name": "fang druck",
+      "seit": "02:02",
+      "min": 8
      }
     ],
     "wartet": [],
@@ -3468,7 +3476,7 @@
      {
       "unit": "himmelcad-sccache-waechter",
       "service": "himmelcad-sccache-waechter.service",
-      "wann": "2026-12-26T01:55+01:00",
+      "wann": "2026-12-26T02:10+01:00",
       "wo": "laptop",
       "text": "Geplanter Lauf: himmelcad sccache waechter",
       "gestartet_von": "laptop"
@@ -3514,28 +3522,12 @@
       "gestartet_von": "laptop"
      }
     ],
-    "load5": 5.35,
-    "ram_frei": 16.8,
-    "platte_frei": 29,
-    "auslastung": 0.67,
-    "zustand": "ausgelastet",
+    "load5": 2.95,
+    "ram_frei": 16.2,
+    "platte_frei": 28,
+    "auslastung": 0.37,
+    "zustand": "frei",
     "kalender": [
-     {
-      "art": "Lauf",
-      "bereich": "Builder: Fixes aus deiner Kritik",
-      "name": "k0227 import",
-      "s": "2026-12-25T07:49+01:00",
-      "e": "2026-12-25T08:02+01:00",
-      "typ": "fertig"
-     },
-     {
-      "art": "Lauf",
-      "bereich": "",
-      "name": "schwenk speicher",
-      "s": "2026-12-25T08:02+01:00",
-      "e": "2026-12-25T08:06+01:00",
-      "typ": "fertig"
-     },
      {
       "art": "Lauf",
       "bereich": "",
@@ -4455,14 +4447,33 @@
       "typ": "fertig"
      },
      {
-      "label": "fang-druck-vorher",
       "art": "Lauf",
       "bereich": "",
       "name": "fang druck vorher",
-      "seit": "01:54",
-      "min": 1,
       "s": "2026-12-26T01:54+01:00",
-      "e": "2026-12-26T01:59+01:00",
+      "e": "2026-12-26T01:57+01:00",
+      "typ": "fertig"
+     },
+     {
+      "label": "fang-druck",
+      "art": "Lauf",
+      "bereich": "",
+      "name": "fang druck",
+      "seit": "02:02",
+      "min": 8,
+      "s": "2026-12-26T02:02+01:00",
+      "e": "2026-12-26T02:13+01:00",
+      "typ": "laeuft"
+     },
+     {
+      "label": "pdf-journal-ui-baseline",
+      "art": "UI-Test",
+      "bereich": "PDF-Editor",
+      "name": "pdf journal ui baseline",
+      "seit": "02:08",
+      "min": 2,
+      "s": "2026-12-26T02:08+01:00",
+      "e": "2026-12-26T02:18+01:00",
       "typ": "laeuft"
      },
      {
@@ -4471,8 +4482,8 @@
       "bereich": "",
       "label": "himmelcad-sccache-waechter",
       "typ": "geplant",
-      "s": "2026-12-26T01:55+01:00",
-      "e": "2026-12-26T02:25+01:00",
+      "s": "2026-12-26T02:10+01:00",
+      "e": "2026-12-26T02:40+01:00",
       "dauer_bekannt": false
      },
      {
@@ -4540,46 +4551,20 @@
     "rolle": "Läuft immer. Nachtläufe, Rust-Builds, Landungen über die Flotte, Brücke zu den Oracle-Maschinen, Autodeploy der Websites.",
     "laeuft": [
      {
-      "label": "flotte-pdf-journal-sequences",
+      "label": "fw-nach-landung",
       "art": "Lauf",
-      "bereich": "",
-      "name": "flotte pdf journal sequences",
-      "seit": "01:52",
-      "min": 3
-     },
-     {
-      "label": "392-d1",
-      "art": "Lauf",
-      "bereich": "",
-      "name": "392 d1",
-      "seit": "01:53",
-      "min": 2
+      "bereich": "Fernwork",
+      "name": "fw nach landung",
+      "seit": "02:09",
+      "min": 1
      }
     ],
-    "wartet": [
-     {
-      "label": "flotte-pdf-journal-probes-red",
-      "art": "Lauf",
-      "bereich": "",
-      "name": "flotte pdf journal probes red",
-      "seit": "01:53",
-      "min": 2
-     },
-     {
-      "label": "419-dbg",
-      "art": "Lauf",
-      "bereich": "",
-      "name": "419 dbg",
-      "prio": "nachrang",
-      "seit": "01:50",
-      "min": 5
-     }
-    ],
+    "wartet": [],
     "plan": [
      {
       "unit": "himmelcad-sccache-waechter",
       "service": "himmelcad-sccache-waechter.service",
-      "wann": "2026-12-26T01:55+01:00",
+      "wann": "2026-12-26T02:10+01:00",
       "wo": "pc",
       "text": "Geplanter Lauf: himmelcad sccache waechter",
       "gestartet_von": "pc"
@@ -4587,7 +4572,7 @@
      {
       "unit": "fernwork-betroffen",
       "service": "fernwork-betroffen.service",
-      "wann": "2026-12-26T01:57+01:00",
+      "wann": "2026-12-26T02:12+01:00",
       "wo": "pc",
       "text": "Geplanter Lauf: fernwork betroffen",
       "gestartet_von": "pc"
@@ -4595,7 +4580,7 @@
      {
       "unit": "git-sicherung-fernwork",
       "service": "git-sicherung-fernwork.service",
-      "wann": "2026-12-26T02:00+01:00",
+      "wann": "2026-12-26T03:00+01:00",
       "wo": "pc",
       "text": "Fernwork: lokale Zweige sichern",
       "gestartet_von": "pc"
@@ -4643,10 +4628,10 @@
       "gestartet_von": "pc"
      }
     ],
-    "load5": 5.49,
-    "ram_frei": 6.8,
-    "platte_frei": 218,
-    "auslastung": 1.37,
+    "load5": 6.75,
+    "ram_frei": 7.8,
+    "platte_frei": 219,
+    "auslastung": 1.69,
     "zustand": "überlastet",
     "kalender": [
      {
@@ -5464,25 +5449,47 @@
       "rot": true
      },
      {
-      "label": "flotte-pdf-journal-sequences",
       "art": "Lauf",
       "bereich": "",
       "name": "flotte pdf journal sequences",
-      "seit": "01:52",
-      "min": 3,
       "s": "2026-12-26T01:52+01:00",
-      "e": "2026-12-26T01:59+01:00",
-      "typ": "laeuft"
+      "e": "2026-12-26T02:01+01:00",
+      "typ": "fertig"
      },
      {
-      "label": "392-d1",
       "art": "Lauf",
       "bereich": "",
       "name": "392 d1",
-      "seit": "01:53",
-      "min": 2,
       "s": "2026-12-26T01:53+01:00",
-      "e": "2026-12-26T02:00+01:00",
+      "e": "2026-12-26T01:56+01:00",
+      "typ": "fertig"
+     },
+     {
+      "art": "Lauf",
+      "bereich": "",
+      "name": "392 x1",
+      "s": "2026-12-26T01:57+01:00",
+      "e": "2026-12-26T02:02+01:00",
+      "typ": "fertig"
+     },
+     {
+      "art": "Lauf",
+      "bereich": "",
+      "name": "392 x3",
+      "s": "2026-12-26T02:05+01:00",
+      "e": "2026-12-26T02:09+01:00",
+      "typ": "fertig",
+      "rot": true
+     },
+     {
+      "label": "fw-nach-landung",
+      "art": "Lauf",
+      "bereich": "Fernwork",
+      "name": "fw nach landung",
+      "seit": "02:09",
+      "min": 1,
+      "s": "2026-12-26T02:09+01:00",
+      "e": "2026-12-26T02:20+01:00",
       "typ": "laeuft"
      },
      {
@@ -5491,8 +5498,8 @@
       "bereich": "",
       "label": "himmelcad-sccache-waechter",
       "typ": "geplant",
-      "s": "2026-12-26T01:55+01:00",
-      "e": "2026-12-26T02:25+01:00",
+      "s": "2026-12-26T02:10+01:00",
+      "e": "2026-12-26T02:40+01:00",
       "dauer_bekannt": false
      },
      {
@@ -5501,32 +5508,9 @@
       "bereich": "",
       "label": "fernwork-betroffen",
       "typ": "geplant",
-      "s": "2026-12-26T01:57+01:00",
-      "e": "2026-12-26T02:27+01:00",
+      "s": "2026-12-26T02:12+01:00",
+      "e": "2026-12-26T02:42+01:00",
       "dauer_bekannt": false
-     },
-     {
-      "label": "flotte-pdf-journal-probes-red",
-      "art": "Lauf",
-      "bereich": "",
-      "name": "flotte pdf journal probes red",
-      "seit": "01:53",
-      "min": 2,
-      "s": "2026-12-26T01:59+01:00",
-      "e": "2026-12-26T02:07+01:00",
-      "typ": "geschaetzt"
-     },
-     {
-      "label": "419-dbg",
-      "art": "Lauf",
-      "bereich": "",
-      "name": "419 dbg",
-      "prio": "nachrang",
-      "seit": "01:50",
-      "min": 5,
-      "s": "2026-12-26T02:00+01:00",
-      "e": "2026-12-26T02:08+01:00",
-      "typ": "geschaetzt"
      },
      {
       "art": "",
@@ -5534,8 +5518,8 @@
       "bereich": "",
       "label": "git-sicherung-fernwork",
       "typ": "geplant",
-      "s": "2026-12-26T02:00+01:00",
-      "e": "2026-12-26T02:30+01:00",
+      "s": "2026-12-26T03:00+01:00",
+      "e": "2026-12-26T03:30+01:00",
       "dauer_bekannt": false
      },
      {
@@ -5604,56 +5588,63 @@
     "rolle": "HimmelCAD in der Cloud: Prüfungen vor dem Landen und UI-Tests. Hat einen eigenen Platz nur für Landungen.",
     "laeuft": [
      {
-      "label": "pl-neon-new",
-      "art": "Lauf",
-      "bereich": "PhotoLab",
-      "name": "pl neon new",
-      "min": 19,
-      "platz": "2"
+      "label": "ui-fang-blockdruck-d1ab19",
+      "art": "UI-Test",
+      "bereich": "",
+      "name": "fang blockdruck",
+      "min": 11,
+      "platz": "1"
      },
      {
-      "label": "assembler-asm-a-auto1",
+      "label": "assembler-asm-a-auto2",
       "art": "Lauf",
       "bereich": "",
-      "name": "assembler asm a auto1",
-      "min": 4,
-      "platz": "3"
+      "name": "assembler asm a auto2",
+      "min": 2,
+      "platz": "land2"
      },
      {
-      "label": "land-push-klang-assembler-t3-eefd088c-cc688bc5554db6df-",
+      "label": "pl-neon-diag",
+      "art": "Lauf",
+      "bereich": "PhotoLab",
+      "name": "pl neon diag",
+      "min": 2,
+      "platz": "4"
+     },
+     {
+      "label": "land-push-vite-of-alle-landen-ui-einheitlich-",
       "art": "Landung",
-      "bereich": "Soundtrack",
-      "name": "klang assembler t3 eefd088c cc688bc5554db6df",
+      "bereich": "",
+      "name": "vite of alle landen ui einheitlich",
       "min": 6,
       "platz": "land"
      },
      {
-      "label": "abbr-sp10",
+      "label": "abbr-sp11",
       "art": "Lauf",
       "bereich": "",
-      "name": "abbr sp10",
+      "name": "abbr sp11",
       "min": 9,
-      "platz": "1"
+      "platz": "2"
      }
     ],
-    "wartet": [],
+    "wartet": [
+     {
+      "label": "ui-umbau-klick-diag-1751c9",
+      "art": "UI-Test",
+      "bereich": "Builder-Umbau",
+      "name": "umbau klick diag",
+      "min": 2
+     }
+    ],
     "plan": [],
-    "load5": 45.01,
-    "ram_frei": 32.5,
-    "platte_frei": 30,
-    "auslastung": 2.81,
+    "load5": 45.2,
+    "ram_frei": 35.8,
+    "platte_frei": 29,
+    "auslastung": 2.83,
     "zustand": "überlastet",
     "plaetze": 4,
     "kalender": [
-     {
-      "art": "Lauf",
-      "bereich": "",
-      "name": "abbr f4e",
-      "s": "2026-12-25T07:56+01:00",
-      "e": "2026-12-25T08:03+01:00",
-      "typ": "fertig",
-      "rot": true
-     },
      {
       "art": "Lauf",
       "bereich": "",
@@ -7911,15 +7902,12 @@
       "rot": true
      },
      {
-      "label": "pl-neon-new",
       "art": "Lauf",
       "bereich": "PhotoLab",
       "name": "pl neon new",
-      "min": 19,
-      "platz": "2",
       "s": "2026-12-26T01:36+01:00",
       "e": "2026-12-26T01:58+01:00",
-      "typ": "laeuft"
+      "typ": "fertig"
      },
      {
       "art": "Lauf",
@@ -7938,15 +7926,13 @@
       "typ": "fertig"
      },
      {
-      "label": "abbr-sp10",
       "art": "Lauf",
       "bereich": "",
       "name": "abbr sp10",
-      "min": 9,
-      "platz": "1",
-      "s": "2026-12-26T01:46+01:00",
+      "s": "2026-12-26T01:45+01:00",
       "e": "2026-12-26T01:58+01:00",
-      "typ": "laeuft"
+      "typ": "fertig",
+      "rot": true
      },
      {
       "art": "Lauf",
@@ -7958,26 +7944,111 @@
       "rot": true
      },
      {
-      "label": "land-push-klang-assembler-t3-eefd088c-cc688bc5554db6df-",
       "art": "Landung",
       "bereich": "Soundtrack",
       "name": "klang assembler t3 eefd088c cc688bc5554db6df",
-      "min": 6,
-      "platz": "land",
       "s": "2026-12-26T01:49+01:00",
-      "e": "2026-12-26T01:58+01:00",
-      "typ": "laeuft"
+      "e": "2026-12-26T01:56+01:00",
+      "typ": "fertig"
      },
      {
-      "label": "assembler-asm-a-auto1",
       "art": "Lauf",
       "bereich": "",
       "name": "assembler asm a auto1",
-      "min": 4,
-      "platz": "3",
-      "s": "2026-12-26T01:51+01:00",
-      "e": "2026-12-26T01:59+01:00",
+      "s": "2026-12-26T01:54+01:00",
+      "e": "2026-12-26T02:01+01:00",
+      "typ": "fertig"
+     },
+     {
+      "art": "Lauf",
+      "bereich": "",
+      "name": "assembler asm d v3",
+      "s": "2026-12-26T01:58+01:00",
+      "e": "2026-12-26T02:04+01:00",
+      "typ": "fertig",
+      "rot": true
+     },
+     {
+      "label": "ui-fang-blockdruck-d1ab19",
+      "art": "UI-Test",
+      "bereich": "",
+      "name": "fang blockdruck",
+      "min": 11,
+      "platz": "1",
+      "s": "2026-12-26T01:59+01:00",
+      "e": "2026-12-26T02:13+01:00",
       "typ": "laeuft"
+     },
+     {
+      "label": "abbr-sp11",
+      "art": "Lauf",
+      "bereich": "",
+      "name": "abbr sp11",
+      "min": 9,
+      "platz": "2",
+      "s": "2026-12-26T02:01+01:00",
+      "e": "2026-12-26T02:13+01:00",
+      "typ": "laeuft"
+     },
+     {
+      "art": "Lauf",
+      "bereich": "",
+      "name": "assembler asm relief bau",
+      "s": "2026-12-26T02:02+01:00",
+      "e": "2026-12-26T02:06+01:00",
+      "typ": "fertig",
+      "rot": true
+     },
+     {
+      "label": "land-push-vite-of-alle-landen-ui-einheitlich-",
+      "art": "Landung",
+      "bereich": "",
+      "name": "vite of alle landen ui einheitlich",
+      "min": 6,
+      "platz": "land",
+      "s": "2026-12-26T02:04+01:00",
+      "e": "2026-12-26T02:13+01:00",
+      "typ": "laeuft"
+     },
+     {
+      "art": "Lauf",
+      "bereich": "",
+      "name": "assembler asm relief reihe",
+      "s": "2026-12-26T02:05+01:00",
+      "e": "2026-12-26T02:09+01:00",
+      "typ": "fertig"
+     },
+     {
+      "label": "assembler-asm-a-auto2",
+      "art": "Lauf",
+      "bereich": "",
+      "name": "assembler asm a auto2",
+      "min": 2,
+      "platz": "land2",
+      "s": "2026-12-26T02:08+01:00",
+      "e": "2026-12-26T02:16+01:00",
+      "typ": "laeuft"
+     },
+     {
+      "label": "pl-neon-diag",
+      "art": "Lauf",
+      "bereich": "PhotoLab",
+      "name": "pl neon diag",
+      "min": 2,
+      "platz": "4",
+      "s": "2026-12-26T02:08+01:00",
+      "e": "2026-12-26T02:16+01:00",
+      "typ": "laeuft"
+     },
+     {
+      "label": "ui-umbau-klick-diag-1751c9",
+      "art": "UI-Test",
+      "bereich": "Builder-Umbau",
+      "name": "umbau klick diag",
+      "min": 2,
+      "s": "2026-12-26T02:13+01:00",
+      "e": "2026-12-26T02:20+01:00",
+      "typ": "geschaetzt"
      }
     ]
    },
@@ -7993,15 +8064,7 @@
      "100 GB Platte"
     ],
     "rolle": "Fernwork- und Projects-Tests, dazu einige HimmelCAD-Plätze. Testkonto ohne Kosten, Oracle kann sie jederzeit einziehen.",
-    "laeuft": [
-     {
-      "label": "ui-umbau-klick-diag-84b8ef",
-      "art": "UI-Test",
-      "bereich": "Builder-Umbau",
-      "name": "umbau klick diag",
-      "min": 1
-     }
-    ],
+    "laeuft": [],
     "wartet": [],
     "plan": [
      {
@@ -8014,23 +8077,13 @@
       "dauer": 284
      }
     ],
-    "load5": 24.52,
-    "ram_frei": 20.0,
+    "load5": 22.5,
+    "ram_frei": 23.0,
     "platte_frei": 24,
-    "auslastung": 1.53,
+    "auslastung": 1.41,
     "zustand": "überlastet",
-    "projects_frei": "2 von 3",
+    "projects_frei": "3 von 3",
     "kalender": [
-     {
-      "label": "ui-umbau-klick-diag-84b8ef",
-      "art": "UI-Test",
-      "bereich": "Builder-Umbau",
-      "name": "umbau klick diag",
-      "min": 1,
-      "s": "2026-12-26T01:54+01:00",
-      "e": "2026-12-26T02:04+01:00",
-      "typ": "laeuft"
-     },
      {
       "art": "",
       "name": "Fernwork: alle Tests des aktuellen main",
@@ -8081,12 +8134,12 @@
    }
   ],
   "landezug": {
-   "spitze": "klang-assembler",
+   "spitze": "vite-of-alle",
    "seit": 7,
    "pruefung": 2,
-   "wartend": 1,
+   "wartend": 0,
    "prueft": [
-    "klang-assembler",
+    "vite-of-alle",
     "zwischenstand"
    ]
   }
