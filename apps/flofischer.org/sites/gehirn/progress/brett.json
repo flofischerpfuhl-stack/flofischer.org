@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-26T01:20:42+01:00",
+ "stand": "2026-12-26T01:35:58+01:00",
  "env": "11f2da0d-e3f1-4e3b-9ff9-58f1ba7e359a",
  "repos": [
   {
@@ -2658,7 +2658,7 @@
    "tut": "Landereihe: 15 Pakete (knapp 3 Runden), Stand der Testversion 21:00, danach gut 1 Std. Endprüfung",
    "lage": "wartet",
    "wartet": "Landungen, dann 0.2.22",
-   "zuletzt": "01:16"
+   "zuletzt": "01:32"
   },
   {
    "id": "k-import",
@@ -2830,7 +2830,7 @@
    "tid": "d6e9d5cc-226a-499d-97ff-8e4d855af672",
    "tut": "Lizenz gelandet 01:56; Materialien und Schatten fertig geprüft; baut Scan-Import aus PhotoLab",
    "lage": "laeuft",
-   "zuletzt": "01:20",
+   "zuletzt": "01:33",
    "wartet": "dein Zeichen für win und Landungen"
   },
   {
@@ -2872,7 +2872,7 @@
    "tut": "Absturz-Fix und gemeinsame Landung, danach Formen-Zweig",
    "lage": "wartet",
    "wartet": "Kinder",
-   "zuletzt": "01:19"
+   "zuletzt": "01:21"
   },
   {
    "id": "k-text",
@@ -2948,7 +2948,7 @@
    "tut": "Lastverteilung alle 5 min, Vorrang für PDF-Absturz-Fix, PC-Platte bremst",
    "lage": "laeuft",
    "wartet": "",
-   "zuletzt": "01:18"
+   "zuletzt": "01:34"
   },
   {
    "id": "k-winpruefer",
@@ -2987,7 +2987,7 @@
    "tid": "313a3217-f907-4476-9c05-dda4ab4d3074",
    "tut": "Baut Player und Klänge selbst in den Builder ein (eigene Arbeitskopie)",
    "lage": "laeuft",
-   "zuletzt": "01:16"
+   "zuletzt": "01:33"
   },
   {
    "id": "c-bsphoto",
@@ -2996,7 +2996,7 @@
    "tid": "db3da61d-7a4d-457b-8e63-5cdf8b21cd23",
    "tut": "Übernimmt PhotoLab: UI-Schichten, Symbolbibliothek, Altzweige, Konzepte Startbildschirm und Zusammenspiel",
    "lage": "laeuft",
-   "zuletzt": "01:20"
+   "zuletzt": "01:34"
   },
   {
    "id": "k-icons",
@@ -3426,7 +3426,7 @@
    "tid": "thread:delegated-task:command%3Amcp%3A66bba472-4409-4e5a-b22f-58183f3dd2b6%3Adelegate-task%3Aa6cbdb6f-fe3a-427e-952e-e8390af073a7",
    "tut": "Vereinheitlicht Eingabefelder mit Vorschlag und Suche",
    "lage": "laeuft",
-   "zuletzt": "00:57"
+   "zuletzt": "01:25"
   },
   {
    "id": "k-opus-review",
@@ -3440,7 +3440,7 @@
   }
  ],
  "rechner": {
-  "stand": "2026-12-26T01:20:30+01:00",
+  "stand": "2026-12-26T01:35:39+01:00",
   "maschinen": [
    {
     "id": "laptop",
@@ -3455,69 +3455,29 @@
     "rolle": "Dein Arbeitsrechner. Entwicklung, alles mit Grafikkarte oder Browser, UI-Tests im unsichtbaren Fenster, Tempo-Messungen.",
     "laeuft": [
      {
-      "label": "pl-gpu-v18-m-probe2",
+      "label": "land push gpu photolab-tests/p2-p5-p4 (photolab-tests)",
       "art": "Lauf",
-      "bereich": "PhotoLab",
-      "name": "pl gpu v18 m probe2",
-      "prio": "nachrang",
-      "seit": "01:18",
-      "min": 2,
-      "allein": true
+      "bereich": "",
+      "name": "land push gpu photolab tests/p2 p5 p4 (photolab tests)",
+      "prio": "vorrang",
+      "seit": "01:29",
+      "min": 6
      },
      {
-      "label": "pl-gpu-v18-m-probe2",
-      "art": "Lauf",
-      "bereich": "PhotoLab",
-      "name": "pl gpu v18 m probe2",
-      "prio": "nachrang",
-      "seit": "01:18",
-      "min": 2,
-      "allein": true
-     },
-     {
-      "label": "pl-gpu-v18-m-probe2  (ueberzaehlig)",
-      "art": "Lauf",
-      "bereich": "PhotoLab",
-      "name": "pl gpu v18 m probe2  (ueberzaehlig)",
-      "prio": "nachrang",
-      "seit": "01:18",
-      "min": 2,
-      "allein": true
-     },
-     {
-      "label": "pl-gpu-v18-m-probe2  (ueberzaehlig)",
-      "art": "Lauf",
-      "bereich": "PhotoLab",
-      "name": "pl gpu v18 m probe2  (ueberzaehlig)",
-      "prio": "nachrang",
-      "seit": "01:18",
-      "min": 2,
-      "allein": true
-     }
-    ],
-    "wartet": [
-     {
-      "label": "fw-img-history-proof",
+      "label": "fw-img-history-proof2",
       "art": "Lauf",
       "bereich": "Fernwork",
-      "name": "fw img history proof",
-      "seit": "01:18",
-      "min": 2
-     },
-     {
-      "label": "photolab-klick-rpc5",
-      "art": "Lauf",
-      "bereich": "PhotoLab",
-      "name": "photolab klick rpc5",
-      "seit": "01:18",
-      "min": 2
+      "name": "fw img history proof2",
+      "seit": "01:34",
+      "min": 1
      }
     ],
+    "wartet": [],
     "plan": [
      {
       "unit": "himmelcad-sccache-waechter",
       "service": "himmelcad-sccache-waechter.service",
-      "wann": "2026-12-26T01:21+01:00",
+      "wann": "2026-12-26T01:36+01:00",
       "wo": "laptop",
       "text": "Geplanter Lauf: himmelcad sccache waechter",
       "gestartet_von": "laptop"
@@ -3563,11 +3523,11 @@
       "gestartet_von": "laptop"
      }
     ],
-    "load5": 8.22,
-    "ram_frei": 17.0,
+    "load5": 22.79,
+    "ram_frei": 16.5,
     "platte_frei": 29,
-    "auslastung": 1.03,
-    "zustand": "ausgelastet",
+    "auslastung": 2.85,
+    "zustand": "überlastet",
     "kalender": [
      {
       "art": "Lauf",
@@ -4504,55 +4464,34 @@
       "typ": "fertig"
      },
      {
-      "label": "pl-gpu-v18-m-probe2",
       "art": "Lauf",
       "bereich": "PhotoLab",
       "name": "pl gpu v18 m probe2",
-      "prio": "nachrang",
-      "seit": "01:18",
-      "min": 2,
-      "allein": true,
       "s": "2026-12-26T01:18+01:00",
-      "e": "2026-12-26T01:23+01:00",
+      "e": "2026-12-26T01:29+01:00",
+      "typ": "fertig"
+     },
+     {
+      "label": "land push gpu photolab-tests/p2-p5-p4 (photolab-tests)",
+      "art": "Lauf",
+      "bereich": "",
+      "name": "land push gpu photolab tests/p2 p5 p4 (photolab tests)",
+      "prio": "vorrang",
+      "seit": "01:29",
+      "min": 6,
+      "s": "2026-12-26T01:29+01:00",
+      "e": "2026-12-26T01:38+01:00",
       "typ": "laeuft"
      },
      {
-      "label": "pl-gpu-v18-m-probe2",
+      "label": "fw-img-history-proof2",
       "art": "Lauf",
-      "bereich": "PhotoLab",
-      "name": "pl gpu v18 m probe2",
-      "prio": "nachrang",
-      "seit": "01:18",
-      "min": 2,
-      "allein": true,
-      "s": "2026-12-26T01:18+01:00",
-      "e": "2026-12-26T01:23+01:00",
-      "typ": "laeuft"
-     },
-     {
-      "label": "pl-gpu-v18-m-probe2  (ueberzaehlig)",
-      "art": "Lauf",
-      "bereich": "PhotoLab",
-      "name": "pl gpu v18 m probe2  (ueberzaehlig)",
-      "prio": "nachrang",
-      "seit": "01:18",
-      "min": 2,
-      "allein": true,
-      "s": "2026-12-26T01:18+01:00",
-      "e": "2026-12-26T01:23+01:00",
-      "typ": "laeuft"
-     },
-     {
-      "label": "pl-gpu-v18-m-probe2  (ueberzaehlig)",
-      "art": "Lauf",
-      "bereich": "PhotoLab",
-      "name": "pl gpu v18 m probe2  (ueberzaehlig)",
-      "prio": "nachrang",
-      "seit": "01:18",
-      "min": 2,
-      "allein": true,
-      "s": "2026-12-26T01:18+01:00",
-      "e": "2026-12-26T01:23+01:00",
+      "bereich": "Fernwork",
+      "name": "fw img history proof2",
+      "seit": "01:34",
+      "min": 1,
+      "s": "2026-12-26T01:34+01:00",
+      "e": "2026-12-26T01:40+01:00",
       "typ": "laeuft"
      },
      {
@@ -4561,31 +4500,9 @@
       "bereich": "",
       "label": "himmelcad-sccache-waechter",
       "typ": "geplant",
-      "s": "2026-12-26T01:21+01:00",
-      "e": "2026-12-26T01:51+01:00",
+      "s": "2026-12-26T01:36+01:00",
+      "e": "2026-12-26T02:06+01:00",
       "dauer_bekannt": false
-     },
-     {
-      "label": "fw-img-history-proof",
-      "art": "Lauf",
-      "bereich": "Fernwork",
-      "name": "fw img history proof",
-      "seit": "01:18",
-      "min": 2,
-      "s": "2026-12-26T01:23+01:00",
-      "e": "2026-12-26T01:29+01:00",
-      "typ": "geschaetzt"
-     },
-     {
-      "label": "photolab-klick-rpc5",
-      "art": "Lauf",
-      "bereich": "PhotoLab",
-      "name": "photolab klick rpc5",
-      "seit": "01:18",
-      "min": 2,
-      "s": "2026-12-26T01:23+01:00",
-      "e": "2026-12-26T01:29+01:00",
-      "typ": "geschaetzt"
      },
      {
       "art": "",
@@ -4652,57 +4569,53 @@
     "rolle": "Läuft immer. Nachtläufe, Rust-Builds, Landungen über die Flotte, Brücke zu den Oracle-Maschinen, Autodeploy der Websites.",
     "laeuft": [
      {
-      "label": "pl-gpu-v18-initial",
+      "label": "projects-419-pc",
       "art": "Lauf",
-      "bereich": "PhotoLab",
-      "name": "pl gpu v18 initial",
-      "seit": "01:15",
-      "min": 5,
-      "allein": true
-     },
-     {
-      "label": "pl-gpu-v18-initial",
-      "art": "Lauf",
-      "bereich": "PhotoLab",
-      "name": "pl gpu v18 initial",
-      "seit": "01:15",
-      "min": 5,
-      "allein": true
-     },
-     {
-      "label": "pl-gpu-v18-initial  (ueberzaehlig)",
-      "art": "Lauf",
-      "bereich": "PhotoLab",
-      "name": "pl gpu v18 initial  (ueberzaehlig)",
-      "seit": "01:15",
-      "min": 5,
-      "allein": true
+      "bereich": "Projects",
+      "name": "projects 419 pc",
+      "prio": "nachrang",
+      "seit": "01:26",
+      "min": 9
      }
     ],
     "wartet": [
      {
-      "label": "flotte-pdf-app-rust-gegenprobe",
-      "art": "Lauf",
-      "bereich": "",
-      "name": "flotte pdf app rust gegenprobe",
-      "seit": "01:05",
-      "min": 15
-     },
-     {
-      "label": "photolab-koord-brush",
+      "label": "pl-gpu-v18-reference",
       "art": "Lauf",
       "bereich": "PhotoLab",
-      "name": "photolab koord brush",
-      "prio": "nachrang",
-      "seit": "01:02",
-      "min": 18
+      "name": "pl gpu v18 reference",
+      "seit": "01:30",
+      "min": 5,
+      "allein": true
+     },
+     {
+      "label": "flotte-pdf-journal-combined4",
+      "art": "Lauf",
+      "bereich": "",
+      "name": "flotte pdf journal combined4",
+      "seit": "01:31",
+      "min": 4
+     },
+     {
+      "label": "392-ent2",
+      "art": "Lauf",
+      "bereich": "",
+      "name": "392 ent2",
+      "seit": "01:35"
+     },
+     {
+      "label": "flotte-pdf-app-node14",
+      "art": "Lauf",
+      "bereich": "",
+      "name": "flotte pdf app node14",
+      "seit": "01:35"
      }
     ],
     "plan": [
      {
       "unit": "himmelcad-sccache-waechter",
       "service": "himmelcad-sccache-waechter.service",
-      "wann": "2026-12-26T01:20+01:00",
+      "wann": "2026-12-26T01:35+01:00",
       "wo": "pc",
       "text": "Geplanter Lauf: himmelcad sccache waechter",
       "gestartet_von": "pc"
@@ -4710,7 +4623,7 @@
      {
       "unit": "fernwork-betroffen",
       "service": "fernwork-betroffen.service",
-      "wann": "2026-12-26T01:21+01:00",
+      "wann": "2026-12-26T01:36+01:00",
       "wo": "pc",
       "text": "Geplanter Lauf: fernwork betroffen",
       "gestartet_von": "pc"
@@ -4766,28 +4679,12 @@
       "gestartet_von": "pc"
      }
     ],
-    "load5": 2.31,
-    "ram_frei": 7.6,
-    "platte_frei": 221,
-    "auslastung": 0.58,
-    "zustand": "frei",
+    "load5": 4.19,
+    "ram_frei": 7.9,
+    "platte_frei": 220,
+    "auslastung": 1.05,
+    "zustand": "ausgelastet",
     "kalender": [
-     {
-      "art": "Lauf",
-      "bereich": "Fernwork",
-      "name": "fw nach landung",
-      "s": "2026-12-25T07:20+01:00",
-      "e": "2026-12-25T07:25+01:00",
-      "typ": "fertig"
-     },
-     {
-      "art": "Lauf",
-      "bereich": "",
-      "name": "formen unit",
-      "s": "2026-12-25T07:20+01:00",
-      "e": "2026-12-25T07:29+01:00",
-      "typ": "fertig"
-     },
      {
       "art": "Lauf",
       "bereich": "",
@@ -5562,40 +5459,40 @@
       "typ": "fertig"
      },
      {
-      "label": "pl-gpu-v18-initial",
       "art": "Lauf",
       "bereich": "PhotoLab",
       "name": "pl gpu v18 initial",
-      "seit": "01:15",
-      "min": 5,
-      "allein": true,
       "s": "2026-12-26T01:15+01:00",
-      "e": "2026-12-26T01:23+01:00",
+      "e": "2026-12-26T01:25+01:00",
+      "typ": "fertig"
+     },
+     {
+      "label": "projects-419-pc",
+      "art": "Lauf",
+      "bereich": "Projects",
+      "name": "projects 419 pc",
+      "prio": "nachrang",
+      "seit": "01:26",
+      "min": 9,
+      "s": "2026-12-26T01:26+01:00",
+      "e": "2026-12-26T01:38+01:00",
       "typ": "laeuft"
      },
      {
-      "label": "pl-gpu-v18-initial",
       "art": "Lauf",
-      "bereich": "PhotoLab",
-      "name": "pl gpu v18 initial",
-      "seit": "01:15",
-      "min": 5,
-      "allein": true,
-      "s": "2026-12-26T01:15+01:00",
-      "e": "2026-12-26T01:23+01:00",
-      "typ": "laeuft"
+      "bereich": "",
+      "name": "flotte pdf app ausgang14",
+      "s": "2026-12-26T01:27+01:00",
+      "e": "2026-12-26T01:31+01:00",
+      "typ": "fertig"
      },
      {
-      "label": "pl-gpu-v18-initial  (ueberzaehlig)",
       "art": "Lauf",
-      "bereich": "PhotoLab",
-      "name": "pl gpu v18 initial  (ueberzaehlig)",
-      "seit": "01:15",
-      "min": 5,
-      "allein": true,
-      "s": "2026-12-26T01:15+01:00",
-      "e": "2026-12-26T01:23+01:00",
-      "typ": "laeuft"
+      "bereich": "",
+      "name": "392 ent1",
+      "s": "2026-12-26T01:31+01:00",
+      "e": "2026-12-26T01:35+01:00",
+      "typ": "fertig"
      },
      {
       "art": "",
@@ -5603,8 +5500,8 @@
       "bereich": "",
       "label": "himmelcad-sccache-waechter",
       "typ": "geplant",
-      "s": "2026-12-26T01:20+01:00",
-      "e": "2026-12-26T01:50+01:00",
+      "s": "2026-12-26T01:35+01:00",
+      "e": "2026-12-26T02:05+01:00",
       "dauer_bekannt": false
      },
      {
@@ -5613,31 +5510,51 @@
       "bereich": "",
       "label": "fernwork-betroffen",
       "typ": "geplant",
-      "s": "2026-12-26T01:21+01:00",
-      "e": "2026-12-26T01:51+01:00",
+      "s": "2026-12-26T01:36+01:00",
+      "e": "2026-12-26T02:06+01:00",
       "dauer_bekannt": false
      },
      {
-      "label": "flotte-pdf-app-rust-gegenprobe",
+      "label": "pl-gpu-v18-reference",
       "art": "Lauf",
-      "bereich": "",
-      "name": "flotte pdf app rust gegenprobe",
-      "seit": "01:05",
-      "min": 15,
-      "s": "2026-12-26T01:23+01:00",
-      "e": "2026-12-26T01:31+01:00",
+      "bereich": "PhotoLab",
+      "name": "pl gpu v18 reference",
+      "seit": "01:30",
+      "min": 5,
+      "allein": true,
+      "s": "2026-12-26T01:38+01:00",
+      "e": "2026-12-26T01:46+01:00",
       "typ": "geschaetzt"
      },
      {
-      "label": "photolab-koord-brush",
+      "label": "flotte-pdf-journal-combined4",
       "art": "Lauf",
-      "bereich": "PhotoLab",
-      "name": "photolab koord brush",
-      "prio": "nachrang",
-      "seit": "01:02",
-      "min": 18,
-      "s": "2026-12-26T01:23+01:00",
-      "e": "2026-12-26T01:31+01:00",
+      "bereich": "",
+      "name": "flotte pdf journal combined4",
+      "seit": "01:31",
+      "min": 4,
+      "s": "2026-12-26T01:46+01:00",
+      "e": "2026-12-26T01:54+01:00",
+      "typ": "geschaetzt"
+     },
+     {
+      "label": "392-ent2",
+      "art": "Lauf",
+      "bereich": "",
+      "name": "392 ent2",
+      "seit": "01:35",
+      "s": "2026-12-26T01:46+01:00",
+      "e": "2026-12-26T01:54+01:00",
+      "typ": "geschaetzt"
+     },
+     {
+      "label": "flotte-pdf-app-node14",
+      "art": "Lauf",
+      "bereich": "",
+      "name": "flotte pdf app node14",
+      "seit": "01:35",
+      "s": "2026-12-26T01:54+01:00",
+      "e": "2026-12-26T02:02+01:00",
       "typ": "geschaetzt"
      },
      {
@@ -5716,87 +5633,31 @@
     "rolle": "HimmelCAD in der Cloud: Prüfungen vor dem Landen und UI-Tests. Hat einen eigenen Platz nur für Landungen.",
     "laeuft": [
      {
-      "label": "land-push-browser-photolab-tests-p2-p5-p4-photolab-tests-",
-      "art": "Landung",
+      "label": "assembler-asm-a-ui4",
+      "art": "Lauf",
       "bereich": "",
-      "name": "browser photolab tests p2 p5 p4 photolab tests",
+      "name": "assembler asm a ui4",
       "min": 1,
-      "platz": "10"
-     },
-     {
-      "label": "photolab-koord-gcp",
-      "art": "Lauf",
-      "bereich": "PhotoLab",
-      "name": "photolab koord gcp",
-      "min": 2,
       "platz": "3"
-     },
-     {
-      "label": "assembler-netz4",
-      "art": "Lauf",
-      "bereich": "",
-      "name": "assembler netz4",
-      "min": 3,
-      "platz": "1"
-     },
-     {
-      "label": "hcscan-ortho",
-      "art": "Lauf",
-      "bereich": "",
-      "name": "hcscan ortho",
-      "min": 5,
-      "platz": "2"
      },
      {
       "label": "ui-uie-ab8",
       "art": "UI-Test",
       "bereich": "",
       "name": "uie ab8",
-      "min": 7,
+      "min": 23,
       "platz": "4"
      }
     ],
-    "wartet": [
-     {
-      "label": "assembler-asm-c-prod1",
-      "art": "Lauf",
-      "bereich": "",
-      "name": "assembler asm c prod1",
-      "min": 3
-     },
-     {
-      "label": "klang-asm-vier2",
-      "art": "Lauf",
-      "bereich": "Soundtrack",
-      "name": "klang asm vier2",
-      "min": 4
-     }
-    ],
+    "wartet": [],
     "plan": [],
-    "load5": 48.09,
-    "ram_frei": 28.3,
-    "platte_frei": 34,
-    "auslastung": 3.01,
+    "load5": 37.12,
+    "ram_frei": 31.7,
+    "platte_frei": 37,
+    "auslastung": 2.32,
     "zustand": "überlastet",
     "plaetze": 4,
     "kalender": [
-     {
-      "art": "Lauf",
-      "bereich": "Builder: Fixes aus deiner Kritik",
-      "name": "k0220 konsole gruppe2",
-      "s": "2026-12-25T07:20+01:00",
-      "e": "2026-12-25T07:32+01:00",
-      "typ": "fertig"
-     },
-     {
-      "art": "Lauf",
-      "bereich": "",
-      "name": "abbr f1",
-      "s": "2026-12-25T07:25+01:00",
-      "e": "2026-12-25T07:33+01:00",
-      "typ": "fertig",
-      "rot": true
-     },
      {
       "art": "Lauf",
       "bereich": "",
@@ -7979,6 +7840,17 @@
       "rot": true
      },
      {
+      "label": "ui-uie-ab8",
+      "art": "UI-Test",
+      "bereich": "",
+      "name": "uie ab8",
+      "min": 23,
+      "platz": "4",
+      "s": "2026-12-26T01:12+01:00",
+      "e": "2026-12-26T01:38+01:00",
+      "typ": "laeuft"
+     },
+     {
       "art": "Lauf",
       "bereich": "",
       "name": "pl5side",
@@ -7987,79 +7859,73 @@
       "typ": "fertig"
      },
      {
-      "label": "ui-uie-ab8",
-      "art": "UI-Test",
-      "bereich": "",
-      "name": "uie ab8",
-      "min": 7,
-      "platz": "4",
-      "s": "2026-12-26T01:13+01:00",
-      "e": "2026-12-26T01:23+01:00",
-      "typ": "laeuft"
-     },
-     {
-      "label": "hcscan-ortho",
       "art": "Lauf",
       "bereich": "",
       "name": "hcscan ortho",
-      "min": 5,
-      "platz": "2",
       "s": "2026-12-26T01:15+01:00",
-      "e": "2026-12-26T01:23+01:00",
-      "typ": "laeuft"
+      "e": "2026-12-26T01:29+01:00",
+      "typ": "fertig",
+      "rot": true
      },
      {
-      "label": "assembler-netz4",
       "art": "Lauf",
       "bereich": "",
       "name": "assembler netz4",
-      "min": 3,
-      "platz": "1",
       "s": "2026-12-26T01:17+01:00",
-      "e": "2026-12-26T01:25+01:00",
-      "typ": "laeuft"
+      "e": "2026-12-26T01:26+01:00",
+      "typ": "fertig"
      },
      {
-      "label": "photolab-koord-gcp",
       "art": "Lauf",
       "bereich": "PhotoLab",
       "name": "photolab koord gcp",
-      "min": 2,
-      "platz": "3",
       "s": "2026-12-26T01:18+01:00",
-      "e": "2026-12-26T01:26+01:00",
-      "typ": "laeuft"
+      "e": "2026-12-26T01:24+01:00",
+      "typ": "fertig"
      },
      {
-      "label": "land-push-browser-photolab-tests-p2-p5-p4-photolab-tests-",
       "art": "Landung",
       "bereich": "",
       "name": "browser photolab tests p2 p5 p4 photolab tests",
-      "min": 1,
-      "platz": "10",
       "s": "2026-12-26T01:19+01:00",
-      "e": "2026-12-26T01:25+01:00",
-      "typ": "laeuft"
+      "e": "2026-12-26T01:22+01:00",
+      "typ": "fertig"
      },
      {
-      "label": "assembler-asm-c-prod1",
       "art": "Lauf",
       "bereich": "",
-      "name": "assembler asm c prod1",
-      "min": 3,
-      "s": "2026-12-26T01:23+01:00",
-      "e": "2026-12-26T01:31+01:00",
-      "typ": "geschaetzt"
+      "name": "assembler asm a voll3",
+      "s": "2026-12-26T01:26+01:00",
+      "e": "2026-12-26T01:33+01:00",
+      "typ": "fertig",
+      "rot": true
      },
      {
-      "label": "klang-asm-vier2",
       "art": "Lauf",
-      "bereich": "Soundtrack",
-      "name": "klang asm vier2",
-      "min": 4,
-      "s": "2026-12-26T01:23+01:00",
+      "bereich": "",
+      "name": "assembler asm d v2",
+      "s": "2026-12-26T01:28+01:00",
       "e": "2026-12-26T01:31+01:00",
-      "typ": "geschaetzt"
+      "typ": "fertig"
+     },
+     {
+      "art": "Lauf",
+      "bereich": "PhotoLab",
+      "name": "pl neon validate",
+      "s": "2026-12-26T01:30+01:00",
+      "e": "2026-12-26T01:35+01:00",
+      "typ": "fertig"
+     },
+     {
+      "label": "assembler-asm-a-ui4",
+      "art": "Lauf",
+      "bereich": "",
+      "name": "assembler asm a ui4",
+      "min": 1,
+      "platz": "3",
+      "s": "2026-12-26T01:34+01:00",
+      "e": "2026-12-26T01:42+01:00",
+      "typ": "laeuft"
      }
     ]
    },
@@ -8081,7 +7947,7 @@
       "art": "Lauf",
       "bereich": "",
       "name": "abbr sp9",
-      "min": 1
+      "min": 16
      }
     ],
     "wartet": [],
@@ -8096,11 +7962,11 @@
       "dauer": 284
      }
     ],
-    "load5": 14.36,
-    "ram_frei": 22.6,
-    "platte_frei": 22,
-    "auslastung": 0.9,
-    "zustand": "ausgelastet",
+    "load5": 22.19,
+    "ram_frei": 20.4,
+    "platte_frei": 16,
+    "auslastung": 1.39,
+    "zustand": "überlastet",
     "projects_frei": "3 von 3",
     "kalender": [
      {
@@ -8108,9 +7974,9 @@
       "art": "Lauf",
       "bereich": "",
       "name": "abbr sp9",
-      "min": 1,
+      "min": 16,
       "s": "2026-12-26T01:19+01:00",
-      "e": "2026-12-26T01:29+01:00",
+      "e": "2026-12-26T01:38+01:00",
       "typ": "laeuft"
      },
      {
@@ -8164,9 +8030,9 @@
   ],
   "landezug": {
    "spitze": "photolab-tests-p2",
-   "seit": 2,
+   "seit": 17,
    "pruefung": 1,
-   "wartend": 0,
+   "wartend": 3,
    "prueft": [
     "photolab-tests-p2"
    ]
