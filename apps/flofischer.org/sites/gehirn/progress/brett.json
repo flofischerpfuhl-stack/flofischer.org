@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-26T10:41:27+01:00",
+ "stand": "2026-12-26T10:51:23+01:00",
  "env": "11f2da0d-e3f1-4e3b-9ff9-58f1ba7e359a",
  "repos": [
   {
@@ -2206,7 +2206,7 @@
    "titel": "„2D in 3D“ standardmäßig aus, keine erfundene Höhe",
    "status": "arbeit",
    "wer": "Hilfspunkte und Fang",
-   "notiz": "deine Frage 10:26: warum liegen Punkte ohne Höhe in 3D höher?",
+   "notiz": "Höhenlage fertig (10:49): Linien ohne Höhe liegen an der Wolke, 322 Prüfungen grün; kommt in 0.2.27, wenn die letzten Prüfungen grün sind. Erstes Einschalten bei 26.000 Linien ca. 9 s, wird danach beseitigt",
    "erklaerung": "Du hast gefragt, warum Elemente ohne Höhe in 3D höher liegen. Der Schalter „2D in 3D“ soll standardmäßig aus sein, bei dir war er an, weil der Rechner die Wahl merkt. Eine erfundene Höhe darf nie wie eine echte wirken. Stand: Agent klärt die Ursache und macht dem Chef einen Vorschlag, bevor er etwas ändert."
   },
   {
@@ -2697,15 +2697,6 @@
    "erklaerung": "Zwei offene Punkte zum Musik-Player im Builder: die Zufallswiedergabe (nur im Album oder über alle Stücke) und der Platz für den Hinweis auf das Klavier-Klangpaket. Beides ist nicht für die Testversion morgen nötig. Der Agent wartet auf deine Antwort."
   },
   {
-   "id": "q-hoehenlage",
-   "projekt": "builder",
-   "gruppe": "entscheiden",
-   "text": "Paket Höhenlage (nach 0.2.25) starten? Sonst liegen eingeschaltete Linien ohne Höhe weiter zu hoch über der Punktwolke. Der Chef startet nichts, bis dein Zeichen kommt.",
-   "wo": "-BUILDER-CHEF-",
-   "tid": "4d140322-f176-47e0-a392-14b97bf2fc55",
-   "erklaerung": "Linien ohne Höhe liegen in 3D zu hoch über der Wolke, sobald du sie einschaltest. Das behebt erst das Paket Höhenlage, das nach 0.2.25 kommt. Der Chef wartet auf dein Ja."
-  },
-  {
    "id": "q-konsole",
    "projekt": "builder",
    "gruppe": "entscheiden",
@@ -2769,7 +2760,7 @@
    "tut": "Landereihe: 15 Pakete (knapp 3 Runden), Stand der Testversion 21:00, danach gut 1 Std. Endprüfung",
    "lage": "wartet",
    "wartet": "Landungen, dann 0.2.22",
-   "zuletzt": "10:39"
+   "zuletzt": "10:49"
   },
   {
    "id": "k-import",
@@ -2802,7 +2793,7 @@
    "tut": "Deckkraft für DXF-Flächen: Ansicht durchscheinend, Blatt/PDF voll schwarz",
    "lage": "laeuft",
    "wartet": "Landung",
-   "zuletzt": "10:23"
+   "zuletzt": "10:49"
   },
   {
    "id": "k-fang",
@@ -2835,7 +2826,7 @@
    "tut": "8 Punkteingabe-Pakete grün, wartet auf Klickläufe nach 0.2.22",
    "lage": "wartet",
    "wartet": "Release-Commit",
-   "zuletzt": "10:39"
+   "zuletzt": "10:50"
   },
   {
    "id": "k-block",
@@ -2941,7 +2932,7 @@
    "tid": "d6e9d5cc-226a-499d-97ff-8e4d855af672",
    "tut": "Lizenz gelandet 01:56; Materialien und Schatten fertig geprüft; baut Scan-Import aus PhotoLab",
    "lage": "laeuft",
-   "zuletzt": "10:36",
+   "zuletzt": "10:50",
    "wartet": "dein Zeichen für win und Landungen"
   },
   {
@@ -2983,7 +2974,7 @@
    "tut": "Absturz-Fix und gemeinsame Landung, danach Formen-Zweig",
    "lage": "wartet",
    "wartet": "Kinder",
-   "zuletzt": "10:32"
+   "zuletzt": "10:50"
   },
   {
    "id": "k-text",
@@ -2994,7 +2985,7 @@
    "tut": "Messlücke geschlossen, große Karte 1,3 s, Bericht mit beiden Zahlen",
    "lage": "laeuft",
    "wartet": "Messfenster 15:30",
-   "zuletzt": "10:39"
+   "zuletzt": "10:50"
   },
   {
    "id": "k-pdfium",
@@ -3059,7 +3050,7 @@
    "tut": "Lastverteilung alle 5 min, Vorrang für PDF-Absturz-Fix, PC-Platte bremst",
    "lage": "laeuft",
    "wartet": "",
-   "zuletzt": "10:39"
+   "zuletzt": "10:50"
   },
   {
    "id": "k-winpruefer",
@@ -3428,7 +3419,7 @@
    "tid": "thread:delegated-task:command%3Amcp%3Af6e2a8ee-55a8-41c4-9fce-9caef23d194d%3Adelegate-task%3A82f82c74-4fb5-4ead-a9f0-81ce4f4e9cf6",
    "tut": "Release-Pipeline für PDF, Image und Android",
    "lage": "laeuft",
-   "zuletzt": "10:32"
+   "zuletzt": "10:50"
   },
   {
    "id": "k-layout-blind2",
@@ -3517,7 +3508,7 @@
    "tid": "thread:delegated-task:command%3Amcp%3A66bba472-4409-4e5a-b22f-58183f3dd2b6%3Adelegate-task%3Ab6dda07a-5930-49af-9662-4f30fae24e6e",
    "tut": "Entwirft einen Vorschlag zum Layoutfenster",
    "lage": "laeuft",
-   "zuletzt": "10:38"
+   "zuletzt": "10:47"
   },
   {
    "id": "k-ansichten-neu",
@@ -3527,7 +3518,7 @@
    "tid": "thread:delegated-task:command%3Amcp%3A66bba472-4409-4e5a-b22f-58183f3dd2b6%3Adelegate-task%3A934722fd-8309-4ab7-b7c4-194a95125c7b",
    "tut": "Entwirft einen Vorschlag zu mehreren Ansichten",
    "lage": "laeuft",
-   "zuletzt": "10:36"
+   "zuletzt": "10:46"
   },
   {
    "id": "k-felder-einheitlich",
@@ -3537,7 +3528,7 @@
    "tid": "thread:delegated-task:command%3Amcp%3A66bba472-4409-4e5a-b22f-58183f3dd2b6%3Adelegate-task%3Aa6cbdb6f-fe3a-427e-952e-e8390af073a7",
    "tut": "Vereinheitlicht Eingabefelder mit Vorschlag und Suche",
    "lage": "laeuft",
-   "zuletzt": "10:39"
+   "zuletzt": "10:50"
   },
   {
    "id": "k-opus-review",
@@ -3606,7 +3597,7 @@
    "tid": "thread:delegated-task:command%3Amcp%3A7721fcd4-dd80-4fb6-a641-333d36447a73%3Adelegate-task%3A6df87b34-bd88-4d92-8420-cd9e098d08ad",
    "tut": "Repariert das Wiederherstellen im PDF-Editor und die Sperre nach einem Seitenfehler",
    "lage": "laeuft",
-   "zuletzt": "10:40"
+   "zuletzt": "10:47"
   },
   {
    "id": "k-pdf-klickfunde",
@@ -3616,7 +3607,7 @@
    "tid": "thread:delegated-task:command%3Amcp%3A7721fcd4-dd80-4fb6-a641-333d36447a73%3Adelegate-task%3Add00662e-2881-4e1d-802f-f48d8c24b6f6",
    "tut": "Behebt die Fehler, die die Klicktests im PDF-Editor gefunden haben (Gruppen B und C)",
    "lage": "laeuft",
-   "zuletzt": "10:16"
+   "zuletzt": "10:47"
   },
   {
    "id": "k-hcscan",
@@ -3636,7 +3627,7 @@
    "tid": "thread:delegated-task:command%3Amcp%3A7721fcd4-dd80-4fb6-a641-333d36447a73%3Adelegate-task%3A168a1816-2d47-485e-8943-dfaa5cd70762",
    "tut": "Sorgt dafür, dass beim Speichern im Image-Editor der alte Stand nicht verloren geht",
    "lage": "laeuft",
-   "zuletzt": "10:28"
+   "zuletzt": "10:49"
   },
   {
    "id": "k-image-abnahme",
@@ -3665,7 +3656,7 @@
    "titel": "bergwork.app: Texte neu (Neon)",
    "tid": "thread:delegated-task:command%3Amcp%3A29804a63-583b-44cd-99f8-7d55d8635da9%3Adelegate-task%3Aff774f36-6838-42dc-96c4-9df27e126081",
    "tut": "Schreibt die Texte von bergwork.app neu, jede Aussage belegt in der Aussagenliste; darf nichts veröffentlichen",
-   "lage": "laeuft",
+   "lage": "still",
    "zuletzt": "09:46"
   },
   {
@@ -3696,11 +3687,11 @@
    "tid": "thread:delegated-task:command%3Amcp%3A4d74ada2-b182-4343-92f3-cc6364ff8f3b%3Adelegate-task%3A68ceda34-f22c-4559-b3e9-342834aaf47b",
    "tut": "Modelliert das Haus aus dem Scan nach: Außenwände durchgehend, Fenster, Türen, Treppen, Dach; Scanfehler weglassen; prüft, dass es die Wolke vom ganzen Haus ist und nicht nur Bad, Flur, Küche",
    "lage": "laeuft",
-   "zuletzt": "10:38"
+   "zuletzt": "10:48"
   }
  ],
  "rechner": {
-  "stand": "2026-12-26T10:40:44+01:00",
+  "stand": "2026-12-26T10:50:34+01:00",
   "maschinen": [
    {
     "id": "laptop",
@@ -3715,13 +3706,13 @@
     "rolle": "Dein Arbeitsrechner. Entwicklung, alles mit Grafikkarte oder Browser, UI-Tests im unsichtbaren Fenster, Tempo-Messungen.",
     "laeuft": [
      {
-      "label": "live-land75",
-      "art": "Lauf",
-      "bereich": "",
-      "name": "live land75",
+      "label": "k0227-hoehenlage-messung",
+      "art": "Messung",
+      "bereich": "Builder: Fixes aus deiner Kritik",
+      "name": "k0227 hoehenlage messung",
       "prio": "vorrang",
-      "seit": "10:20",
-      "min": 20
+      "seit": "10:45",
+      "min": 5
      },
      {
       "label": "land push gpu wolke-rahmen-land",
@@ -3730,35 +3721,18 @@
       "name": "land push gpu wolke rahmen land",
       "prio": "vorrang",
       "seit": "10:38",
-      "min": 2
-     },
-     {
-      "label": "textfehler-lang-vergleich (ueberzaehlig)",
-      "art": "Lauf",
-      "bereich": "",
-      "name": "textfehler lang vergleich (ueberzaehlig)",
-      "prio": "vorrang",
-      "seit": "10:34",
-      "min": 6
-     },
-     {
-      "label": "maurer-probeprojekt (ueberzaehlig)",
-      "art": "Lauf",
-      "bereich": "",
-      "name": "maurer probeprojekt (ueberzaehlig)",
-      "prio": "vorrang",
-      "seit": "10:40"
+      "min": 12
      }
     ],
     "wartet": [
      {
-      "label": "k0227-commit",
-      "art": "Commit-Prüfung",
+      "label": "k0227-ansichten-start",
+      "art": "Lauf",
       "bereich": "Builder: Fixes aus deiner Kritik",
-      "name": "k0227 commit",
+      "name": "k0227 ansichten start",
       "prio": "vorrang",
-      "seit": "10:37",
-      "min": 3
+      "seit": "10:46",
+      "min": 4
      },
      {
       "label": "k0227-rechteck-takt",
@@ -3766,8 +3740,8 @@
       "bereich": "Builder: Fixes aus deiner Kritik",
       "name": "k0227 rechteck takt",
       "prio": "vorrang",
-      "seit": "10:38",
-      "min": 2
+      "seit": "10:47",
+      "min": 3
      },
      {
       "label": "umbau-abnahme27",
@@ -3776,7 +3750,7 @@
       "name": "umbau abnahme27",
       "prio": "vorrang",
       "seit": "10:26",
-      "min": 14
+      "min": 24
      },
      {
       "label": "handy-probe",
@@ -3784,7 +3758,7 @@
       "bereich": "",
       "name": "handy probe",
       "seit": "09:54",
-      "min": 46
+      "min": 56
      },
      {
       "label": "bergwork-hero",
@@ -3792,7 +3766,7 @@
       "bereich": "",
       "name": "bergwork hero",
       "seit": "10:13",
-      "min": 27
+      "min": 37
      },
      {
       "label": "img-review2-chromium",
@@ -3800,7 +3774,7 @@
       "bereich": "",
       "name": "img review2 chromium",
       "seit": "10:13",
-      "min": 27
+      "min": 37
      },
      {
       "label": "bergwork-texte",
@@ -3808,7 +3782,7 @@
       "bereich": "",
       "name": "bergwork texte",
       "seit": "10:23",
-      "min": 17
+      "min": 27
      },
      {
       "label": "pdf-folge-allein",
@@ -3816,7 +3790,7 @@
       "bereich": "PDF-Editor",
       "name": "pdf folge allein",
       "seit": "10:26",
-      "min": 14
+      "min": 24
      },
      {
       "label": "hcscan-klick",
@@ -3824,7 +3798,7 @@
       "bereich": "",
       "name": "hcscan klick",
       "seit": "10:38",
-      "min": 2
+      "min": 12
      },
      {
       "label": "profil-gkprof90",
@@ -3833,14 +3807,14 @@
       "name": "profil gkprof90",
       "prio": "nachrang",
       "seit": "09:42",
-      "min": 58
+      "min": 68
      }
     ],
     "plan": [
      {
       "unit": "himmelcad-sccache-waechter",
       "service": "himmelcad-sccache-waechter.service",
-      "wann": "2026-12-26T10:41+01:00",
+      "wann": "2026-12-26T10:51+01:00",
       "wo": "laptop",
       "text": "Geplanter Lauf: himmelcad sccache waechter",
       "gestartet_von": "laptop"
@@ -3902,10 +3876,10 @@
       "gestartet_von": "laptop"
      }
     ],
-    "load5": 27.67,
-    "ram_frei": 11.0,
+    "load5": 11.77,
+    "ram_frei": 13.3,
     "platte_frei": 25,
-    "auslastung": 3.46,
+    "auslastung": 1.47,
     "zustand": "überlastet",
     "kalender": [
      {
@@ -4684,50 +4658,27 @@
       "typ": "fertig"
      },
      {
-      "label": "live-land75",
-      "art": "Lauf",
-      "bereich": "",
-      "name": "live land75",
-      "prio": "vorrang",
-      "seit": "10:20",
-      "min": 20,
-      "s": "2026-12-26T10:20+01:00",
-      "e": "2026-12-26T10:43+01:00",
-      "typ": "laeuft"
-     },
-     {
-      "label": "textfehler-lang-vergleich (ueberzaehlig)",
-      "art": "Lauf",
-      "bereich": "",
-      "name": "textfehler lang vergleich (ueberzaehlig)",
-      "prio": "vorrang",
-      "seit": "10:34",
-      "min": 6,
-      "s": "2026-12-26T10:34+01:00",
-      "e": "2026-12-26T10:43+01:00",
-      "typ": "laeuft"
-     },
-     {
       "label": "land push gpu wolke-rahmen-land",
       "art": "Lauf",
       "bereich": "",
       "name": "land push gpu wolke rahmen land",
       "prio": "vorrang",
       "seit": "10:38",
-      "min": 2,
+      "min": 12,
       "s": "2026-12-26T10:38+01:00",
-      "e": "2026-12-26T10:44+01:00",
+      "e": "2026-12-26T10:53+01:00",
       "typ": "laeuft"
      },
      {
-      "label": "maurer-probeprojekt (ueberzaehlig)",
-      "art": "Lauf",
-      "bereich": "",
-      "name": "maurer probeprojekt (ueberzaehlig)",
+      "label": "k0227-hoehenlage-messung",
+      "art": "Messung",
+      "bereich": "Builder: Fixes aus deiner Kritik",
+      "name": "k0227 hoehenlage messung",
       "prio": "vorrang",
-      "seit": "10:40",
-      "s": "2026-12-26T10:40+01:00",
-      "e": "2026-12-26T10:46+01:00",
+      "seit": "10:45",
+      "min": 5,
+      "s": "2026-12-26T10:45+01:00",
+      "e": "2026-12-26T10:53+01:00",
       "typ": "laeuft"
      },
      {
@@ -4736,20 +4687,20 @@
       "bereich": "",
       "label": "himmelcad-sccache-waechter",
       "typ": "geplant",
-      "s": "2026-12-26T10:41+01:00",
-      "e": "2026-12-26T11:11+01:00",
+      "s": "2026-12-26T10:51+01:00",
+      "e": "2026-12-26T11:21+01:00",
       "dauer_bekannt": false
      },
      {
-      "label": "k0227-commit",
-      "art": "Commit-Prüfung",
+      "label": "k0227-ansichten-start",
+      "art": "Lauf",
       "bereich": "Builder: Fixes aus deiner Kritik",
-      "name": "k0227 commit",
+      "name": "k0227 ansichten start",
       "prio": "vorrang",
-      "seit": "10:37",
-      "min": 3,
-      "s": "2026-12-26T10:43+01:00",
-      "e": "2026-12-26T10:53+01:00",
+      "seit": "10:46",
+      "min": 4,
+      "s": "2026-12-26T10:53+01:00",
+      "e": "2026-12-26T10:59+01:00",
       "typ": "geschaetzt"
      },
      {
@@ -4758,10 +4709,10 @@
       "bereich": "Builder: Fixes aus deiner Kritik",
       "name": "k0227 rechteck takt",
       "prio": "vorrang",
-      "seit": "10:38",
-      "min": 2,
-      "s": "2026-12-26T10:43+01:00",
-      "e": "2026-12-26T10:49+01:00",
+      "seit": "10:47",
+      "min": 3,
+      "s": "2026-12-26T10:53+01:00",
+      "e": "2026-12-26T10:59+01:00",
       "typ": "geschaetzt"
      },
      {
@@ -4771,9 +4722,9 @@
       "name": "umbau abnahme27",
       "prio": "vorrang",
       "seit": "10:26",
-      "min": 14,
-      "s": "2026-12-26T10:44+01:00",
-      "e": "2026-12-26T10:48+01:00",
+      "min": 24,
+      "s": "2026-12-26T10:59+01:00",
+      "e": "2026-12-26T11:03+01:00",
       "typ": "geschaetzt"
      },
      {
@@ -4782,9 +4733,9 @@
       "bereich": "",
       "name": "handy probe",
       "seit": "09:54",
-      "min": 46,
-      "s": "2026-12-26T10:46+01:00",
-      "e": "2026-12-26T10:50+01:00",
+      "min": 56,
+      "s": "2026-12-26T10:59+01:00",
+      "e": "2026-12-26T11:03+01:00",
       "typ": "geschaetzt"
      },
      {
@@ -4793,9 +4744,9 @@
       "bereich": "",
       "name": "bergwork hero",
       "seit": "10:13",
-      "min": 27,
-      "s": "2026-12-26T10:48+01:00",
-      "e": "2026-12-26T10:54+01:00",
+      "min": 37,
+      "s": "2026-12-26T11:03+01:00",
+      "e": "2026-12-26T11:08+01:00",
       "typ": "geschaetzt"
      },
      {
@@ -4804,9 +4755,9 @@
       "bereich": "",
       "name": "img review2 chromium",
       "seit": "10:13",
-      "min": 27,
-      "s": "2026-12-26T10:49+01:00",
-      "e": "2026-12-26T10:54+01:00",
+      "min": 37,
+      "s": "2026-12-26T11:03+01:00",
+      "e": "2026-12-26T11:09+01:00",
       "typ": "geschaetzt"
      },
      {
@@ -4815,9 +4766,9 @@
       "bereich": "",
       "name": "bergwork texte",
       "seit": "10:23",
-      "min": 17,
-      "s": "2026-12-26T10:50+01:00",
-      "e": "2026-12-26T10:53+01:00",
+      "min": 27,
+      "s": "2026-12-26T11:08+01:00",
+      "e": "2026-12-26T11:11+01:00",
       "typ": "geschaetzt"
      },
      {
@@ -4826,9 +4777,9 @@
       "bereich": "PDF-Editor",
       "name": "pdf folge allein",
       "seit": "10:26",
-      "min": 14,
-      "s": "2026-12-26T10:53+01:00",
-      "e": "2026-12-26T10:59+01:00",
+      "min": 24,
+      "s": "2026-12-26T11:09+01:00",
+      "e": "2026-12-26T11:14+01:00",
       "typ": "geschaetzt"
      },
      {
@@ -4837,9 +4788,9 @@
       "bereich": "",
       "name": "hcscan klick",
       "seit": "10:38",
-      "min": 2,
-      "s": "2026-12-26T10:53+01:00",
-      "e": "2026-12-26T10:57+01:00",
+      "min": 12,
+      "s": "2026-12-26T11:11+01:00",
+      "e": "2026-12-26T11:15+01:00",
       "typ": "geschaetzt"
      },
      {
@@ -4849,9 +4800,9 @@
       "name": "profil gkprof90",
       "prio": "nachrang",
       "seit": "09:42",
-      "min": 58,
-      "s": "2026-12-26T10:54+01:00",
-      "e": "2026-12-26T10:57+01:00",
+      "min": 68,
+      "s": "2026-12-26T11:14+01:00",
+      "e": "2026-12-26T11:17+01:00",
       "typ": "geschaetzt"
      },
      {
@@ -4939,40 +4890,30 @@
     "rolle": "Läuft immer. Nachtläufe, Rust-Builds, Landungen über die Flotte, Brücke zu den Oracle-Maschinen, Autodeploy der Websites.",
     "laeuft": [
      {
-      "label": "flotte-k0227-ausschnitt-kopie-node",
+      "label": "flotte-img-review-graphit",
       "art": "Lauf",
       "bereich": "",
-      "name": "flotte k0227 ausschnitt kopie node",
-      "prio": "vorrang",
-      "seit": "10:35",
-      "min": 5
-     },
-     {
-      "label": "flotte-k0227-hoehenlage-pc3",
-      "art": "Lauf",
-      "bereich": "",
-      "name": "flotte k0227 hoehenlage pc3",
-      "prio": "vorrang",
-      "seit": "10:35",
-      "min": 5
+      "name": "flotte img review graphit",
+      "seit": "10:48",
+      "min": 2
      }
     ],
     "wartet": [],
     "plan": [
      {
-      "unit": "fernwork-betroffen",
-      "service": "fernwork-betroffen.service",
-      "wann": "2026-12-26T10:41+01:00",
+      "unit": "himmelcad-sccache-waechter",
+      "service": "himmelcad-sccache-waechter.service",
+      "wann": "2026-12-26T10:51+01:00",
       "wo": "pc",
-      "text": "Geplanter Lauf: fernwork betroffen",
+      "text": "Geplanter Lauf: himmelcad sccache waechter",
       "gestartet_von": "pc"
      },
      {
-      "unit": "himmelcad-sccache-waechter",
-      "service": "himmelcad-sccache-waechter.service",
-      "wann": "2026-12-26T10:41+01:00",
+      "unit": "fernwork-betroffen",
+      "service": "fernwork-betroffen.service",
+      "wann": "2026-12-26T10:53+01:00",
       "wo": "pc",
-      "text": "Geplanter Lauf: himmelcad sccache waechter",
+      "text": "Geplanter Lauf: fernwork betroffen",
       "gestartet_von": "pc"
      },
      {
@@ -5052,28 +4993,12 @@
       "gestartet_von": "pc"
      }
     ],
-    "load5": 12.34,
-    "ram_frei": 7.1,
-    "platte_frei": 204,
-    "auslastung": 3.08,
+    "load5": 9.37,
+    "ram_frei": 7.9,
+    "platte_frei": 206,
+    "auslastung": 2.34,
     "zustand": "überlastet",
     "kalender": [
-     {
-      "art": "Lauf",
-      "bereich": "",
-      "name": "formen unit",
-      "s": "2026-12-25T16:38+01:00",
-      "e": "2026-12-25T16:48+01:00",
-      "typ": "fertig"
-     },
-     {
-      "art": "Lauf",
-      "bereich": "",
-      "name": "flotte vite probe",
-      "s": "2026-12-25T16:42+01:00",
-      "e": "2026-12-25T16:46+01:00",
-      "typ": "fertig"
-     },
      {
       "art": "Lauf",
       "bereich": "Fernwork",
@@ -5669,38 +5594,32 @@
       "typ": "fertig"
      },
      {
-      "label": "flotte-k0227-ausschnitt-kopie-node",
       "art": "Lauf",
       "bereich": "",
       "name": "flotte k0227 ausschnitt kopie node",
-      "prio": "vorrang",
-      "seit": "10:35",
-      "min": 5,
       "s": "2026-12-26T10:35+01:00",
-      "e": "2026-12-26T10:43+01:00",
-      "typ": "laeuft"
+      "e": "2026-12-26T10:47+01:00",
+      "typ": "fertig",
+      "rot": true
      },
      {
-      "label": "flotte-k0227-hoehenlage-pc3",
       "art": "Lauf",
       "bereich": "",
       "name": "flotte k0227 hoehenlage pc3",
-      "prio": "vorrang",
-      "seit": "10:35",
-      "min": 5,
       "s": "2026-12-26T10:35+01:00",
-      "e": "2026-12-26T10:43+01:00",
-      "typ": "laeuft"
+      "e": "2026-12-26T10:47+01:00",
+      "typ": "fertig"
      },
      {
-      "art": "",
-      "name": "Geplanter Lauf: fernwork betroffen",
+      "label": "flotte-img-review-graphit",
+      "art": "Lauf",
       "bereich": "",
-      "label": "fernwork-betroffen",
-      "typ": "geplant",
-      "s": "2026-12-26T10:41+01:00",
-      "e": "2026-12-26T11:11+01:00",
-      "dauer_bekannt": false
+      "name": "flotte img review graphit",
+      "seit": "10:48",
+      "min": 2,
+      "s": "2026-12-26T10:48+01:00",
+      "e": "2026-12-26T10:56+01:00",
+      "typ": "laeuft"
      },
      {
       "art": "",
@@ -5708,8 +5627,18 @@
       "bereich": "",
       "label": "himmelcad-sccache-waechter",
       "typ": "geplant",
-      "s": "2026-12-26T10:41+01:00",
-      "e": "2026-12-26T11:11+01:00",
+      "s": "2026-12-26T10:51+01:00",
+      "e": "2026-12-26T11:21+01:00",
+      "dauer_bekannt": false
+     },
+     {
+      "art": "",
+      "name": "Geplanter Lauf: fernwork betroffen",
+      "bereich": "",
+      "label": "fernwork-betroffen",
+      "typ": "geplant",
+      "s": "2026-12-26T10:53+01:00",
+      "e": "2026-12-26T11:23+01:00",
       "dauer_bekannt": false
      },
      {
@@ -5822,7 +5751,7 @@
       "art": "UI-Test",
       "bereich": "Builder: Fixes aus deiner Kritik",
       "name": "k0227 ausschnitt kop",
-      "min": 1,
+      "min": 11,
       "platz": "6"
      },
      {
@@ -5830,44 +5759,27 @@
       "art": "Lauf",
       "bereich": "",
       "name": "abbr sp31",
-      "min": 3,
+      "min": 13,
       "platz": "4"
-     },
-     {
-      "label": "assembler-asm-h-1900",
-      "art": "Lauf",
-      "bereich": "",
-      "name": "assembler asm h 1900",
-      "min": 4,
-      "platz": "1"
      },
      {
       "label": "hcscan-korrektur-h6",
       "art": "Lauf",
       "bereich": "",
       "name": "hcscan korrektur h6",
-      "min": 4,
+      "min": 14,
       "platz": "3"
      }
     ],
     "wartet": [],
     "plan": [],
-    "load5": 45.63,
-    "ram_frei": 31.4,
-    "platte_frei": 40,
-    "auslastung": 2.85,
+    "load5": 60.87,
+    "ram_frei": 36.7,
+    "platte_frei": 35,
+    "auslastung": 3.8,
     "zustand": "überlastet",
-    "plaetze": 4,
+    "plaetze": 3,
     "kalender": [
-     {
-      "art": "UI-Test",
-      "bereich": "",
-      "name": "probe1515 voll",
-      "s": "2026-12-25T15:15+01:00",
-      "e": "2026-12-25T16:42+01:00",
-      "typ": "fertig",
-      "rot": true
-     },
      {
       "art": "Lauf",
       "bereich": "Builder: Fixes aus deiner Kritik",
@@ -7948,25 +7860,23 @@
       "typ": "fertig"
      },
      {
-      "label": "assembler-asm-h-1900",
       "art": "Lauf",
       "bereich": "",
       "name": "assembler asm h 1900",
-      "min": 4,
-      "platz": "1",
       "s": "2026-12-26T10:36+01:00",
-      "e": "2026-12-26T10:43+01:00",
-      "typ": "laeuft"
+      "e": "2026-12-26T10:49+01:00",
+      "typ": "fertig",
+      "rot": true
      },
      {
       "label": "hcscan-korrektur-h6",
       "art": "Lauf",
       "bereich": "",
       "name": "hcscan korrektur h6",
-      "min": 4,
+      "min": 14,
       "platz": "3",
       "s": "2026-12-26T10:36+01:00",
-      "e": "2026-12-26T10:43+01:00",
+      "e": "2026-12-26T10:53+01:00",
       "typ": "laeuft"
      },
      {
@@ -7974,10 +7884,10 @@
       "art": "Lauf",
       "bereich": "",
       "name": "abbr sp31",
-      "min": 3,
+      "min": 13,
       "platz": "4",
       "s": "2026-12-26T10:37+01:00",
-      "e": "2026-12-26T10:44+01:00",
+      "e": "2026-12-26T10:53+01:00",
       "typ": "laeuft"
      },
      {
@@ -7985,11 +7895,19 @@
       "art": "UI-Test",
       "bereich": "Builder: Fixes aus deiner Kritik",
       "name": "k0227 ausschnitt kop",
-      "min": 1,
+      "min": 11,
       "platz": "6",
       "s": "2026-12-26T10:39+01:00",
-      "e": "2026-12-26T10:51+01:00",
+      "e": "2026-12-26T10:53+01:00",
       "typ": "laeuft"
+     },
+     {
+      "art": "UI-Test",
+      "bereich": "Builder: Fixes aus deiner Kritik",
+      "name": "k0227 hoehenlage",
+      "s": "2026-12-26T10:42+01:00",
+      "e": "2026-12-26T10:47+01:00",
+      "typ": "fertig"
      }
     ]
    },
@@ -8018,8 +7936,8 @@
       "dauer": 181
      }
     ],
-    "load5": 19.96,
-    "ram_frei": 18.1,
+    "load5": 19.93,
+    "ram_frei": 20.2,
     "platte_frei": 25,
     "auslastung": 1.25,
     "zustand": "ausgelastet",
@@ -8028,156 +7946,224 @@
      {
       "label": "spec pdf-paste-after",
       "art": "Fernwork-Test",
-      "min": 85,
+      "min": 95,
       "bereich": "PDF-Editor",
       "name": "pdf paste after"
      },
      {
       "label": "spec pdf-measure-mixed-scales",
       "art": "Fernwork-Test",
-      "min": 78,
+      "min": 88,
       "bereich": "PDF-Editor",
       "name": "pdf measure mixed scales"
      },
      {
-      "label": "spec pdf-live-chain-and-comment",
-      "art": "Fernwork-Test",
-      "min": 72,
-      "bereich": "PDF-Editor",
-      "name": "pdf live chain and comment"
-     },
-     {
       "label": "spec pdf-touch-markup",
       "art": "Fernwork-Test",
-      "min": 63,
+      "min": 73,
       "bereich": "PDF-Editor",
       "name": "pdf touch markup"
      },
      {
       "label": "spec pdf-touch-marku",
       "art": "Fernwork-Test",
-      "min": 63,
+      "min": 73,
       "bereich": "PDF-Editor",
       "name": "pdf touch marku"
      },
      {
       "label": "spec pdf-group-stays-toge",
       "art": "Fernwork-Test",
-      "min": 52,
+      "min": 62,
       "bereich": "PDF-Editor",
       "name": "pdf group stays toge"
      },
      {
       "label": "spec pdf-edit-state-seque",
       "art": "Fernwork-Test",
-      "min": 14,
+      "min": 24,
       "bereich": "PDF-Editor",
       "name": "pdf edit state seque"
      },
      {
-      "label": "unit",
+      "label": "spec zz-zeichnen",
       "art": "Fernwork-Test",
-      "min": 11,
+      "min": 9,
       "bereich": "Fernwork",
-      "name": "unit"
+      "name": "zz zeichnen"
      },
      {
-      "label": "spec pdf-refused-change-i",
+      "label": "spec zz-zeichnen",
       "art": "Fernwork-Test",
-      "min": 11,
+      "min": 9,
+      "bereich": "Fernwork",
+      "name": "zz zeichnen"
+     },
+     {
+      "label": "spec zz-zeichnen",
+      "art": "Fernwork-Test",
+      "min": 9,
+      "bereich": "Fernwork",
+      "name": "zz zeichnen"
+     },
+     {
+      "label": "spec zz-zeichnen",
+      "art": "Fernwork-Test",
+      "min": 9,
+      "bereich": "Fernwork",
+      "name": "zz zeichnen"
+     },
+     {
+      "label": "spec pdf-rotated-fram",
+      "art": "Fernwork-Test",
+      "min": 9,
       "bereich": "PDF-Editor",
-      "name": "pdf refused change i"
+      "name": "pdf rotated fram"
+     },
+     {
+      "label": "affected --critical",
+      "art": "Fernwork-Test",
+      "min": 5,
+      "bereich": "Fernwork",
+      "name": "  critical"
+     },
+     {
+      "label": "spec pdf-live-chain-and-comment",
+      "art": "Fernwork-Test",
+      "min": 5,
+      "bereich": "PDF-Editor",
+      "name": "pdf live chain and comment"
      }
     ],
     "kalender": [
      {
       "label": "spec pdf-paste-after",
       "art": "Fernwork-Test",
-      "min": 85,
+      "min": 95,
       "bereich": "PDF-Editor",
       "name": "pdf paste after",
       "s": "2026-12-26T09:15+01:00",
-      "e": "2026-12-26T10:50+01:00",
+      "e": "2026-12-26T11:00+01:00",
       "typ": "laeuft"
      },
      {
       "label": "spec pdf-measure-mixed-scales",
       "art": "Fernwork-Test",
-      "min": 78,
+      "min": 88,
       "bereich": "PDF-Editor",
       "name": "pdf measure mixed scales",
       "s": "2026-12-26T09:22+01:00",
-      "e": "2026-12-26T10:50+01:00",
-      "typ": "laeuft"
-     },
-     {
-      "label": "spec pdf-live-chain-and-comment",
-      "art": "Fernwork-Test",
-      "min": 72,
-      "bereich": "PDF-Editor",
-      "name": "pdf live chain and comment",
-      "s": "2026-12-26T09:28+01:00",
-      "e": "2026-12-26T10:50+01:00",
+      "e": "2026-12-26T11:00+01:00",
       "typ": "laeuft"
      },
      {
       "label": "spec pdf-touch-markup",
       "art": "Fernwork-Test",
-      "min": 63,
+      "min": 73,
       "bereich": "PDF-Editor",
       "name": "pdf touch markup",
       "s": "2026-12-26T09:37+01:00",
-      "e": "2026-12-26T10:50+01:00",
+      "e": "2026-12-26T11:00+01:00",
       "typ": "laeuft"
      },
      {
       "label": "spec pdf-touch-marku",
       "art": "Fernwork-Test",
-      "min": 63,
+      "min": 73,
       "bereich": "PDF-Editor",
       "name": "pdf touch marku",
       "s": "2026-12-26T09:37+01:00",
-      "e": "2026-12-26T10:50+01:00",
+      "e": "2026-12-26T11:00+01:00",
       "typ": "laeuft"
      },
      {
       "label": "spec pdf-group-stays-toge",
       "art": "Fernwork-Test",
-      "min": 52,
+      "min": 62,
       "bereich": "PDF-Editor",
       "name": "pdf group stays toge",
       "s": "2026-12-26T09:48+01:00",
-      "e": "2026-12-26T10:50+01:00",
+      "e": "2026-12-26T11:00+01:00",
       "typ": "laeuft"
      },
      {
       "label": "spec pdf-edit-state-seque",
       "art": "Fernwork-Test",
-      "min": 14,
+      "min": 24,
       "bereich": "PDF-Editor",
       "name": "pdf edit state seque",
       "s": "2026-12-26T10:26+01:00",
-      "e": "2026-12-26T10:50+01:00",
+      "e": "2026-12-26T11:00+01:00",
       "typ": "laeuft"
      },
      {
-      "label": "unit",
+      "label": "spec zz-zeichnen",
       "art": "Fernwork-Test",
-      "min": 11,
+      "min": 9,
       "bereich": "Fernwork",
-      "name": "unit",
-      "s": "2026-12-26T10:29+01:00",
-      "e": "2026-12-26T10:50+01:00",
+      "name": "zz zeichnen",
+      "s": "2026-12-26T10:41+01:00",
+      "e": "2026-12-26T11:00+01:00",
       "typ": "laeuft"
      },
      {
-      "label": "spec pdf-refused-change-i",
+      "label": "spec zz-zeichnen",
       "art": "Fernwork-Test",
-      "min": 11,
+      "min": 9,
+      "bereich": "Fernwork",
+      "name": "zz zeichnen",
+      "s": "2026-12-26T10:41+01:00",
+      "e": "2026-12-26T11:00+01:00",
+      "typ": "laeuft"
+     },
+     {
+      "label": "spec zz-zeichnen",
+      "art": "Fernwork-Test",
+      "min": 9,
+      "bereich": "Fernwork",
+      "name": "zz zeichnen",
+      "s": "2026-12-26T10:41+01:00",
+      "e": "2026-12-26T11:00+01:00",
+      "typ": "laeuft"
+     },
+     {
+      "label": "spec zz-zeichnen",
+      "art": "Fernwork-Test",
+      "min": 9,
+      "bereich": "Fernwork",
+      "name": "zz zeichnen",
+      "s": "2026-12-26T10:41+01:00",
+      "e": "2026-12-26T11:00+01:00",
+      "typ": "laeuft"
+     },
+     {
+      "label": "spec pdf-rotated-fram",
+      "art": "Fernwork-Test",
+      "min": 9,
       "bereich": "PDF-Editor",
-      "name": "pdf refused change i",
-      "s": "2026-12-26T10:29+01:00",
-      "e": "2026-12-26T10:50+01:00",
+      "name": "pdf rotated fram",
+      "s": "2026-12-26T10:41+01:00",
+      "e": "2026-12-26T11:00+01:00",
+      "typ": "laeuft"
+     },
+     {
+      "label": "affected --critical",
+      "art": "Fernwork-Test",
+      "min": 5,
+      "bereich": "Fernwork",
+      "name": "  critical",
+      "s": "2026-12-26T10:45+01:00",
+      "e": "2026-12-26T11:00+01:00",
+      "typ": "laeuft"
+     },
+     {
+      "label": "spec pdf-live-chain-and-comment",
+      "art": "Fernwork-Test",
+      "min": 5,
+      "bereich": "PDF-Editor",
+      "name": "pdf live chain and comment",
+      "s": "2026-12-26T10:45+01:00",
+      "e": "2026-12-26T11:00+01:00",
       "typ": "laeuft"
      },
      {
@@ -8231,9 +8217,9 @@
   ],
   "landezug": {
    "spitze": "wolke-rahmen",
-   "seit": 19,
+   "seit": 29,
    "pruefung": 1,
-   "wartend": 5,
+   "wartend": 6,
    "prueft": [
     "wolke-rahmen"
    ]
