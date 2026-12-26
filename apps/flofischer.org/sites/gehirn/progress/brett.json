@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-26T21:05:44+01:00",
+ "stand": "2026-12-26T21:11:00+01:00",
  "env": "11f2da0d-e3f1-4e3b-9ff9-58f1ba7e359a",
  "repos": [
   {
@@ -486,7 +486,7 @@
    "titel": "F12 Fenster auf andere Bildschirme (Rest)",
    "status": "arbeit",
    "wer": "BUILDER UMBAU",
-   "notiz": "Probe Firmenmanager als eigenes Fenster gebaut, letzter Rundgang wartet am Laptop auf Platz",
+   "notiz": "Export-Manager und Apply transformation öffnen sich seit 20:59 als eigene Fenster (auf main), Wiederöffnen an gleicher Stelle drin; Neustart-Test auch auf kleinerem Bildschirm wartet am Laptop auf Platz, Windows erst bei neuer Version. Als Nächstes Bibliothek als eigenes Fenster (erst Tempo messen)",
    "erklaerung": "Der Rest von F12: Auch ausgekoppelte Panels und Funktionsfenster sollen echte Fenster werden, die man auf andere Bildschirme ziehen kann. Heute sind nur Haupt- und Layoutfenster echte Fenster. Als Probe ist der Firmenmanager als eigenes Fenster gebaut und wird gerade durchgemessen. Danach entscheidet der Umbau-Chef, ob weitere Fenster so umgestellt werden. Bewusst wird nichts versprochen, weil es tief ins Fenstersystem eingreift."
   },
   {
@@ -3216,7 +3216,7 @@
    "tid": "d6e9d5cc-226a-499d-97ff-8e4d855af672",
    "tut": "Assembler 0.1.42 gebaut und auf Windows geprüft, Download-Eintrag auf der Website wird übernommen (zuletzt noch 0.1.41); Import-Fehler im nächsten Paket behoben, Klickproben laufen; Ruhe bis So 13:00, nur Tempo-Messung heute 22:55",
    "lage": "laeuft",
-   "zuletzt": "21:01",
+   "zuletzt": "21:07",
    "wartet": "dein Zeichen für win und Landungen"
   },
   {
@@ -3258,7 +3258,7 @@
    "tut": "Absturz-Fix und gemeinsame Landung; Messung zum geretteten Text startet 21:31 am Laptop, Einschätzung zum Browser bis 21:15",
    "lage": "wartet",
    "wartet": "Kinder",
-   "zuletzt": "20:57"
+   "zuletzt": "21:08"
   },
   {
    "id": "k-text",
@@ -3269,7 +3269,7 @@
    "tut": "Messlücke geschlossen, große Karte 1,3 s, Bericht mit beiden Zahlen",
    "lage": "laeuft",
    "wartet": "Messfenster 15:30",
-   "zuletzt": "21:03"
+   "zuletzt": "21:08"
   },
   {
    "id": "k-pdfium",
@@ -3331,10 +3331,10 @@
    "projekt": "rechner",
    "titel": "STABSCHEF",
    "tid": "159b1655-7edd-4a1c-b9ac-e5b661fe4ea3",
-   "tut": "Hausmodell-Messung am leeren Laptop seit 20:21 (gut 1 Std., bricht ab, wenn du dich an den Builder setzt); PDF: Vergleichslauf bis 20:40, geretteter Text nach Neustart bis 21:15 geklärt; dritte PDF-Runde startet 20:40",
+   "tut": "PDF mobil: Korrektur für langsamen Speicher in Prüfung (Einzeltests laufen); roter Pfeiltasten-Test ist alter, seltener Fehler und blockiert die Freigabe 22:00 nicht; Hausmodell-Messung am Laptop läuft",
    "lage": "laeuft",
    "wartet": "",
-   "zuletzt": "21:01"
+   "zuletzt": "21:06"
   },
   {
    "id": "k-winpruefer",
@@ -3650,7 +3650,7 @@
    "tid": "thread:delegated-task:command%3Amcp%3A5a4d5e06-8103-4c12-87d7-85183d737a8b%3Adelegate-task%3Ab7090ef8-b28e-443b-ad87-e8bf24d6626c",
    "tut": "PDF mobil: Zweittab, Zurück-Taste, Griffe",
    "lage": "laeuft",
-   "zuletzt": "20:58"
+   "zuletzt": "21:06"
   },
   {
    "id": "k-nachbau1",
@@ -4065,7 +4065,7 @@
   }
  ],
  "rechner": {
-  "stand": "2026-12-26T21:05:32+01:00",
+  "stand": "2026-12-26T21:10:36+01:00",
   "maschinen": [
    {
     "id": "laptop",
@@ -4086,7 +4086,7 @@
       "name": "hausmodell tempo (war exklusiv bis 20:51, danach geteilt)",
       "prio": "vorrang",
       "seit": "20:36",
-      "min": 29
+      "min": 34
      }
     ],
     "wartet": [
@@ -4097,7 +4097,7 @@
       "name": "hausmodell tempo",
       "prio": "vorrang",
       "seit": "20:59",
-      "min": 6,
+      "min": 11,
       "allein": true
      },
      {
@@ -4106,7 +4106,7 @@
       "bereich": "",
       "name": "speicher bild",
       "seit": "19:11",
-      "min": 114,
+      "min": 119,
       "reserviert": true
      },
      {
@@ -4116,7 +4116,7 @@
       "name": "public gegenprobe",
       "prio": "nachrang",
       "seit": "20:18",
-      "min": 47,
+      "min": 52,
       "reserviert": true
      }
     ],
@@ -4124,7 +4124,7 @@
      {
       "unit": "himmelcad-sccache-waechter",
       "service": "himmelcad-sccache-waechter.service",
-      "wann": "2026-12-26T21:06+01:00",
+      "wann": "2026-12-26T21:11+01:00",
       "wo": "laptop",
       "text": "Geplanter Lauf: himmelcad sccache waechter",
       "gestartet_von": "laptop"
@@ -4146,10 +4146,10 @@
       "gestartet_von": "laptop"
      }
     ],
-    "load5": 4.6,
+    "load5": 3.68,
     "ram_frei": 14.3,
     "platte_frei": 30,
-    "auslastung": 0.57,
+    "auslastung": 0.46,
     "zustand": "frei",
     "kalender": [
      {
@@ -5275,9 +5275,9 @@
       "name": "hausmodell tempo (war exklusiv bis 20:51, danach geteilt)",
       "prio": "vorrang",
       "seit": "20:36",
-      "min": 29,
+      "min": 34,
       "s": "2026-12-26T20:36+01:00",
-      "e": "2026-12-26T21:08+01:00",
+      "e": "2026-12-26T21:13+01:00",
       "typ": "laeuft"
      },
      {
@@ -5286,8 +5286,8 @@
       "bereich": "",
       "label": "himmelcad-sccache-waechter",
       "typ": "geplant",
-      "s": "2026-12-26T21:06+01:00",
-      "e": "2026-12-26T21:36+01:00",
+      "s": "2026-12-26T21:11+01:00",
+      "e": "2026-12-26T21:41+01:00",
       "dauer_bekannt": false
      },
      {
@@ -5297,10 +5297,10 @@
       "name": "hausmodell tempo",
       "prio": "vorrang",
       "seit": "20:59",
-      "min": 6,
+      "min": 11,
       "allein": true,
-      "s": "2026-12-26T21:08+01:00",
-      "e": "2026-12-26T21:13+01:00",
+      "s": "2026-12-26T21:13+01:00",
+      "e": "2026-12-26T21:18+01:00",
       "typ": "geschaetzt"
      },
      {
@@ -5344,7 +5344,7 @@
       "name": "fang hauskante",
       "prio": "vorrang",
       "seit": "21:04",
-      "min": 1
+      "min": 6
      },
      {
       "label": "pdf-probe",
@@ -5353,7 +5353,7 @@
       "name": "pdf probe",
       "prio": "vorrang",
       "seit": "21:04",
-      "min": 1
+      "min": 6
      }
     ],
     "wartet": [],
@@ -5361,7 +5361,7 @@
      {
       "unit": "himmelcad-sccache-waechter",
       "service": "himmelcad-sccache-waechter.service",
-      "wann": "2026-12-26T21:05+01:00",
+      "wann": "2026-12-26T21:11+01:00",
       "wo": "pc",
       "text": "Geplanter Lauf: himmelcad sccache waechter",
       "gestartet_von": "pc"
@@ -5369,7 +5369,7 @@
      {
       "unit": "fernwork-betroffen",
       "service": "fernwork-betroffen.service",
-      "wann": "2026-12-26T21:06+01:00",
+      "wann": "2026-12-26T21:12+01:00",
       "wo": "pc",
       "text": "Geplanter Lauf: fernwork betroffen",
       "gestartet_von": "pc"
@@ -5419,21 +5419,12 @@
       "gestartet_von": "pc"
      }
     ],
-    "load5": 17.92,
-    "ram_frei": 5.4,
-    "platte_frei": 172,
-    "auslastung": 4.48,
+    "load5": 17.26,
+    "ram_frei": 2.8,
+    "platte_frei": 171,
+    "auslastung": 4.32,
     "zustand": "überlastet",
     "kalender": [
-     {
-      "art": "Lauf",
-      "bereich": "PhotoLab",
-      "name": "photolab abbrueche 1",
-      "s": "2026-12-26T02:54+01:00",
-      "e": "2026-12-26T03:09+01:00",
-      "typ": "fertig",
-      "rot": true
-     },
      {
       "art": "Lauf",
       "bereich": "PhotoLab",
@@ -6396,9 +6387,9 @@
       "name": "fang hauskante",
       "prio": "vorrang",
       "seit": "21:04",
-      "min": 1,
+      "min": 6,
       "s": "2026-12-26T21:04+01:00",
-      "e": "2026-12-26T21:09+01:00",
+      "e": "2026-12-26T21:13+01:00",
       "typ": "laeuft"
      },
      {
@@ -6408,7 +6399,7 @@
       "name": "pdf probe",
       "prio": "vorrang",
       "seit": "21:04",
-      "min": 1,
+      "min": 6,
       "s": "2026-12-26T21:04+01:00",
       "e": "2026-12-26T21:23+01:00",
       "typ": "laeuft"
@@ -6419,8 +6410,8 @@
       "bereich": "",
       "label": "himmelcad-sccache-waechter",
       "typ": "geplant",
-      "s": "2026-12-26T21:05+01:00",
-      "e": "2026-12-26T21:35+01:00",
+      "s": "2026-12-26T21:11+01:00",
+      "e": "2026-12-26T21:41+01:00",
       "dauer_bekannt": false
      },
      {
@@ -6429,8 +6420,8 @@
       "bereich": "",
       "label": "fernwork-betroffen",
       "typ": "geplant",
-      "s": "2026-12-26T21:06+01:00",
-      "e": "2026-12-26T21:36+01:00",
+      "s": "2026-12-26T21:12+01:00",
+      "e": "2026-12-26T21:42+01:00",
       "dauer_bekannt": false
      },
      {
@@ -6499,19 +6490,19 @@
     "rolle": "HimmelCAD in der Cloud: Prüfungen vor dem Landen und UI-Tests. Hat einen eigenen Platz nur für Landungen.",
     "laeuft": [
      {
-      "label": "ui-import-workflow-d6d3d1",
-      "art": "UI-Test",
+      "label": "import-workflow",
+      "art": "Lauf",
       "bereich": "",
       "name": "import workflow",
-      "min": 13,
-      "platz": "6"
+      "min": 10,
+      "platz": "1"
      },
      {
       "label": "ui-florian-baum-4",
       "art": "UI-Test",
       "bereich": "Builder: deine Wünsche",
       "name": "florian baum 4",
-      "min": 15,
+      "min": 20,
       "platz": "3"
      },
      {
@@ -6519,63 +6510,47 @@
       "art": "Lauf",
       "bereich": "Builder: Fixes aus deiner Kritik",
       "name": "k0229 uie folge gate",
-      "min": 15,
+      "min": 20,
       "platz": "5"
-     },
-     {
-      "label": "ui-HEAD-53df2a",
-      "art": "UI-Test",
-      "bereich": "Builder",
-      "name": "HEAD",
-      "min": 17,
-      "platz": "2"
-     },
-     {
-      "label": "assembler-asm-paket1d",
-      "art": "Lauf",
-      "bereich": "",
-      "name": "assembler asm paket1d",
-      "min": 4,
-      "platz": "4"
-     },
-     {
-      "label": "land-push-fang-hauskante",
-      "art": "Landung",
-      "bereich": "",
-      "name": "fang hauskante",
-      "min": 4,
-      "platz": "land"
-     },
-     {
-      "label": "import-workflow",
-      "art": "Lauf",
-      "bereich": "",
-      "name": "import workflow",
-      "min": 5,
-      "platz": "1"
-     }
-    ],
-    "wartet": [
-     {
-      "label": "k0228-labels-node",
-      "art": "Lauf",
-      "bereich": "Builder: Fixes aus deiner Kritik",
-      "name": "k0228 labels node",
-      "min": 3
      },
      {
       "label": "ui-k0229-bibliothek-fec004",
       "art": "UI-Test",
       "bereich": "Builder: Fixes aus deiner Kritik",
       "name": "k0229 bibliothek",
-      "min": 9
+      "min": 3,
+      "platz": "4"
+     },
+     {
+      "label": "k0228-labels-node",
+      "art": "Lauf",
+      "bereich": "Builder: Fixes aus deiner Kritik",
+      "name": "k0228 labels node",
+      "min": 3,
+      "platz": "2"
+     }
+    ],
+    "wartet": [
+     {
+      "label": "assembler-asm-paket1e",
+      "art": "Lauf",
+      "bereich": "",
+      "name": "assembler asm paket1e",
+      "min": 1
+     },
+     {
+      "label": "k0229-wgruen",
+      "art": "Lauf",
+      "bereich": "Builder: Fixes aus deiner Kritik",
+      "name": "k0229 wgruen",
+      "min": 3
      }
     ],
     "plan": [],
-    "load5": 100.56,
-    "ram_frei": 24.4,
-    "platte_frei": 33,
-    "auslastung": 6.29,
+    "load5": 93.3,
+    "ram_frei": 32.9,
+    "platte_frei": 32,
+    "auslastung": 5.83,
     "zustand": "überlastet",
     "plaetze": 4,
     "kalender": [
@@ -6586,15 +6561,6 @@
       "s": "2026-12-26T02:45+01:00",
       "e": "2026-12-26T03:54+01:00",
       "typ": "fertig"
-     },
-     {
-      "art": "UI-Test",
-      "bereich": "Builder-Umbau",
-      "name": "umbau klick reihe ro",
-      "s": "2026-12-26T03:04+01:00",
-      "e": "2026-12-26T03:08+01:00",
-      "typ": "fertig",
-      "rot": true
      },
      {
       "art": "Lauf",
@@ -9324,15 +9290,13 @@
       "typ": "fertig"
      },
      {
-      "label": "ui-HEAD-53df2a",
       "art": "UI-Test",
       "bereich": "Builder",
       "name": "HEAD",
-      "min": 17,
-      "platz": "2",
       "s": "2026-12-26T20:48+01:00",
-      "e": "2026-12-26T21:08+01:00",
-      "typ": "laeuft"
+      "e": "2026-12-26T21:06+01:00",
+      "typ": "fertig",
+      "rot": true
      },
      {
       "art": "Lauf",
@@ -9357,10 +9321,10 @@
       "art": "UI-Test",
       "bereich": "Builder: deine Wünsche",
       "name": "florian baum 4",
-      "min": 15,
+      "min": 20,
       "platz": "3",
       "s": "2026-12-26T20:50+01:00",
-      "e": "2026-12-26T21:08+01:00",
+      "e": "2026-12-26T21:13+01:00",
       "typ": "laeuft"
      },
      {
@@ -9368,22 +9332,19 @@
       "art": "Lauf",
       "bereich": "Builder: Fixes aus deiner Kritik",
       "name": "k0229 uie folge gate",
-      "min": 15,
+      "min": 20,
       "platz": "5",
       "s": "2026-12-26T20:50+01:00",
-      "e": "2026-12-26T21:08+01:00",
+      "e": "2026-12-26T21:13+01:00",
       "typ": "laeuft"
      },
      {
-      "label": "ui-import-workflow-d6d3d1",
       "art": "UI-Test",
       "bereich": "",
       "name": "import workflow",
-      "min": 13,
-      "platz": "6",
       "s": "2026-12-26T20:52+01:00",
-      "e": "2026-12-26T21:13+01:00",
-      "typ": "laeuft"
+      "e": "2026-12-26T21:10+01:00",
+      "typ": "fertig"
      },
      {
       "art": "Landung",
@@ -9394,36 +9355,42 @@
       "typ": "fertig"
      },
      {
+      "art": "Lauf",
+      "bereich": "",
+      "name": "assembler asm paket1d",
+      "s": "2026-12-26T21:00+01:00",
+      "e": "2026-12-26T21:06+01:00",
+      "typ": "fertig",
+      "rot": true
+     },
+     {
       "label": "import-workflow",
       "art": "Lauf",
       "bereich": "",
       "name": "import workflow",
-      "min": 5,
+      "min": 10,
       "platz": "1",
       "s": "2026-12-26T21:00+01:00",
-      "e": "2026-12-26T21:21+01:00",
+      "e": "2026-12-26T21:18+01:00",
       "typ": "laeuft"
      },
      {
-      "label": "assembler-asm-paket1d",
-      "art": "Lauf",
-      "bereich": "",
-      "name": "assembler asm paket1d",
-      "min": 4,
-      "platz": "4",
-      "s": "2026-12-26T21:01+01:00",
-      "e": "2026-12-26T21:09+01:00",
-      "typ": "laeuft"
-     },
-     {
-      "label": "land-push-fang-hauskante",
       "art": "Landung",
       "bereich": "",
       "name": "fang hauskante",
-      "min": 4,
-      "platz": "land",
       "s": "2026-12-26T21:01+01:00",
-      "e": "2026-12-26T21:08+01:00",
+      "e": "2026-12-26T21:06+01:00",
+      "typ": "fertig"
+     },
+     {
+      "label": "ui-k0229-bibliothek-fec004",
+      "art": "UI-Test",
+      "bereich": "Builder: Fixes aus deiner Kritik",
+      "name": "k0229 bibliothek",
+      "min": 3,
+      "platz": "4",
+      "s": "2026-12-26T21:07+01:00",
+      "e": "2026-12-26T21:16+01:00",
       "typ": "laeuft"
      },
      {
@@ -9432,18 +9399,29 @@
       "bereich": "Builder: Fixes aus deiner Kritik",
       "name": "k0228 labels node",
       "min": 3,
-      "s": "2026-12-26T21:08+01:00",
-      "e": "2026-12-26T21:12+01:00",
+      "platz": "2",
+      "s": "2026-12-26T21:07+01:00",
+      "e": "2026-12-26T21:13+01:00",
+      "typ": "laeuft"
+     },
+     {
+      "label": "assembler-asm-paket1e",
+      "art": "Lauf",
+      "bereich": "",
+      "name": "assembler asm paket1e",
+      "min": 1,
+      "s": "2026-12-26T21:13+01:00",
+      "e": "2026-12-26T21:21+01:00",
       "typ": "geschaetzt"
      },
      {
-      "label": "ui-k0229-bibliothek-fec004",
-      "art": "UI-Test",
+      "label": "k0229-wgruen",
+      "art": "Lauf",
       "bereich": "Builder: Fixes aus deiner Kritik",
-      "name": "k0229 bibliothek",
-      "min": 9,
-      "s": "2026-12-26T21:08+01:00",
-      "e": "2026-12-26T21:16+01:00",
+      "name": "k0229 wgruen",
+      "min": 3,
+      "s": "2026-12-26T21:13+01:00",
+      "e": "2026-12-26T21:21+01:00",
       "typ": "geschaetzt"
      }
     ]
@@ -9473,87 +9451,73 @@
       "dauer": 181
      }
     ],
-    "load5": 15.24,
-    "ram_frei": 20.3,
-    "platte_frei": 23,
-    "auslastung": 0.95,
+    "load5": 9.7,
+    "ram_frei": 24.9,
+    "platte_frei": 24,
+    "auslastung": 0.61,
     "zustand": "ausgelastet",
     "projects_frei": "3 von 3",
     "fwschlange": [
      {
       "label": "critical",
       "art": "Fernwork-Test",
-      "min": 14,
+      "min": 19,
       "bereich": "Fernwork",
       "name": "critical"
      },
      {
       "label": "spec pdf-insert-pages-of-",
       "art": "Fernwork-Test",
-      "min": 14,
+      "min": 19,
       "bereich": "PDF-Editor",
       "name": "pdf insert pages of "
      },
      {
       "label": "critical >",
       "art": "Fernwork-Test",
-      "min": 8,
+      "min": 13,
       "bereich": "Fernwork",
       "name": ">"
      },
      {
       "label": "critical",
       "art": "Fernwork-Test",
-      "min": 8,
+      "min": 13,
       "bereich": "Fernwork",
       "name": "critical"
      },
      {
       "label": "unit >",
       "art": "Fernwork-Test",
-      "min": 8,
+      "min": 13,
       "bereich": "Fernwork",
       "name": ">"
      },
      {
       "label": "unit",
       "art": "Fernwork-Test",
-      "min": 8,
+      "min": 13,
       "bereich": "Fernwork",
       "name": "unit"
      },
      {
-      "label": "spec pdf-app-slow-stor",
+      "label": "spec pdf-real-text-e",
       "art": "Fernwork-Test",
-      "min": 8,
+      "min": 12,
       "bereich": "PDF-Editor",
-      "name": "pdf app slow stor"
+      "name": "pdf real text e"
      },
      {
-      "label": "spec pdf-draft-of-an-",
+      "label": "spec pdf-real-text-e",
       "art": "Fernwork-Test",
-      "min": 8,
+      "min": 11,
       "bereich": "PDF-Editor",
-      "name": "pdf draft of an "
-     },
-     {
-      "label": "spec pdf-real-text-ed",
-      "art": "Fernwork-Test",
-      "min": 7,
-      "bereich": "PDF-Editor",
-      "name": "pdf real text ed"
-     },
-     {
-      "label": "spec pdf-real-text-ed",
-      "art": "Fernwork-Test",
-      "min": 6,
-      "bereich": "PDF-Editor",
-      "name": "pdf real text ed"
+      "name": "pdf real text e"
      },
      {
       "label": "spec pdf-copy-text-bo",
       "art": "Fernwork-Test",
-      "min": 4,
+      "min": 9,
       "bereich": "PDF-Editor",
       "name": "pdf copy text bo"
      }
@@ -9562,111 +9526,91 @@
      {
       "label": "critical",
       "art": "Fernwork-Test",
-      "min": 14,
+      "min": 19,
       "bereich": "Fernwork",
       "name": "critical",
       "s": "2026-12-26T20:51+01:00",
-      "e": "2026-12-26T21:15+01:00",
+      "e": "2026-12-26T21:20+01:00",
       "typ": "laeuft"
      },
      {
       "label": "spec pdf-insert-pages-of-",
       "art": "Fernwork-Test",
-      "min": 14,
+      "min": 19,
       "bereich": "PDF-Editor",
       "name": "pdf insert pages of ",
       "s": "2026-12-26T20:51+01:00",
-      "e": "2026-12-26T21:15+01:00",
+      "e": "2026-12-26T21:20+01:00",
       "typ": "laeuft"
      },
      {
       "label": "critical >",
       "art": "Fernwork-Test",
-      "min": 8,
+      "min": 13,
       "bereich": "Fernwork",
       "name": ">",
       "s": "2026-12-26T20:57+01:00",
-      "e": "2026-12-26T21:15+01:00",
+      "e": "2026-12-26T21:20+01:00",
       "typ": "laeuft"
      },
      {
       "label": "critical",
       "art": "Fernwork-Test",
-      "min": 8,
+      "min": 13,
       "bereich": "Fernwork",
       "name": "critical",
       "s": "2026-12-26T20:57+01:00",
-      "e": "2026-12-26T21:15+01:00",
+      "e": "2026-12-26T21:20+01:00",
       "typ": "laeuft"
      },
      {
       "label": "unit >",
       "art": "Fernwork-Test",
-      "min": 8,
+      "min": 13,
       "bereich": "Fernwork",
       "name": ">",
       "s": "2026-12-26T20:57+01:00",
-      "e": "2026-12-26T21:15+01:00",
+      "e": "2026-12-26T21:20+01:00",
       "typ": "laeuft"
      },
      {
       "label": "unit",
       "art": "Fernwork-Test",
-      "min": 8,
+      "min": 13,
       "bereich": "Fernwork",
       "name": "unit",
       "s": "2026-12-26T20:57+01:00",
-      "e": "2026-12-26T21:15+01:00",
+      "e": "2026-12-26T21:20+01:00",
       "typ": "laeuft"
      },
      {
-      "label": "spec pdf-app-slow-stor",
+      "label": "spec pdf-real-text-e",
       "art": "Fernwork-Test",
-      "min": 8,
+      "min": 12,
       "bereich": "PDF-Editor",
-      "name": "pdf app slow stor",
-      "s": "2026-12-26T20:57+01:00",
-      "e": "2026-12-26T21:15+01:00",
-      "typ": "laeuft"
-     },
-     {
-      "label": "spec pdf-draft-of-an-",
-      "art": "Fernwork-Test",
-      "min": 8,
-      "bereich": "PDF-Editor",
-      "name": "pdf draft of an ",
-      "s": "2026-12-26T20:57+01:00",
-      "e": "2026-12-26T21:15+01:00",
-      "typ": "laeuft"
-     },
-     {
-      "label": "spec pdf-real-text-ed",
-      "art": "Fernwork-Test",
-      "min": 7,
-      "bereich": "PDF-Editor",
-      "name": "pdf real text ed",
+      "name": "pdf real text e",
       "s": "2026-12-26T20:58+01:00",
-      "e": "2026-12-26T21:15+01:00",
+      "e": "2026-12-26T21:20+01:00",
       "typ": "laeuft"
      },
      {
-      "label": "spec pdf-real-text-ed",
+      "label": "spec pdf-real-text-e",
       "art": "Fernwork-Test",
-      "min": 6,
+      "min": 11,
       "bereich": "PDF-Editor",
-      "name": "pdf real text ed",
+      "name": "pdf real text e",
       "s": "2026-12-26T20:59+01:00",
-      "e": "2026-12-26T21:15+01:00",
+      "e": "2026-12-26T21:20+01:00",
       "typ": "laeuft"
      },
      {
       "label": "spec pdf-copy-text-bo",
       "art": "Fernwork-Test",
-      "min": 4,
+      "min": 9,
       "bereich": "PDF-Editor",
       "name": "pdf copy text bo",
       "s": "2026-12-26T21:01+01:00",
-      "e": "2026-12-26T21:15+01:00",
+      "e": "2026-12-26T21:20+01:00",
       "typ": "laeuft"
      },
      {
@@ -9720,7 +9664,7 @@
   ],
   "landezug": {
    "spitze": "fang-hauskante",
-   "seit": 6,
+   "seit": 11,
    "pruefung": 1,
    "wartend": 1,
    "prueft": [
