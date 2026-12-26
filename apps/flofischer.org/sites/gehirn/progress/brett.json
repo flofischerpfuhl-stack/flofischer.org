@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-26T06:00:45+01:00",
+ "stand": "2026-12-26T06:16:03+01:00",
  "env": "11f2da0d-e3f1-4e3b-9ff9-58f1ba7e359a",
  "repos": [
   {
@@ -2658,7 +2658,7 @@
    "tut": "Landereihe: 15 Pakete (knapp 3 Runden), Stand der Testversion 21:00, danach gut 1 Std. Endprüfung",
    "lage": "wartet",
    "wartet": "Landungen, dann 0.2.22",
-   "zuletzt": "06:00"
+   "zuletzt": "06:13"
   },
   {
    "id": "k-import",
@@ -2767,7 +2767,7 @@
    "tut": "Probe Firmenmanager als eigenes Fenster: Rundgang wartet auf Platz, dann Bericht",
    "lage": "laeuft",
    "wartet": "Platz auf Oracle",
-   "zuletzt": "05:59"
+   "zuletzt": "06:08"
   },
   {
    "id": "k-modul",
@@ -2830,7 +2830,7 @@
    "tid": "d6e9d5cc-226a-499d-97ff-8e4d855af672",
    "tut": "Lizenz gelandet 01:56; Materialien und Schatten fertig geprüft; baut Scan-Import aus PhotoLab",
    "lage": "laeuft",
-   "zuletzt": "06:00",
+   "zuletzt": "06:14",
    "wartet": "dein Zeichen für win und Landungen"
   },
   {
@@ -2872,7 +2872,7 @@
    "tut": "Absturz-Fix und gemeinsame Landung, danach Formen-Zweig",
    "lage": "wartet",
    "wartet": "Kinder",
-   "zuletzt": "05:59"
+   "zuletzt": "06:07"
   },
   {
    "id": "k-text",
@@ -2883,7 +2883,7 @@
    "tut": "Messlücke geschlossen, große Karte 1,3 s, Bericht mit beiden Zahlen",
    "lage": "laeuft",
    "wartet": "Messfenster 15:30",
-   "zuletzt": "06:00"
+   "zuletzt": "06:15"
   },
   {
    "id": "k-pdfium",
@@ -2894,7 +2894,7 @@
    "tut": "Absturz-Fix in Prüfung mit Vorrang, gemeinsame Landung läuft am PC",
    "lage": "wartet",
    "wartet": "Zieh-Tests, critical, Unit",
-   "zuletzt": "22:40"
+   "zuletzt": "06:13"
   },
   {
    "id": "k-formen",
@@ -2927,7 +2927,7 @@
    "tut": "Acht Messläufe warten auf Oracle (Absturz, Speichern, große Karte)",
    "lage": "wartet",
    "wartet": "",
-   "zuletzt": "06:00"
+   "zuletzt": "06:13"
   },
   {
    "id": "c-projects",
@@ -2948,7 +2948,7 @@
    "tut": "Lastverteilung alle 5 min, Vorrang für PDF-Absturz-Fix, PC-Platte bremst",
    "lage": "laeuft",
    "wartet": "",
-   "zuletzt": "06:00"
+   "zuletzt": "06:15"
   },
   {
    "id": "k-winpruefer",
@@ -2996,7 +2996,7 @@
    "tid": "db3da61d-7a4d-457b-8e63-5cdf8b21cd23",
    "tut": "Übernimmt PhotoLab: UI-Schichten, Symbolbibliothek, Altzweige, Konzepte Startbildschirm und Zusammenspiel",
    "lage": "laeuft",
-   "zuletzt": "05:59"
+   "zuletzt": "06:14"
   },
   {
    "id": "k-icons",
@@ -3386,7 +3386,7 @@
    "tid": "thread:delegated-task:command%3Amcp%3A3cd8cdd2-d32f-4593-bf3f-40bc1e73da03%3Adelegate-task%3A45b7d82f-7568-4a80-8d5a-9b9b7c8d1963",
    "tut": "Fünf Abbruchursachen behoben, wartet auf Einbau nach deinem Test; Messung auf dem PC mit echter Grafikkarte ca. 11:15; danach Mesh und Textur bei knappem Speicher, abgebrochenes Mesh fortsetzbar",
    "lage": "laeuft",
-   "zuletzt": "06:00"
+   "zuletzt": "06:14"
   },
   {
    "id": "k-punktwolken",
@@ -3426,7 +3426,7 @@
    "tid": "thread:delegated-task:command%3Amcp%3A66bba472-4409-4e5a-b22f-58183f3dd2b6%3Adelegate-task%3Aa6cbdb6f-fe3a-427e-952e-e8390af073a7",
    "tut": "Vereinheitlicht Eingabefelder mit Vorschlag und Suche",
    "lage": "laeuft",
-   "zuletzt": "05:59"
+   "zuletzt": "06:09"
   },
   {
    "id": "k-opus-review",
@@ -3440,7 +3440,7 @@
   }
  ],
  "rechner": {
-  "stand": "2026-12-26T06:00:35+01:00",
+  "stand": "2026-12-26T06:15:44+01:00",
   "maschinen": [
    {
     "id": "laptop",
@@ -3455,21 +3455,38 @@
     "rolle": "Dein Arbeitsrechner. Entwicklung, alles mit Grafikkarte oder Browser, UI-Tests im unsichtbaren Fenster, Tempo-Messungen.",
     "laeuft": [
      {
-      "label": "landen",
+      "label": "fw-text-dreh2",
+      "art": "Lauf",
+      "bereich": "Fernwork",
+      "name": "fw text dreh2",
+      "seit": "06:14",
+      "min": 1
+     },
+     {
+      "label": "land push gpu umbau/cursor-fang-text (umbau-cursor-fang)",
       "art": "Lauf",
       "bereich": "",
-      "name": "landen",
+      "name": "land push gpu umbau/cursor fang text (umbau cursor fang)",
       "prio": "vorrang",
-      "seit": "05:56",
-      "min": 4
+      "seit": "06:09",
+      "min": 6
      }
     ],
-    "wartet": [],
+    "wartet": [
+     {
+      "label": "hcscan-commit",
+      "art": "Commit-Prüfung",
+      "bereich": "",
+      "name": "hcscan commit",
+      "prio": "vorrang",
+      "seit": "06:15"
+     }
+    ],
     "plan": [
      {
       "unit": "himmelcad-sccache-waechter",
       "service": "himmelcad-sccache-waechter.service",
-      "wann": "2026-12-26T06:01+01:00",
+      "wann": "2026-12-26T06:16+01:00",
       "wo": "laptop",
       "text": "Geplanter Lauf: himmelcad sccache waechter",
       "gestartet_von": "laptop"
@@ -3523,36 +3540,12 @@
       "gestartet_von": "laptop"
      }
     ],
-    "load5": 12.21,
-    "ram_frei": 15.7,
+    "load5": 25.44,
+    "ram_frei": 12.1,
     "platte_frei": 28,
-    "auslastung": 1.53,
+    "auslastung": 3.18,
     "zustand": "überlastet",
     "kalender": [
-     {
-      "art": "Lauf",
-      "bereich": "",
-      "name": "uie end",
-      "s": "2026-12-25T12:01+01:00",
-      "e": "2026-12-25T12:04+01:00",
-      "typ": "fertig"
-     },
-     {
-      "art": "Lauf",
-      "bereich": "",
-      "name": "uie leer",
-      "s": "2026-12-25T12:04+01:00",
-      "e": "2026-12-25T12:07+01:00",
-      "typ": "fertig"
-     },
-     {
-      "art": "Lauf",
-      "bereich": "Builder: Fixes aus deiner Kritik",
-      "name": "k0220 karte 5 alt",
-      "s": "2026-12-25T12:07+01:00",
-      "e": "2026-12-25T12:13+01:00",
-      "typ": "fertig"
-     },
      {
       "art": "Lauf",
       "bereich": "",
@@ -4332,15 +4325,51 @@
       "typ": "fertig"
      },
      {
-      "label": "landen",
       "art": "Lauf",
       "bereich": "",
       "name": "landen",
-      "prio": "vorrang",
-      "seit": "05:56",
-      "min": 4,
       "s": "2026-12-26T05:56+01:00",
-      "e": "2026-12-26T06:03+01:00",
+      "e": "2026-12-26T06:00+01:00",
+      "typ": "fertig"
+     },
+     {
+      "art": "Lauf",
+      "bereich": "",
+      "name": "landen",
+      "s": "2026-12-26T06:02+01:00",
+      "e": "2026-12-26T06:07+01:00",
+      "typ": "fertig"
+     },
+     {
+      "art": "Lauf",
+      "bereich": "Fernwork",
+      "name": "fw text dreh",
+      "s": "2026-12-26T06:09+01:00",
+      "e": "2026-12-26T06:12+01:00",
+      "typ": "fertig",
+      "rot": true
+     },
+     {
+      "label": "land push gpu umbau/cursor-fang-text (umbau-cursor-fang)",
+      "art": "Lauf",
+      "bereich": "",
+      "name": "land push gpu umbau/cursor fang text (umbau cursor fang)",
+      "prio": "vorrang",
+      "seit": "06:09",
+      "min": 6,
+      "s": "2026-12-26T06:09+01:00",
+      "e": "2026-12-26T06:18+01:00",
+      "typ": "laeuft"
+     },
+     {
+      "label": "fw-text-dreh2",
+      "art": "Lauf",
+      "bereich": "Fernwork",
+      "name": "fw text dreh2",
+      "seit": "06:14",
+      "min": 1,
+      "s": "2026-12-26T06:14+01:00",
+      "e": "2026-12-26T06:20+01:00",
       "typ": "laeuft"
      },
      {
@@ -4349,9 +4378,20 @@
       "bereich": "",
       "label": "himmelcad-sccache-waechter",
       "typ": "geplant",
-      "s": "2026-12-26T06:01+01:00",
-      "e": "2026-12-26T06:31+01:00",
+      "s": "2026-12-26T06:16+01:00",
+      "e": "2026-12-26T06:46+01:00",
       "dauer_bekannt": false
+     },
+     {
+      "label": "hcscan-commit",
+      "art": "Commit-Prüfung",
+      "bereich": "",
+      "name": "hcscan commit",
+      "prio": "vorrang",
+      "seit": "06:15",
+      "s": "2026-12-26T06:18+01:00",
+      "e": "2026-12-26T06:28+01:00",
+      "typ": "geschaetzt"
      },
      {
       "art": "",
@@ -4428,13 +4468,12 @@
     "rolle": "Läuft immer. Nachtläufe, Rust-Builds, Landungen über die Flotte, Brücke zu den Oracle-Maschinen, Autodeploy der Websites.",
     "laeuft": [
      {
-      "label": "himmelcad-nightly",
+      "label": "fw-nach-landung",
       "art": "Lauf",
-      "bereich": "",
-      "name": "himmelcad nightly",
-      "prio": "nachrang",
-      "seit": "05:45",
-      "min": 15
+      "bereich": "Fernwork",
+      "name": "fw nach landung",
+      "seit": "06:07",
+      "min": 8
      }
     ],
     "wartet": [],
@@ -4442,7 +4481,7 @@
      {
       "unit": "himmelcad-sccache-waechter",
       "service": "himmelcad-sccache-waechter.service",
-      "wann": "2026-12-26T06:00+01:00",
+      "wann": "2026-12-26T06:15+01:00",
       "wo": "pc",
       "text": "Geplanter Lauf: himmelcad sccache waechter",
       "gestartet_von": "pc"
@@ -4450,7 +4489,7 @@
      {
       "unit": "fernwork-betroffen",
       "service": "fernwork-betroffen.service",
-      "wann": "2026-12-26T06:01+01:00",
+      "wann": "2026-12-26T06:16+01:00",
       "wo": "pc",
       "text": "Geplanter Lauf: fernwork betroffen",
       "gestartet_von": "pc"
@@ -4461,6 +4500,14 @@
       "wann": "2026-12-26T06:45+01:00",
       "wo": "pc",
       "text": "Proton-Dateiabgleich hält an",
+      "gestartet_von": "pc"
+     },
+     {
+      "unit": "fwp-buendel-e",
+      "service": "fwp-buendel-e.service",
+      "wann": "2026-12-26T07:00+01:00",
+      "wo": "pc",
+      "text": "Geplanter Lauf: fwp buendel e",
       "gestartet_von": "pc"
      },
      {
@@ -4481,14 +4528,6 @@
       "dauer": 5
      },
      {
-      "unit": "fwp-buendel-e",
-      "service": "fwp-buendel-e.service",
-      "wann": "2026-12-26T10:00+01:00",
-      "wo": "pc",
-      "text": "Geplanter Lauf: fwp buendel e",
-      "gestartet_von": "pc"
-     },
-     {
       "unit": "projects-0105-probe",
       "service": "projects-0105-probe.service",
       "wann": "2026-12-26T13:30+01:00",
@@ -4504,39 +4543,23 @@
       "text": "Fernwork: Grundfunktionen mit echten Dateien gegen fernwork.net",
       "gestartet_von": "pc",
       "dauer": 3
+     },
+     {
+      "unit": "himmelcad-verify-nightly",
+      "service": "himmelcad-verify-nightly.service",
+      "wann": "2026-12-27T05:45+01:00",
+      "wo": "pc",
+      "text": "HimmelCAD: komplette Nachtprüfung des aktuellen main",
+      "gestartet_von": "pc",
+      "dauer": 28
      }
     ],
-    "load5": 8.59,
-    "ram_frei": 6.8,
-    "platte_frei": 213,
-    "auslastung": 2.15,
+    "load5": 9.02,
+    "ram_frei": 8.2,
+    "platte_frei": 210,
+    "auslastung": 2.25,
     "zustand": "überlastet",
     "kalender": [
-     {
-      "art": "Landung",
-      "bereich": "",
-      "name": "fang fuellung ecke k0224 neuzeichnen",
-      "s": "2026-12-25T11:53+01:00",
-      "e": "2026-12-25T12:05+01:00",
-      "typ": "fertig"
-     },
-     {
-      "art": "Lauf",
-      "bereich": "",
-      "name": "public export pruefen",
-      "s": "2026-12-25T11:55+01:00",
-      "e": "2026-12-25T12:12+01:00",
-      "typ": "fertig",
-      "rot": true
-     },
-     {
-      "art": "Lauf",
-      "bereich": "",
-      "name": "textfehler unit fett44",
-      "s": "2026-12-25T12:05+01:00",
-      "e": "2026-12-25T12:09+01:00",
-      "typ": "fertig"
-     },
      {
       "art": "Lauf",
       "bereich": "",
@@ -5295,15 +5318,23 @@
       "typ": "fertig"
      },
      {
-      "label": "himmelcad-nightly",
       "art": "Lauf",
       "bereich": "",
       "name": "himmelcad nightly",
-      "prio": "nachrang",
-      "seit": "05:45",
-      "min": 15,
       "s": "2026-12-26T05:45+01:00",
-      "e": "2026-12-26T06:03+01:00",
+      "e": "2026-12-26T06:13+01:00",
+      "typ": "fertig",
+      "rot": true
+     },
+     {
+      "label": "fw-nach-landung",
+      "art": "Lauf",
+      "bereich": "Fernwork",
+      "name": "fw nach landung",
+      "seit": "06:07",
+      "min": 8,
+      "s": "2026-12-26T06:07+01:00",
+      "e": "2026-12-26T06:18+01:00",
       "typ": "laeuft"
      },
      {
@@ -5312,8 +5343,8 @@
       "bereich": "",
       "label": "himmelcad-sccache-waechter",
       "typ": "geplant",
-      "s": "2026-12-26T06:00+01:00",
-      "e": "2026-12-26T06:30+01:00",
+      "s": "2026-12-26T06:15+01:00",
+      "e": "2026-12-26T06:45+01:00",
       "dauer_bekannt": false
      },
      {
@@ -5322,8 +5353,8 @@
       "bereich": "",
       "label": "fernwork-betroffen",
       "typ": "geplant",
-      "s": "2026-12-26T06:01+01:00",
-      "e": "2026-12-26T06:31+01:00",
+      "s": "2026-12-26T06:16+01:00",
+      "e": "2026-12-26T06:46+01:00",
       "dauer_bekannt": false
      },
      {
@@ -5334,6 +5365,16 @@
       "typ": "geplant",
       "s": "2026-12-26T06:45+01:00",
       "e": "2026-12-26T07:15+01:00",
+      "dauer_bekannt": false
+     },
+     {
+      "art": "",
+      "name": "Geplanter Lauf: fwp buendel e",
+      "bereich": "",
+      "label": "fwp-buendel-e",
+      "typ": "geplant",
+      "s": "2026-12-26T07:00+01:00",
+      "e": "2026-12-26T07:30+01:00",
       "dauer_bekannt": false
      },
      {
@@ -5358,16 +5399,6 @@
      },
      {
       "art": "",
-      "name": "Geplanter Lauf: fwp buendel e",
-      "bereich": "",
-      "label": "fwp-buendel-e",
-      "typ": "geplant",
-      "s": "2026-12-26T10:00+01:00",
-      "e": "2026-12-26T10:30+01:00",
-      "dauer_bekannt": false
-     },
-     {
-      "art": "",
       "name": "Geplanter Lauf: projects 0105 probe",
       "bereich": "",
       "label": "projects-0105-probe",
@@ -5384,6 +5415,16 @@
       "typ": "geplant",
       "s": "2026-12-27T04:30+01:00",
       "e": "2026-12-27T04:33+01:00",
+      "dauer_bekannt": true
+     },
+     {
+      "art": "",
+      "name": "HimmelCAD: komplette Nachtprüfung des aktuellen main",
+      "bereich": "",
+      "label": "himmelcad-verify-nightly",
+      "typ": "geplant",
+      "s": "2026-12-27T05:45+01:00",
+      "e": "2026-12-27T06:13+01:00",
       "dauer_bekannt": true
      }
     ]
@@ -5402,80 +5443,52 @@
     "rolle": "HimmelCAD in der Cloud: Prüfungen vor dem Landen und UI-Tests. Hat einen eigenen Platz nur für Landungen.",
     "laeuft": [
      {
-      "label": "abbr-sp23",
+      "label": "assembler-probe8",
       "art": "Lauf",
       "bereich": "",
-      "name": "abbr sp23",
-      "min": 1,
+      "name": "assembler probe8",
       "platz": "1"
      },
      {
-      "label": "land-push-browser-umbau-abschluss-reihe-umbau-klick-reihe-",
-      "art": "Landung",
+      "label": "hcscan-folge1",
+      "art": "Lauf",
       "bereich": "",
-      "name": "browser umbau abschluss reihe umbau klick reihe",
-      "min": 1,
-      "platz": "9"
+      "name": "hcscan folge1",
+      "platz": "2"
      },
      {
-      "label": "land-push-umbau-abschluss-reihe-umbau-klick-reihe-",
+      "label": "assembler-asm-lochnetz2",
+      "art": "Lauf",
+      "bereich": "",
+      "name": "assembler asm lochnetz2",
+      "platz": "4"
+     },
+     {
+      "label": "land-push-umbau-cursor-fang-text-umbau-cursor-fang-",
       "art": "Landung",
       "bereich": "Builder-Umbau",
-      "name": "umbau abschluss reihe umbau klick reihe",
-      "min": 1,
+      "name": "umbau cursor fang text umbau cursor fang",
+      "min": 4,
       "platz": "land"
      },
      {
-      "label": "assembler-asm-end-voll3",
+      "label": "abbr-sp25",
       "art": "Lauf",
       "bereich": "",
-      "name": "assembler asm end voll3",
-      "min": 2,
+      "name": "abbr sp25",
+      "min": 5,
       "platz": "3"
      }
     ],
-    "wartet": [
-     {
-      "label": "hcscan-beispiel",
-      "art": "Lauf",
-      "bereich": "",
-      "name": "hcscan beispiel",
-      "min": 1
-     }
-    ],
+    "wartet": [],
     "plan": [],
-    "load5": 32.06,
-    "ram_frei": 32.0,
-    "platte_frei": 48,
-    "auslastung": 2.0,
+    "load5": 30.04,
+    "ram_frei": 39.1,
+    "platte_frei": 43,
+    "auslastung": 1.88,
     "zustand": "überlastet",
-    "plaetze": 3,
+    "plaetze": 4,
     "kalender": [
-     {
-      "art": "Lauf",
-      "bereich": "",
-      "name": "linux paket wolke1",
-      "s": "2026-12-25T11:21+01:00",
-      "e": "2026-12-25T12:01+01:00",
-      "typ": "fertig"
-     },
-     {
-      "art": "UI-Test",
-      "bereich": "Builder: Fixes aus deiner Kritik",
-      "name": "k0225 layout fang",
-      "s": "2026-12-25T11:52+01:00",
-      "e": "2026-12-25T12:13+01:00",
-      "typ": "fertig",
-      "rot": true
-     },
-     {
-      "art": "Lauf",
-      "bereich": "Builder: deine Wünsche",
-      "name": "florian blatt unit2",
-      "s": "2026-12-25T11:53+01:00",
-      "e": "2026-12-25T12:01+01:00",
-      "typ": "fertig"
-     },
      {
       "art": "Landung",
       "bereich": "",
@@ -5494,40 +5507,6 @@
      },
      {
       "art": "Lauf",
-      "bereich": "",
-      "name": "wolkeverloren",
-      "s": "2026-12-25T11:57+01:00",
-      "e": "2026-12-25T12:01+01:00",
-      "typ": "fertig",
-      "rot": true
-     },
-     {
-      "art": "UI-Test",
-      "bereich": "Builder: Fixes aus deiner Kritik",
-      "name": "k0225 ansichten",
-      "s": "2026-12-25T11:57+01:00",
-      "e": "2026-12-25T12:03+01:00",
-      "typ": "fertig"
-     },
-     {
-      "art": "Lauf",
-      "bereich": "",
-      "name": "wolke stapel",
-      "s": "2026-12-25T12:01+01:00",
-      "e": "2026-12-25T12:09+01:00",
-      "typ": "fertig"
-     },
-     {
-      "art": "Lauf",
-      "bereich": "",
-      "name": "uie voll",
-      "s": "2026-12-25T12:02+01:00",
-      "e": "2026-12-25T12:08+01:00",
-      "typ": "fertig",
-      "rot": true
-     },
-     {
-      "art": "Lauf",
       "bereich": "Builder: deine Wünsche",
       "name": "florian layer immer",
       "s": "2026-12-25T12:02+01:00",
@@ -5538,35 +5517,9 @@
      {
       "art": "Lauf",
       "bereich": "Builder: Fixes aus deiner Kritik",
-      "name": "k0225 labels node2",
-      "s": "2026-12-25T12:03+01:00",
-      "e": "2026-12-25T12:09+01:00",
-      "typ": "fertig",
-      "rot": true
-     },
-     {
-      "art": "Lauf",
-      "bereich": "",
-      "name": "player 0225",
-      "s": "2026-12-25T12:04+01:00",
-      "e": "2026-12-25T12:09+01:00",
-      "typ": "fertig"
-     },
-     {
-      "art": "Lauf",
-      "bereich": "Builder: Fixes aus deiner Kritik",
       "name": "k0225 labels kern",
       "s": "2026-12-25T12:09+01:00",
       "e": "2026-12-25T12:28+01:00",
-      "typ": "fertig",
-      "rot": true
-     },
-     {
-      "art": "Lauf",
-      "bereich": "",
-      "name": "wolke stapel",
-      "s": "2026-12-25T12:10+01:00",
-      "e": "2026-12-25T12:14+01:00",
       "typ": "fertig",
       "rot": true
      },
@@ -7886,58 +7839,98 @@
       "typ": "fertig"
      },
      {
-      "label": "assembler-asm-end-voll3",
       "art": "Lauf",
       "bereich": "",
       "name": "assembler asm end voll3",
-      "min": 2,
-      "platz": "3",
       "s": "2026-12-26T05:58+01:00",
       "e": "2026-12-26T06:06+01:00",
-      "typ": "laeuft"
+      "typ": "fertig"
      },
      {
-      "label": "abbr-sp23",
       "art": "Lauf",
       "bereich": "",
       "name": "abbr sp23",
-      "min": 1,
-      "platz": "1",
       "s": "2026-12-26T05:59+01:00",
-      "e": "2026-12-26T06:07+01:00",
-      "typ": "laeuft"
+      "e": "2026-12-26T06:02+01:00",
+      "typ": "fertig",
+      "rot": true
      },
      {
-      "label": "land-push-browser-umbau-abschluss-reihe-umbau-klick-reihe-",
-      "art": "Landung",
-      "bereich": "",
-      "name": "browser umbau abschluss reihe umbau klick reihe",
-      "min": 1,
-      "platz": "9",
-      "s": "2026-12-26T05:59+01:00",
-      "e": "2026-12-26T06:05+01:00",
-      "typ": "laeuft"
-     },
-     {
-      "label": "land-push-umbau-abschluss-reihe-umbau-klick-reihe-",
       "art": "Landung",
       "bereich": "Builder-Umbau",
       "name": "umbau abschluss reihe umbau klick reihe",
-      "min": 1,
-      "platz": "land",
       "s": "2026-12-26T05:59+01:00",
+      "e": "2026-12-26T06:04+01:00",
+      "typ": "fertig"
+     },
+     {
+      "art": "UI-Test",
+      "bereich": "Builder-Umbau",
+      "name": "umbau cursor fang te",
+      "s": "2026-12-26T06:02+01:00",
       "e": "2026-12-26T06:05+01:00",
+      "typ": "fertig"
+     },
+     {
+      "art": "Lauf",
+      "bereich": "",
+      "name": "hcscan beispiel 2",
+      "s": "2026-12-26T06:06+01:00",
+      "e": "2026-12-26T06:10+01:00",
+      "typ": "fertig",
+      "rot": true
+     },
+     {
+      "label": "abbr-sp25",
+      "art": "Lauf",
+      "bereich": "",
+      "name": "abbr sp25",
+      "min": 5,
+      "platz": "3",
+      "s": "2026-12-26T06:10+01:00",
+      "e": "2026-12-26T06:18+01:00",
       "typ": "laeuft"
      },
      {
-      "label": "hcscan-beispiel",
+      "label": "land-push-umbau-cursor-fang-text-umbau-cursor-fang-",
+      "art": "Landung",
+      "bereich": "Builder-Umbau",
+      "name": "umbau cursor fang text umbau cursor fang",
+      "min": 4,
+      "platz": "land",
+      "s": "2026-12-26T06:11+01:00",
+      "e": "2026-12-26T06:18+01:00",
+      "typ": "laeuft"
+     },
+     {
+      "label": "assembler-probe8",
       "art": "Lauf",
       "bereich": "",
-      "name": "hcscan beispiel",
-      "min": 1,
-      "s": "2026-12-26T06:05+01:00",
-      "e": "2026-12-26T06:13+01:00",
-      "typ": "geschaetzt"
+      "name": "assembler probe8",
+      "platz": "1",
+      "s": "2026-12-26T06:15+01:00",
+      "e": "2026-12-26T06:23+01:00",
+      "typ": "laeuft"
+     },
+     {
+      "label": "hcscan-folge1",
+      "art": "Lauf",
+      "bereich": "",
+      "name": "hcscan folge1",
+      "platz": "2",
+      "s": "2026-12-26T06:15+01:00",
+      "e": "2026-12-26T06:23+01:00",
+      "typ": "laeuft"
+     },
+     {
+      "label": "assembler-asm-lochnetz2",
+      "art": "Lauf",
+      "bereich": "",
+      "name": "assembler asm lochnetz2",
+      "platz": "4",
+      "s": "2026-12-26T06:15+01:00",
+      "e": "2026-12-26T06:23+01:00",
+      "typ": "laeuft"
      }
     ]
    },
@@ -7956,64 +7949,98 @@
     "laeuft": [],
     "wartet": [],
     "plan": [],
-    "load5": 2.95,
-    "ram_frei": 28.3,
+    "load5": 3.53,
+    "ram_frei": 26.4,
     "platte_frei": 25,
-    "auslastung": 0.18,
+    "auslastung": 0.22,
     "zustand": "frei",
     "projects_frei": "3 von 3",
     "fwschlange": [
      {
-      "label": "spec pdf-everyday-te",
+      "label": "spec pdf-thumbnail-turn",
       "art": "Fernwork-Test",
-      "min": 0,
+      "min": 5,
       "bereich": "PDF-Editor",
-      "name": "pdf everyday te"
+      "name": "pdf thumbnail turn"
      },
      {
-      "label": "spec pdf-drag-compos",
+      "label": "spec pdf-everyday-id",
       "art": "Fernwork-Test",
-      "min": 0,
+      "min": 5,
       "bereich": "PDF-Editor",
-      "name": "pdf drag compos"
+      "name": "pdf everyday id"
      },
      {
-      "label": "spec pdf-drag-compos",
+      "label": "spec pdf-everyday-id",
       "art": "Fernwork-Test",
-      "min": 0,
+      "min": 5,
       "bereich": "PDF-Editor",
-      "name": "pdf drag compos"
+      "name": "pdf everyday id"
+     },
+     {
+      "label": "spec zz-walk",
+      "art": "Fernwork-Test",
+      "min": 2,
+      "bereich": "Fernwork",
+      "name": "zz walk"
+     },
+     {
+      "label": "affected --tests",
+      "art": "Fernwork-Test",
+      "min": 2,
+      "bereich": "Fernwork",
+      "name": "  tests"
      }
     ],
     "kalender": [
      {
-      "label": "spec pdf-everyday-te",
+      "label": "spec pdf-thumbnail-turn",
       "art": "Fernwork-Test",
-      "min": 0,
+      "min": 5,
       "bereich": "PDF-Editor",
-      "name": "pdf everyday te",
-      "s": "2026-12-26T06:00+01:00",
-      "e": "2026-12-26T06:10+01:00",
+      "name": "pdf thumbnail turn",
+      "s": "2026-12-26T06:10+01:00",
+      "e": "2026-12-26T06:25+01:00",
       "typ": "laeuft"
      },
      {
-      "label": "spec pdf-drag-compos",
+      "label": "spec pdf-everyday-id",
       "art": "Fernwork-Test",
-      "min": 0,
+      "min": 5,
       "bereich": "PDF-Editor",
-      "name": "pdf drag compos",
-      "s": "2026-12-26T06:00+01:00",
-      "e": "2026-12-26T06:10+01:00",
+      "name": "pdf everyday id",
+      "s": "2026-12-26T06:10+01:00",
+      "e": "2026-12-26T06:25+01:00",
       "typ": "laeuft"
      },
      {
-      "label": "spec pdf-drag-compos",
+      "label": "spec pdf-everyday-id",
       "art": "Fernwork-Test",
-      "min": 0,
+      "min": 5,
       "bereich": "PDF-Editor",
-      "name": "pdf drag compos",
-      "s": "2026-12-26T06:00+01:00",
-      "e": "2026-12-26T06:10+01:00",
+      "name": "pdf everyday id",
+      "s": "2026-12-26T06:10+01:00",
+      "e": "2026-12-26T06:25+01:00",
+      "typ": "laeuft"
+     },
+     {
+      "label": "spec zz-walk",
+      "art": "Fernwork-Test",
+      "min": 2,
+      "bereich": "Fernwork",
+      "name": "zz walk",
+      "s": "2026-12-26T06:13+01:00",
+      "e": "2026-12-26T06:25+01:00",
+      "typ": "laeuft"
+     },
+     {
+      "label": "affected --tests",
+      "art": "Fernwork-Test",
+      "min": 2,
+      "bereich": "Fernwork",
+      "name": "  tests",
+      "s": "2026-12-26T06:13+01:00",
+      "e": "2026-12-26T06:25+01:00",
       "typ": "laeuft"
      }
     ]
@@ -8034,7 +8061,7 @@
     "laeuft": [],
     "wartet": [],
     "plan": [],
-    "ram_frei": 4.1,
+    "ram_frei": 4.2,
     "platte_frei": 13,
     "zustand": "frei",
     "kalender": []
@@ -8056,12 +8083,12 @@
    }
   ],
   "landezug": {
-   "spitze": "abschluss-reihe",
-   "seit": 2,
+   "spitze": "cursor-fang-text",
+   "seit": 6,
    "pruefung": 2,
    "wartend": 1,
    "prueft": [
-    "abschluss-reihe",
+    "cursor-fang-text",
     "zwischenstand"
    ]
   }
