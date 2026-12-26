@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-26T04:15:31+01:00",
+ "stand": "2026-12-26T04:30:58+01:00",
  "env": "11f2da0d-e3f1-4e3b-9ff9-58f1ba7e359a",
  "repos": [
   {
@@ -2658,7 +2658,7 @@
    "tut": "Landereihe: 15 Pakete (knapp 3 Runden), Stand der Testversion 21:00, danach gut 1 Std. Endprüfung",
    "lage": "wartet",
    "wartet": "Landungen, dann 0.2.22",
-   "zuletzt": "04:14"
+   "zuletzt": "04:27"
   },
   {
    "id": "k-import",
@@ -2767,7 +2767,7 @@
    "tut": "Probe Firmenmanager als eigenes Fenster: Rundgang wartet auf Platz, dann Bericht",
    "lage": "laeuft",
    "wartet": "Platz auf Oracle",
-   "zuletzt": "04:02"
+   "zuletzt": "04:28"
   },
   {
    "id": "k-modul",
@@ -2830,7 +2830,7 @@
    "tid": "d6e9d5cc-226a-499d-97ff-8e4d855af672",
    "tut": "Lizenz gelandet 01:56; Materialien und Schatten fertig geprüft; baut Scan-Import aus PhotoLab",
    "lage": "laeuft",
-   "zuletzt": "04:14",
+   "zuletzt": "04:29",
    "wartet": "dein Zeichen für win und Landungen"
   },
   {
@@ -2872,7 +2872,7 @@
    "tut": "Absturz-Fix und gemeinsame Landung, danach Formen-Zweig",
    "lage": "wartet",
    "wartet": "Kinder",
-   "zuletzt": "04:12"
+   "zuletzt": "04:23"
   },
   {
    "id": "k-text",
@@ -2948,7 +2948,7 @@
    "tut": "Lastverteilung alle 5 min, Vorrang für PDF-Absturz-Fix, PC-Platte bremst",
    "lage": "laeuft",
    "wartet": "",
-   "zuletzt": "04:15"
+   "zuletzt": "04:30"
   },
   {
    "id": "k-winpruefer",
@@ -2996,7 +2996,7 @@
    "tid": "db3da61d-7a4d-457b-8e63-5cdf8b21cd23",
    "tut": "Übernimmt PhotoLab: UI-Schichten, Symbolbibliothek, Altzweige, Konzepte Startbildschirm und Zusammenspiel",
    "lage": "laeuft",
-   "zuletzt": "04:00"
+   "zuletzt": "04:30"
   },
   {
    "id": "k-icons",
@@ -3386,7 +3386,7 @@
    "tid": "thread:delegated-task:command%3Amcp%3A3cd8cdd2-d32f-4593-bf3f-40bc1e73da03%3Adelegate-task%3A45b7d82f-7568-4a80-8d5a-9b9b7c8d1963",
    "tut": "Fünf Abbruchursachen behoben, wartet auf Einbau nach deinem Test; Messung auf dem PC mit echter Grafikkarte ca. 11:15; danach Mesh und Textur bei knappem Speicher, abgebrochenes Mesh fortsetzbar",
    "lage": "laeuft",
-   "zuletzt": "03:59"
+   "zuletzt": "04:30"
   },
   {
    "id": "k-punktwolken",
@@ -3426,7 +3426,7 @@
    "tid": "thread:delegated-task:command%3Amcp%3A66bba472-4409-4e5a-b22f-58183f3dd2b6%3Adelegate-task%3Aa6cbdb6f-fe3a-427e-952e-e8390af073a7",
    "tut": "Vereinheitlicht Eingabefelder mit Vorschlag und Suche",
    "lage": "laeuft",
-   "zuletzt": "04:15"
+   "zuletzt": "04:26"
   },
   {
    "id": "k-opus-review",
@@ -3440,7 +3440,7 @@
   }
  ],
  "rechner": {
-  "stand": "2026-12-26T04:15:24+01:00",
+  "stand": "2026-12-26T04:30:42+01:00",
   "maschinen": [
    {
     "id": "laptop",
@@ -3453,48 +3453,23 @@
      "Intel HD 630 + Quadro M2200"
     ],
     "rolle": "Dein Arbeitsrechner. Entwicklung, alles mit Grafikkarte oder Browser, UI-Tests im unsichtbaren Fenster, Tempo-Messungen.",
-    "laeuft": [
-     {
-      "label": "pdf013-gesamt",
-      "art": "Lauf",
-      "bereich": "PDF-Editor",
-      "name": "pdf013 gesamt",
-      "seit": "04:14",
-      "min": 1
-     },
-     {
-      "label": "pdf013-zufall",
-      "art": "Lauf",
-      "bereich": "PDF-Editor",
-      "name": "pdf013 zufall",
-      "seit": "04:10",
-      "min": 5
-     },
-     {
-      "label": "pdf-journal-wort-mini",
-      "art": "Lauf",
-      "bereich": "PDF-Editor",
-      "name": "pdf journal wort mini",
-      "seit": "04:14",
-      "min": 1
-     }
-    ],
+    "laeuft": [],
     "wartet": [],
     "plan": [
      {
       "unit": "himmelcad-sccache-waechter",
       "service": "himmelcad-sccache-waechter.service",
-      "wann": "2026-12-26T04:16+01:00",
+      "wann": "2026-12-26T04:31+01:00",
       "wo": "laptop",
       "text": "Geplanter Lauf: himmelcad sccache waechter",
       "gestartet_von": "laptop"
      },
      {
-      "unit": "pc-sperre-0430",
-      "service": "pc-sperre-0430.service",
-      "wann": "2026-12-26T04:30+01:00",
+      "unit": "pc-sperre-0705",
+      "service": "pc-sperre-0705.service",
+      "wann": "2026-12-26T07:05+01:00",
       "wo": "laptop",
-      "text": "Geplanter Lauf: pc sperre 0430",
+      "text": "Geplanter Lauf: pc sperre 0705",
       "gestartet_von": "laptop"
      },
      {
@@ -3538,10 +3513,10 @@
       "gestartet_von": "laptop"
      }
     ],
-    "load5": 4.27,
-    "ram_frei": 15.6,
+    "load5": 4.38,
+    "ram_frei": 16.0,
     "platte_frei": 28,
-    "auslastung": 0.53,
+    "auslastung": 0.55,
     "zustand": "frei",
     "kalender": [
      {
@@ -4450,37 +4425,37 @@
       "typ": "fertig"
      },
      {
-      "label": "pdf013-zufall",
       "art": "Lauf",
       "bereich": "PDF-Editor",
       "name": "pdf013 zufall",
-      "seit": "04:10",
-      "min": 5,
       "s": "2026-12-26T04:10+01:00",
-      "e": "2026-12-26T04:18+01:00",
-      "typ": "laeuft"
+      "e": "2026-12-26T04:17+01:00",
+      "typ": "fertig"
      },
      {
-      "label": "pdf013-gesamt",
       "art": "Lauf",
       "bereich": "PDF-Editor",
       "name": "pdf013 gesamt",
-      "seit": "04:14",
-      "min": 1,
       "s": "2026-12-26T04:14+01:00",
-      "e": "2026-12-26T04:19+01:00",
-      "typ": "laeuft"
+      "e": "2026-12-26T04:18+01:00",
+      "typ": "fertig"
      },
      {
-      "label": "pdf-journal-wort-mini",
       "art": "Lauf",
       "bereich": "PDF-Editor",
-      "name": "pdf journal wort mini",
-      "seit": "04:14",
-      "min": 1,
-      "s": "2026-12-26T04:14+01:00",
-      "e": "2026-12-26T04:19+01:00",
-      "typ": "laeuft"
+      "name": "pdf journal wort gesamt",
+      "s": "2026-12-26T04:18+01:00",
+      "e": "2026-12-26T04:23+01:00",
+      "typ": "fertig",
+      "rot": true
+     },
+     {
+      "art": "Lauf",
+      "bereich": "PDF-Editor",
+      "name": "pdf013 zufall gesamt",
+      "s": "2026-12-26T04:19+01:00",
+      "e": "2026-12-26T04:25+01:00",
+      "typ": "fertig"
      },
      {
       "art": "",
@@ -4488,18 +4463,18 @@
       "bereich": "",
       "label": "himmelcad-sccache-waechter",
       "typ": "geplant",
-      "s": "2026-12-26T04:16+01:00",
-      "e": "2026-12-26T04:46+01:00",
+      "s": "2026-12-26T04:31+01:00",
+      "e": "2026-12-26T05:01+01:00",
       "dauer_bekannt": false
      },
      {
       "art": "",
-      "name": "Geplanter Lauf: pc sperre 0430",
+      "name": "Geplanter Lauf: pc sperre 0705",
       "bereich": "",
-      "label": "pc-sperre-0430",
+      "label": "pc-sperre-0705",
       "typ": "geplant",
-      "s": "2026-12-26T04:30+01:00",
-      "e": "2026-12-26T05:00+01:00",
+      "s": "2026-12-26T07:05+01:00",
+      "e": "2026-12-26T07:35+01:00",
       "dauer_bekannt": false
      },
      {
@@ -4567,31 +4542,21 @@
     "rolle": "Läuft immer. Nachtläufe, Rust-Builds, Landungen über die Flotte, Brücke zu den Oracle-Maschinen, Autodeploy der Websites.",
     "laeuft": [
      {
-      "label": "photolab-abbrueche-1 (war exklusiv bis 04:15, danach geteilt)",
-      "art": "Lauf",
-      "bereich": "PhotoLab",
-      "name": "photolab abbrueche 1 (war exklusiv bis 04:15, danach geteilt)",
-      "prio": "vorrang",
-      "seit": "04:00",
-      "min": 15
-     }
-    ],
-    "wartet": [
-     {
       "label": "392-y1",
       "art": "Lauf",
       "bereich": "",
       "name": "392 y1",
       "prio": "nachrang",
-      "seit": "04:01",
-      "min": 14
+      "seit": "04:15",
+      "min": 15
      }
     ],
+    "wartet": [],
     "plan": [
      {
       "unit": "himmelcad-sccache-waechter",
       "service": "himmelcad-sccache-waechter.service",
-      "wann": "2026-12-26T04:15+01:00",
+      "wann": "2026-12-26T04:31+01:00",
       "wo": "pc",
       "text": "Geplanter Lauf: himmelcad sccache waechter",
       "gestartet_von": "pc"
@@ -4599,19 +4564,10 @@
      {
       "unit": "fernwork-betroffen",
       "service": "fernwork-betroffen.service",
-      "wann": "2026-12-26T04:17+01:00",
+      "wann": "2026-12-26T04:33+01:00",
       "wo": "pc",
       "text": "Geplanter Lauf: fernwork betroffen",
       "gestartet_von": "pc"
-     },
-     {
-      "unit": "fernwork-smoke",
-      "service": "fernwork-smoke.service",
-      "wann": "2026-12-26T04:30+01:00",
-      "wo": "pc",
-      "text": "Fernwork: Grundfunktionen mit echten Dateien gegen fernwork.net",
-      "gestartet_von": "pc",
-      "dauer": 4
      },
      {
       "unit": "git-sicherung-fernwork",
@@ -4663,20 +4619,12 @@
       "gestartet_von": "pc"
      }
     ],
-    "load5": 8.99,
-    "ram_frei": 7.4,
+    "load5": 2.54,
+    "ram_frei": 7.3,
     "platte_frei": 214,
-    "auslastung": 2.25,
-    "zustand": "überlastet",
+    "auslastung": 0.64,
+    "zustand": "ausgelastet",
     "kalender": [
-     {
-      "art": "Lauf",
-      "bereich": "PhotoLab",
-      "name": "photolab abbrueche",
-      "s": "2026-12-25T10:22+01:00",
-      "e": "2026-12-25T10:30+01:00",
-      "typ": "fertig"
-     },
      {
       "art": "Lauf",
       "bereich": "",
@@ -5534,16 +5482,12 @@
       "typ": "fertig"
      },
      {
-      "label": "photolab-abbrueche-1 (war exklusiv bis 04:15, danach geteilt)",
       "art": "Lauf",
       "bereich": "PhotoLab",
-      "name": "photolab abbrueche 1 (war exklusiv bis 04:15, danach geteilt)",
-      "prio": "vorrang",
-      "seit": "04:00",
-      "min": 15,
+      "name": "photolab abbrueche 1",
       "s": "2026-12-26T04:00+01:00",
-      "e": "2026-12-26T04:18+01:00",
-      "typ": "laeuft"
+      "e": "2026-12-26T04:17+01:00",
+      "typ": "fertig"
      },
      {
       "label": "392-y1",
@@ -5551,11 +5495,11 @@
       "bereich": "",
       "name": "392 y1",
       "prio": "nachrang",
-      "seit": "04:01",
-      "min": 14,
+      "seit": "04:15",
+      "min": 15,
       "s": "2026-12-26T04:15+01:00",
-      "e": "2026-12-26T04:22+01:00",
-      "typ": "geschaetzt"
+      "e": "2026-12-26T04:33+01:00",
+      "typ": "laeuft"
      },
      {
       "art": "",
@@ -5563,8 +5507,8 @@
       "bereich": "",
       "label": "himmelcad-sccache-waechter",
       "typ": "geplant",
-      "s": "2026-12-26T04:15+01:00",
-      "e": "2026-12-26T04:45+01:00",
+      "s": "2026-12-26T04:31+01:00",
+      "e": "2026-12-26T05:01+01:00",
       "dauer_bekannt": false
      },
      {
@@ -5573,19 +5517,9 @@
       "bereich": "",
       "label": "fernwork-betroffen",
       "typ": "geplant",
-      "s": "2026-12-26T04:17+01:00",
-      "e": "2026-12-26T04:47+01:00",
+      "s": "2026-12-26T04:33+01:00",
+      "e": "2026-12-26T05:03+01:00",
       "dauer_bekannt": false
-     },
-     {
-      "art": "",
-      "name": "Fernwork: Grundfunktionen mit echten Dateien gegen fernwork.net",
-      "bereich": "",
-      "label": "fernwork-smoke",
-      "typ": "geplant",
-      "s": "2026-12-26T04:30+01:00",
-      "e": "2026-12-26T04:34+01:00",
-      "dauer_bekannt": true
      },
      {
       "art": "",
@@ -5663,100 +5597,37 @@
     "rolle": "HimmelCAD in der Cloud: Prüfungen vor dem Landen und UI-Tests. Hat einen eigenen Platz nur für Landungen.",
     "laeuft": [
      {
-      "label": "assembler-asm-g-p1",
+      "label": "abbr-sp18",
       "art": "Lauf",
       "bereich": "",
-      "name": "assembler asm g p1",
+      "name": "abbr sp18",
+      "min": 11,
       "platz": "3"
      },
      {
-      "label": "ui-umbau-klick-reihe-8b3453",
-      "art": "UI-Test",
+      "label": "land-push-umbau-klick-reihe-umbau-klick-reihe-",
+      "art": "Landung",
       "bereich": "Builder-Umbau",
-      "name": "umbau klick reihe",
-      "min": 17,
-      "platz": "4"
-     },
-     {
-      "label": "abbr-sp17",
-      "art": "Lauf",
-      "bereich": "",
-      "name": "abbr sp17",
-      "min": 20,
-      "platz": "2"
-     },
-     {
-      "label": "assembler-asm-f-final",
-      "art": "Lauf",
-      "bereich": "",
-      "name": "assembler asm f final",
-      "min": 3,
-      "platz": "1"
+      "name": "umbau klick reihe umbau klick reihe",
+      "min": 2,
+      "platz": "land"
      }
     ],
-    "wartet": [
-     {
-      "label": "uie-sieben",
-      "art": "Lauf",
-      "bereich": "",
-      "name": "uie sieben"
-     }
-    ],
+    "wartet": [],
     "plan": [],
-    "load5": 57.16,
-    "ram_frei": 30.2,
-    "platte_frei": 37,
-    "auslastung": 3.57,
+    "load5": 38.85,
+    "ram_frei": 33.3,
+    "platte_frei": 41,
+    "auslastung": 2.43,
     "zustand": "überlastet",
     "plaetze": 4,
     "kalender": [
-     {
-      "art": "Lauf",
-      "bereich": "",
-      "name": "abbr sp4",
-      "s": "2026-12-25T10:05+01:00",
-      "e": "2026-12-25T10:21+01:00",
-      "typ": "fertig"
-     },
-     {
-      "art": "Lauf",
-      "bereich": "",
-      "name": "zeigersuche",
-      "s": "2026-12-25T10:07+01:00",
-      "e": "2026-12-25T10:19+01:00",
-      "typ": "fertig"
-     },
-     {
-      "art": "UI-Test",
-      "bereich": "Builder: deine Wünsche",
-      "name": "florian stand beim l",
-      "s": "2026-12-25T10:11+01:00",
-      "e": "2026-12-25T10:17+01:00",
-      "typ": "fertig",
-      "rot": true
-     },
      {
       "art": "Lauf",
       "bereich": "Builder: Fixes aus deiner Kritik",
       "name": "k0220 konsole paket2",
       "s": "2026-12-25T10:16+01:00",
       "e": "2026-12-25T10:41+01:00",
-      "typ": "fertig"
-     },
-     {
-      "art": "Lauf",
-      "bereich": "",
-      "name": "abbr flug3",
-      "s": "2026-12-25T10:21+01:00",
-      "e": "2026-12-25T10:30+01:00",
-      "typ": "fertig"
-     },
-     {
-      "art": "Lauf",
-      "bereich": "",
-      "name": "zsmisch",
-      "s": "2026-12-25T10:22+01:00",
-      "e": "2026-12-25T10:26+01:00",
       "typ": "fertig"
      },
      {
@@ -8184,15 +8055,21 @@
       "rot": true
      },
      {
-      "label": "abbr-sp17",
       "art": "Lauf",
       "bereich": "",
       "name": "abbr sp17",
-      "min": 20,
-      "platz": "2",
       "s": "2026-12-26T03:55+01:00",
-      "e": "2026-12-26T04:18+01:00",
-      "typ": "laeuft"
+      "e": "2026-12-26T04:16+01:00",
+      "typ": "fertig",
+      "rot": true
+     },
+     {
+      "art": "UI-Test",
+      "bereich": "Builder-Umbau",
+      "name": "umbau klick reihe",
+      "s": "2026-12-26T03:57+01:00",
+      "e": "2026-12-26T04:23+01:00",
+      "typ": "fertig"
      },
      {
       "art": "Lauf",
@@ -8201,17 +8078,6 @@
       "s": "2026-12-26T03:58+01:00",
       "e": "2026-12-26T04:02+01:00",
       "typ": "fertig"
-     },
-     {
-      "label": "ui-umbau-klick-reihe-8b3453",
-      "art": "UI-Test",
-      "bereich": "Builder-Umbau",
-      "name": "umbau klick reihe",
-      "min": 17,
-      "platz": "4",
-      "s": "2026-12-26T03:58+01:00",
-      "e": "2026-12-26T04:18+01:00",
-      "typ": "laeuft"
      },
      {
       "art": "UI-Test",
@@ -8238,34 +8104,51 @@
       "typ": "fertig"
      },
      {
-      "label": "assembler-asm-f-final",
       "art": "Lauf",
       "bereich": "",
       "name": "assembler asm f final",
-      "min": 3,
-      "platz": "1",
       "s": "2026-12-26T04:12+01:00",
-      "e": "2026-12-26T04:20+01:00",
-      "typ": "laeuft"
+      "e": "2026-12-26T04:19+01:00",
+      "typ": "fertig",
+      "rot": true
      },
      {
-      "label": "assembler-asm-g-p1",
-      "art": "Lauf",
-      "bereich": "",
-      "name": "assembler asm g p1",
-      "platz": "3",
-      "s": "2026-12-26T04:15+01:00",
-      "e": "2026-12-26T04:23+01:00",
-      "typ": "laeuft"
-     },
-     {
-      "label": "uie-sieben",
       "art": "Lauf",
       "bereich": "",
       "name": "uie sieben",
-      "s": "2026-12-26T04:18+01:00",
-      "e": "2026-12-26T04:26+01:00",
-      "typ": "geschaetzt"
+      "s": "2026-12-26T04:17+01:00",
+      "e": "2026-12-26T04:25+01:00",
+      "typ": "fertig"
+     },
+     {
+      "label": "abbr-sp18",
+      "art": "Lauf",
+      "bereich": "",
+      "name": "abbr sp18",
+      "min": 11,
+      "platz": "3",
+      "s": "2026-12-26T04:19+01:00",
+      "e": "2026-12-26T04:33+01:00",
+      "typ": "laeuft"
+     },
+     {
+      "art": "Lauf",
+      "bereich": "",
+      "name": "assembler asm f check",
+      "s": "2026-12-26T04:21+01:00",
+      "e": "2026-12-26T04:27+01:00",
+      "typ": "fertig"
+     },
+     {
+      "label": "land-push-umbau-klick-reihe-umbau-klick-reihe-",
+      "art": "Landung",
+      "bereich": "Builder-Umbau",
+      "name": "umbau klick reihe umbau klick reihe",
+      "min": 2,
+      "platz": "land",
+      "s": "2026-12-26T04:28+01:00",
+      "e": "2026-12-26T04:34+01:00",
+      "typ": "laeuft"
      }
     ]
    },
@@ -8284,11 +8167,11 @@
     "laeuft": [],
     "wartet": [],
     "plan": [],
-    "load5": 21.48,
-    "ram_frei": 23.9,
-    "platte_frei": 23,
-    "auslastung": 1.34,
-    "zustand": "überlastet",
+    "load5": 18.3,
+    "ram_frei": 18.7,
+    "platte_frei": 22,
+    "auslastung": 1.14,
+    "zustand": "ausgelastet",
     "projects_frei": "3 von 3",
     "kalender": []
    },
@@ -8330,11 +8213,12 @@
    }
   ],
   "landezug": {
-   "spitze": "-",
-   "seit": 0,
-   "pruefung": 1,
+   "spitze": "klick-reihe",
+   "seit": 3,
+   "pruefung": 2,
    "wartend": 0,
    "prueft": [
+    "klick-reihe",
     "zwischenstand"
    ]
   }
