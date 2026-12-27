@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-27T15:52:37+01:00",
+ "stand": "2026-12-27T15:55:46+01:00",
  "env": "11f2da0d-e3f1-4e3b-9ff9-58f1ba7e359a",
  "repos": [
   {
@@ -127,9 +127,9 @@
    "id": "p0106",
    "projekt": "projects",
    "reihe": 2,
-   "titel": "Projects 0.1.106 (eigenes Logo)",
-   "wann": "gebaut · wartet auf Windows-Prüfung und dein Ja zum Veröffentlichen",
-   "erklaerung": "Projects 0.1.105 ist seit dem 27.12. um 09:27 online, aber mit dem allgemeinen berg:work-Logo statt dem eigenen Zeichen. 0.1.106 bringt das eigene Zeichen, ein neues Android-Symbol und neue Rundgang-Filme. Sie ist gebaut, unter Linux und als Android-Paket grün. Es fehlen die Windows-Prüfung und dein Ja zum Veröffentlichen."
+   "titel": "Projects 0.1.106 (eigenes Logo + Mail-Korrekturen)",
+   "wann": "freigegeben 27.12. · geht online, sobald alles grün ist",
+   "erklaerung": "0.1.106 bringt das eigene Projects-Zeichen, ein neues Android-Symbol und neue Rundgang-Filme. Auf deinen Wunsch vom 27.12. kommen die vier Mail-Korrekturen gleich mit hinein statt als zweites Update. Du hast das Veröffentlichen freigegeben, sobald alle Prüfungen grün sind."
   },
   {
    "id": "img015",
@@ -2019,9 +2019,9 @@
    "status": "arbeit",
    "wer": "Opus-Agent",
    "tid": "75c5da7f-8c86-46a4-9d56-9b12285d88e0",
-   "notiz": "26.12. 21:56 du: Hero ok, aber nicht begeistert; 27.12. 10:23 du: keine der fünf Varianten gefällt, Paper-Mario-mäßiger; 27.12. 15:48 du zur Variante nach deiner Vorlage: Ziege, Gondel und Wegweiser komplett weg, Test auf einem angerissenen Zettel, links und rechts mehr Platz fürs Video; danach brauchst du nichts mehr anzusehen, es kann live gehen; 27.12. 15:50 Startbild-Wahl laut dir mit anderem Agenten schon geklärt",
+   "notiz": "27.12. 15:48 du zur Variante nach deiner Vorlage: Ziege, Gondel und Wegweiser weg, Text links auf einen angerissenen Zettel, rechts viel mehr Platz fürs Video, danach darf sie live; Umbau läuft seit 15:51",
    "erklaerung": "Du wolltest den bisherigen Stil der bergwork.app-Seite aufgeben und ein Design im Stil von Paper Mario ausprobieren. Dein Auftrag kam in der Nacht auf den 26.12. um 00:16 und 00:27. Agenten bauen dazu mehrere Entwurfsrunden mit Bildkritik. Du siehst es erst ganz am Schluss und nimmst dann ab.",
-   "geprueft": "2026-12-27T15:52+01:00"
+   "geprueft": "2026-12-27T15:55+01:00"
   },
   {
    "id": "fw-texte",
@@ -2584,13 +2584,13 @@
    "projekt": "projects",
    "vor": "p0106",
    "ebene": 1,
-   "status": "pruefung",
+   "status": "arbeit",
    "wer": "FINISH-FERNWORK",
    "tid": "7c0e15a6-cd31-4221-82af-6f4116f53f16",
-   "titel": "Projects 0.1.106 mit eigenem Logo bauen und prüfen",
-   "erklaerung": "Version 0.1.105 zeigt das falsche Logo. 0.1.106 ist mit dem eigenen Zeichen gebaut, dazu kommen ein neues Android-Symbol und neue Rundgang-Filme. Linux und Android sind grün, die Windows-Prüfung fehlt noch. Online geht sie erst, wenn du das Veröffentlichen freigibst.",
-   "geprueft": "2026-12-27T14:59+01:00",
-   "notiz": "27.12. FINISH-FERNWORK: gebaut, Linux und APK grün, es fehlt nur Windows"
+   "titel": "Projects 0.1.106: Mail-Korrekturen aufnehmen, prüfen, veröffentlichen",
+   "erklaerung": "0.1.106 war mit dem eigenen Zeichen schon gebaut. Jetzt kommen vier Korrekturen dazu, durch deren Fehler Mails an falsche Leute gehen konnten: ignorierte Antwortadresse, ähnliche Adresse ersetzt die getippte, zwei Excel-Adressen werden zu einer, Strg+Enter lässt den letzten Empfänger weg. Danach wird geprüft und veröffentlicht, dein Ja liegt vor.",
+   "geprueft": "2026-12-27T15:55+01:00",
+   "notiz": "27.12. 15:50 du: „ja natürlich“ und „warum ned gleich die gertige version shippen?“; Mail-Korrekturen kommen mit hinein"
   },
   {
    "id": "img-pruefen",
@@ -3098,16 +3098,6 @@
    "geprueft": "2026-12-27T12:59+01:00"
   },
   {
-   "id": "q-projects-mailfix",
-   "projekt": "projects",
-   "gruppe": "entscheiden",
-   "wo": "FINISH-FERNWORK",
-   "tid": "7c0e15a6-cd31-4221-82af-6f4116f53f16",
-   "text": "Darf nach Projects 0.1.106 gleich das nächste Update online, sobald es geprüft und grün ist? Es behebt vier Fehler, durch die Mails an falsche Leute gehen können.",
-   "erklaerung": "Die Fehler stecken auch in der jetzigen 0.1.105: Die Antwortadresse einer Mail wird ignoriert, eine ähnliche Adresse ersetzt die getippte, zwei Adressen aus Excel werden zu einer, und Strg+Enter lässt den letzten Empfänger weg. Ohne dein Ja wird das Update nicht veröffentlicht.",
-   "geprueft": "2026-12-27T14:59+01:00"
-  },
-  {
    "id": "q-punktwolken",
    "projekt": "builder",
    "gruppe": "entscheiden",
@@ -3127,7 +3117,7 @@
    "tut": "Version 0.2.30 vom großen Klicktest freigegeben; Windows-Ergebnis gegen 12:50 erwartet, Platz am PC ab 12:45, Windows bis 13:10 reserviert. Danach Veröffentlichung und Telegram-Nachricht an dich",
    "lage": "laeuft",
    "wartet": "Landungen, dann 0.2.22",
-   "zuletzt": "15:50"
+   "zuletzt": "15:53"
   },
   {
    "id": "k-import",
@@ -3138,7 +3128,7 @@
    "tut": "Altplan-Korrektur: Werkzeuge messen gegen Plankoordinaten, Klicklauf ~13:45",
    "lage": "laeuft",
    "wartet": "Landung ca. 12:10",
-   "zuletzt": "15:45"
+   "zuletzt": "15:52"
   },
   {
    "id": "k-dxfblock",
@@ -3193,7 +3183,7 @@
    "tut": "8 Punkteingabe-Pakete grün, wartet auf Klickläufe nach 0.2.22",
    "lage": "laeuft",
    "wartet": "Release-Commit",
-   "zuletzt": "15:48"
+   "zuletzt": "15:50"
   },
   {
    "id": "k-block",
@@ -3204,7 +3194,7 @@
    "tut": "Prüft 9 Pakete gemeinsam (graue Funktionen F25), Rechtwinkelzug und Bogenmitte zuerst",
    "lage": "laeuft",
    "wartet": "Typprüfung grün",
-   "zuletzt": "15:47"
+   "zuletzt": "15:52"
   },
   {
    "id": "c-umbau",
@@ -3275,7 +3265,7 @@
    "tut": "PC früher frei: Image 0.1.5 wird gebaut, sobald Prüfungen grün und Stand auf main; bis dahin Probebau für ältere Linux-Systeme (nur Vergleich, nichts veröffentlicht)",
    "lage": "laeuft",
    "wartet": "Kinder",
-   "zuletzt": "15:50"
+   "zuletzt": "15:54"
   },
   {
    "id": "k-text",
@@ -3330,7 +3320,7 @@
    "tut": "Acht Messläufe warten auf Oracle (Absturz, Speichern, große Karte)",
    "lage": "laeuft",
    "wartet": "",
-   "zuletzt": "15:50"
+   "zuletzt": "15:52"
   },
   {
    "id": "c-projects",
@@ -3351,7 +3341,7 @@
    "tut": "Verteiler hält den PC für besetzt wegen zwei zurückgehaltener Aufgaben in der Schlange; sucht, wo er das zählt",
    "lage": "laeuft",
    "wartet": "",
-   "zuletzt": "15:48"
+   "zuletzt": "15:52"
   },
   {
    "id": "k-winpruefer",
@@ -3361,7 +3351,7 @@
    "tid": "thread:delegated-task:command%3Amcp%3A3a6ab082-428e-4dfa-8795-ef515934c665%3Adelegate-task%3A93db7b4f-2655-4229-9028-b534c2d0b3f4",
    "tut": "Windows-Abnahme 0.2.22: Altpläne 3× rot, Gelände grün, jetzt Startfenster bei 125 %",
    "lage": "laeuft",
-   "zuletzt": "15:49"
+   "zuletzt": "15:54"
   },
   {
    "id": "k-kritikpruefer",
@@ -3372,7 +3362,7 @@
    "tut": "Kritikliste und Layer-Dreifachklick am Release-Kandidaten",
    "lage": "laeuft",
    "wartet": "Platz am Laptop",
-   "zuletzt": "15:47"
+   "zuletzt": "15:53"
   },
   {
    "id": "c-luecken",
@@ -3458,7 +3448,7 @@
    "tid": "thread:delegated-task:command%3Amcp%3A4e317c1f-a505-4b95-a5b7-e9d0c6eff09f%3Adelegate-task%3A78b344c9-c1e6-4f21-a4a9-f226ac3ffb18",
    "tut": "bergwork.app neu nach W2 umziehen",
    "lage": "laeuft",
-   "zuletzt": "15:50"
+   "zuletzt": "15:53"
   },
   {
    "id": "k-pdfmobil",
@@ -3507,7 +3497,7 @@
    "tid": "thread:delegated-task:command%3Amcp%3A66bba472-4409-4e5a-b22f-58183f3dd2b6%3Adelegate-task%3Aa0c93031-eeac-49f5-8701-05a441c4826a",
    "tut": "Behebt Punktwolken-Fehler (gelbe Bodenpunkte u. a.) und denkt die Logik neu durch",
    "lage": "laeuft",
-   "zuletzt": "15:50"
+   "zuletzt": "15:52"
   },
   {
    "id": "k-layout-neu",
@@ -3517,7 +3507,7 @@
    "tid": "thread:delegated-task:command%3Amcp%3A66bba472-4409-4e5a-b22f-58183f3dd2b6%3Adelegate-task%3Ab6dda07a-5930-49af-9662-4f30fae24e6e",
    "tut": "Entwirft einen Vorschlag zum Layoutfenster",
    "lage": "laeuft",
-   "zuletzt": "15:47"
+   "zuletzt": "15:54"
   },
   {
    "id": "k-ansichten-neu",
@@ -3537,7 +3527,7 @@
    "tid": "thread:delegated-task:command%3Amcp%3A66bba472-4409-4e5a-b22f-58183f3dd2b6%3Adelegate-task%3Aa6cbdb6f-fe3a-427e-952e-e8390af073a7",
    "tut": "Vereinheitlicht Eingabefelder mit Vorschlag und Suche",
    "lage": "laeuft",
-   "zuletzt": "15:50"
+   "zuletzt": "15:54"
   },
   {
    "id": "c-astra",
@@ -3546,7 +3536,7 @@
    "tid": "75c5da7f-8c86-46a4-9d56-9b12285d88e0",
    "tut": "Astra bei 47 %, ca. 12 % je Stunde; Projects und Assembler gehen auf je einen Agenten, damit es für die PDF-Funktionen reicht",
    "lage": "laeuft",
-   "zuletzt": "15:49"
+   "zuletzt": "15:53"
   },
   {
    "id": "k-bw-redesign",
@@ -3706,7 +3696,7 @@
    "tid": "thread:delegated-task:command%3Amcp%3A5fd62d4c-98eb-4731-9bdd-2f486e9a88c9%3Adelegate-task%3A1523364f-aafd-42a6-bab1-9ea17391faa6",
    "tut": "Image-Bau läuft seit 08:09 (Linux und Windows ca. 15–20 Min), danach Windows-Abnahme 45–60 Min; reicht es nicht bis 10:00, geht Projects vor und Image macht ca. 10:20–11:10 weiter",
    "lage": "laeuft",
-   "zuletzt": "15:49"
+   "zuletzt": "15:51"
   },
   {
    "id": "k-klicktest-mensch",
@@ -3716,7 +3706,7 @@
    "tid": "thread:delegated-task:command%3Amcp%3Aeec7e6f7-3976-4d19-bda7-ad5d55c944fd%3Adelegate-task%3A4d889d8d-7477-4df8-8d6e-da888d37a8b7",
    "tut": "Klickt den PDF-Editor für Version 0.1.3 wie ein Mensch durch",
    "lage": "laeuft",
-   "zuletzt": "15:45"
+   "zuletzt": "15:52"
   },
   {
    "id": "k-asm-scan-gross",
@@ -3776,7 +3766,7 @@
    "tut": "Layout-Nachtrag seit 11:12 auf main (kommt mit nächster Builder-Version); offen: Stempel-Ablegen einmal still gescheitert, Windows-Prüfung, Legende per Ziehen; pausiert bis frühestens 13:00",
    "lage": "laeuft",
    "wartet": "Dein Feedback zum Vorschlag",
-   "zuletzt": "15:49"
+   "zuletzt": "15:52"
   },
   {
    "id": "k-bw-marke",
@@ -3945,7 +3935,7 @@
    "tid": "thread:delegated-task:command%3Amcp%3A10c73217-d59b-4b8e-a1d7-6425325832d5%3Adelegate-task%3A7a334d88-ee8a-4e7c-a553-9f6cb24d3bc4",
    "tut": "Baut Bild ersetzen und zuschneiden für PDF",
    "lage": "laeuft",
-   "zuletzt": "15:49"
+   "zuletzt": "15:54"
   },
   {
    "id": "k-astra-pdf-text",
@@ -3975,7 +3965,7 @@
    "tid": "thread:delegated-task:command%3Amcp%3A10c73217-d59b-4b8e-a1d7-6425325832d5%3Adelegate-task%3A096bbbff-9bcb-4a6e-af0a-1cca3acf2bba",
    "tut": "Erledigt Reste im Image-Editor nach dem Release",
    "lage": "laeuft",
-   "zuletzt": "15:41"
+   "zuletzt": "15:53"
   },
   {
    "id": "k-astra-huelle-linux",
@@ -4046,7 +4036,7 @@
    "tid": "thread:delegated-task:command%3Amcp%3A230a46ae-c1ff-41f5-a7c6-185bf03cd663%3Adelegate-task%3Aasm-fehlersuche-1227-1310",
    "tut": "Sucht Fehler beim Speichern und Sichern; vier gefunden",
    "lage": "laeuft",
-   "zuletzt": "15:46"
+   "zuletzt": "15:51"
   },
   {
    "id": "k-pl-ortho",
@@ -4066,7 +4056,7 @@
    "tid": "thread:delegated-task:command%3Amcp%3A3a6ab082-428e-4dfa-8795-ef515934c665%3Adelegate-task%3Ab39f680b-c0fe-499a-8e76-8dd7246267e7",
    "tut": "Arbeitet an der Infrastruktur im Repo: Wettlauf, Rückfall, Nachtlauf",
    "lage": "laeuft",
-   "zuletzt": "15:48"
+   "zuletzt": "15:52"
   },
   {
    "id": "k-linienregel",
@@ -4105,7 +4095,7 @@
    "titel": "Linienregel P2: Auswahl und Hover im Kern (Opus)",
    "tid": "thread:delegated-task:command%3Amcp%3A2e0f06e6-31cb-49a8-a092-b9051a6f44b7%3Adelegate-task%3A09bdacd8-eacc-4a21-b22a-a5c3cabf5518",
    "tut": "Auswahl und Hover im Kern nach Linienregel P2",
-   "lage": "laeuft",
+   "lage": "still",
    "zuletzt": "14:53"
   },
   {
@@ -4116,7 +4106,7 @@
    "tid": "thread:delegated-task:command%3Amcp%3A55ba6b22-134f-41be-8eff-d27ffd65abd7%3Adelegate-task%3A90175235-7779-4ffa-b491-a3c023e75f1e",
    "tut": "Baut eine Hero-Variante für bergwork.app nach deiner Vorlage",
    "lage": "laeuft",
-   "zuletzt": "15:49"
+   "zuletzt": "15:51"
   },
   {
    "id": "k-punktwolken-neu",
@@ -4136,7 +4126,7 @@
    "tid": "thread:delegated-task:command%3Amcp%3Ad95cf53a-3373-4eb7-8d6f-1cd9293b352e%3Adelegate-task%3Ae18-bibliothek-1",
    "tut": "Baut die Bibliothek in drei Tabs, Rückfall By type und Beschriftung (Maßketten-Hilfslinien nach Schriftgröße)",
    "lage": "laeuft",
-   "zuletzt": "15:49"
+   "zuletzt": "15:54"
   },
   {
    "id": "k-umzug-modul",
@@ -4146,7 +4136,7 @@
    "tid": "thread:delegated-task:command%3Amcp%3Ac1ddaaa8-88b0-44f9-b059-30fb0b334762%3Adelegate-task%3A94138b3d-b6f8-4869-b66f-b8d7751210b5",
    "tut": "Zieht den Code per Skript in Modulordner um",
    "lage": "laeuft",
-   "zuletzt": "15:49"
+   "zuletzt": "15:52"
   },
   {
    "id": "k-linienregel-p1",
@@ -4156,7 +4146,7 @@
    "tid": "thread:delegated-task:command%3Amcp%3A2e0f06e6-31cb-49a8-a092-b9051a6f44b7%3Adelegate-task%3Abbb5ff8d-33e5-4f29-947a-e4468bd7a81e",
    "tut": "Setzt die Linienregel P1+P4 um: Bedeutung und Viewing Box",
    "lage": "laeuft",
-   "zuletzt": "15:49"
+   "zuletzt": "15:53"
   }
  ],
  "rechner": {
