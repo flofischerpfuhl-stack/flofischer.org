@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-27T09:05:15+01:00",
+ "stand": "2026-12-27T09:10:44+01:00",
  "env": "11f2da0d-e3f1-4e3b-9ff9-58f1ba7e359a",
  "repos": [
   {
@@ -2490,7 +2490,7 @@
    "status": "arbeit",
    "wer": "-BUILDER-CHEF-",
    "tid": "4d140322-f176-47e0-a392-14b97bf2fc55",
-   "notiz": "deine Nachricht 26.12. 16:20; 27.12. 08:44 Chef: Testprogramm fürs Hausmodell liegt auf dem Laptop; um 09:30 Vergleich gestern/heute in Ruhe, mit zweitem Builder und unter voller Last; danach größerer Umbau gegen das Ruckeln, falls die Ursache bestätigt wird",
+   "notiz": "deine Nachricht 26.12. 16:20; 27.12. 09:09 Chef: Ursache fürs Ruckeln beim Ziehen eines Körpers gefunden (Vorschau löste laufend neue Suche aus), Fix geschrieben, wird getestet; neuer Suchindex für den Fang liefert dieselben Treffer, kommt nach letztem Testlauf zum Landen; Vergleich 09:30 läuft",
    "erklaerung": "Beim 3D-Modell am Laptop waren Orbiten und Fangen viel zu langsam, sonst war alles gut. Unklar ist, ob der Laptop im Hintergrund zu stark belastet war. Der Chef wertet gerade Grafik, Auflösung und Protokoll aus."
   },
   {
@@ -2763,10 +2763,10 @@
    "vor": null,
    "ebene": 1,
    "titel": "PDF Schwärzen: Wort bleibt in Ersatztext, Kommentaren, Vorschaubildern lesbar",
-   "status": "arbeit",
+   "status": "gelandet",
    "wer": "FINISH-FERNWORK",
    "tid": "7c0e15a6-cd31-4221-82af-6f4116f53f16",
-   "notiz": "Bericht 22:45; Behebung kommt einzeln, voraussichtlich noch in der Nacht auf fernwork.net (Stand 23:01), sonst spätestens mit den PDF-Reparaturen ab 7 Uhr. Der Satz auf bergwork.app zum Löschen der Zeichen wird bis zur Nachprüfung herausgenommen, falls es nicht klappt",
+   "notiz": "Korrektur seit 27.12. 08:38 live auf fernwork.net, 79 Tests auf der Seite fehlerfrei, von Hand nachgeprüft; Desktop erst mit 0.1.3 (ca. 13:00). Nicht erfasst: Ebenen-/Seitennamen, Links, Bild-Stempel",
    "erklaerung": "Beim Schwärzen kann ein Wort in unsichtbaren Ersatztexten, Kommentaren oder kleinen Vorschaubildern lesbar bleiben. Für die bekannten Fehler ist eine Korrektur gebaut, aber noch nicht freigegeben. Ohne sauberes Schwärzen geht PDF 0.1.3 nicht raus; bis 6 Uhr ist klar, ob Sonntag reicht."
   },
   {
@@ -3180,11 +3180,10 @@
    "id": "q-schwaerzen",
    "projekt": "pdf",
    "gruppe": "schnell",
-   "text": "Bis auf Weiteres keine mit uns geschwärzten PDFs weitergeben (neue Lücken: Ersatztexte, Kommentare, Vorschaubilder). Falls schon welche raus sind: Dateiname an FINISH-FERNWORK, Inhalt nicht nötig. Um 6 Uhr steht fest, ob PDF Sonntag reicht.",
+   "text": "Schwärzen: Auf fernwork.net wieder möglich (live seit 08:38). Früher geschwärzte PDFs nicht weitergeben, neu aus dem Original schwärzen. Vor dem Weitergeben prüfen: Ebenen-/Seitennamen, Links und als Bild eingefügte Stempel werden nicht erfasst; dasselbe Bild auf mehreren Seiten auf jeder Seite schwärzen. Desktop-App erst mit 0.1.3 (ca. 13:00).",
    "wo": "FINISH-FERNWORK",
    "tid": "7c0e15a6-cd31-4221-82af-6f4116f53f16",
-   "frist": "06:00",
-   "erklaerung": "Beim Schwärzen im PDF-Editor werden gerade Fehler untersucht. Es ist noch unklar, wie schlimm sie sind, und geschwärzter Inhalt könnte unter Umständen noch lesbar sein. Bis etwa 23:30 gibt es Klarheit, bis dahin solche PDFs lieber nicht herausgeben."
+   "erklaerung": "Das Schwärzen im PDF-Editor hatte Lücken (Wort blieb in Ersatztext, Kommentaren, Vorschaubildern lesbar). Die Korrektur ist seit 27.12. 08:38 auf fernwork.net live und mit 79 Tests belegt. Für dich: alte geschwärzte PDFs neu aus dem Original machen und die genannten Ausnahmen selbst prüfen."
   },
   {
    "id": "q-hero",
@@ -3205,7 +3204,7 @@
    "tut": "Messung zu „Dynamic“-Labels startet von selbst, sobald Testprogramm gebaut und Laptop frei ist; vorher landet: keine Labels mehr für nie erscheinende Bilder",
    "lage": "wartet",
    "wartet": "Landungen, dann 0.2.22",
-   "zuletzt": "08:57"
+   "zuletzt": "09:09"
   },
   {
    "id": "k-import",
@@ -3249,7 +3248,7 @@
    "tut": "Kern liest nach Undo/Verschieben nur geänderte Linien (nach 0.2.22)",
    "lage": "laeuft",
    "wartet": "Lauf auf Oracle",
-   "zuletzt": "09:03"
+   "zuletzt": "09:08"
   },
   {
    "id": "k-tempo",
@@ -3260,7 +3259,7 @@
    "tut": "Fenster zeichnet je Linie nur zweimal, UI-Abschnitte ab 14:05",
    "lage": "wartet",
    "wartet": "Platz in der Reihe",
-   "zuletzt": "09:02"
+   "zuletzt": "09:09"
   },
   {
    "id": "k-hilfspunkte",
@@ -3419,7 +3418,7 @@
    "tut": "PDF-Testlauf fast durch (3783 von 4403, alles Rote erklärt); landet gleich danach, Landung ca. 08:35–08:40",
    "lage": "wartet",
    "wartet": "Kinder",
-   "zuletzt": "09:04"
+   "zuletzt": "09:10"
   },
   {
    "id": "k-text",
@@ -3452,7 +3451,7 @@
    "tut": "Pfeilspitzen, Buchstaben, Formularfeld in einem Zweig, wartet auf beide Landungen",
    "lage": "wartet",
    "wartet": "Plätze auf Oracle",
-   "zuletzt": "08:58"
+   "zuletzt": "09:08"
   },
   {
    "id": "k-public",
@@ -3474,7 +3473,7 @@
    "tut": "Acht Messläufe warten auf Oracle (Absturz, Speichern, große Karte)",
    "lage": "wartet",
    "wartet": "",
-   "zuletzt": "09:04"
+   "zuletzt": "09:08"
   },
   {
    "id": "c-projects",
@@ -3495,7 +3494,7 @@
    "tut": "PDF mobil: Korrektur für langsamen Speicher in Prüfung (Einzeltests laufen); roter Pfeiltasten-Test ist alter, seltener Fehler und blockiert die Freigabe 22:00 nicht; Hausmodell-Messung am Laptop läuft",
    "lage": "laeuft",
    "wartet": "",
-   "zuletzt": "09:04"
+   "zuletzt": "09:09"
   },
   {
    "id": "k-winpruefer",
@@ -3864,7 +3863,7 @@
    "tid": "thread:delegated-task:command%3Amcp%3Af6e2a8ee-55a8-41c4-9fce-9caef23d194d%3Adelegate-task%3A82f82c74-4fb5-4ead-a9f0-81ce4f4e9cf6",
    "tut": "Release-Pipeline für PDF, Image und Android",
    "lage": "laeuft",
-   "zuletzt": "09:03"
+   "zuletzt": "09:06"
   },
   {
    "id": "k-layout-blind2",
@@ -4162,7 +4161,7 @@
    "tid": "thread:delegated-task:command%3Amcp%3Aeec7e6f7-3976-4d19-bda7-ad5d55c944fd%3Adelegate-task%3A4d889d8d-7477-4df8-8d6e-da888d37a8b7",
    "tut": "Klickt den PDF-Editor für Version 0.1.3 wie ein Mensch durch",
    "lage": "laeuft",
-   "zuletzt": "09:04"
+   "zuletzt": "09:10"
   },
   {
    "id": "k-asm-scan-gross",
@@ -4335,7 +4334,7 @@
   }
  ],
  "rechner": {
-  "stand": "2026-12-27T09:05:05+01:00",
+  "stand": "2026-12-27T09:10:16+01:00",
   "maschinen": [
    {
     "id": "laptop",
@@ -4355,43 +4354,16 @@
       "bereich": "",
       "name": "image linux",
       "prio": "vorrang",
-      "seit": "09:05"
+      "seit": "09:09",
+      "min": 1
      }
     ],
-    "wartet": [
-     {
-      "label": "fang-zieh-bau-koerper-1",
-      "art": "Lauf",
-      "bereich": "",
-      "name": "fang zieh bau koerper 1",
-      "prio": "nachrang",
-      "seit": "09:05",
-      "allein": true
-     },
-     {
-      "label": "punkte-namen",
-      "art": "Lauf",
-      "bereich": "",
-      "name": "punkte namen",
-      "prio": "nachrang",
-      "seit": "08:44",
-      "min": 21
-     },
-     {
-      "label": "punkte-start",
-      "art": "Lauf",
-      "bereich": "",
-      "name": "punkte start",
-      "prio": "nachrang",
-      "seit": "09:00",
-      "min": 5
-     }
-    ],
+    "wartet": [],
     "plan": [
      {
       "unit": "himmelcad-sccache-waechter",
       "service": "himmelcad-sccache-waechter.service",
-      "wann": "2026-12-27T09:05+01:00",
+      "wann": "2026-12-27T09:10+01:00",
       "wo": "laptop",
       "text": "Geplanter Lauf: himmelcad sccache waechter",
       "gestartet_von": "laptop"
@@ -4414,10 +4386,10 @@
       "dauer": 120
      }
     ],
-    "load5": 2.42,
-    "ram_frei": 16.3,
-    "platte_frei": 22,
-    "auslastung": 0.3,
+    "load5": 2.18,
+    "ram_frei": 15.5,
+    "platte_frei": 21,
+    "auslastung": 0.27,
     "zustand": "frei",
     "kalender": [
      {
@@ -5590,9 +5562,10 @@
       "bereich": "",
       "name": "image linux",
       "prio": "vorrang",
-      "seit": "09:05",
-      "s": "2026-12-27T09:05+01:00",
-      "e": "2026-12-27T09:10+01:00",
+      "seit": "09:09",
+      "min": 1,
+      "s": "2026-12-27T09:09+01:00",
+      "e": "2026-12-27T09:14+01:00",
       "typ": "laeuft"
      },
      {
@@ -5601,45 +5574,9 @@
       "bereich": "",
       "label": "himmelcad-sccache-waechter",
       "typ": "geplant",
-      "s": "2026-12-27T09:05+01:00",
-      "e": "2026-12-27T09:35+01:00",
-      "dauer_bekannt": false
-     },
-     {
-      "label": "fang-zieh-bau-koerper-1",
-      "art": "Lauf",
-      "bereich": "",
-      "name": "fang zieh bau koerper 1",
-      "prio": "nachrang",
-      "seit": "09:05",
-      "allein": true,
       "s": "2026-12-27T09:10+01:00",
-      "e": "2026-12-27T09:15+01:00",
-      "typ": "geschaetzt"
-     },
-     {
-      "label": "punkte-namen",
-      "art": "Lauf",
-      "bereich": "",
-      "name": "punkte namen",
-      "prio": "nachrang",
-      "seit": "08:44",
-      "min": 21,
-      "s": "2026-12-27T09:15+01:00",
-      "e": "2026-12-27T09:21+01:00",
-      "typ": "geschaetzt"
-     },
-     {
-      "label": "punkte-start",
-      "art": "Lauf",
-      "bereich": "",
-      "name": "punkte start",
-      "prio": "nachrang",
-      "seit": "09:00",
-      "min": 5,
-      "s": "2026-12-27T09:15+01:00",
-      "e": "2026-12-27T09:21+01:00",
-      "typ": "geschaetzt"
+      "e": "2026-12-27T09:40+01:00",
+      "dauer_bekannt": false
      },
      {
       "art": "",
@@ -5674,7 +5611,26 @@
      "Radeon Vega 8"
     ],
     "rolle": "Läuft immer. Nachtläufe, Rust-Builds, Landungen über die Flotte, Brücke zu den Oracle-Maschinen, Autodeploy der Websites.",
-    "laeuft": [],
+    "laeuft": [
+     {
+      "label": "pdf-win",
+      "art": "Lauf",
+      "bereich": "PDF-Editor",
+      "name": "pdf win",
+      "prio": "vorrang",
+      "seit": "09:05",
+      "min": 5
+     },
+     {
+      "label": "umbau-runde",
+      "art": "Lauf",
+      "bereich": "Builder-Umbau",
+      "name": "umbau runde",
+      "prio": "vorrang",
+      "seit": "09:07",
+      "min": 3
+     }
+    ],
     "wartet": [
      {
       "label": "disk-guard balance",
@@ -5682,7 +5638,7 @@
       "bereich": "Plattenpflege",
       "name": "disk guard balance",
       "seit": "07:37",
-      "min": 88,
+      "min": 93,
       "reserviert": true
      },
      {
@@ -5691,25 +5647,25 @@
       "bereich": "Fernwork",
       "name": "fw nach landung",
       "seit": "08:38",
-      "min": 27,
+      "min": 32,
       "reserviert": true
      }
     ],
     "plan": [
      {
-      "unit": "fernwork-betroffen",
-      "service": "fernwork-betroffen.service",
-      "wann": "2026-12-27T09:05+01:00",
+      "unit": "himmelcad-sccache-waechter",
+      "service": "himmelcad-sccache-waechter.service",
+      "wann": "2026-12-27T09:10+01:00",
       "wo": "pc",
-      "text": "Geplanter Lauf: fernwork betroffen",
+      "text": "Geplanter Lauf: himmelcad sccache waechter",
       "gestartet_von": "pc"
      },
      {
-      "unit": "himmelcad-sccache-waechter",
-      "service": "himmelcad-sccache-waechter.service",
-      "wann": "2026-12-27T09:05+01:00",
+      "unit": "fernwork-betroffen",
+      "service": "fernwork-betroffen.service",
+      "wann": "2026-12-27T09:11+01:00",
       "wo": "pc",
-      "text": "Geplanter Lauf: himmelcad sccache waechter",
+      "text": "Geplanter Lauf: fernwork betroffen",
       "gestartet_von": "pc"
      },
      {
@@ -5764,20 +5720,12 @@
       "dauer": 1
      }
     ],
-    "load5": 6.76,
-    "ram_frei": 7.4,
-    "platte_frei": 124,
-    "auslastung": 1.69,
+    "load5": 17.74,
+    "ram_frei": 5.8,
+    "platte_frei": 123,
+    "auslastung": 4.43,
     "zustand": "überlastet",
     "kalender": [
-     {
-      "art": "Lauf",
-      "bereich": "",
-      "name": "formen unit",
-      "s": "2026-12-26T14:56+01:00",
-      "e": "2026-12-26T15:09+01:00",
-      "typ": "fertig"
-     },
      {
       "art": "Lauf",
       "bereich": "",
@@ -6800,14 +6748,28 @@
       "typ": "fertig"
      },
      {
-      "art": "",
-      "name": "Geplanter Lauf: fernwork betroffen",
-      "bereich": "",
-      "label": "fernwork-betroffen",
-      "typ": "geplant",
+      "label": "pdf-win",
+      "art": "Lauf",
+      "bereich": "PDF-Editor",
+      "name": "pdf win",
+      "prio": "vorrang",
+      "seit": "09:05",
+      "min": 5,
       "s": "2026-12-27T09:05+01:00",
-      "e": "2026-12-27T09:35+01:00",
-      "dauer_bekannt": false
+      "e": "2026-12-27T09:15+01:00",
+      "typ": "laeuft"
+     },
+     {
+      "label": "umbau-runde",
+      "art": "Lauf",
+      "bereich": "Builder-Umbau",
+      "name": "umbau runde",
+      "prio": "vorrang",
+      "seit": "09:07",
+      "min": 3,
+      "s": "2026-12-27T09:07+01:00",
+      "e": "2026-12-27T09:13+01:00",
+      "typ": "laeuft"
      },
      {
       "art": "",
@@ -6815,8 +6777,18 @@
       "bereich": "",
       "label": "himmelcad-sccache-waechter",
       "typ": "geplant",
-      "s": "2026-12-27T09:05+01:00",
-      "e": "2026-12-27T09:35+01:00",
+      "s": "2026-12-27T09:10+01:00",
+      "e": "2026-12-27T09:40+01:00",
+      "dauer_bekannt": false
+     },
+     {
+      "art": "",
+      "name": "Geplanter Lauf: fernwork betroffen",
+      "bereich": "",
+      "label": "fernwork-betroffen",
+      "typ": "geplant",
+      "s": "2026-12-27T09:11+01:00",
+      "e": "2026-12-27T09:41+01:00",
       "dauer_bekannt": false
      },
      {
@@ -6895,35 +6867,27 @@
     "rolle": "HimmelCAD in der Cloud: Prüfungen vor dem Landen und UI-Tests. Hat einen eigenen Platz nur für Landungen.",
     "laeuft": [
      {
-      "label": "ui-klick-ordnen-e5e446",
-      "art": "UI-Test",
-      "bereich": "",
-      "name": "klick ordnen",
-      "platz": "4"
-     },
-     {
-      "label": "k0229-labels-paketneu",
-      "art": "Lauf",
-      "bereich": "Builder: Fixes aus deiner Kritik",
-      "name": "k0229 labels paketneu",
-      "min": 10,
-      "platz": "1"
-     },
-     {
-      "label": "fang-gleich",
+      "label": "fang-nachsuche-builder",
       "art": "Lauf",
       "bereich": "",
-      "name": "fang gleich",
-      "min": 7,
+      "name": "fang nachsuche builder",
+      "platz": "3"
+     },
+     {
+      "label": "fang-kern-pruef3",
+      "art": "Lauf",
+      "bereich": "",
+      "name": "fang kern pruef3",
+      "min": 2,
       "platz": "2"
      }
     ],
     "wartet": [],
     "plan": [],
-    "load5": 16.34,
-    "ram_frei": 37.6,
+    "load5": 11.68,
+    "ram_frei": 43.3,
     "platte_frei": 28,
-    "auslastung": 1.02,
+    "auslastung": 0.73,
     "zustand": "ausgelastet",
     "plaetze": 4,
     "kalender": [
@@ -6941,15 +6905,6 @@
       "name": "k0227 fenster",
       "s": "2026-12-26T15:01+01:00",
       "e": "2026-12-26T15:11+01:00",
-      "typ": "fertig",
-      "rot": true
-     },
-     {
-      "art": "Lauf",
-      "bereich": "",
-      "name": "assembler asm ruhe2",
-      "s": "2026-12-26T15:03+01:00",
-      "e": "2026-12-26T15:09+01:00",
       "typ": "fertig",
       "rot": true
      },
@@ -9690,15 +9645,20 @@
       "typ": "fertig"
      },
      {
-      "label": "k0229-labels-paketneu",
       "art": "Lauf",
       "bereich": "Builder: Fixes aus deiner Kritik",
       "name": "k0229 labels paketneu",
-      "min": 10,
-      "platz": "1",
-      "s": "2026-12-27T08:55+01:00",
+      "s": "2026-12-27T08:54+01:00",
       "e": "2026-12-27T09:08+01:00",
-      "typ": "laeuft"
+      "typ": "fertig"
+     },
+     {
+      "art": "Lauf",
+      "bereich": "",
+      "name": "fang gleich",
+      "s": "2026-12-27T08:57+01:00",
+      "e": "2026-12-27T09:05+01:00",
+      "typ": "fertig"
      },
      {
       "art": "UI-Test",
@@ -9710,24 +9670,24 @@
       "rot": true
      },
      {
-      "label": "fang-gleich",
+      "label": "fang-kern-pruef3",
       "art": "Lauf",
       "bereich": "",
-      "name": "fang gleich",
-      "min": 7,
+      "name": "fang kern pruef3",
+      "min": 2,
       "platz": "2",
-      "s": "2026-12-27T08:58+01:00",
-      "e": "2026-12-27T09:10+01:00",
+      "s": "2026-12-27T09:08+01:00",
+      "e": "2026-12-27T09:16+01:00",
       "typ": "laeuft"
      },
      {
-      "label": "ui-klick-ordnen-e5e446",
-      "art": "UI-Test",
+      "label": "fang-nachsuche-builder",
+      "art": "Lauf",
       "bereich": "",
-      "name": "klick ordnen",
-      "platz": "4",
-      "s": "2026-12-27T09:05+01:00",
-      "e": "2026-12-27T09:10+01:00",
+      "name": "fang nachsuche builder",
+      "platz": "3",
+      "s": "2026-12-27T09:10+01:00",
+      "e": "2026-12-27T09:18+01:00",
       "typ": "laeuft"
      }
     ]
@@ -9747,13 +9707,33 @@
     "laeuft": [],
     "wartet": [],
     "plan": [],
-    "load5": 0.79,
-    "ram_frei": 23.5,
-    "platte_frei": 20,
-    "auslastung": 0.05,
+    "load5": 1.82,
+    "ram_frei": 19.8,
+    "platte_frei": 19,
+    "auslastung": 0.11,
     "zustand": "frei",
     "projects_frei": "3 von 3",
-    "kalender": []
+    "fwschlange": [
+     {
+      "label": "critical",
+      "art": "Fernwork-Test",
+      "min": 2,
+      "bereich": "Fernwork",
+      "name": "critical"
+     }
+    ],
+    "kalender": [
+     {
+      "label": "critical",
+      "art": "Fernwork-Test",
+      "min": 2,
+      "bereich": "Fernwork",
+      "name": "critical",
+      "s": "2026-12-27T09:08+01:00",
+      "e": "2026-12-27T09:20+01:00",
+      "typ": "laeuft"
+     }
+    ]
    },
    {
     "id": "win",
@@ -9773,15 +9753,15 @@
       "label": "",
       "art": "Lauf",
       "bereich": "",
-      "name": "Projects-Release (Claude): Probe PDF/Image 0.1.3-probe.2/0.1.4, am Ende wieder deinstalliert. Seit 08:50 bis 09:35"
+      "name": "Projects-Release (Claude): Probe PDF/Image 0.1.3-probe.2/0.1.4, am Ende wieder deinstalliert. Seit 09:10 bis 09:24"
      }
     ],
     "wartet": [],
     "plan": [],
-    "ram_frei": 3.8,
+    "ram_frei": 4.0,
     "platte_frei": 13,
     "zustand": "belegt",
-    "belegt": "Projects-Release (Claude): Probe PDF/Image 0.1.3-probe.2/0.1.4, am Ende wieder deinstalliert. Seit 08:50 bis 09:35",
+    "belegt": "Projects-Release (Claude): Probe PDF/Image 0.1.3-probe.2/0.1.4, am Ende wieder deinstalliert. Seit 09:10 bis 09:24",
     "kalender": []
    },
    {
