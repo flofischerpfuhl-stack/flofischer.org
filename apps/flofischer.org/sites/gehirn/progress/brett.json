@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-27T13:00:26+01:00",
+ "stand": "2026-12-27T13:01:06+01:00",
  "env": "11f2da0d-e3f1-4e3b-9ff9-58f1ba7e359a",
  "repos": [
   {
@@ -1893,7 +1893,8 @@
    "status": "arbeit",
    "wer": "Hilfspunkte und Fang",
    "notiz": "Deine Regel (10:35): immer die letzte Nummer um eins weiter; nach Strg+Z zählt die letzte noch vorhandene; frischer Plan: höchste Zahl plus eins; kopierte Punkte ohne Nummer. Chef baut es so",
-   "erklaerung": "Beim Setzen von Punkten soll die Nummer ab der zuletzt gesetzten selbst weiterzählen und vergebene Nummern überspringen. Endet die letzte Nummer nicht auf eine Zahl, schlägt der Agent eine Regel vor. Stand: geplant, Teil eines Pakets bei Hilfspunkte und Fang."
+   "erklaerung": "Beim Setzen von Punkten soll die Nummer ab der zuletzt gesetzten selbst weiterzählen und vergebene Nummern überspringen. Endet die letzte Nummer nicht auf eine Zahl, schlägt der Agent eine Regel vor. Stand: geplant, Teil eines Pakets bei Hilfspunkte und Fang.",
+   "geprueft": "2026-12-27T13:01+01:00"
   },
   {
    "id": "b-gelbrahmen",
@@ -1976,11 +1977,12 @@
    "vor": "b-next",
    "ebene": 1,
    "titel": "Falsche Meldung „Import failed“, wenn man den Plan gleich nach dem Import schließt",
-   "status": "arbeit",
+   "status": "fertig",
    "wer": "-BUILDER-CHEF-",
    "tid": "4d140322-f176-47e0-a392-14b97bf2fc55",
    "notiz": "Ursache gefunden (19:10): Programm wartet nach dem Speichern auf das Neuzeichnen; Korrektur gebaut, zum Landen bereit bis 21:30, kommt dann in die 0.2.25",
-   "erklaerung": "Schließt man einen Plan genau in dem Moment, in dem ein frisch fertiger Import noch angezeigt wird, meldet der Builder fälschlich, der Import sei gescheitert. Gespeichert ist er trotzdem. Die Korrektur ist gebaut, die Prüfungen laufen; sie soll bis 21:30 landen und in die 0.2.25 kommen."
+   "erklaerung": "Schließt man einen Plan genau in dem Moment, in dem ein frisch fertiger Import noch angezeigt wird, meldet der Builder fälschlich, der Import sei gescheitert. Gespeichert ist er trotzdem. Die Korrektur ist gebaut, die Prüfungen laufen; sie soll bis 21:30 landen und in die 0.2.25 kommen.",
+   "geprueft": "2026-12-27T13:01+01:00"
   },
   {
    "id": "b-esc-auswahl",
@@ -2144,11 +2146,12 @@
    "vor": "pdf013",
    "ebene": 1,
    "titel": "Lange PDFs werden nicht fertig gezeichnet",
-   "status": "eingereiht",
+   "status": "gelandet",
    "wer": "FINISH-FERNWORK",
    "tid": "7c0e15a6-cd31-4221-82af-6f4116f53f16",
-   "notiz": "Reparatur hat alle Prüfungen bestanden, steht seit 12:03 in der Schlange für den Hauptstand; danach Kontrolle auf fernwork.net",
-   "erklaerung": "Lange PDFs wurden im Editor nicht fertig gezeichnet. Der Fehler ist online und blockiert das PDF-Release. Die Reparatur ist geprüft und wartet aufs Landen (Übernahme auf den Hauptstand), danach kommen die Handy-Reparaturen und der Maßstab dran."
+   "notiz": "26.12. 12:16 FINISH-FERNWORK: lange PDFs werden auf fernwork.net wieder vollständig gezeichnet",
+   "erklaerung": "Lange PDFs wurden im Editor nicht fertig gezeichnet. Der Fehler ist online und blockiert das PDF-Release. Die Reparatur ist geprüft und wartet aufs Landen (Übernahme auf den Hauptstand), danach kommen die Handy-Reparaturen und der Maßstab dran.",
+   "geprueft": "2026-12-27T13:01+01:00"
   },
   {
    "id": "b-layout-kritik",
@@ -3037,7 +3040,7 @@
    "tut": "Version 0.2.30 vom großen Klicktest freigegeben; Windows-Ergebnis gegen 12:50 erwartet, Platz am PC ab 12:45, Windows bis 13:10 reserviert. Danach Veröffentlichung und Telegram-Nachricht an dich",
    "lage": "laeuft",
    "wartet": "Landungen, dann 0.2.22",
-   "zuletzt": "12:54"
+   "zuletzt": "12:59"
   },
   {
    "id": "k-import",
@@ -3154,7 +3157,7 @@
    "tid": "d6e9d5cc-226a-499d-97ff-8e4d855af672",
    "tut": "Assembler 0.1.42 gebaut und auf Windows geprüft, Download-Eintrag auf der Website wird übernommen (zuletzt noch 0.1.41); Import-Fehler im nächsten Paket behoben, Klickproben laufen; Ruhe bis So 13:00, nur Tempo-Messung heute 22:55",
    "lage": "laeuft",
-   "zuletzt": "12:53",
+   "zuletzt": "12:59",
    "wartet": "dein Zeichen für win und Landungen"
   },
   {
@@ -3183,9 +3186,9 @@
    "titel": "FINISH-FERNWORK",
    "tid": "7c0e15a6-cd31-4221-82af-6f4116f53f16",
    "tut": "PC früher frei: Image 0.1.5 wird gebaut, sobald Prüfungen grün und Stand auf main; bis dahin Probebau für ältere Linux-Systeme (nur Vergleich, nichts veröffentlicht)",
-   "lage": "wartet",
+   "lage": "laeuft",
    "wartet": "Kinder",
-   "zuletzt": "12:31"
+   "zuletzt": "12:56"
   },
   {
    "id": "k-text",
@@ -3261,7 +3264,7 @@
    "tut": "Verteiler hält den PC für besetzt wegen zwei zurückgehaltener Aufgaben in der Schlange; sucht, wo er das zählt",
    "lage": "laeuft",
    "wartet": "",
-   "zuletzt": "12:54"
+   "zuletzt": "12:56"
   },
   {
    "id": "k-winpruefer",
@@ -3271,7 +3274,7 @@
    "tid": "thread:delegated-task:command%3Amcp%3A3a6ab082-428e-4dfa-8795-ef515934c665%3Adelegate-task%3A93db7b4f-2655-4229-9028-b534c2d0b3f4",
    "tut": "Windows-Abnahme 0.2.22: Altpläne 3× rot, Gelände grün, jetzt Startfenster bei 125 %",
    "lage": "laeuft",
-   "zuletzt": "12:54"
+   "zuletzt": "12:56"
   },
   {
    "id": "k-kritikpruefer",
@@ -3309,7 +3312,7 @@
    "tid": "db3da61d-7a4d-457b-8e63-5cdf8b21cd23",
    "tut": "Übernimmt PhotoLab: UI-Schichten, Symbolbibliothek, Altzweige, Konzepte Startbildschirm und Zusammenspiel",
    "lage": "laeuft",
-   "zuletzt": "12:43"
+   "zuletzt": "13:00"
   },
   {
    "id": "k-huelle",
@@ -3398,7 +3401,7 @@
    "tid": "thread:delegated-task:command%3Amcp%3Af6e2a8ee-55a8-41c4-9fce-9caef23d194d%3Adelegate-task%3A82f82c74-4fb5-4ead-a9f0-81ce4f4e9cf6",
    "tut": "Release-Pipeline für PDF, Image und Android",
    "lage": "laeuft",
-   "zuletzt": "12:44"
+   "zuletzt": "12:58"
   },
   {
    "id": "k-pl-tests",
@@ -3426,8 +3429,8 @@
    "titel": "PhotoLab: Läufe brechen ab",
    "tid": "thread:delegated-task:command%3Amcp%3A3cd8cdd2-d32f-4593-bf3f-40bc1e73da03%3Adelegate-task%3A45b7d82f-7568-4a80-8d5a-9b9b7c8d1963",
    "tut": "Fünf Abbruchursachen behoben, wartet auf Einbau nach deinem Test; Messung auf dem PC mit echter Grafikkarte ca. 11:15; danach Mesh und Textur bei knappem Speicher, abgebrochenes Mesh fortsetzbar",
-   "lage": "still",
-   "zuletzt": "26.12. 18:35"
+   "lage": "laeuft",
+   "zuletzt": "13:00"
   },
   {
    "id": "k-punktwolken",
@@ -3466,8 +3469,8 @@
    "titel": "Einheitliche Felder: Vorschlag und Suche im ganzen Builder",
    "tid": "thread:delegated-task:command%3Amcp%3A66bba472-4409-4e5a-b22f-58183f3dd2b6%3Adelegate-task%3Aa6cbdb6f-fe3a-427e-952e-e8390af073a7",
    "tut": "Vereinheitlicht Eingabefelder mit Vorschlag und Suche",
-   "lage": "still",
-   "zuletzt": "00:00"
+   "lage": "laeuft",
+   "zuletzt": "13:00"
   },
   {
    "id": "c-astra",
@@ -3545,8 +3548,8 @@
    "titel": "PhotoLab .hcscan-Export + Objekt-Ortho fertig",
    "tid": "thread:delegated-task:command%3Amcp%3A1955e990-84ed-4967-a729-34f8bf102dbc%3Adelegate-task%3A0bac9d2a-26c2-490e-8fa1-36912cc59ab0",
    "tut": "Export des Scan-Pakets (.hcscan) für den Assembler und Orthofoto vom Objekt sind fertig",
-   "lage": "fertig",
-   "zuletzt": "26.12. 21:34"
+   "lage": "laeuft",
+   "zuletzt": "12:59"
   },
   {
    "id": "k-image-sichern",
@@ -3835,7 +3838,7 @@
    "tid": "thread:delegated-task:command%3Amcp%3A230a46ae-c1ff-41f5-a7c6-185bf03cd663%3Adelegate-task%3Aasm-scan-rest-1227-1030",
    "tut": "Scan-Ansichten ziehen mit, Translate/Rotate für Scans, Strg+Z fürs Einlesen, große Scans flüssig; bis 22:00",
    "lage": "laeuft",
-   "zuletzt": "12:51"
+   "zuletzt": "12:59"
   },
   {
    "id": "k-pl-neon7",
@@ -3845,7 +3848,7 @@
    "tid": "thread:delegated-task:command%3Amcp%3A1e0128e9-4881-491d-8b0d-0154f7fdb75c%3Adelegate-task%3A0e642ede-b252-4b95-b570-b18c5000210b",
    "tut": "Resume nach Ablehnung, Plattenplatz, Rechenfehler, COLMAP-Export, Passpunkte umbenennen, Ausrichtung; landet nichts vor 13:00",
    "lage": "laeuft",
-   "zuletzt": "12:51"
+   "zuletzt": "12:59"
   },
   {
    "id": "k-projects-425",
@@ -3885,7 +3888,7 @@
    "tid": "thread:delegated-task:command%3Amcp%3A10c73217-d59b-4b8e-a1d7-6425325832d5%3Adelegate-task%3Aa49da446-4320-48c9-8ce1-7cfc0c7ffdcd",
    "tut": "Erledigt Reste bei Text und Seiten im PDF-Editor nach dem Release",
    "lage": "laeuft",
-   "zuletzt": "12:07"
+   "zuletzt": "13:00"
   },
   {
    "id": "k-astra-pdf-bedienung",
@@ -3894,7 +3897,7 @@
    "titel": "Astra: PDF Bedienung, Wackler und Hinweise nach dem Release",
    "tid": "thread:delegated-task:command%3Amcp%3A10c73217-d59b-4b8e-a1d7-6425325832d5%3Adelegate-task%3A5703b2b8-026d-493e-9e46-5c245dd4053d",
    "tut": "Erledigt Reste bei Bedienung, Wacklern und Hinweisen im PDF-Editor nach dem Release",
-   "lage": "laeuft",
+   "lage": "still",
    "zuletzt": "11:56"
   },
   {
@@ -3926,10 +3929,20 @@
    "tut": "Gegenproben zu Löschreihenfolge, Ersatzordner und schreibgeschütztem Serientermin liegen bereit; wartet auf Freigabe des PCs",
    "lage": "laeuft",
    "zuletzt": "12:44"
+  },
+  {
+   "id": "k-pl-neon12",
+   "projekt": "photolab",
+   "chef": "c-bsphoto",
+   "titel": "PhotoLab: 12 Neon-Fixes prüfen und landen",
+   "tid": "thread:delegated-task:command%3Amcp%3A4f051f76-ad37-4eff-a24a-2d549986b7f1%3Adelegate-task%3Ab261e6f8-db79-4654-9718-4c6b9ef2bc3d",
+   "tut": "Prüft zwölf Korrekturen und landet sie in drei bis vier kleinen Paketen nach Thema; alles, was speichert, erst nach der vollen Prüfung",
+   "lage": "laeuft",
+   "zuletzt": "12:59"
   }
  ],
  "rechner": {
-  "stand": "2026-12-27T12:50:24+01:00",
+  "stand": "2026-12-27T13:00:42+01:00",
   "maschinen": [
    {
     "id": "laptop",
@@ -3942,23 +3955,13 @@
      "Intel HD 630 + Quadro M2200"
     ],
     "rolle": "Dein Arbeitsrechner. Entwicklung, alles mit Grafikkarte oder Browser, UI-Tests im unsichtbaren Fenster, Tempo-Messungen.",
-    "laeuft": [
-     {
-      "label": "image-linux",
-      "art": "Lauf",
-      "bereich": "",
-      "name": "image linux",
-      "prio": "vorrang",
-      "seit": "12:43",
-      "min": 7
-     }
-    ],
+    "laeuft": [],
     "wartet": [],
     "plan": [
      {
       "unit": "himmelcad-sccache-waechter",
       "service": "himmelcad-sccache-waechter.service",
-      "wann": "2026-12-27T12:51+01:00",
+      "wann": "2026-12-27T13:01+01:00",
       "wo": "laptop",
       "text": "Geplanter Lauf: himmelcad sccache waechter",
       "gestartet_von": "laptop"
@@ -3973,28 +3976,12 @@
       "dauer": 120
      }
     ],
-    "load5": 1.5,
-    "ram_frei": 15.9,
-    "platte_frei": 18,
-    "auslastung": 0.19,
+    "load5": 1.93,
+    "ram_frei": 17.1,
+    "platte_frei": 19,
+    "auslastung": 0.24,
     "zustand": "frei",
     "kalender": [
-     {
-      "art": "Lauf",
-      "bereich": "",
-      "name": "live knopf",
-      "s": "2026-12-26T18:46+01:00",
-      "e": "2026-12-26T18:50+01:00",
-      "typ": "fertig"
-     },
-     {
-      "art": "Lauf",
-      "bereich": "",
-      "name": "live knopf",
-      "s": "2026-12-26T18:53+01:00",
-      "e": "2026-12-26T18:58+01:00",
-      "typ": "fertig"
-     },
      {
       "art": "Lauf",
       "bereich": "",
@@ -4996,16 +4983,12 @@
       "typ": "fertig"
      },
      {
-      "label": "image-linux",
       "art": "Lauf",
       "bereich": "",
       "name": "image linux",
-      "prio": "vorrang",
-      "seit": "12:43",
-      "min": 7,
       "s": "2026-12-27T12:43+01:00",
-      "e": "2026-12-27T12:53+01:00",
-      "typ": "laeuft"
+      "e": "2026-12-27T12:54+01:00",
+      "typ": "fertig"
      },
      {
       "art": "",
@@ -5013,8 +4996,8 @@
       "bereich": "",
       "label": "himmelcad-sccache-waechter",
       "typ": "geplant",
-      "s": "2026-12-27T12:51+01:00",
-      "e": "2026-12-27T13:21+01:00",
+      "s": "2026-12-27T13:01+01:00",
+      "e": "2026-12-27T13:31+01:00",
       "dauer_bekannt": false
      },
      {
@@ -5040,68 +5023,50 @@
      "Radeon Vega 8"
     ],
     "rolle": "Läuft immer. Nachtläufe, Rust-Builds, Landungen über die Flotte, Brücke zu den Oracle-Maschinen, Autodeploy der Websites.",
-    "laeuft": [],
-    "wartet": [
+    "laeuft": [
      {
-      "label": "astra-huelle-repack-122119",
+      "label": "public-export-pruefen",
       "art": "Lauf",
       "bereich": "",
-      "name": "astra huelle repack",
+      "name": "public export pruefen",
       "prio": "nachrang",
-      "seit": "12:21",
-      "min": 29,
-      "reserviert": true
+      "seit": "12:57",
+      "min": 3
      },
      {
-      "label": "public-export-bauen",
+      "label": "flotte-render-karte",
       "art": "Lauf",
       "bereich": "",
-      "name": "public export bauen",
+      "name": "flotte render karte",
+      "seit": "12:54",
+      "min": 6
+     }
+    ],
+    "wartet": [
+     {
+      "label": "himmelcad-nightly",
+      "art": "Lauf",
+      "bereich": "",
+      "name": "himmelcad nightly",
       "prio": "nachrang",
-      "seit": "12:30",
-      "min": 20,
-      "reserviert": true
+      "seit": "13:00"
      }
     ],
     "plan": [
      {
-      "unit": "himmelcad-sccache-waechter",
-      "service": "himmelcad-sccache-waechter.service",
-      "wann": "2026-12-27T12:50+01:00",
-      "wo": "pc",
-      "text": "Geplanter Lauf: himmelcad sccache waechter",
-      "gestartet_von": "pc"
-     },
-     {
       "unit": "fernwork-betroffen",
       "service": "fernwork-betroffen.service",
-      "wann": "2026-12-27T12:51+01:00",
+      "wann": "2026-12-27T13:00+01:00",
       "wo": "pc",
       "text": "Geplanter Lauf: fernwork betroffen",
       "gestartet_von": "pc"
      },
      {
-      "unit": "p4-weiter-1252",
-      "service": "p4-weiter-1252.service",
-      "wann": "2026-12-27T12:52+01:00",
+      "unit": "himmelcad-sccache-waechter",
+      "service": "himmelcad-sccache-waechter.service",
+      "wann": "2026-12-27T13:01+01:00",
       "wo": "pc",
-      "text": "Geplanter Lauf: p4 weiter 1252",
-      "gestartet_von": "pc"
-     },
-     {
-      "unit": "git-sicherung-fernwork",
-      "service": "git-sicherung-fernwork.service",
-      "wann": "2026-12-27T13:00+01:00",
-      "wo": "pc",
-      "text": "Fernwork: lokale Zweige sichern",
-      "gestartet_von": "pc"
-     },
-     {
-      "unit": "hc-nightly-wieder",
-      "service": "hc-nightly-wieder.service",
-      "wann": "2026-12-27T13:00+01:00",
-      "wo": "pc",
-      "text": "Geplanter Lauf: hc nightly wieder",
+      "text": "Geplanter Lauf: himmelcad sccache waechter",
       "gestartet_von": "pc"
      },
      {
@@ -5110,6 +5075,14 @@
       "wann": "2026-12-27T13:05+01:00",
       "wo": "pc",
       "text": "Geplanter Lauf: fw nightly wieder",
+      "gestartet_von": "pc"
+     },
+     {
+      "unit": "git-sicherung-fernwork",
+      "service": "git-sicherung-fernwork.service",
+      "wann": "2026-12-27T14:00+01:00",
+      "wo": "pc",
+      "text": "Fernwork: lokale Zweige sichern",
       "gestartet_von": "pc"
      },
      {
@@ -5140,21 +5113,12 @@
       "dauer": 1
      }
     ],
-    "load5": 1.47,
-    "ram_frei": 7.7,
-    "platte_frei": 113,
-    "auslastung": 0.37,
-    "zustand": "frei",
+    "load5": 5.77,
+    "ram_frei": 7.1,
+    "platte_frei": 112,
+    "auslastung": 1.44,
+    "zustand": "überlastet",
     "kalender": [
-     {
-      "art": "Lauf",
-      "bereich": "",
-      "name": "public export pruefen",
-      "s": "2026-12-26T18:45+01:00",
-      "e": "2026-12-26T18:50+01:00",
-      "typ": "fertig",
-      "rot": true
-     },
      {
       "art": "Lauf",
       "bereich": "",
@@ -5162,24 +5126,6 @@
       "s": "2026-12-26T18:49+01:00",
       "e": "2026-12-26T19:05+01:00",
       "typ": "fertig"
-     },
-     {
-      "art": "Lauf",
-      "bereich": "",
-      "name": "public export pruefen",
-      "s": "2026-12-26T18:50+01:00",
-      "e": "2026-12-26T18:54+01:00",
-      "typ": "fertig",
-      "rot": true
-     },
-     {
-      "art": "Lauf",
-      "bereich": "",
-      "name": "public export pruefen",
-      "s": "2026-12-26T18:55+01:00",
-      "e": "2026-12-26T19:00+01:00",
-      "typ": "fertig",
-      "rot": true
      },
      {
       "art": "Lauf",
@@ -6161,14 +6107,36 @@
       "typ": "fertig"
      },
      {
-      "art": "",
-      "name": "Geplanter Lauf: himmelcad sccache waechter",
+      "art": "Lauf",
       "bereich": "",
-      "label": "himmelcad-sccache-waechter",
-      "typ": "geplant",
-      "s": "2026-12-27T12:50+01:00",
-      "e": "2026-12-27T13:20+01:00",
-      "dauer_bekannt": false
+      "name": "public export bauen",
+      "s": "2026-12-27T12:54+01:00",
+      "e": "2026-12-27T12:57+01:00",
+      "typ": "fertig",
+      "rot": true
+     },
+     {
+      "label": "flotte-render-karte",
+      "art": "Lauf",
+      "bereich": "",
+      "name": "flotte render karte",
+      "seit": "12:54",
+      "min": 6,
+      "s": "2026-12-27T12:54+01:00",
+      "e": "2026-12-27T13:05+01:00",
+      "typ": "laeuft"
+     },
+     {
+      "label": "public-export-pruefen",
+      "art": "Lauf",
+      "bereich": "",
+      "name": "public export pruefen",
+      "prio": "nachrang",
+      "seit": "12:57",
+      "min": 3,
+      "s": "2026-12-27T12:57+01:00",
+      "e": "2026-12-27T13:08+01:00",
+      "typ": "laeuft"
      },
      {
       "art": "",
@@ -6176,39 +6144,30 @@
       "bereich": "",
       "label": "fernwork-betroffen",
       "typ": "geplant",
-      "s": "2026-12-27T12:51+01:00",
-      "e": "2026-12-27T13:21+01:00",
-      "dauer_bekannt": false
-     },
-     {
-      "art": "",
-      "name": "Geplanter Lauf: p4 weiter 1252",
-      "bereich": "",
-      "label": "p4-weiter-1252",
-      "typ": "geplant",
-      "s": "2026-12-27T12:52+01:00",
-      "e": "2026-12-27T13:22+01:00",
-      "dauer_bekannt": false
-     },
-     {
-      "art": "",
-      "name": "Fernwork: lokale Zweige sichern",
-      "bereich": "",
-      "label": "git-sicherung-fernwork",
-      "typ": "geplant",
       "s": "2026-12-27T13:00+01:00",
       "e": "2026-12-27T13:30+01:00",
       "dauer_bekannt": false
      },
      {
       "art": "",
-      "name": "Geplanter Lauf: hc nightly wieder",
+      "name": "Geplanter Lauf: himmelcad sccache waechter",
       "bereich": "",
-      "label": "hc-nightly-wieder",
+      "label": "himmelcad-sccache-waechter",
       "typ": "geplant",
-      "s": "2026-12-27T13:00+01:00",
-      "e": "2026-12-27T13:30+01:00",
+      "s": "2026-12-27T13:01+01:00",
+      "e": "2026-12-27T13:31+01:00",
       "dauer_bekannt": false
+     },
+     {
+      "label": "himmelcad-nightly",
+      "art": "Lauf",
+      "bereich": "",
+      "name": "himmelcad nightly",
+      "prio": "nachrang",
+      "seit": "13:00",
+      "s": "2026-12-27T13:05+01:00",
+      "e": "2026-12-27T13:13+01:00",
+      "typ": "geschaetzt"
      },
      {
       "art": "",
@@ -6218,6 +6177,16 @@
       "typ": "geplant",
       "s": "2026-12-27T13:05+01:00",
       "e": "2026-12-27T13:35+01:00",
+      "dauer_bekannt": false
+     },
+     {
+      "art": "",
+      "name": "Fernwork: lokale Zweige sichern",
+      "bereich": "",
+      "label": "git-sicherung-fernwork",
+      "typ": "geplant",
+      "s": "2026-12-27T14:00+01:00",
+      "e": "2026-12-27T14:30+01:00",
       "dauer_bekannt": false
      },
      {
@@ -6264,59 +6233,16 @@
      "200 GB Platte"
     ],
     "rolle": "HimmelCAD in der Cloud: Prüfungen vor dem Landen und UI-Tests. Hat einen eigenen Platz nur für Landungen.",
-    "laeuft": [
-     {
-      "label": "assembler-scan-rest-ui3",
-      "art": "Lauf",
-      "bereich": "",
-      "name": "assembler scan rest ui3",
-      "min": 1,
-      "platz": "3"
-     },
-     {
-      "label": "photolab-neon",
-      "art": "Lauf",
-      "bereich": "PhotoLab",
-      "name": "photolab neon",
-      "min": 1,
-      "platz": "4"
-     }
-    ],
+    "laeuft": [],
     "wartet": [],
     "plan": [],
-    "load5": 4.43,
-    "ram_frei": 39.5,
+    "load5": 8.38,
+    "ram_frei": 44.8,
     "platte_frei": 33,
-    "auslastung": 0.28,
+    "auslastung": 0.52,
     "zustand": "frei",
     "plaetze": 4,
     "kalender": [
-     {
-      "art": "Lauf",
-      "bereich": "",
-      "name": "import workflow",
-      "s": "2026-12-26T18:34+01:00",
-      "e": "2026-12-26T18:55+01:00",
-      "typ": "fertig"
-     },
-     {
-      "art": "UI-Test",
-      "bereich": "Builder: deine Wünsche",
-      "name": "florian baum 2",
-      "s": "2026-12-26T18:37+01:00",
-      "e": "2026-12-26T18:52+01:00",
-      "typ": "fertig",
-      "rot": true
-     },
-     {
-      "art": "Lauf",
-      "bereich": "Builder: Fixes aus deiner Kritik",
-      "name": "k0229 vier b",
-      "s": "2026-12-26T18:42+01:00",
-      "e": "2026-12-26T18:52+01:00",
-      "typ": "fertig",
-      "rot": true
-     },
      {
       "art": "Lauf",
       "bereich": "",
@@ -6325,39 +6251,6 @@
       "e": "2026-12-26T19:31+01:00",
       "typ": "fertig",
       "rot": true
-     },
-     {
-      "art": "Prüfung",
-      "bereich": "",
-      "name": "kopien typen",
-      "s": "2026-12-26T18:43+01:00",
-      "e": "2026-12-26T18:51+01:00",
-      "typ": "fertig"
-     },
-     {
-      "art": "UI-Test",
-      "bereich": "Builder: Fixes aus deiner Kritik",
-      "name": "k0229 uie box3",
-      "s": "2026-12-26T18:50+01:00",
-      "e": "2026-12-26T18:55+01:00",
-      "typ": "fertig"
-     },
-     {
-      "art": "Lauf",
-      "bereich": "Builder: Fixes aus deiner Kritik",
-      "name": "k0228 labels node",
-      "s": "2026-12-26T18:53+01:00",
-      "e": "2026-12-26T18:57+01:00",
-      "typ": "fertig",
-      "rot": true
-     },
-     {
-      "art": "Lauf",
-      "bereich": "Builder: Fixes aus deiner Kritik",
-      "name": "k0229 join rust",
-      "s": "2026-12-26T18:55+01:00",
-      "e": "2026-12-26T18:59+01:00",
-      "typ": "fertig"
      },
      {
       "art": "Lauf",
@@ -9024,26 +8917,13 @@
       "rot": true
      },
      {
-      "label": "assembler-scan-rest-ui3",
       "art": "Lauf",
       "bereich": "",
-      "name": "assembler scan rest ui3",
-      "min": 1,
-      "platz": "3",
-      "s": "2026-12-27T12:49+01:00",
-      "e": "2026-12-27T12:57+01:00",
-      "typ": "laeuft"
-     },
-     {
-      "label": "photolab-neon",
-      "art": "Lauf",
-      "bereich": "PhotoLab",
-      "name": "photolab neon",
-      "min": 1,
-      "platz": "4",
-      "s": "2026-12-27T12:49+01:00",
-      "e": "2026-12-27T12:55+01:00",
-      "typ": "laeuft"
+      "name": "assembler vor neon15",
+      "s": "2026-12-27T12:54+01:00",
+      "e": "2026-12-27T12:59+01:00",
+      "typ": "fertig",
+      "rot": true
      }
     ]
    },
@@ -9062,10 +8942,10 @@
     "laeuft": [],
     "wartet": [],
     "plan": [],
-    "load5": 0.11,
+    "load5": 0.97,
     "ram_frei": 23.9,
     "platte_frei": 18,
-    "auslastung": 0.01,
+    "auslastung": 0.06,
     "zustand": "frei",
     "projects_frei": "3 von 3",
     "kalender": []
@@ -9093,7 +8973,7 @@
     ],
     "wartet": [],
     "plan": [],
-    "ram_frei": 3.5,
+    "ram_frei": 2.3,
     "platte_frei": 12,
     "zustand": "belegt",
     "belegt": "ABNAHME Builder 0.2.29 (Claude, fuer BUILDER-CHEF). Seit 27.12. 11:05 bis etwa 13:15. Kontakt: Thread 4d140322",
