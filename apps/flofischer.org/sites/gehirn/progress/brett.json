@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-27T10:20:57+01:00",
+ "stand": "2026-12-27T10:27:00+01:00",
  "env": "11f2da0d-e3f1-4e3b-9ff9-58f1ba7e359a",
  "repos": [
   {
@@ -2335,7 +2335,7 @@
    "status": "arbeit",
    "wer": "Opus-Agent",
    "tid": "75c5da7f-8c86-46a4-9d56-9b12285d88e0",
-   "notiz": "26.12. 21:56 du: Hero ok, aber nicht begeistert, du willst 2–5 wirklich verschiedene Varianten per Telegram zum Auswählen, alle treu zum Konzept; 22:00 du: Agent soll nichts selbst ausdenken, sondern deinen Auftrag genau so weitergeben (Fünf-Varianten-Agent abgebrochen)",
+   "notiz": "26.12. 21:56 du: Hero ok, aber nicht begeistert; 27.12. 10:23 du: keine der fünf Varianten gefällt, 'das davor' und Nr. 1 am besten, aber auch Nr. 1 war in einem Rahmen statt einer Szene; du willst es Paper-Mario-mäßiger. Neuer Opus-Agent seit 10:24 baut den Hero als eine Szene",
    "erklaerung": "Du wolltest den bisherigen Stil der bergwork.app-Seite aufgeben und ein Design im Stil von Paper Mario ausprobieren. Dein Auftrag kam in der Nacht auf den 26.12. um 00:16 und 00:27. Agenten bauen dazu mehrere Entwurfsrunden mit Bildkritik. Du siehst es erst ganz am Schluss und nimmst dann ab."
   },
   {
@@ -2792,6 +2792,18 @@
    "tid": "7c0e15a6-cd31-4221-82af-6f4116f53f16",
    "notiz": "deine Kritik 27.12. 10:03; 10:14 du: auf dem Vergleichsbild sind es noch die alten Logos. Chef: Umstellung auf eigene Zeichen je Programm fertig und freigegeben, landet ab 10:50 auf main, danach Bau; Projects-Installerbilder zeigen wieder die helle Kachel mit drei Strichen",
    "erklaerung": "Florian hat am 27.12. um 10:03 im Thread FINISH-FERNWORK kritisiert, dass in den Programmen das allgemeine berg:work-Logo steht, obwohl für Projects, PDF und Image eigene Logos gemacht wurden. Das ist sichtbar für jeden Nutzer und gehört zur neuen Marke, die vor dem Release drin sein sollte. Stand: Antwort des Chefs steht noch aus."
+  },
+  {
+   "id": "pdf-suchen-bild",
+   "projekt": "pdf",
+   "vor": null,
+   "ebene": 1,
+   "titel": "PDF: Suchen und Ersetzen, Bild ersetzen, Bild zuschneiden (wie in PowerPoint)",
+   "status": "arbeit",
+   "wer": "FINISH-FERNWORK",
+   "tid": "7c0e15a6-cd31-4221-82af-6f4116f53f16",
+   "notiz": "dein Auftrag 27.12. 10:23: bauen, aber gescheit wie in PowerPoint; Chef 10:25: realistisch Montag, Bild ersetzen gibt es teils schon",
+   "erklaerung": "Im PDF-Editor sollen Suchen und Ersetzen, Bild ersetzen und Bild zuschneiden funktionieren wie in PowerPoint. Du hast es am 27.12. um 10:23 in Auftrag gegeben. Es fasst die Stellen an, die heute Nacht am meisten repariert wurden, deshalb kommen danach noch etwa 5 Stunden Tests dazu. Ein Agent baut es seit 10:24, realistisch ist Montag."
   }
  ],
  "fragen": [
@@ -3198,15 +3210,6 @@
    "erklaerung": "Das Schwärzen im PDF-Editor hatte Lücken (Wort blieb in Ersatztext, Kommentaren, Vorschaubildern lesbar). Die Korrektur ist seit 27.12. 08:38 auf fernwork.net live und mit 79 Tests belegt. Für dich: alte geschwärzte PDFs neu aus dem Original machen und die genannten Ausnahmen selbst prüfen."
   },
   {
-   "id": "q-hero",
-   "projekt": "fw-veroeffentlichung",
-   "gruppe": "entscheiden",
-   "text": "Hero der bergwork.app-Webseite: Variante 1 bis 5 wählen (Bilder liegen auf Telegram)",
-   "wo": "Astra-Kontingent effizient verbrauchen",
-   "tid": "75c5da7f-8c86-46a4-9d56-9b12285d88e0",
-   "erklaerung": "Für die neue Webseite bergwork.app gibt es fünf verschiedene Entwürfe für das Titelbild. Sie sind auf Telegram. Der Agent braucht deine Wahl (1 bis 5), um weiterzumachen."
-  },
-  {
    "id": "q-image-update-speichern",
    "projekt": "pdf",
    "gruppe": "schnell",
@@ -3229,7 +3232,7 @@
    "id": "q-pdf-suchen",
    "projekt": "pdf",
    "gruppe": "entscheiden",
-   "text": "PDF: Soll Astra heute auch Suchen und Ersetzen, Bild ersetzen und Bild zuschneiden bauen? Empfehlung des Chefs: Ja, Kontingent reicht; kommt mit der nächsten Version, PDF 0.1.3 wartet nicht darauf.",
+   "text": "PDF 0.1.3 heute Nachmittag rausgeben (Chef empfiehlt das) oder warten, bis Suchen/Ersetzen, Bild ersetzen und Bild zuschneiden (wie in PowerPoint) drin sind? Mit den drei Funktionen wird es realistisch Montag; bis dahin bleibt beim Schwärzen in 0.1.2 Text in der Datei zurück. Die Funktionen kämen sonst direkt danach als 0.1.4.",
    "wo": "Astra-Kontingent effizient verbrauchen",
    "tid": "75c5da7f-8c86-46a4-9d56-9b12285d88e0",
    "erklaerung": "Der Astra-Koordinator fragt, ob zusätzlich drei neue Funktionen im PDF-Editor gebaut werden sollen. Es ist genug Kontingent da. Die Funktionen würden erst in die Version nach 0.1.3 kommen. Stand: wartet auf dein Ja oder Nein."
@@ -3244,7 +3247,7 @@
    "tut": "Dynamic-Labels am Ziel (10.000 Punkte, ca. 60 Bilder/s); Hausmodell-Vergleich auf dem Laptop läuft, danach Messungen zum Fang",
    "lage": "wartet",
    "wartet": "Landungen, dann 0.2.22",
-   "zuletzt": "10:20"
+   "zuletzt": "10:25"
   },
   {
    "id": "k-import",
@@ -3288,7 +3291,7 @@
    "tut": "Kern liest nach Undo/Verschieben nur geänderte Linien (nach 0.2.22)",
    "lage": "laeuft",
    "wartet": "Lauf auf Oracle",
-   "zuletzt": "10:17"
+   "zuletzt": "10:23"
   },
   {
    "id": "k-tempo",
@@ -3299,7 +3302,7 @@
    "tut": "Fenster zeichnet je Linie nur zweimal, UI-Abschnitte ab 14:05",
    "lage": "wartet",
    "wartet": "Platz in der Reihe",
-   "zuletzt": "10:18"
+   "zuletzt": "10:24"
   },
   {
    "id": "k-hilfspunkte",
@@ -3321,7 +3324,7 @@
    "tut": "Prüft 9 Pakete gemeinsam (graue Funktionen F25), Rechtwinkelzug und Bogenmitte zuerst",
    "lage": "wartet",
    "wartet": "Typprüfung grün",
-   "zuletzt": "10:20"
+   "zuletzt": "10:23"
   },
   {
    "id": "k-infra",
@@ -3351,9 +3354,9 @@
    "titel": "Voller UI-Test unter 15 Minuten",
    "tid": "thread:delegated-task:command%3Amcp%3Aaada864b-aaf0-43d5-9e7c-a6a655b39d63%3Adelegate-task%3A627a4b16-7980-4f73-b9b4-a0aa3bafc986",
    "tut": "Probe Firmenmanager als eigenes Fenster: Rundgang wartet auf Platz, dann Bericht",
-   "lage": "still",
+   "lage": "laeuft",
    "wartet": "Platz auf Oracle",
-   "zuletzt": "01:47"
+   "zuletzt": "10:25"
   },
   {
    "id": "k-modul",
@@ -3416,7 +3419,7 @@
    "tid": "d6e9d5cc-226a-499d-97ff-8e4d855af672",
    "tut": "Assembler 0.1.42 gebaut und auf Windows geprüft, Download-Eintrag auf der Website wird übernommen (zuletzt noch 0.1.41); Import-Fehler im nächsten Paket behoben, Klickproben laufen; Ruhe bis So 13:00, nur Tempo-Messung heute 22:55",
    "lage": "laeuft",
-   "zuletzt": "10:20",
+   "zuletzt": "10:22",
    "wartet": "dein Zeichen für win und Landungen"
   },
   {
@@ -3458,7 +3461,7 @@
    "tut": "PDF-0.1.3-Windows-Paket seit 09:54 fertig, Prüfung läuft; als Nächstes Android-Bau. Kein Absturz seit 09:47; noch nötig: Tempo-Messung, Live-Prüfung, Windows/Linux/Android",
    "lage": "wartet",
    "wartet": "Kinder",
-   "zuletzt": "10:20"
+   "zuletzt": "10:25"
   },
   {
    "id": "k-text",
@@ -3513,7 +3516,7 @@
    "tut": "Acht Messläufe warten auf Oracle (Absturz, Speichern, große Karte)",
    "lage": "wartet",
    "wartet": "",
-   "zuletzt": "10:20"
+   "zuletzt": "10:23"
   },
   {
    "id": "c-projects",
@@ -3534,7 +3537,7 @@
    "tut": "PDF mobil: Korrektur für langsamen Speicher in Prüfung; Image 0.1.4 fehlt Klickliste von Hand, dann Freigabe",
    "lage": "laeuft",
    "wartet": "",
-   "zuletzt": "10:20"
+   "zuletzt": "10:25"
   },
   {
    "id": "k-winpruefer",
@@ -3543,8 +3546,8 @@
    "titel": "Abnahme: Lageplan komplett zeichnen",
    "tid": "thread:delegated-task:command%3Amcp%3A3a6ab082-428e-4dfa-8795-ef515934c665%3Adelegate-task%3A93db7b4f-2655-4229-9028-b534c2d0b3f4",
    "tut": "Windows-Abnahme 0.2.22: Altpläne 3× rot, Gelände grün, jetzt Startfenster bei 125 %",
-   "lage": "still",
-   "zuletzt": "23:44"
+   "lage": "laeuft",
+   "zuletzt": "10:23"
   },
   {
    "id": "k-kritikpruefer",
@@ -3555,7 +3558,7 @@
    "tut": "Kritikliste und Layer-Dreifachklick am Release-Kandidaten",
    "lage": "wartet",
    "wartet": "Platz am Laptop",
-   "zuletzt": "03:04"
+   "zuletzt": "10:24"
   },
   {
    "id": "c-luecken",
@@ -3582,7 +3585,7 @@
    "tid": "db3da61d-7a4d-457b-8e63-5cdf8b21cd23",
    "tut": "Übernimmt PhotoLab: UI-Schichten, Symbolbibliothek, Altzweige, Konzepte Startbildschirm und Zusammenspiel",
    "lage": "laeuft",
-   "zuletzt": "10:20"
+   "zuletzt": "10:22"
   },
   {
    "id": "k-icons",
@@ -3850,7 +3853,7 @@
    "tid": "thread:delegated-task:command%3Amcp%3A5a4d5e06-8103-4c12-87d7-85183d737a8b%3Adelegate-task%3Ab7090ef8-b28e-443b-ad87-e8bf24d6626c",
    "tut": "PDF mobil: Zweittab, Zurück-Taste, Griffe",
    "lage": "laeuft",
-   "zuletzt": "10:17"
+   "zuletzt": "10:23"
   },
   {
    "id": "k-nachbau1",
@@ -3903,7 +3906,7 @@
    "tid": "thread:delegated-task:command%3Amcp%3Af6e2a8ee-55a8-41c4-9fce-9caef23d194d%3Adelegate-task%3A82f82c74-4fb5-4ead-a9f0-81ce4f4e9cf6",
    "tut": "Release-Pipeline für PDF, Image und Android",
    "lage": "laeuft",
-   "zuletzt": "10:19"
+   "zuletzt": "10:25"
   },
   {
    "id": "k-layout-blind2",
@@ -3991,8 +3994,8 @@
    "titel": "Layout neu durchdenken (Vorschlag für Florian)",
    "tid": "thread:delegated-task:command%3Amcp%3A66bba472-4409-4e5a-b22f-58183f3dd2b6%3Adelegate-task%3Ab6dda07a-5930-49af-9662-4f30fae24e6e",
    "tut": "Entwirft einen Vorschlag zum Layoutfenster",
-   "lage": "still",
-   "zuletzt": "01:46"
+   "lage": "laeuft",
+   "zuletzt": "10:25"
   },
   {
    "id": "k-ansichten-neu",
@@ -4031,7 +4034,7 @@
    "tid": "75c5da7f-8c86-46a4-9d56-9b12285d88e0",
    "tut": "Image 0.1.4: Update-Probe grün, Klickliste erstes Ergebnis ca. 11:15; PDF 0.1.3 wird ein zweites Mal gebaut (Tasten Ende/Pos1). Kontingent reicht bis 13 Uhr",
    "lage": "laeuft",
-   "zuletzt": "10:18"
+   "zuletzt": "10:25"
   },
   {
    "id": "k-bw-redesign",
@@ -4201,7 +4204,7 @@
    "tid": "thread:delegated-task:command%3Amcp%3Aeec7e6f7-3976-4d19-bda7-ad5d55c944fd%3Adelegate-task%3A4d889d8d-7477-4df8-8d6e-da888d37a8b7",
    "tut": "Klickt den PDF-Editor für Version 0.1.3 wie ein Mensch durch",
    "lage": "laeuft",
-   "zuletzt": "10:20"
+   "zuletzt": "10:24"
   },
   {
    "id": "k-asm-scan-gross",
@@ -4261,7 +4264,7 @@
    "tut": "Neuer Entwurf (19:01) liegt bei Florian: Ausschnitte mit Namen, Felder je Seite, Werkzeuge erzeugen Assets, eigene Fenster mit Vorschau; nichts gebaut",
    "lage": "wartet",
    "wartet": "Dein Feedback zum Vorschlag",
-   "zuletzt": "05:02"
+   "zuletzt": "10:21"
   },
   {
    "id": "k-bw-marke",
@@ -4271,7 +4274,7 @@
    "tid": "thread:delegated-task:command%3Amcp%3A33b6ac46-0c73-4416-a8f6-af553c383903%3Adelegate-task%3Adb28fe1a-9406-43a4-b032-3aece20df66f",
    "tut": "Baut das neue Logo und die Schrift in PDF, Image und Projects ein; Landung vor 06:30",
    "lage": "laeuft",
-   "zuletzt": "10:19"
+   "zuletzt": "10:24"
   },
   {
    "id": "k-hero-varianten",
@@ -4371,10 +4374,70 @@
    "tut": "Fünf Fehler behoben, im Graph-Nachbau geprüft (03:51)",
    "lage": "still",
    "zuletzt": "03:51"
+  },
+  {
+   "id": "k-asm-import-rest",
+   "projekt": "assembler",
+   "chef": "c-assembler",
+   "titel": "Assembler: Import-Farben, DXF-Splines, Höhenbild, Fensterzeile",
+   "tid": "thread:delegated-task:command%3Amcp%3A230a46ae-c1ff-41f5-a7c6-185bf03cd663%3Adelegate-task%3Aasm-import-rest-1227-1030",
+   "tut": "Prüft verlorene 3MF-Farben und gespiegelte DXF-Kurven, dann Höhenbild-Import, Fensterzeile am Tablet, Symbole; bis 22:00",
+   "lage": "laeuft",
+   "zuletzt": "10:22"
+  },
+  {
+   "id": "k-asm-scan-rest",
+   "projekt": "assembler",
+   "chef": "c-assembler",
+   "titel": "Assembler: Rest der Arbeit mit Scans abschließen",
+   "tid": "thread:delegated-task:command%3Amcp%3A230a46ae-c1ff-41f5-a7c6-185bf03cd663%3Adelegate-task%3Aasm-scan-rest-1227-1030",
+   "tut": "Scan-Ansichten ziehen mit, Translate/Rotate für Scans, Strg+Z fürs Einlesen, große Scans flüssig; bis 22:00",
+   "lage": "laeuft",
+   "zuletzt": "10:22"
+  },
+  {
+   "id": "k-pl-neon7",
+   "projekt": "photolab",
+   "chef": "c-bsphoto",
+   "titel": "PhotoLab: 7 Neon-Befunde prüfen und beheben",
+   "tid": "thread:delegated-task:command%3Amcp%3A1e0128e9-4881-491d-8b0d-0154f7fdb75c%3Adelegate-task%3A0e642ede-b252-4b95-b570-b18c5000210b",
+   "tut": "Resume nach Ablehnung, Plattenplatz, Rechenfehler, COLMAP-Export, Passpunkte umbenennen, Ausrichtung; landet nichts vor 13:00",
+   "lage": "laeuft",
+   "zuletzt": "10:21"
+  },
+  {
+   "id": "k-projects-425",
+   "projekt": "projects",
+   "chef": "c-projects",
+   "titel": "Projects nächste Version: Durchsicht #425 A, #430, #431 (Astra)",
+   "tid": "mcp:launch:c05ffa86620299aff6745f4f167cd4ff71eeff9c2b292231470f020e26bfc4e4",
+   "tut": "Vergleicht drei Zweige mit 0.1.105 und stellt riskante Abläufe nach",
+   "lage": "laeuft",
+   "zuletzt": "10:21"
+  },
+  {
+   "id": "k-bw-hero-szene",
+   "projekt": "fw-veroeffentlichung",
+   "chef": "c-astra",
+   "titel": "bergwork.app: Hero als eine Szene, mehr Paper Mario (Opus)",
+   "tid": "thread:delegated-task:command%3Amcp%3A1a3abbb9-9983-4819-a488-032f3fe9036d%3Adelegate-task%3A46f6c31d-c718-4cff-ba9a-672a3129c089",
+   "tut": "Baut den Hero der bergwork.app als eine Papier-Szene statt Bild im Rahmen (dein Wunsch 10:23)",
+   "lage": "laeuft",
+   "zuletzt": "10:24"
+  },
+  {
+   "id": "k-pdf-bild",
+   "projekt": "pdf",
+   "chef": "c-fernwork",
+   "titel": "Astra: PDF Bild ersetzen und zuschneiden wie in PowerPoint",
+   "tid": "thread:delegated-task:command%3Amcp%3A10c73217-d59b-4b8e-a1d7-6425325832d5%3Adelegate-task%3A7a334d88-ee8a-4e7c-a553-9f6cb24d3bc4",
+   "tut": "Baut Bild ersetzen und zuschneiden für PDF",
+   "lage": "laeuft",
+   "zuletzt": "10:24"
   }
  ],
  "rechner": {
-  "stand": "2026-12-27T10:20:35+01:00",
+  "stand": "2026-12-27T10:25:42+01:00",
   "maschinen": [
    {
     "id": "laptop",
@@ -4389,54 +4452,84 @@
     "rolle": "Dein Arbeitsrechner. Entwicklung, alles mit Grafikkarte oder Browser, UI-Tests im unsichtbaren Fenster, Tempo-Messungen.",
     "laeuft": [
      {
-      "label": "fang-zieh-turm-koerper-1",
+      "label": "labels-schub",
       "art": "Lauf",
       "bereich": "",
-      "name": "fang zieh turm koerper 1",
-      "prio": "nachrang",
-      "seit": "10:19",
-      "min": 1,
+      "name": "labels schub",
+      "seit": "10:22",
+      "min": 3,
       "allein": true
      },
-     {
-      "label": "fang-zieh-turm-koerper-1",
-      "art": "Lauf",
-      "bereich": "",
-      "name": "fang zieh turm koerper 1",
-      "prio": "nachrang",
-      "seit": "10:19",
-      "min": 1,
-      "allein": true
-     },
-     {
-      "label": "fang-zieh-turm-koerper-1  (ueberzaehlig)",
-      "art": "Lauf",
-      "bereich": "",
-      "name": "fang zieh turm koerper 1  (ueberzaehlig)",
-      "prio": "nachrang",
-      "seit": "10:19",
-      "min": 1,
-      "allein": true
-     },
-     {
-      "label": "fang-zieh-turm-koerper-1  (ueberzaehlig)",
-      "art": "Lauf",
-      "bereich": "",
-      "name": "fang zieh turm koerper 1  (ueberzaehlig)",
-      "prio": "nachrang",
-      "seit": "10:19",
-      "min": 1,
-      "allein": true
-     }
-    ],
-    "wartet": [
      {
       "label": "labels-schub",
       "art": "Lauf",
       "bereich": "",
       "name": "labels schub",
-      "seit": "09:58",
-      "min": 22,
+      "seit": "10:22",
+      "min": 3,
+      "allein": true
+     },
+     {
+      "label": "labels-schub  (ueberzaehlig)",
+      "art": "Lauf",
+      "bereich": "",
+      "name": "labels schub  (ueberzaehlig)",
+      "seit": "10:22",
+      "min": 3,
+      "allein": true
+     },
+     {
+      "label": "labels-schub  (ueberzaehlig)",
+      "art": "Lauf",
+      "bereich": "",
+      "name": "labels schub  (ueberzaehlig)",
+      "seit": "10:22",
+      "min": 3,
+      "allein": true
+     }
+    ],
+    "wartet": [
+     {
+      "label": "fang-zieh-haus-koerper-2",
+      "art": "Lauf",
+      "bereich": "",
+      "name": "fang zieh haus koerper 2",
+      "prio": "nachrang",
+      "seit": "10:22",
+      "min": 3,
+      "allein": true
+     },
+     {
+      "label": "marke-image-bau",
+      "art": "Lauf",
+      "bereich": "",
+      "name": "marke image bau",
+      "prio": "vorrang",
+      "seit": "10:25"
+     },
+     {
+      "label": "marke-pdf-bau",
+      "art": "Lauf",
+      "bereich": "",
+      "name": "marke pdf bau",
+      "prio": "vorrang",
+      "seit": "10:25"
+     },
+     {
+      "label": "k0229-direkt-inst",
+      "art": "Lauf",
+      "bereich": "Builder: Fixes aus deiner Kritik",
+      "name": "k0229 direkt inst",
+      "prio": "vorrang",
+      "seit": "10:25"
+     },
+     {
+      "label": "fenster-nacht",
+      "art": "Lauf",
+      "bereich": "",
+      "name": "fenster nacht",
+      "seit": "10:24",
+      "min": 1,
       "allein": true
      },
      {
@@ -4446,15 +4539,33 @@
       "name": "punkte nah",
       "prio": "nachrang",
       "seit": "09:57",
-      "min": 23,
+      "min": 28,
       "allein": true
+     },
+     {
+      "label": "astra-image-drag-red",
+      "art": "Lauf",
+      "bereich": "",
+      "name": "astra image drag red",
+      "prio": "nachrang",
+      "seit": "10:23",
+      "min": 2
+     },
+     {
+      "label": "astra-huelle-red",
+      "art": "Lauf",
+      "bereich": "",
+      "name": "astra huelle red",
+      "prio": "nachrang",
+      "seit": "10:24",
+      "min": 1
      }
     ],
     "plan": [
      {
       "unit": "himmelcad-sccache-waechter",
       "service": "himmelcad-sccache-waechter.service",
-      "wann": "2026-12-27T10:21+01:00",
+      "wann": "2026-12-27T10:26+01:00",
       "wo": "laptop",
       "text": "Geplanter Lauf: himmelcad sccache waechter",
       "gestartet_von": "laptop"
@@ -4477,28 +4588,12 @@
       "dauer": 120
      }
     ],
-    "load5": 6.91,
-    "ram_frei": 10.2,
+    "load5": 17.15,
+    "ram_frei": 12.4,
     "platte_frei": 21,
-    "auslastung": 0.86,
-    "zustand": "ausgelastet",
+    "auslastung": 2.14,
+    "zustand": "überlastet",
     "kalender": [
-     {
-      "art": "Lauf",
-      "bereich": "Builder: Fixes aus deiner Kritik",
-      "name": "k0228 start",
-      "s": "2026-12-26T16:19+01:00",
-      "e": "2026-12-26T16:23+01:00",
-      "typ": "fertig"
-     },
-     {
-      "art": "Lauf",
-      "bereich": "",
-      "name": "textfehler feld",
-      "s": "2026-12-26T16:19+01:00",
-      "e": "2026-12-26T16:23+01:00",
-      "typ": "fertig"
-     },
      {
       "art": "Lauf",
       "bereich": "",
@@ -5607,55 +5702,51 @@
       "rot": true
      },
      {
-      "label": "fang-zieh-turm-koerper-1",
+      "label": "labels-schub",
       "art": "Lauf",
       "bereich": "",
-      "name": "fang zieh turm koerper 1",
-      "prio": "nachrang",
-      "seit": "10:19",
-      "min": 1,
+      "name": "labels schub",
+      "seit": "10:22",
+      "min": 3,
       "allein": true,
-      "s": "2026-12-27T10:19+01:00",
-      "e": "2026-12-27T10:25+01:00",
+      "s": "2026-12-27T10:22+01:00",
+      "e": "2026-12-27T10:28+01:00",
       "typ": "laeuft"
      },
      {
-      "label": "fang-zieh-turm-koerper-1",
+      "label": "labels-schub",
       "art": "Lauf",
       "bereich": "",
-      "name": "fang zieh turm koerper 1",
-      "prio": "nachrang",
-      "seit": "10:19",
-      "min": 1,
+      "name": "labels schub",
+      "seit": "10:22",
+      "min": 3,
       "allein": true,
-      "s": "2026-12-27T10:19+01:00",
-      "e": "2026-12-27T10:25+01:00",
+      "s": "2026-12-27T10:22+01:00",
+      "e": "2026-12-27T10:28+01:00",
       "typ": "laeuft"
      },
      {
-      "label": "fang-zieh-turm-koerper-1  (ueberzaehlig)",
+      "label": "labels-schub  (ueberzaehlig)",
       "art": "Lauf",
       "bereich": "",
-      "name": "fang zieh turm koerper 1  (ueberzaehlig)",
-      "prio": "nachrang",
-      "seit": "10:19",
-      "min": 1,
+      "name": "labels schub  (ueberzaehlig)",
+      "seit": "10:22",
+      "min": 3,
       "allein": true,
-      "s": "2026-12-27T10:19+01:00",
-      "e": "2026-12-27T10:25+01:00",
+      "s": "2026-12-27T10:22+01:00",
+      "e": "2026-12-27T10:28+01:00",
       "typ": "laeuft"
      },
      {
-      "label": "fang-zieh-turm-koerper-1  (ueberzaehlig)",
+      "label": "labels-schub  (ueberzaehlig)",
       "art": "Lauf",
       "bereich": "",
-      "name": "fang zieh turm koerper 1  (ueberzaehlig)",
-      "prio": "nachrang",
-      "seit": "10:19",
-      "min": 1,
+      "name": "labels schub  (ueberzaehlig)",
+      "seit": "10:22",
+      "min": 3,
       "allein": true,
-      "s": "2026-12-27T10:19+01:00",
-      "e": "2026-12-27T10:25+01:00",
+      "s": "2026-12-27T10:22+01:00",
+      "e": "2026-12-27T10:28+01:00",
       "typ": "laeuft"
      },
      {
@@ -5664,20 +5755,66 @@
       "bereich": "",
       "label": "himmelcad-sccache-waechter",
       "typ": "geplant",
-      "s": "2026-12-27T10:21+01:00",
-      "e": "2026-12-27T10:51+01:00",
+      "s": "2026-12-27T10:26+01:00",
+      "e": "2026-12-27T10:56+01:00",
       "dauer_bekannt": false
      },
      {
-      "label": "labels-schub",
+      "label": "fang-zieh-haus-koerper-2",
       "art": "Lauf",
       "bereich": "",
-      "name": "labels schub",
-      "seit": "09:58",
-      "min": 22,
+      "name": "fang zieh haus koerper 2",
+      "prio": "nachrang",
+      "seit": "10:22",
+      "min": 3,
       "allein": true,
-      "s": "2026-12-27T10:25+01:00",
-      "e": "2026-12-27T10:30+01:00",
+      "s": "2026-12-27T10:28+01:00",
+      "e": "2026-12-27T10:34+01:00",
+      "typ": "geschaetzt"
+     },
+     {
+      "label": "marke-image-bau",
+      "art": "Lauf",
+      "bereich": "",
+      "name": "marke image bau",
+      "prio": "vorrang",
+      "seit": "10:25",
+      "s": "2026-12-27T10:34+01:00",
+      "e": "2026-12-27T10:40+01:00",
+      "typ": "geschaetzt"
+     },
+     {
+      "label": "marke-pdf-bau",
+      "art": "Lauf",
+      "bereich": "",
+      "name": "marke pdf bau",
+      "prio": "vorrang",
+      "seit": "10:25",
+      "s": "2026-12-27T10:34+01:00",
+      "e": "2026-12-27T10:40+01:00",
+      "typ": "geschaetzt"
+     },
+     {
+      "label": "k0229-direkt-inst",
+      "art": "Lauf",
+      "bereich": "Builder: Fixes aus deiner Kritik",
+      "name": "k0229 direkt inst",
+      "prio": "vorrang",
+      "seit": "10:25",
+      "s": "2026-12-27T10:34+01:00",
+      "e": "2026-12-27T10:40+01:00",
+      "typ": "geschaetzt"
+     },
+     {
+      "label": "fenster-nacht",
+      "art": "Lauf",
+      "bereich": "",
+      "name": "fenster nacht",
+      "seit": "10:24",
+      "min": 1,
+      "allein": true,
+      "s": "2026-12-27T10:40+01:00",
+      "e": "2026-12-27T10:48+01:00",
       "typ": "geschaetzt"
      },
      {
@@ -5687,10 +5824,34 @@
       "name": "punkte nah",
       "prio": "nachrang",
       "seit": "09:57",
-      "min": 23,
+      "min": 28,
       "allein": true,
-      "s": "2026-12-27T10:30+01:00",
-      "e": "2026-12-27T10:36+01:00",
+      "s": "2026-12-27T10:48+01:00",
+      "e": "2026-12-27T10:53+01:00",
+      "typ": "geschaetzt"
+     },
+     {
+      "label": "astra-image-drag-red",
+      "art": "Lauf",
+      "bereich": "",
+      "name": "astra image drag red",
+      "prio": "nachrang",
+      "seit": "10:23",
+      "min": 2,
+      "s": "2026-12-27T10:53+01:00",
+      "e": "2026-12-27T10:59+01:00",
+      "typ": "geschaetzt"
+     },
+     {
+      "label": "astra-huelle-red",
+      "art": "Lauf",
+      "bereich": "",
+      "name": "astra huelle red",
+      "prio": "nachrang",
+      "seit": "10:24",
+      "min": 1,
+      "s": "2026-12-27T10:53+01:00",
+      "e": "2026-12-27T10:59+01:00",
       "typ": "geschaetzt"
      },
      {
@@ -5733,7 +5894,8 @@
       "bereich": "Builder: Linienregel",
       "name": "linien 3d",
       "prio": "vorrang",
-      "seit": "10:20"
+      "seit": "10:20",
+      "min": 5
      }
     ],
     "wartet": [
@@ -5743,7 +5905,7 @@
       "bereich": "Plattenpflege",
       "name": "disk guard balance",
       "seit": "07:37",
-      "min": 163,
+      "min": 168,
       "reserviert": true
      },
      {
@@ -5752,7 +5914,27 @@
       "bereich": "Fernwork",
       "name": "fw nach landung",
       "seit": "08:38",
-      "min": 102,
+      "min": 107,
+      "reserviert": true
+     },
+     {
+      "label": "projects-432",
+      "art": "Lauf",
+      "bereich": "Projects",
+      "name": "projects 432",
+      "prio": "nachrang",
+      "seit": "10:24",
+      "min": 1,
+      "reserviert": true
+     },
+     {
+      "label": "projects-durchsicht",
+      "art": "Lauf",
+      "bereich": "Projects",
+      "name": "projects durchsicht",
+      "prio": "nachrang",
+      "seit": "10:24",
+      "min": 1,
       "reserviert": true
      }
     ],
@@ -5760,7 +5942,7 @@
      {
       "unit": "himmelcad-sccache-waechter",
       "service": "himmelcad-sccache-waechter.service",
-      "wann": "2026-12-27T10:21+01:00",
+      "wann": "2026-12-27T10:26+01:00",
       "wo": "pc",
       "text": "Geplanter Lauf: himmelcad sccache waechter",
       "gestartet_von": "pc"
@@ -5768,7 +5950,7 @@
      {
       "unit": "fernwork-betroffen",
       "service": "fernwork-betroffen.service",
-      "wann": "2026-12-27T10:22+01:00",
+      "wann": "2026-12-27T10:28+01:00",
       "wo": "pc",
       "text": "Geplanter Lauf: fernwork betroffen",
       "gestartet_von": "pc"
@@ -5825,10 +6007,10 @@
       "dauer": 1
      }
     ],
-    "load5": 12.91,
-    "ram_frei": 7.1,
-    "platte_frei": 126,
-    "auslastung": 3.23,
+    "load5": 19.87,
+    "ram_frei": 6.6,
+    "platte_frei": 125,
+    "auslastung": 4.97,
     "zustand": "überlastet",
     "kalender": [
      {
@@ -6868,8 +7050,9 @@
       "name": "linien 3d",
       "prio": "vorrang",
       "seit": "10:20",
+      "min": 5,
       "s": "2026-12-27T10:20+01:00",
-      "e": "2026-12-27T10:32+01:00",
+      "e": "2026-12-27T10:28+01:00",
       "typ": "laeuft"
      },
      {
@@ -6878,8 +7061,8 @@
       "bereich": "",
       "label": "himmelcad-sccache-waechter",
       "typ": "geplant",
-      "s": "2026-12-27T10:21+01:00",
-      "e": "2026-12-27T10:51+01:00",
+      "s": "2026-12-27T10:26+01:00",
+      "e": "2026-12-27T10:56+01:00",
       "dauer_bekannt": false
      },
      {
@@ -6888,8 +7071,8 @@
       "bereich": "",
       "label": "fernwork-betroffen",
       "typ": "geplant",
-      "s": "2026-12-27T10:22+01:00",
-      "e": "2026-12-27T10:52+01:00",
+      "s": "2026-12-27T10:28+01:00",
+      "e": "2026-12-27T10:58+01:00",
       "dauer_bekannt": false
      },
      {
@@ -6968,56 +7151,59 @@
     "rolle": "HimmelCAD in der Cloud: Prüfungen vor dem Landen und UI-Tests. Hat einen eigenen Platz nur für Landungen.",
     "laeuft": [
      {
-      "label": "land-push-linien-3d",
-      "art": "Landung",
-      "bereich": "Builder: Linienregel",
-      "name": "linien 3d",
-      "min": 1,
-      "platz": "land"
-     },
-     {
-      "label": "fang-stau-paket",
-      "art": "Lauf",
+      "label": "ui-v0229-voll-73a9ca",
+      "art": "UI-Test",
       "bereich": "",
-      "name": "fang stau paket",
-      "min": 16,
+      "name": "v0229 voll",
       "platz": "3"
      },
      {
-      "label": "land-push-browser-linien-3d",
-      "art": "Landung",
-      "bereich": "",
-      "name": "browser linien 3d",
-      "min": 2,
-      "platz": "1"
+      "label": "photolab-neon",
+      "art": "Lauf",
+      "bereich": "PhotoLab",
+      "name": "photolab neon",
+      "min": 1,
+      "platz": "2"
      },
      {
-      "label": "merken-3d",
+      "label": "ui-linien-3d-8f1b14",
+      "art": "UI-Test",
+      "bereich": "Builder: Linienregel",
+      "name": "linien 3d",
+      "min": 1,
+      "platz": "4"
+     },
+     {
+      "label": "linux-paket-d87dfd0bc",
       "art": "Lauf",
       "bereich": "",
-      "name": "merken 3d",
-      "min": 6,
-      "platz": "4"
+      "name": "linux paket d87dfd0bc",
+      "min": 2,
+      "platz": "1"
      }
     ],
-    "wartet": [],
+    "wartet": [
+     {
+      "label": "assembler-pr-scan-rest-a-rot",
+      "art": "Lauf",
+      "bereich": "",
+      "name": "assembler pr scan rest a rot"
+     },
+     {
+      "label": "ui-k0229-import-fenster-ce83d2",
+      "art": "UI-Test",
+      "bereich": "Builder: Fixes aus deiner Kritik",
+      "name": "k0229 import fenster"
+     }
+    ],
     "plan": [],
-    "load5": 16.08,
-    "ram_frei": 36.7,
-    "platte_frei": 28,
-    "auslastung": 1.0,
-    "zustand": "ausgelastet",
+    "load5": 21.32,
+    "ram_frei": 38.1,
+    "platte_frei": 27,
+    "auslastung": 1.33,
+    "zustand": "überlastet",
     "plaetze": 4,
     "kalender": [
-     {
-      "art": "UI-Test",
-      "bereich": "",
-      "name": "import drei",
-      "s": "2026-12-26T16:00+01:00",
-      "e": "2026-12-26T16:21+01:00",
-      "typ": "fertig",
-      "rot": true
-     },
      {
       "art": "Lauf",
       "bereich": "",
@@ -9760,48 +9946,89 @@
       "typ": "fertig"
      },
      {
-      "label": "fang-stau-paket",
       "art": "Lauf",
       "bereich": "",
       "name": "fang stau paket",
-      "min": 16,
-      "platz": "3",
-      "s": "2026-12-27T10:04+01:00",
+      "s": "2026-12-27T10:05+01:00",
       "e": "2026-12-27T10:24+01:00",
-      "typ": "laeuft"
+      "typ": "fertig"
      },
      {
-      "label": "merken-3d",
       "art": "Lauf",
       "bereich": "",
       "name": "merken 3d",
-      "min": 6,
-      "platz": "4",
       "s": "2026-12-27T10:14+01:00",
-      "e": "2026-12-27T10:23+01:00",
-      "typ": "laeuft"
+      "e": "2026-12-27T10:22+01:00",
+      "typ": "fertig"
      },
      {
-      "label": "land-push-browser-linien-3d",
-      "art": "Landung",
-      "bereich": "",
-      "name": "browser linien 3d",
-      "min": 2,
-      "platz": "1",
-      "s": "2026-12-27T10:18+01:00",
-      "e": "2026-12-27T10:23+01:00",
-      "typ": "laeuft"
-     },
-     {
-      "label": "land-push-linien-3d",
       "art": "Landung",
       "bereich": "Builder: Linienregel",
       "name": "linien 3d",
-      "min": 1,
-      "platz": "land",
       "s": "2026-12-27T10:19+01:00",
-      "e": "2026-12-27T10:31+01:00",
+      "e": "2026-12-27T10:23+01:00",
+      "typ": "fertig"
+     },
+     {
+      "label": "linux-paket-d87dfd0bc",
+      "art": "Lauf",
+      "bereich": "",
+      "name": "linux paket d87dfd0bc",
+      "min": 2,
+      "platz": "1",
+      "s": "2026-12-27T10:23+01:00",
+      "e": "2026-12-27T10:32+01:00",
       "typ": "laeuft"
+     },
+     {
+      "label": "photolab-neon",
+      "art": "Lauf",
+      "bereich": "PhotoLab",
+      "name": "photolab neon",
+      "min": 1,
+      "platz": "2",
+      "s": "2026-12-27T10:24+01:00",
+      "e": "2026-12-27T10:32+01:00",
+      "typ": "laeuft"
+     },
+     {
+      "label": "ui-linien-3d-8f1b14",
+      "art": "UI-Test",
+      "bereich": "Builder: Linienregel",
+      "name": "linien 3d",
+      "min": 1,
+      "platz": "4",
+      "s": "2026-12-27T10:24+01:00",
+      "e": "2026-12-27T10:32+01:00",
+      "typ": "laeuft"
+     },
+     {
+      "label": "ui-v0229-voll-73a9ca",
+      "art": "UI-Test",
+      "bereich": "",
+      "name": "v0229 voll",
+      "platz": "3",
+      "s": "2026-12-27T10:25+01:00",
+      "e": "2026-12-27T10:33+01:00",
+      "typ": "laeuft"
+     },
+     {
+      "label": "assembler-pr-scan-rest-a-rot",
+      "art": "Lauf",
+      "bereich": "",
+      "name": "assembler pr scan rest a rot",
+      "s": "2026-12-27T10:32+01:00",
+      "e": "2026-12-27T10:40+01:00",
+      "typ": "geschaetzt"
+     },
+     {
+      "label": "ui-k0229-import-fenster-ce83d2",
+      "art": "UI-Test",
+      "bereich": "Builder: Fixes aus deiner Kritik",
+      "name": "k0229 import fenster",
+      "s": "2026-12-27T10:32+01:00",
+      "e": "2026-12-27T10:49+01:00",
+      "typ": "geschaetzt"
      }
     ]
    },
@@ -9820,11 +10047,11 @@
     "laeuft": [],
     "wartet": [],
     "plan": [],
-    "load5": 10.92,
-    "ram_frei": 24.5,
-    "platte_frei": 21,
-    "auslastung": 0.68,
-    "zustand": "ausgelastet",
+    "load5": 5.67,
+    "ram_frei": 22.9,
+    "platte_frei": 20,
+    "auslastung": 0.35,
+    "zustand": "frei",
     "projects_frei": "3 von 3",
     "kalender": []
    },
@@ -9841,20 +10068,12 @@
      "langsame Leitung"
     ],
     "rolle": "Nur was Windows braucht: Installer, installierter Import, Abnahmen. Immer nur ein Auftrag zur Zeit.",
-    "laeuft": [
-     {
-      "label": "",
-      "art": "Lauf",
-      "bereich": "",
-      "name": "Projects-Release (Claude): Probe PDF/Image 0.1.3/0.1.4, am Ende wieder deinstalliert. Seit 10:09 bis 10:50"
-     }
-    ],
+    "laeuft": [],
     "wartet": [],
     "plan": [],
-    "ram_frei": 3.4,
-    "platte_frei": 12,
-    "zustand": "belegt",
-    "belegt": "Projects-Release (Claude): Probe PDF/Image 0.1.3/0.1.4, am Ende wieder deinstalliert. Seit 10:09 bis 10:50",
+    "ram_frei": 3.9,
+    "platte_frei": 13,
+    "zustand": "frei",
     "kalender": []
    },
    {
@@ -9875,7 +10094,7 @@
   ],
   "landezug": {
    "spitze": "linien-3d",
-   "seit": 3,
+   "seit": 8,
    "pruefung": 1,
    "wartend": 0,
    "prueft": [
