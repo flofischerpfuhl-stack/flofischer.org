@@ -885,3 +885,12 @@ mark {color:var(--accent); background:var(--selected); border-radius:3px}
   .agenda li>span:last-child {grid-column:2}
   .plan li {grid-template-columns:84px minmax(0,1fr)}
 }
+
+/* ---------- Live-Versionen ---------- */
+.live-versions {display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:16px 0 18px}
+.live-label {font-size:12.5px; color:var(--muted); margin-right:4px}
+.live-versions a {display:inline-flex; align-items:baseline; gap:8px; padding:6px 12px; border:1px solid var(--border); border-radius:99px; background:var(--surface); color:var(--ink); text-decoration:none; font-size:13px}
+.live-versions a:hover {border-color:var(--strong-border)}
+.live-versions b {font-weight:580; font-variant-numeric:tabular-nums}
+.live-versions b::before {content:""; display:inline-block; width:7px; height:7px; border-radius:50%; background:var(--done); margin-right:8px; vertical-align:1px}
+@media(max-width:650px){.live-label {width:100%} .live-versions a {padding:5px 10px; font-size:12.5px}}

@@ -416,6 +416,18 @@
     </section>`;
   }
 
+  // Was wirklich draußen ist: kommt ohne Modell aus den Update-Feeds (versionen.py).
+  function stamp(iso) {
+    const d = new Date(iso), o = {timeZone:'Europe/Berlin'};
+    const time = d.toLocaleTimeString('de-DE', {...o, hour:'2-digit', minute:'2-digit'});
+    const day = x => x.toLocaleDateString('de-DE', {...o, day:'2-digit', month:'2-digit'});
+    return day(d) === day(new Date()) ? `heute ${time}` : `${day(d)} ${time}`;
+  }
+  function liveVersions(list) {
+    const v = (data.versionen || []).filter(x => list.some(p => p.id === x.projekt));
+    return v.length ? `<div class="live-versions"><span class="live-label">Gerade draußen</span>${v.map(x =>
+      `<a href="${href(x.projekt,'timeline')}" title="Laut Update-Feed online"><b>${esc(x.name)} ${esc(x.version)}</b><small>seit ${esc(stamp(x.seit))}</small></a>`).join('')}</div>` : '';
+  }
   function overview(s) {
     const shown = s.list.filter(projectFilters[ui.projectFilter][1]);
     shown.sort((a, b) => {
@@ -436,6 +448,7 @@
         <div class="date">${icon('calendar', 16)}${esc(new Date().toLocaleDateString('de-DE', {weekday:'long',day:'numeric',month:'long', timeZone:'Europe/Berlin'}))}</div>
       </div>
       ${summary(s)}
+      ${liveVersions(s.list)}
       <div class="subhead"><h2>Projekte <span class="num">${shown.length}</span></h2>${projectControls()}</div>
       ${selections()}
       ${shown.length ? `<div class="portfolio ${ui.layout}${ui.desc ? ' desc' : ''}"><div class="table-head">
@@ -507,7 +520,7 @@
     ].join('');
     return disclosure(i, head, [
       [i.wer ? 'Zuständig' : 'Gruppe', esc(owner)], ['Notiz', esc(i.notiz)],
-      ['Teil von', esc(parent?.titel)], ['Ziel', goal ? esc([goal.titel, goal.wann].filter(Boolean).join(' · ')) : 'Ohne Meilenstein'],
+      ['Teil von', esc(parent?.titel)], ['Ziel', goal ? esc([goal.titel, goal.wann].filter(Boolean).join(' · ')) : 'Ohne Meilenstein'], ['Zuletzt geprüft', i.geprueft ? esc(stamp(i.geprueft)) : ''],
       ['Projekt', esc(projectName(pid))]
     ], actions, 'task');
   }
@@ -617,6 +630,7 @@
       </select></label>` : '';
     return `<div class="timeline">
       ${heading(p.name,tools)}
+      ${liveVersions([p])}
       <div class="phase-nav">${jumps}${jumpMenu}${controls}</div>
       ${parts.map((m, n) => phase(p, m, n)).join('') || empty('Für dieses Projekt ist noch nichts geplant.', 'flag')}
     </div>`;
