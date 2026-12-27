@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-27T14:57:45+01:00",
+ "stand": "2026-12-27T14:59:43+01:00",
  "env": "11f2da0d-e3f1-4e3b-9ff9-58f1ba7e359a",
  "repos": [
   {
@@ -128,8 +128,8 @@
    "projekt": "projects",
    "reihe": 2,
    "titel": "Projects 0.1.106 (eigenes Logo)",
-   "wann": "Bau freigegeben 27.12. · Windows-Prüfung ab etwa 17:45",
-   "erklaerung": "Projects 0.1.105 ist seit dem 27.12. um 09:27 online, aber mit dem allgemeinen berg:work-Logo statt dem eigenen Zeichen. 0.1.106 ändert nur das Zeichen. Den Bau hast du am 27.12. freigegeben. Offen ist noch dein Ja zum Veröffentlichen."
+   "wann": "gebaut · wartet auf Windows-Prüfung und dein Ja zum Veröffentlichen",
+   "erklaerung": "Projects 0.1.105 ist seit dem 27.12. um 09:27 online, aber mit dem allgemeinen berg:work-Logo statt dem eigenen Zeichen. 0.1.106 bringt das eigene Zeichen, ein neues Android-Symbol und neue Rundgang-Filme. Sie ist gebaut, unter Linux und als Android-Paket grün. Es fehlen die Windows-Prüfung und dein Ja zum Veröffentlichen."
   },
   {
    "id": "img015",
@@ -2584,13 +2584,13 @@
    "projekt": "projects",
    "vor": "p0106",
    "ebene": 1,
-   "status": "arbeit",
+   "status": "pruefung",
    "wer": "FINISH-FERNWORK",
    "tid": "7c0e15a6-cd31-4221-82af-6f4116f53f16",
    "titel": "Projects 0.1.106 mit eigenem Logo bauen und prüfen",
-   "erklaerung": "Version 0.1.105 zeigt das falsche Logo. 0.1.106 wird gerade mit dem eigenen Zeichen gebaut und danach auf Windows geprüft. Online geht sie erst, wenn du auch das Veröffentlichen freigibst.",
-   "geprueft": "2026-12-27T14:57+01:00",
-   "notiz": "dein Ja zum Bauen 27.12. 14:55; Bau läuft am PC, Windows-Prüfung laut Plan ab etwa 17:45"
+   "erklaerung": "Version 0.1.105 zeigt das falsche Logo. 0.1.106 ist mit dem eigenen Zeichen gebaut, dazu kommen ein neues Android-Symbol und neue Rundgang-Filme. Linux und Android sind grün, die Windows-Prüfung fehlt noch. Online geht sie erst, wenn du das Veröffentlichen freigibst.",
+   "geprueft": "2026-12-27T14:59+01:00",
+   "notiz": "27.12. FINISH-FERNWORK: gebaut, Linux und APK grün, es fehlt nur Windows"
   },
   {
    "id": "img-pruefen",
@@ -3039,11 +3039,11 @@
    "id": "q-projects-0106",
    "projekt": "projects",
    "gruppe": "entscheiden",
-   "text": "Projects 0.1.106 mit dem eigenen Zeichen veröffentlichen, sobald alle Prüfungen grün sind?",
+   "text": "Projects 0.1.106 (eigenes Zeichen, Android-Symbol, Rundgang-Filme) für alle veröffentlichen, sobald Windows-Prüfung und Update aus der App grün sind?",
    "wo": "FINISH-FERNWORK",
    "tid": "7c0e15a6-cd31-4221-82af-6f4116f53f16",
-   "erklaerung": "Den Bau hast du am 27.12. freigegeben, er läuft. Offen ist nur, ob die Version nach bestandener Prüfung direkt an alle Nutzer online gehen darf. Ohne dein Ja bleibt sie liegen.",
-   "geprueft": "2026-12-27T14:57+01:00"
+   "erklaerung": "0.1.106 ist gebaut, unter Linux und als Android-Paket grün, es fehlt nur Windows. Offen ist, ob sie nach bestandener Prüfung direkt an alle Nutzer gehen darf. Ohne dein Ja bleibt sie liegen.",
+   "geprueft": "2026-12-27T14:59+01:00"
   },
   {
    "id": "q-testrechner",
@@ -3065,6 +3065,16 @@
    "frist": "14:00",
    "erklaerung": "Der Chef schrieb am 27.12. 13:41, ihm fehle für den Einbau in die Webseite nur noch dein A oder B. Welche Varianten gemeint sind, steht in dem Thread.",
    "geprueft": "2026-12-27T13:46+01:00"
+  },
+  {
+   "id": "q-projects-mailfix",
+   "projekt": "projects",
+   "gruppe": "entscheiden",
+   "wo": "FINISH-FERNWORK",
+   "tid": "7c0e15a6-cd31-4221-82af-6f4116f53f16",
+   "text": "Darf nach Projects 0.1.106 gleich das nächste Update online, sobald es geprüft und grün ist? Es behebt vier Fehler, durch die Mails an falsche Leute gehen können.",
+   "erklaerung": "Die Fehler stecken auch in der jetzigen 0.1.105: Die Antwortadresse einer Mail wird ignoriert, eine ähnliche Adresse ersetzt die getippte, zwei Adressen aus Excel werden zu einer, und Strg+Enter lässt den letzten Empfänger weg. Ohne dein Ja wird das Update nicht veröffentlicht.",
+   "geprueft": "2026-12-27T14:59+01:00"
   }
  ],
  "agents": [
