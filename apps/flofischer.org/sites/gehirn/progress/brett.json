@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-27T07:41:05+01:00",
+ "stand": "2026-12-27T07:46:04+01:00",
  "env": "11f2da0d-e3f1-4e3b-9ff9-58f1ba7e359a",
  "repos": [
   {
@@ -2490,7 +2490,7 @@
    "status": "arbeit",
    "wer": "-BUILDER-CHEF-",
    "tid": "4d140322-f176-47e0-a392-14b97bf2fc55",
-   "notiz": "deine Nachricht 26.12. 16:20; 19:28 Chef: Hausmodell braucht nur noch 42 statt 540 Zeichenschritte pro Bild, flüssiger wurde es aber nicht (ca. 51 Bilder/s, Intel-Grafik bremst wohl); 20:20 wird gemessen, womit die Grafik je Bild Zeit verbringt, auch NVIDIA",
+   "notiz": "deine Nachricht 26.12. 16:20; 27.12. 07:44 Chef: Ursache belegt: jeder der 10.000 Punkte wurde einzeln gezeichnet, auf deinem Laptop ca. 30 statt 2 Schritte je Punkt (11–12 statt 18–21 Bilder/s am Büro-PC). Änderung von heute früh (Punkte gemeinsam zeichnen) setzt genau dort an; Messung folgt nach dem laufenden Lauf am Laptop",
    "erklaerung": "Beim 3D-Modell am Laptop waren Orbiten und Fangen viel zu langsam, sonst war alles gut. Unklar ist, ob der Laptop im Hintergrund zu stark belastet war. Der Chef wertet gerade Grafik, Auflösung und Protokoll aus."
   },
   {
@@ -3205,7 +3205,7 @@
    "tut": "Import-Manager: Fehler bei mehreren Punktwolken behoben, mehrere CSV/DXF-Dateien werden noch nachgeprüft; Videos entfallen (dein Wort 22:54)",
    "lage": "wartet",
    "wartet": "Landungen, dann 0.2.22",
-   "zuletzt": "07:38"
+   "zuletzt": "07:44"
   },
   {
    "id": "k-import",
@@ -3249,7 +3249,7 @@
    "tut": "Kern liest nach Undo/Verschieben nur geänderte Linien (nach 0.2.22)",
    "lage": "laeuft",
    "wartet": "Lauf auf Oracle",
-   "zuletzt": "07:40"
+   "zuletzt": "07:43"
   },
   {
    "id": "k-tempo",
@@ -3260,7 +3260,7 @@
    "tut": "Fenster zeichnet je Linie nur zweimal, UI-Abschnitte ab 14:05",
    "lage": "wartet",
    "wartet": "Platz in der Reihe",
-   "zuletzt": "07:37"
+   "zuletzt": "07:44"
   },
   {
    "id": "k-hilfspunkte",
@@ -3282,7 +3282,7 @@
    "tut": "Prüft 9 Pakete gemeinsam (graue Funktionen F25), Rechtwinkelzug und Bogenmitte zuerst",
    "lage": "wartet",
    "wartet": "Typprüfung grün",
-   "zuletzt": "07:39"
+   "zuletzt": "07:45"
   },
   {
    "id": "k-infra",
@@ -3419,7 +3419,7 @@
    "tut": "Absturz-Fix und gemeinsame Landung; Messung zum geretteten Text startet 21:31 am Laptop, Einschätzung zum Browser bis 21:15",
    "lage": "wartet",
    "wartet": "Kinder",
-   "zuletzt": "07:39"
+   "zuletzt": "07:44"
   },
   {
    "id": "k-text",
@@ -3474,7 +3474,7 @@
    "tut": "Acht Messläufe warten auf Oracle (Absturz, Speichern, große Karte)",
    "lage": "wartet",
    "wartet": "",
-   "zuletzt": "07:29"
+   "zuletzt": "07:44"
   },
   {
    "id": "c-projects",
@@ -3495,7 +3495,7 @@
    "tut": "PDF mobil: Korrektur für langsamen Speicher in Prüfung (Einzeltests laufen); roter Pfeiltasten-Test ist alter, seltener Fehler und blockiert die Freigabe 22:00 nicht; Hausmodell-Messung am Laptop läuft",
    "lage": "laeuft",
    "wartet": "",
-   "zuletzt": "07:35"
+   "zuletzt": "07:45"
   },
   {
    "id": "k-winpruefer",
@@ -4150,9 +4150,9 @@
    "chef": "c-fernwork",
    "titel": "Image: letzte Prüfung und Landung",
    "tid": "thread:delegated-task:command%3Amcp%3A5fd62d4c-98eb-4731-9bdd-2f486e9a88c9%3Adelegate-task%3A1523364f-aafd-42a6-bab1-9ea17391faa6",
-   "tut": "Prüft den Image-Editor ein letztes Mal und landet ihn",
-   "lage": "laeuft",
-   "zuletzt": "07:40"
+   "tut": "Image 0.1.4 ist auf Windows durchgefallen und hat ungesicherte Arbeit gekostet; Fix ca. 08:15–08:30, könnte mit der PDF-Landung kollidieren",
+   "lage": "wartet",
+   "zuletzt": "07:45"
   },
   {
    "id": "k-klicktest-mensch",
@@ -4335,7 +4335,7 @@
   }
  ],
  "rechner": {
-  "stand": "2026-12-27T07:40:44+01:00",
+  "stand": "2026-12-27T07:45:37+01:00",
   "maschinen": [
    {
     "id": "laptop",
@@ -4350,50 +4350,12 @@
     "rolle": "Dein Arbeitsrechner. Entwicklung, alles mit Grafikkarte oder Browser, UI-Tests im unsichtbaren Fenster, Tempo-Messungen.",
     "laeuft": [
      {
-      "label": "labels-vergleich",
+      "label": "labels-ohnetiefe",
       "art": "Lauf",
       "bereich": "",
-      "name": "labels vergleich",
-      "seit": "07:32",
-      "min": 8,
-      "allein": true
-     },
-     {
-      "label": "labels-vergleich",
-      "art": "Lauf",
-      "bereich": "",
-      "name": "labels vergleich",
-      "seit": "07:32",
-      "min": 8,
-      "allein": true
-     },
-     {
-      "label": "labels-vergleich  (ueberzaehlig)",
-      "art": "Lauf",
-      "bereich": "",
-      "name": "labels vergleich  (ueberzaehlig)",
-      "seit": "07:32",
-      "min": 8,
-      "allein": true
-     },
-     {
-      "label": "labels-vergleich  (ueberzaehlig)",
-      "art": "Lauf",
-      "bereich": "",
-      "name": "labels vergleich  (ueberzaehlig)",
-      "seit": "07:32",
-      "min": 8,
-      "allein": true
-     }
-    ],
-    "wartet": [
-     {
-      "label": "punkte-zaehlen",
-      "art": "Lauf",
-      "bereich": "",
-      "name": "punkte zaehlen",
-      "seit": "06:45",
-      "min": 55,
+      "name": "labels ohnetiefe",
+      "seit": "07:43",
+      "min": 2,
       "allein": true
      },
      {
@@ -4401,17 +4363,37 @@
       "art": "Lauf",
       "bereich": "",
       "name": "labels ohnetiefe",
-      "seit": "07:14",
-      "min": 26,
+      "seit": "07:43",
+      "min": 2,
       "allein": true
      },
+     {
+      "label": "labels-ohnetiefe  (ueberzaehlig)",
+      "art": "Lauf",
+      "bereich": "",
+      "name": "labels ohnetiefe  (ueberzaehlig)",
+      "seit": "07:43",
+      "min": 2,
+      "allein": true
+     },
+     {
+      "label": "labels-ohnetiefe  (ueberzaehlig)",
+      "art": "Lauf",
+      "bereich": "",
+      "name": "labels ohnetiefe  (ueberzaehlig)",
+      "seit": "07:43",
+      "min": 2,
+      "allein": true
+     }
+    ],
+    "wartet": [
      {
       "label": "punkte-messen",
       "art": "Lauf",
       "bereich": "",
       "name": "punkte messen",
       "seit": "07:14",
-      "min": 26,
+      "min": 31,
       "allein": true
      },
      {
@@ -4420,7 +4402,7 @@
       "bereich": "",
       "name": "labels spur",
       "seit": "07:23",
-      "min": 17,
+      "min": 22,
       "allein": true
      },
      {
@@ -4430,7 +4412,7 @@
       "name": "image linux",
       "prio": "vorrang",
       "seit": "07:31",
-      "min": 9,
+      "min": 14,
       "reserviert": true
      },
      {
@@ -4440,7 +4422,7 @@
       "name": "pdf linux",
       "prio": "vorrang",
       "seit": "07:38",
-      "min": 2,
+      "min": 7,
       "reserviert": true
      }
     ],
@@ -4448,7 +4430,7 @@
      {
       "unit": "himmelcad-sccache-waechter",
       "service": "himmelcad-sccache-waechter.service",
-      "wann": "2026-12-27T07:41+01:00",
+      "wann": "2026-12-27T07:46+01:00",
       "wo": "laptop",
       "text": "Geplanter Lauf: himmelcad sccache waechter",
       "gestartet_von": "laptop"
@@ -4463,28 +4445,12 @@
       "dauer": 120
      }
     ],
-    "load5": 4.96,
+    "load5": 4.02,
     "ram_frei": 14.9,
     "platte_frei": 23,
-    "auslastung": 0.62,
-    "zustand": "ausgelastet",
+    "auslastung": 0.5,
+    "zustand": "frei",
     "kalender": [
-     {
-      "art": "Lauf",
-      "bereich": "",
-      "name": "fenster lap1",
-      "s": "2026-12-26T13:38+01:00",
-      "e": "2026-12-26T13:42+01:00",
-      "typ": "fertig"
-     },
-     {
-      "art": "Lauf",
-      "bereich": "",
-      "name": "uie node",
-      "s": "2026-12-26T13:41+01:00",
-      "e": "2026-12-26T13:44+01:00",
-      "typ": "fertig"
-     },
      {
       "art": "Lauf",
       "bereich": "",
@@ -5715,51 +5681,59 @@
       "typ": "fertig"
      },
      {
-      "label": "labels-vergleich",
       "art": "Lauf",
       "bereich": "",
       "name": "labels vergleich",
-      "seit": "07:32",
-      "min": 8,
-      "allein": true,
       "s": "2026-12-27T07:32+01:00",
-      "e": "2026-12-27T07:43+01:00",
+      "e": "2026-12-27T07:42+01:00",
+      "typ": "fertig"
+     },
+     {
+      "label": "labels-ohnetiefe",
+      "art": "Lauf",
+      "bereich": "",
+      "name": "labels ohnetiefe",
+      "seit": "07:43",
+      "min": 2,
+      "allein": true,
+      "s": "2026-12-27T07:43+01:00",
+      "e": "2026-12-27T07:49+01:00",
       "typ": "laeuft"
      },
      {
-      "label": "labels-vergleich",
+      "label": "labels-ohnetiefe",
       "art": "Lauf",
       "bereich": "",
-      "name": "labels vergleich",
-      "seit": "07:32",
-      "min": 8,
+      "name": "labels ohnetiefe",
+      "seit": "07:43",
+      "min": 2,
       "allein": true,
-      "s": "2026-12-27T07:32+01:00",
-      "e": "2026-12-27T07:43+01:00",
+      "s": "2026-12-27T07:43+01:00",
+      "e": "2026-12-27T07:49+01:00",
       "typ": "laeuft"
      },
      {
-      "label": "labels-vergleich  (ueberzaehlig)",
+      "label": "labels-ohnetiefe  (ueberzaehlig)",
       "art": "Lauf",
       "bereich": "",
-      "name": "labels vergleich  (ueberzaehlig)",
-      "seit": "07:32",
-      "min": 8,
+      "name": "labels ohnetiefe  (ueberzaehlig)",
+      "seit": "07:43",
+      "min": 2,
       "allein": true,
-      "s": "2026-12-27T07:32+01:00",
-      "e": "2026-12-27T07:43+01:00",
+      "s": "2026-12-27T07:43+01:00",
+      "e": "2026-12-27T07:49+01:00",
       "typ": "laeuft"
      },
      {
-      "label": "labels-vergleich  (ueberzaehlig)",
+      "label": "labels-ohnetiefe  (ueberzaehlig)",
       "art": "Lauf",
       "bereich": "",
-      "name": "labels vergleich  (ueberzaehlig)",
-      "seit": "07:32",
-      "min": 8,
+      "name": "labels ohnetiefe  (ueberzaehlig)",
+      "seit": "07:43",
+      "min": 2,
       "allein": true,
-      "s": "2026-12-27T07:32+01:00",
-      "e": "2026-12-27T07:43+01:00",
+      "s": "2026-12-27T07:43+01:00",
+      "e": "2026-12-27T07:49+01:00",
       "typ": "laeuft"
      },
      {
@@ -5768,33 +5742,9 @@
       "bereich": "",
       "label": "himmelcad-sccache-waechter",
       "typ": "geplant",
-      "s": "2026-12-27T07:41+01:00",
-      "e": "2026-12-27T08:11+01:00",
+      "s": "2026-12-27T07:46+01:00",
+      "e": "2026-12-27T08:16+01:00",
       "dauer_bekannt": false
-     },
-     {
-      "label": "punkte-zaehlen",
-      "art": "Lauf",
-      "bereich": "",
-      "name": "punkte zaehlen",
-      "seit": "06:45",
-      "min": 55,
-      "allein": true,
-      "s": "2026-12-27T07:43+01:00",
-      "e": "2026-12-27T07:49+01:00",
-      "typ": "geschaetzt"
-     },
-     {
-      "label": "labels-ohnetiefe",
-      "art": "Lauf",
-      "bereich": "",
-      "name": "labels ohnetiefe",
-      "seit": "07:14",
-      "min": 26,
-      "allein": true,
-      "s": "2026-12-27T07:49+01:00",
-      "e": "2026-12-27T07:55+01:00",
-      "typ": "geschaetzt"
      },
      {
       "label": "punkte-messen",
@@ -5802,10 +5752,10 @@
       "bereich": "",
       "name": "punkte messen",
       "seit": "07:14",
-      "min": 26,
+      "min": 31,
       "allein": true,
-      "s": "2026-12-27T07:55+01:00",
-      "e": "2026-12-27T08:01+01:00",
+      "s": "2026-12-27T07:49+01:00",
+      "e": "2026-12-27T07:56+01:00",
       "typ": "geschaetzt"
      },
      {
@@ -5814,10 +5764,10 @@
       "bereich": "",
       "name": "labels spur",
       "seit": "07:23",
-      "min": 17,
+      "min": 22,
       "allein": true,
-      "s": "2026-12-27T08:01+01:00",
-      "e": "2026-12-27T08:07+01:00",
+      "s": "2026-12-27T07:56+01:00",
+      "e": "2026-12-27T08:02+01:00",
       "typ": "geschaetzt"
      },
      {
@@ -5851,7 +5801,7 @@
       "bereich": "",
       "name": "flotte render karte",
       "seit": "07:33",
-      "min": 7,
+      "min": 12,
       "reserviert": true
      },
      {
@@ -5860,23 +5810,15 @@
       "bereich": "Plattenpflege",
       "name": "disk guard balance",
       "seit": "07:37",
-      "min": 3,
+      "min": 8,
       "reserviert": true
      }
     ],
     "plan": [
      {
-      "unit": "himmelcad-sccache-waechter",
-      "service": "himmelcad-sccache-waechter.service",
-      "wann": "2026-12-27T07:41+01:00",
-      "wo": "pc",
-      "text": "Geplanter Lauf: himmelcad sccache waechter",
-      "gestartet_von": "pc"
-     },
-     {
       "unit": "fernwork-betroffen",
       "service": "fernwork-betroffen.service",
-      "wann": "2026-12-27T07:42+01:00",
+      "wann": "2026-12-27T07:45+01:00",
       "wo": "pc",
       "text": "Geplanter Lauf: fernwork betroffen",
       "gestartet_von": "pc"
@@ -5887,6 +5829,14 @@
       "wann": "2026-12-27T07:46+01:00",
       "wo": "pc",
       "text": "Geplanter Lauf: pcruhe",
+      "gestartet_von": "pc"
+     },
+     {
+      "unit": "himmelcad-sccache-waechter",
+      "service": "himmelcad-sccache-waechter.service",
+      "wann": "2026-12-27T07:46+01:00",
+      "wo": "pc",
+      "text": "Geplanter Lauf: himmelcad sccache waechter",
       "gestartet_von": "pc"
      },
      {
@@ -5941,20 +5891,12 @@
       "dauer": 1
      }
     ],
-    "load5": 3.02,
-    "ram_frei": 7.1,
+    "load5": 3.93,
+    "ram_frei": 7.8,
     "platte_frei": 127,
-    "auslastung": 0.76,
+    "auslastung": 0.98,
     "zustand": "ausgelastet",
     "kalender": [
-     {
-      "art": "Lauf",
-      "bereich": "Projects",
-      "name": "projects 0105 probe bau",
-      "s": "2026-12-26T13:33+01:00",
-      "e": "2026-12-26T13:44+01:00",
-      "typ": "fertig"
-     },
      {
       "art": "Lauf",
       "bereich": "",
@@ -6979,22 +6921,12 @@
      },
      {
       "art": "",
-      "name": "Geplanter Lauf: himmelcad sccache waechter",
-      "bereich": "",
-      "label": "himmelcad-sccache-waechter",
-      "typ": "geplant",
-      "s": "2026-12-27T07:41+01:00",
-      "e": "2026-12-27T08:11+01:00",
-      "dauer_bekannt": false
-     },
-     {
-      "art": "",
       "name": "Geplanter Lauf: fernwork betroffen",
       "bereich": "",
       "label": "fernwork-betroffen",
       "typ": "geplant",
-      "s": "2026-12-27T07:42+01:00",
-      "e": "2026-12-27T08:12+01:00",
+      "s": "2026-12-27T07:45+01:00",
+      "e": "2026-12-27T08:15+01:00",
       "dauer_bekannt": false
      },
      {
@@ -7002,6 +6934,16 @@
       "name": "Geplanter Lauf: pcruhe",
       "bereich": "",
       "label": "pcruhe",
+      "typ": "geplant",
+      "s": "2026-12-27T07:46+01:00",
+      "e": "2026-12-27T08:16+01:00",
+      "dauer_bekannt": false
+     },
+     {
+      "art": "",
+      "name": "Geplanter Lauf: himmelcad sccache waechter",
+      "bereich": "",
+      "label": "himmelcad-sccache-waechter",
       "typ": "geplant",
       "s": "2026-12-27T07:46+01:00",
       "e": "2026-12-27T08:16+01:00",
@@ -7083,21 +7025,36 @@
     "rolle": "HimmelCAD in der Cloud: Prüfungen vor dem Landen und UI-Tests. Hat einen eigenen Platz nur für Landungen.",
     "laeuft": [
      {
+      "label": "k0229-labels-paketstand",
+      "art": "Lauf",
+      "bereich": "Builder: Fixes aus deiner Kritik",
+      "name": "k0229 labels paketstand",
+      "platz": "2"
+     },
+     {
+      "label": "fang-kern-pruef",
+      "art": "Lauf",
+      "bereich": "",
+      "name": "fang kern pruef",
+      "min": 4,
+      "platz": "1"
+     },
+     {
       "label": "ordnen-3d",
       "art": "Lauf",
       "bereich": "",
       "name": "ordnen 3d",
-      "min": 2,
+      "min": 7,
       "platz": "4"
      }
     ],
     "wartet": [],
     "plan": [],
-    "load5": 24.5,
-    "ram_frei": 43.6,
-    "platte_frei": 34,
-    "auslastung": 1.53,
-    "zustand": "überlastet",
+    "load5": 15.45,
+    "ram_frei": 38.9,
+    "platte_frei": 31,
+    "auslastung": 0.97,
+    "zustand": "ausgelastet",
     "plaetze": 4,
     "kalender": [
      {
@@ -7110,28 +7067,11 @@
      },
      {
       "art": "Lauf",
-      "bereich": "Builder: Fixes aus deiner Kritik",
-      "name": "k0228 tests",
-      "s": "2026-12-26T13:27+01:00",
-      "e": "2026-12-26T13:43+01:00",
-      "typ": "fertig"
-     },
-     {
-      "art": "Lauf",
       "bereich": "",
       "name": "fang rk2",
       "s": "2026-12-26T13:36+01:00",
       "e": "2026-12-26T13:49+01:00",
       "typ": "fertig"
-     },
-     {
-      "art": "UI-Test",
-      "bereich": "Builder: Fixes aus deiner Kritik",
-      "name": "k0227 fenster",
-      "s": "2026-12-26T13:38+01:00",
-      "e": "2026-12-26T13:42+01:00",
-      "typ": "fertig",
-      "rot": true
      },
      {
       "art": "UI-Test",
@@ -9921,10 +9861,31 @@
       "art": "Lauf",
       "bereich": "",
       "name": "ordnen 3d",
-      "min": 2,
+      "min": 7,
       "platz": "4",
       "s": "2026-12-27T07:38+01:00",
-      "e": "2026-12-27T07:46+01:00",
+      "e": "2026-12-27T07:48+01:00",
+      "typ": "laeuft"
+     },
+     {
+      "label": "fang-kern-pruef",
+      "art": "Lauf",
+      "bereich": "",
+      "name": "fang kern pruef",
+      "min": 4,
+      "platz": "1",
+      "s": "2026-12-27T07:41+01:00",
+      "e": "2026-12-27T07:48+01:00",
+      "typ": "laeuft"
+     },
+     {
+      "label": "k0229-labels-paketstand",
+      "art": "Lauf",
+      "bereich": "Builder: Fixes aus deiner Kritik",
+      "name": "k0229 labels paketstand",
+      "platz": "2",
+      "s": "2026-12-27T07:45+01:00",
+      "e": "2026-12-27T07:53+01:00",
       "typ": "laeuft"
      }
     ]
@@ -9944,10 +9905,10 @@
     "laeuft": [],
     "wartet": [],
     "plan": [],
-    "load5": 13.22,
-    "ram_frei": 19.0,
-    "platte_frei": 20,
-    "auslastung": 0.83,
+    "load5": 18.8,
+    "ram_frei": 15.5,
+    "platte_frei": 19,
+    "auslastung": 1.18,
     "zustand": "ausgelastet",
     "projects_frei": "3 von 3",
     "kalender": []
@@ -9975,7 +9936,7 @@
     ],
     "wartet": [],
     "plan": [],
-    "ram_frei": 3.7,
+    "ram_frei": 3.4,
     "platte_frei": 13,
     "zustand": "belegt",
     "belegt": "Projects-Release (Claude): Image Endpaket, am Ende wieder deinstalliert. Seit 07:37 bis 08:30",
