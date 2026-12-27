@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-27T23:11:16+01:00",
+ "stand": "2026-12-27T23:19:27+01:00",
  "env": "11f2da0d-e3f1-4e3b-9ff9-58f1ba7e359a",
  "repos": [
   {
@@ -2847,6 +2847,18 @@
    "notiz": "27.12. 22:23 Chef nach Nachlesen im RealWorks-Handbuch: Ground ohne KI, Fläche wachsen lassen statt 1-m-Raster, an vielen Stellen automatisch starten; Outdoor/Indoor mit Regeln wie RealWorks, keine KI in diesem Umbau. 27.12. 22:25 du: ja ok, so machen; nach der Umsetzung noch eine Review-Runde mit Gemini, ob es schneller laufen könnte. Gebaut wird noch nichts",
    "erklaerung": "Florian will, dass die Bodenerkennung in Punktwolken eine neue Wolke erzeugt, ohne dass man vorher etwas markieren muss. Wer mehr entfernen will, schneidet die neue Wolke danach wie jede andere zu. Bewährte Boden-Algorithmen sollen dafür genutzt werden. Stand: wird noch besprochen, gebaut wird nichts.",
    "geprueft": "2026-12-27T22:26+01:00"
+  },
+  {
+   "id": "p-versandfehler",
+   "projekt": "projects",
+   "vor": "p0107",
+   "ebene": 1,
+   "titel": "Projects: Versandfehler und Datenverluste aus der Durchsicht beheben, dann Version veröffentlichen",
+   "status": "arbeit",
+   "wer": "#439",
+   "notiz": "Stand 27.12. 22:18: Rotlauf startet, voller Prüflauf nicht vor 28.12. 05:00; danach Bau, Prüfung, Veröffentlichung",
+   "erklaerung": "Eine unabhängige Durchsicht fand in Projects Fehler, bei denen Mails vom falschen Konto oder mit unbestätigtem Inhalt an Gäste gehen und Zusagen trotz Strg+Z bleiben. Diese werden jetzt behoben, das schützt vor falschen Mails und Datenverlust. Stand 27.12. 22:18: Rotlauf startet, der volle Prüflauf kommt frühestens 28.12. 05:00.",
+   "geprueft": "2026-12-27T23:19+01:00"
   }
  ],
  "fragen": [
@@ -3283,7 +3295,7 @@
    "tut": "Version 0.2.30 vom großen Klicktest freigegeben; Windows-Ergebnis gegen 12:50 erwartet, Platz am PC ab 12:45, Windows bis 13:10 reserviert. Danach Veröffentlichung und Telegram-Nachricht an dich",
    "lage": "laeuft",
    "wartet": "Landungen, dann 0.2.22",
-   "zuletzt": "23:09"
+   "zuletzt": "23:14"
   },
   {
    "id": "k-import",
@@ -3294,7 +3306,7 @@
    "tut": "Altplan-Korrektur: Werkzeuge messen gegen Plankoordinaten, Klicklauf ~13:45",
    "lage": "laeuft",
    "wartet": "Landung ca. 12:10",
-   "zuletzt": "23:09"
+   "zuletzt": "23:13"
   },
   {
    "id": "k-dxfblock",
@@ -3327,7 +3339,7 @@
    "tut": "Kern liest nach Undo/Verschieben nur geänderte Linien (nach 0.2.22)",
    "lage": "laeuft",
    "wartet": "Lauf auf Oracle",
-   "zuletzt": "23:01"
+   "zuletzt": "23:14"
   },
   {
    "id": "k-tempo",
@@ -3349,7 +3361,7 @@
    "tut": "8 Punkteingabe-Pakete grün, wartet auf Klickläufe nach 0.2.22",
    "lage": "laeuft",
    "wartet": "Release-Commit",
-   "zuletzt": "23:07"
+   "zuletzt": "23:14"
   },
   {
    "id": "k-block",
@@ -3360,7 +3372,7 @@
    "tut": "Prüft 9 Pakete gemeinsam (graue Funktionen F25), Rechtwinkelzug und Bogenmitte zuerst",
    "lage": "laeuft",
    "wartet": "Typprüfung grün",
-   "zuletzt": "23:09"
+   "zuletzt": "23:15"
   },
   {
    "id": "c-umbau",
@@ -3370,7 +3382,7 @@
    "tut": "Umbau von Zielen und Fangen seit 27.12. 14:08 auf main (nicht in 0.2.30); Vergleich alt/neu läuft wegen vier zuerst roter Prüfungen",
    "lage": "laeuft",
    "wartet": "Zweiter Durchlauf 19:07: 3762 Prüfungen, nur eine rot (weißer Ausschnitt im neuen Layout, Klärung bis 22:30); Windows-Prüfung heute Nacht",
-   "zuletzt": "23:10"
+   "zuletzt": "23:14"
   },
   {
    "id": "k-uitest",
@@ -3381,7 +3393,7 @@
    "tut": "Probe Firmenmanager als eigenes Fenster: Rundgang wartet auf Platz, dann Bericht",
    "lage": "laeuft",
    "wartet": "Platz auf Oracle",
-   "zuletzt": "23:09"
+   "zuletzt": "23:14"
   },
   {
    "id": "c-bib",
@@ -3391,7 +3403,7 @@
    "tut": "Verlorene Layerklicks im Test, Bibliotheksspalten nach 0.2.22",
    "lage": "laeuft",
    "wartet": "Kinder",
-   "zuletzt": "23:08"
+   "zuletzt": "23:12"
   },
   {
    "id": "c-assembler",
@@ -3400,7 +3412,7 @@
    "tid": "d6e9d5cc-226a-499d-97ff-8e4d855af672",
    "tut": "Assembler 0.1.42 gebaut und auf Windows geprüft, Download-Eintrag auf der Website wird übernommen (zuletzt noch 0.1.41); Import-Fehler im nächsten Paket behoben, Klickproben laufen; Ruhe bis So 13:00, nur Tempo-Messung heute 22:55",
    "lage": "laeuft",
-   "zuletzt": "23:08",
+   "zuletzt": "23:14",
    "wartet": "dein Zeichen für win und Landungen"
   },
   {
@@ -3486,7 +3498,7 @@
    "tut": "Acht Messläufe warten auf Oracle (Absturz, Speichern, große Karte)",
    "lage": "laeuft",
    "wartet": "",
-   "zuletzt": "23:08"
+   "zuletzt": "23:10"
   },
   {
    "id": "c-projects",
@@ -3507,7 +3519,7 @@
    "tut": "Verteiler hält den PC für besetzt wegen zwei zurückgehaltener Aufgaben in der Schlange; sucht, wo er das zählt",
    "lage": "laeuft",
    "wartet": "",
-   "zuletzt": "23:08"
+   "zuletzt": "23:13"
   },
   {
    "id": "k-winpruefer",
@@ -3528,7 +3540,7 @@
    "tut": "Kritikliste und Layer-Dreifachklick am Release-Kandidaten",
    "lage": "laeuft",
    "wartet": "Platz am Laptop",
-   "zuletzt": "23:09"
+   "zuletzt": "23:11"
   },
   {
    "id": "c-luecken",
@@ -3663,7 +3675,7 @@
    "tid": "thread:delegated-task:command%3Amcp%3A66bba472-4409-4e5a-b22f-58183f3dd2b6%3Adelegate-task%3Aa0c93031-eeac-49f5-8701-05a441c4826a",
    "tut": "Behebt Punktwolken-Fehler (gelbe Bodenpunkte u. a.) und denkt die Logik neu durch",
    "lage": "laeuft",
-   "zuletzt": "23:08"
+   "zuletzt": "23:10"
   },
   {
    "id": "k-layout-neu",
@@ -3673,7 +3685,7 @@
    "tid": "thread:delegated-task:command%3Amcp%3A66bba472-4409-4e5a-b22f-58183f3dd2b6%3Adelegate-task%3Ab6dda07a-5930-49af-9662-4f30fae24e6e",
    "tut": "Entwirft einen Vorschlag zum Layoutfenster",
    "lage": "laeuft",
-   "zuletzt": "23:07"
+   "zuletzt": "23:10"
   },
   {
    "id": "k-ansichten-neu",
@@ -3683,7 +3695,7 @@
    "tid": "thread:delegated-task:command%3Amcp%3A66bba472-4409-4e5a-b22f-58183f3dd2b6%3Adelegate-task%3A934722fd-8309-4ab7-b7c4-194a95125c7b",
    "tut": "Entwirft einen Vorschlag zu mehreren Ansichten",
    "lage": "laeuft",
-   "zuletzt": "23:09"
+   "zuletzt": "23:14"
   },
   {
    "id": "k-felder-einheitlich",
@@ -3693,7 +3705,7 @@
    "tid": "thread:delegated-task:command%3Amcp%3A66bba472-4409-4e5a-b22f-58183f3dd2b6%3Adelegate-task%3Aa6cbdb6f-fe3a-427e-952e-e8390af073a7",
    "tut": "Vereinheitlicht Eingabefelder mit Vorschlag und Suche",
    "lage": "laeuft",
-   "zuletzt": "23:08"
+   "zuletzt": "23:10"
   },
   {
    "id": "c-astra",
@@ -3702,7 +3714,7 @@
    "tid": "75c5da7f-8c86-46a4-9d56-9b12285d88e0",
    "tut": "Astra bei 97 % (27.12. 21:11), Kinder sichern Stand und hören auf; Rest von PDF 0.1.3 macht Opus (Claude-Konto bei 31 %); wartet auf Codex-Reset bis 28.12. 01:00",
    "lage": "laeuft",
-   "zuletzt": "22:41"
+   "zuletzt": "23:12"
   },
   {
    "id": "k-bw-redesign",
@@ -3872,7 +3884,7 @@
    "tut": "Layout-Nachtrag seit 11:12 auf main (kommt mit nächster Builder-Version); offen: Stempel-Ablegen einmal still gescheitert, Windows-Prüfung, Legende per Ziehen; pausiert bis frühestens 13:00",
    "lage": "laeuft",
    "wartet": "Dein Feedback zum Vorschlag",
-   "zuletzt": "23:08"
+   "zuletzt": "23:14"
   },
   {
    "id": "k-bw-marke",
@@ -4172,7 +4184,7 @@
    "tid": "thread:delegated-task:command%3Amcp%3A2e0f06e6-31cb-49a8-a092-b9051a6f44b7%3Adelegate-task%3Aeeb149f1-1be1-422c-b415-2f13127fcb00",
    "tut": "Setzt die Linienregel P5+P3 um: Statusleiste und Symbolpunkt",
    "lage": "laeuft",
-   "zuletzt": "23:07"
+   "zuletzt": "23:13"
   },
   {
    "id": "k-e18-schnitt",
@@ -4192,7 +4204,7 @@
    "tid": "thread:delegated-task:command%3Amcp%3Ac1ddaaa8-88b0-44f9-b059-30fb0b334762%3Adelegate-task%3A3828e112-7813-418e-962f-693d3c1312da",
    "tut": "Löst die Szene aus dem Viewport",
    "lage": "laeuft",
-   "zuletzt": "23:09"
+   "zuletzt": "23:13"
   },
   {
    "id": "k-linienregel-p2",
@@ -4365,7 +4377,7 @@
   }
  ],
  "rechner": {
-  "stand": "2026-12-27T23:10:33+01:00",
+  "stand": "2026-12-27T23:15:21+01:00",
   "maschinen": [
    {
     "id": "laptop",
@@ -4380,57 +4392,23 @@
     "rolle": "Dein Arbeitsrechner. Entwicklung, alles mit Grafikkarte oder Browser, UI-Tests im unsichtbaren Fenster, Tempo-Messungen.",
     "laeuft": [
      {
-      "label": "fang-messung",
-      "art": "Messung",
-      "bereich": "",
-      "name": "fang messung",
-      "prio": "nachrang",
-      "seit": "23:09",
-      "min": 1,
-      "allein": true
-     },
-     {
-      "label": "fang-messung",
-      "art": "Messung",
-      "bereich": "",
-      "name": "fang messung",
-      "prio": "nachrang",
-      "seit": "23:09",
-      "min": 1,
-      "allein": true
-     },
-     {
-      "label": "fang-messung  (ueberzaehlig)",
-      "art": "Messung",
-      "bereich": "",
-      "name": "fang messung  (ueberzaehlig)",
-      "prio": "nachrang",
-      "seit": "23:09",
-      "min": 1,
-      "allein": true
-     },
-     {
-      "label": "fang-messung  (ueberzaehlig)",
-      "art": "Messung",
-      "bereich": "",
-      "name": "fang messung  (ueberzaehlig)",
-      "prio": "nachrang",
-      "seit": "23:09",
-      "min": 1,
-      "allein": true
-     }
-    ],
-    "wartet": [
-     {
       "label": "hcscan-commit",
       "art": "Commit-Prüfung",
       "bereich": "",
       "name": "hcscan commit",
       "prio": "vorrang",
-      "seit": "22:57",
-      "min": 13,
-      "reserviert": true
+      "seit": "23:15"
      },
+     {
+      "label": "umbau-label-commit",
+      "art": "Commit-Prüfung",
+      "bereich": "Builder-Umbau",
+      "name": "umbau label commit",
+      "prio": "vorrang",
+      "seit": "23:15"
+     }
+    ],
+    "wartet": [
      {
       "label": "wolke-nc-commit",
       "art": "Commit-Prüfung",
@@ -4438,8 +4416,7 @@
       "name": "wolke nc commit",
       "prio": "vorrang",
       "seit": "23:07",
-      "min": 3,
-      "reserviert": true
+      "min": 8
      },
      {
       "label": "labels-probe-halb-1",
@@ -4447,25 +4424,16 @@
       "bereich": "",
       "name": "labels probe halb 1",
       "seit": "22:38",
-      "min": 32,
-      "reserviert": true
+      "min": 37
      }
     ],
     "plan": [
      {
       "unit": "himmelcad-sccache-waechter",
       "service": "himmelcad-sccache-waechter.service",
-      "wann": "2026-12-27T23:10+01:00",
+      "wann": "2026-12-27T23:15+01:00",
       "wo": "laptop",
       "text": "Geplanter Lauf: himmelcad sccache waechter",
-      "gestartet_von": "laptop"
-     },
-     {
-      "unit": "ka-paket",
-      "service": "ka-paket.service",
-      "wann": "2026-12-27T23:35+01:00",
-      "wo": "laptop",
-      "text": "Geplanter Lauf: ka paket",
       "gestartet_von": "laptop"
      },
      {
@@ -4565,10 +4533,10 @@
       "gestartet_von": "laptop"
      }
     ],
-    "load5": 12.24,
-    "ram_frei": 12.2,
+    "load5": 11.96,
+    "ram_frei": 13.8,
     "platte_frei": 20,
-    "auslastung": 1.53,
+    "auslastung": 1.5,
     "zustand": "überlastet",
     "kalender": [
      {
@@ -5491,55 +5459,25 @@
       "typ": "fertig"
      },
      {
-      "label": "fang-messung",
-      "art": "Messung",
+      "label": "hcscan-commit",
+      "art": "Commit-Prüfung",
       "bereich": "",
-      "name": "fang messung",
-      "prio": "nachrang",
-      "seit": "23:09",
-      "min": 1,
-      "allein": true,
-      "s": "2026-12-27T23:09+01:00",
-      "e": "2026-12-27T23:13+01:00",
+      "name": "hcscan commit",
+      "prio": "vorrang",
+      "seit": "23:15",
+      "s": "2026-12-27T23:15+01:00",
+      "e": "2026-12-27T23:25+01:00",
       "typ": "laeuft"
      },
      {
-      "label": "fang-messung",
-      "art": "Messung",
-      "bereich": "",
-      "name": "fang messung",
-      "prio": "nachrang",
-      "seit": "23:09",
-      "min": 1,
-      "allein": true,
-      "s": "2026-12-27T23:09+01:00",
-      "e": "2026-12-27T23:13+01:00",
-      "typ": "laeuft"
-     },
-     {
-      "label": "fang-messung  (ueberzaehlig)",
-      "art": "Messung",
-      "bereich": "",
-      "name": "fang messung  (ueberzaehlig)",
-      "prio": "nachrang",
-      "seit": "23:09",
-      "min": 1,
-      "allein": true,
-      "s": "2026-12-27T23:09+01:00",
-      "e": "2026-12-27T23:13+01:00",
-      "typ": "laeuft"
-     },
-     {
-      "label": "fang-messung  (ueberzaehlig)",
-      "art": "Messung",
-      "bereich": "",
-      "name": "fang messung  (ueberzaehlig)",
-      "prio": "nachrang",
-      "seit": "23:09",
-      "min": 1,
-      "allein": true,
-      "s": "2026-12-27T23:09+01:00",
-      "e": "2026-12-27T23:13+01:00",
+      "label": "umbau-label-commit",
+      "art": "Commit-Prüfung",
+      "bereich": "Builder-Umbau",
+      "name": "umbau label commit",
+      "prio": "vorrang",
+      "seit": "23:15",
+      "s": "2026-12-27T23:15+01:00",
+      "e": "2026-12-27T23:25+01:00",
       "typ": "laeuft"
      },
      {
@@ -5548,19 +5486,32 @@
       "bereich": "",
       "label": "himmelcad-sccache-waechter",
       "typ": "geplant",
-      "s": "2026-12-27T23:10+01:00",
-      "e": "2026-12-27T23:40+01:00",
+      "s": "2026-12-27T23:15+01:00",
+      "e": "2026-12-27T23:45+01:00",
       "dauer_bekannt": false
      },
      {
-      "art": "",
-      "name": "Geplanter Lauf: ka paket",
+      "label": "wolke-nc-commit",
+      "art": "Commit-Prüfung",
       "bereich": "",
-      "label": "ka-paket",
-      "typ": "geplant",
-      "s": "2026-12-27T23:35+01:00",
-      "e": "2026-12-28T00:05+01:00",
-      "dauer_bekannt": false
+      "name": "wolke nc commit",
+      "prio": "vorrang",
+      "seit": "23:07",
+      "min": 8,
+      "s": "2026-12-27T23:25+01:00",
+      "e": "2026-12-27T23:35+01:00",
+      "typ": "geschaetzt"
+     },
+     {
+      "label": "labels-probe-halb-1",
+      "art": "Lauf",
+      "bereich": "",
+      "name": "labels probe halb 1",
+      "seit": "22:38",
+      "min": 37,
+      "s": "2026-12-27T23:25+01:00",
+      "e": "2026-12-27T23:30+01:00",
+      "typ": "geschaetzt"
      },
      {
       "art": "",
@@ -5697,21 +5648,39 @@
     "rolle": "Läuft immer. Nachtläufe, Rust-Builds, Landungen über die Flotte, Brücke zu den Oracle-Maschinen, Autodeploy der Websites.",
     "laeuft": [
      {
-      "label": "flotte-layout-leiste-typ",
+      "label": "flotte-render-karte",
       "art": "Lauf",
       "bereich": "",
-      "name": "flotte layout leiste typ",
-      "prio": "vorrang",
-      "seit": "23:08",
+      "name": "flotte render karte",
+      "seit": "23:13",
       "min": 2
+     },
+     {
+      "label": "assembler-release-test",
+      "art": "Lauf",
+      "bereich": "",
+      "name": "assembler release test",
+      "prio": "vorrang",
+      "seit": "23:14",
+      "min": 1
      }
     ],
-    "wartet": [],
+    "wartet": [
+     {
+      "label": "flotte-kritik-ausschnitt-typ",
+      "art": "Lauf",
+      "bereich": "",
+      "name": "flotte kritik ausschnitt typ",
+      "prio": "vorrang",
+      "seit": "23:14",
+      "min": 1
+     }
+    ],
     "plan": [
      {
       "unit": "himmelcad-sccache-waechter",
       "service": "himmelcad-sccache-waechter.service",
-      "wann": "2026-12-27T23:11+01:00",
+      "wann": "2026-12-27T23:16+01:00",
       "wo": "pc",
       "text": "Geplanter Lauf: himmelcad sccache waechter",
       "gestartet_von": "pc"
@@ -5719,7 +5688,7 @@
      {
       "unit": "fernwork-betroffen",
       "service": "fernwork-betroffen.service",
-      "wann": "2026-12-27T23:13+01:00",
+      "wann": "2026-12-27T23:16+01:00",
       "wo": "pc",
       "text": "Geplanter Lauf: fernwork betroffen",
       "gestartet_von": "pc"
@@ -5856,10 +5825,10 @@
       "gestartet_von": "pc"
      }
     ],
-    "load5": 13.32,
-    "ram_frei": 7.0,
+    "load5": 10.97,
+    "ram_frei": 4.8,
     "platte_frei": 79,
-    "auslastung": 3.33,
+    "auslastung": 2.74,
     "zustand": "überlastet",
     "kalender": [
      {
@@ -5868,14 +5837,6 @@
       "name": "fw nach landung",
       "s": "2026-12-27T04:49+01:00",
       "e": "2026-12-27T05:16+01:00",
-      "typ": "fertig"
-     },
-     {
-      "art": "Lauf",
-      "bereich": "Builder-Umbau",
-      "name": "umbau runde",
-      "s": "2026-12-27T05:06+01:00",
-      "e": "2026-12-27T05:12+01:00",
       "typ": "fertig"
      },
      {
@@ -6953,15 +6914,26 @@
       "rot": true
      },
      {
-      "label": "flotte-layout-leiste-typ",
+      "label": "flotte-render-karte",
       "art": "Lauf",
       "bereich": "",
-      "name": "flotte layout leiste typ",
-      "prio": "vorrang",
-      "seit": "23:08",
+      "name": "flotte render karte",
+      "seit": "23:13",
       "min": 2,
-      "s": "2026-12-27T23:08+01:00",
-      "e": "2026-12-27T23:13+01:00",
+      "s": "2026-12-27T23:13+01:00",
+      "e": "2026-12-27T23:28+01:00",
+      "typ": "laeuft"
+     },
+     {
+      "label": "assembler-release-test",
+      "art": "Lauf",
+      "bereich": "",
+      "name": "assembler release test",
+      "prio": "vorrang",
+      "seit": "23:14",
+      "min": 1,
+      "s": "2026-12-27T23:14+01:00",
+      "e": "2026-12-27T23:22+01:00",
       "typ": "laeuft"
      },
      {
@@ -6970,8 +6942,8 @@
       "bereich": "",
       "label": "himmelcad-sccache-waechter",
       "typ": "geplant",
-      "s": "2026-12-27T23:11+01:00",
-      "e": "2026-12-27T23:41+01:00",
+      "s": "2026-12-27T23:16+01:00",
+      "e": "2026-12-27T23:46+01:00",
       "dauer_bekannt": false
      },
      {
@@ -6980,9 +6952,21 @@
       "bereich": "",
       "label": "fernwork-betroffen",
       "typ": "geplant",
-      "s": "2026-12-27T23:13+01:00",
-      "e": "2026-12-27T23:43+01:00",
+      "s": "2026-12-27T23:16+01:00",
+      "e": "2026-12-27T23:46+01:00",
       "dauer_bekannt": false
+     },
+     {
+      "label": "flotte-kritik-ausschnitt-typ",
+      "art": "Lauf",
+      "bereich": "",
+      "name": "flotte kritik ausschnitt typ",
+      "prio": "vorrang",
+      "seit": "23:14",
+      "min": 1,
+      "s": "2026-12-27T23:22+01:00",
+      "e": "2026-12-27T23:28+01:00",
+      "typ": "geschaetzt"
      },
      {
       "art": "",
@@ -7160,18 +7144,11 @@
     "rolle": "HimmelCAD in der Cloud: Prüfungen vor dem Landen und UI-Tests. Hat einen eigenen Platz nur für Landungen.",
     "laeuft": [
      {
-      "label": "land-push-kritik-fangrang-k0230-ansichten-",
-      "art": "Landung",
-      "bereich": "",
-      "name": "kritik fangrang k0230 ansichten",
-      "platz": "land"
-     },
-     {
       "label": "ui-kritik-einfuegepunkt-a826a5",
       "art": "UI-Test",
       "bereich": "",
       "name": "kritik einfuegepunkt",
-      "min": 17,
+      "min": 22,
       "platz": "6"
      },
      {
@@ -7179,23 +7156,15 @@
       "art": "Lauf",
       "bereich": "PhotoLab",
       "name": "pl repair bau",
-      "min": 19,
+      "min": 24,
       "platz": "9"
-     },
-     {
-      "label": "ui-importiertes",
-      "art": "UI-Test",
-      "bereich": "",
-      "name": "importiertes",
-      "min": 2,
-      "platz": "2"
      },
      {
       "label": "kritik-planoeffnen-kern",
       "art": "Lauf",
       "bereich": "",
       "name": "kritik planoeffnen kern",
-      "min": 20,
+      "min": 25,
       "platz": "4"
      },
      {
@@ -7203,7 +7172,7 @@
       "art": "Lauf",
       "bereich": "",
       "name": "punkte nachtpaket",
-      "min": 24,
+      "min": 29,
       "platz": "1"
      },
      {
@@ -7211,191 +7180,171 @@
       "art": "Lauf",
       "bereich": "",
       "name": "abbr sp47",
-      "min": 25,
+      "min": 30,
       "platz": "3"
      },
      {
-      "label": "ui-kritik-masskette-c79e01",
+      "label": "land-push-kritik-fangrang-k0230-ansichten-",
+      "art": "Landung",
+      "bereich": "",
+      "name": "kritik fangrang k0230 ansichten",
+      "min": 5,
+      "platz": "land"
+     },
+     {
+      "label": "ui-importiertes",
       "art": "UI-Test",
       "bereich": "",
-      "name": "kritik masskette",
-      "min": 3,
-      "platz": "5"
+      "name": "importiertes",
+      "min": 6,
+      "platz": "2"
      }
     ],
     "wartet": [
      {
-      "label": "ui-ui-pausen-dc6377",
+      "label": "ui-kritik-vorschau-ba298f",
       "art": "UI-Test",
       "bereich": "",
-      "name": "ui pausen"
-     },
-     {
-      "label": "kritik-newcloud-typ",
-      "art": "Lauf",
-      "bereich": "",
-      "name": "kritik newcloud typ",
-      "min": 13
-     },
-     {
-      "label": "ui-kritik-stehen-main-9543d4",
-      "art": "UI-Test",
-      "bereich": "",
-      "name": "kritik stehen main",
-      "min": 13
-     },
-     {
-      "label": "exportsel-typ",
-      "art": "Lauf",
-      "bereich": "",
-      "name": "exportsel typ",
-      "min": 14
-     },
-     {
-      "label": "kritik-pinsel-d-typ",
-      "art": "Lauf",
-      "bereich": "",
-      "name": "kritik pinsel d typ",
-      "min": 14
-     },
-     {
-      "label": "rechteck-typ",
-      "art": "Lauf",
-      "bereich": "",
-      "name": "rechteck typ",
-      "min": 14
-     },
-     {
-      "label": "ui-kritik-legende-bild-ebfde0",
-      "art": "UI-Test",
-      "bereich": "",
-      "name": "kritik legende bild",
-      "min": 142
-     },
-     {
-      "label": "ui-kritik-stehen-mess-9dcfbc",
-      "art": "UI-Test",
-      "bereich": "",
-      "name": "kritik stehen mess",
-      "min": 16
-     },
-     {
-      "label": "k0229-schneiden",
-      "art": "Lauf",
-      "bereich": "Builder: Fixes aus deiner Kritik",
-      "name": "k0229 schneiden",
-      "min": 17
-     },
-     {
-      "label": "kritik-mk9-typ",
-      "art": "Lauf",
-      "bereich": "",
-      "name": "kritik mk9 typ",
-      "min": 18
-     },
-     {
-      "label": "ui-umbau-messungstyp-we-45242c",
-      "art": "UI-Test",
-      "bereich": "Builder-Umbau",
-      "name": "umbau messungstyp we",
-      "min": 2
-     },
-     {
-      "label": "k0231-replace-kern",
-      "art": "Lauf",
-      "bereich": "",
-      "name": "k0231 replace kern",
-      "min": 20
-     },
-     {
-      "label": "ui-kritik-vorschau-192527",
-      "art": "UI-Test",
-      "bereich": "",
-      "name": "kritik vorschau",
-      "min": 20
-     },
-     {
-      "label": "altes-blatt-typ",
-      "art": "Lauf",
-      "bereich": "",
-      "name": "altes blatt typ",
-      "min": 22
-     },
-     {
-      "label": "ui-kritik-fangrang-d84b07",
-      "art": "UI-Test",
-      "bereich": "",
-      "name": "kritik fangrang",
-      "min": 22
-     },
-     {
-      "label": "k0227-kern-rust",
-      "art": "Lauf",
-      "bereich": "Builder: Fixes aus deiner Kritik",
-      "name": "k0227 kern rust",
-      "min": 23
-     },
-     {
-      "label": "k0229-strga-tests5",
-      "art": "Lauf",
-      "bereich": "Builder: Fixes aus deiner Kritik",
-      "name": "k0229 strga tests5",
-      "min": 29
-     },
-     {
-      "label": "ui-kritik-ausschnitt-direkt",
-      "art": "UI-Test",
-      "bereich": "",
-      "name": "kritik ausschnitt direkt",
-      "min": 3
-     },
-     {
-      "label": "ui-kritik-newcloud",
-      "art": "UI-Test",
-      "bereich": "",
-      "name": "kritik newcloud",
-      "min": 4
-     },
-     {
-      "label": "ui-umbau-rechteck-gelad-881996",
-      "art": "UI-Test",
-      "bereich": "Builder-Umbau",
-      "name": "umbau rechteck gelad",
-      "min": 4
+      "name": "kritik vorschau"
      },
      {
       "label": "ui-k0231-textfuellung-42f165",
       "art": "UI-Test",
       "bereich": "",
       "name": "k0231 textfuellung",
-      "min": 6
-     },
-     {
-      "label": "ui-umbau-fang-gesamt-fb2461",
-      "art": "UI-Test",
-      "bereich": "Builder-Umbau",
-      "name": "umbau fang gesamt",
-      "min": 62
+      "min": 11
      },
      {
       "label": "k0231-uie-bewegen-typ",
       "art": "Lauf",
       "bereich": "",
       "name": "k0231 uie bewegen typ",
-      "min": 7
+      "min": 12
      },
      {
       "label": "rechteck-clippy",
       "art": "Prüfung",
       "bereich": "",
       "name": "rechteck clippy",
-      "min": 7
+      "min": 12
      },
      {
       "label": "ui-kritik-folgen-ea3ae7",
       "art": "UI-Test",
       "bereich": "",
       "name": "kritik folgen",
+      "min": 12
+     },
+     {
+      "label": "kritik-newcloud-typ",
+      "art": "Lauf",
+      "bereich": "",
+      "name": "kritik newcloud typ",
+      "min": 17
+     },
+     {
+      "label": "ui-kritik-stehen-main-9543d4",
+      "art": "UI-Test",
+      "bereich": "",
+      "name": "kritik stehen main",
+      "min": 17
+     },
+     {
+      "label": "exportsel-typ",
+      "art": "Lauf",
+      "bereich": "",
+      "name": "exportsel typ",
+      "min": 19
+     },
+     {
+      "label": "assembler-gp0143",
+      "art": "Lauf",
+      "bereich": "",
+      "name": "assembler gp0143",
+      "min": 2
+     },
+     {
+      "label": "k0230-ebene-typ",
+      "art": "Lauf",
+      "bereich": "",
+      "name": "k0230 ebene typ",
+      "min": 2
+     },
+     {
+      "label": "kritik-vorschau-typ",
+      "art": "Lauf",
+      "bereich": "",
+      "name": "kritik vorschau typ",
+      "min": 2
+     },
+     {
+      "label": "ui-kritik-stehen-mess-9dcfbc",
+      "art": "UI-Test",
+      "bereich": "",
+      "name": "kritik stehen mess",
+      "min": 21
+     },
+     {
+      "label": "k0231-replace-kern",
+      "art": "Lauf",
+      "bereich": "",
+      "name": "k0231 replace kern",
+      "min": 25
+     },
+     {
+      "label": "ui-kritik-vorschau-192527",
+      "art": "UI-Test",
+      "bereich": "",
+      "name": "kritik vorschau",
+      "min": 25
+     },
+     {
+      "label": "altes-blatt-typ",
+      "art": "Lauf",
+      "bereich": "",
+      "name": "altes blatt typ",
+      "min": 27
+     },
+     {
+      "label": "ui-kritik-fangrang-d84b07",
+      "art": "UI-Test",
+      "bereich": "",
+      "name": "kritik fangrang",
+      "min": 27
+     },
+     {
+      "label": "k0227-kern-rust",
+      "art": "Lauf",
+      "bereich": "Builder: Fixes aus deiner Kritik",
+      "name": "k0227 kern rust",
+      "min": 28
+     },
+     {
+      "label": "k0229-strga-tests5",
+      "art": "Lauf",
+      "bereich": "Builder: Fixes aus deiner Kritik",
+      "name": "k0229 strga tests5",
+      "min": 34
+     },
+     {
+      "label": "ui-ui-pausen-dc6377",
+      "art": "UI-Test",
+      "bereich": "",
+      "name": "ui pausen",
+      "min": 5
+     },
+     {
+      "label": "ui-umbau-fang-gesamt-fb2461",
+      "art": "UI-Test",
+      "bereich": "Builder-Umbau",
+      "name": "umbau fang gesamt",
+      "min": 66
+     },
+     {
+      "label": "ui-umbau-messungstyp-we-45242c",
+      "art": "UI-Test",
+      "bereich": "Builder-Umbau",
+      "name": "umbau messungstyp we",
       "min": 7
      },
      {
@@ -7403,21 +7352,42 @@
       "art": "Lauf",
       "bereich": "",
       "name": "plom pruef4",
-      "min": 70
+      "min": 75
      },
      {
       "label": "ui-kritik-zahlen-punkte-d27a5b",
       "art": "UI-Test",
       "bereich": "",
       "name": "kritik zahlen punkte",
-      "min": 71
+      "min": 76
+     },
+     {
+      "label": "ui-kritik-ausschnitt-direkt",
+      "art": "UI-Test",
+      "bereich": "",
+      "name": "kritik ausschnitt direkt",
+      "min": 8
+     },
+     {
+      "label": "ui-kritik-newcloud",
+      "art": "UI-Test",
+      "bereich": "",
+      "name": "kritik newcloud",
+      "min": 9
+     },
+     {
+      "label": "ui-umbau-rechteck-gelad-881996",
+      "art": "UI-Test",
+      "bereich": "Builder-Umbau",
+      "name": "umbau rechteck gelad",
+      "min": 9
      }
     ],
     "plan": [],
-    "load5": 104.55,
-    "ram_frei": 23.3,
-    "platte_frei": 34,
-    "auslastung": 6.53,
+    "load5": 129.35,
+    "ram_frei": 29.5,
+    "platte_frei": 33,
+    "auslastung": 8.08,
     "zustand": "überlastet",
     "plaetze": 4,
     "kalender": [
@@ -7427,14 +7397,6 @@
       "name": "k0229 labels paketstueck",
       "s": "2026-12-27T04:53+01:00",
       "e": "2026-12-27T05:19+01:00",
-      "typ": "fertig"
-     },
-     {
-      "art": "Lauf",
-      "bereich": "",
-      "name": "fang kern pruef",
-      "s": "2026-12-27T05:08+01:00",
-      "e": "2026-12-27T05:11+01:00",
       "typ": "fertig"
      },
      {
@@ -10984,10 +10946,10 @@
       "art": "Lauf",
       "bereich": "",
       "name": "abbr sp47",
-      "min": 25,
+      "min": 30,
       "platz": "3",
       "s": "2026-12-27T22:45+01:00",
-      "e": "2026-12-27T23:13+01:00",
+      "e": "2026-12-27T23:18+01:00",
       "typ": "laeuft"
      },
      {
@@ -11004,10 +10966,10 @@
       "art": "Lauf",
       "bereich": "",
       "name": "punkte nachtpaket",
-      "min": 24,
+      "min": 29,
       "platz": "1",
       "s": "2026-12-27T22:46+01:00",
-      "e": "2026-12-27T23:13+01:00",
+      "e": "2026-12-27T23:18+01:00",
       "typ": "laeuft"
      },
      {
@@ -11015,7 +10977,7 @@
       "art": "Lauf",
       "bereich": "",
       "name": "kritik planoeffnen kern",
-      "min": 20,
+      "min": 25,
       "platz": "4",
       "s": "2026-12-27T22:50+01:00",
       "e": "2026-12-27T23:22+01:00",
@@ -11026,10 +10988,10 @@
       "art": "Lauf",
       "bereich": "PhotoLab",
       "name": "pl repair bau",
-      "min": 19,
+      "min": 24,
       "platz": "9",
       "s": "2026-12-27T22:51+01:00",
-      "e": "2026-12-27T23:13+01:00",
+      "e": "2026-12-27T23:18+01:00",
       "typ": "laeuft"
      },
      {
@@ -11037,10 +10999,10 @@
       "art": "UI-Test",
       "bereich": "",
       "name": "kritik einfuegepunkt",
-      "min": 17,
+      "min": 22,
       "platz": "6",
       "s": "2026-12-27T22:53+01:00",
-      "e": "2026-12-27T23:13+01:00",
+      "e": "2026-12-27T23:18+01:00",
       "typ": "laeuft"
      },
      {
@@ -11061,234 +11023,58 @@
       "rot": true
      },
      {
-      "label": "ui-kritik-masskette-c79e01",
       "art": "UI-Test",
       "bereich": "",
       "name": "kritik masskette",
-      "min": 3,
-      "platz": "5",
       "s": "2026-12-27T23:07+01:00",
-      "e": "2026-12-27T23:46+01:00",
-      "typ": "laeuft"
+      "e": "2026-12-27T23:14+01:00",
+      "typ": "fertig"
      },
      {
       "label": "ui-importiertes",
       "art": "UI-Test",
       "bereich": "",
       "name": "importiertes",
-      "min": 2,
+      "min": 6,
       "platz": "2",
-      "s": "2026-12-27T23:08+01:00",
-      "e": "2026-12-27T23:17+01:00",
+      "s": "2026-12-27T23:09+01:00",
+      "e": "2026-12-27T23:18+01:00",
       "typ": "laeuft"
+     },
+     {
+      "art": "Landung",
+      "bereich": "",
+      "name": "kritik fangrang k0230 ansichten",
+      "s": "2026-12-27T23:10+01:00",
+      "e": "2026-12-27T23:15+01:00",
+      "typ": "fertig"
      },
      {
       "label": "land-push-kritik-fangrang-k0230-ansichten-",
       "art": "Landung",
       "bereich": "",
       "name": "kritik fangrang k0230 ansichten",
+      "min": 5,
       "platz": "land",
       "s": "2026-12-27T23:10+01:00",
-      "e": "2026-12-27T23:16+01:00",
+      "e": "2026-12-27T23:18+01:00",
       "typ": "laeuft"
      },
      {
-      "label": "ui-ui-pausen-dc6377",
-      "art": "UI-Test",
-      "bereich": "",
-      "name": "ui pausen",
-      "s": "2026-12-27T23:13+01:00",
-      "e": "2026-12-27T23:22+01:00",
-      "typ": "geschaetzt"
-     },
-     {
-      "label": "kritik-newcloud-typ",
-      "art": "Lauf",
-      "bereich": "",
-      "name": "kritik newcloud typ",
-      "min": 13,
-      "s": "2026-12-27T23:13+01:00",
-      "e": "2026-12-27T23:17+01:00",
-      "typ": "geschaetzt"
-     },
-     {
-      "label": "ui-kritik-stehen-main-9543d4",
-      "art": "UI-Test",
-      "bereich": "",
-      "name": "kritik stehen main",
-      "min": 13,
-      "s": "2026-12-27T23:13+01:00",
-      "e": "2026-12-27T23:22+01:00",
-      "typ": "geschaetzt"
-     },
-     {
-      "label": "exportsel-typ",
-      "art": "Lauf",
-      "bereich": "",
-      "name": "exportsel typ",
-      "min": 14,
-      "s": "2026-12-27T23:13+01:00",
-      "e": "2026-12-27T23:21+01:00",
-      "typ": "geschaetzt"
-     },
-     {
-      "label": "kritik-pinsel-d-typ",
-      "art": "Lauf",
-      "bereich": "",
-      "name": "kritik pinsel d typ",
-      "min": 14,
-      "s": "2026-12-27T23:16+01:00",
-      "e": "2026-12-27T23:19+01:00",
-      "typ": "geschaetzt"
-     },
-     {
-      "label": "rechteck-typ",
-      "art": "Lauf",
-      "bereich": "",
-      "name": "rechteck typ",
-      "min": 14,
-      "s": "2026-12-27T23:17+01:00",
-      "e": "2026-12-27T23:24+01:00",
-      "typ": "geschaetzt"
-     },
-     {
-      "label": "ui-kritik-legende-bild-ebfde0",
-      "art": "UI-Test",
-      "bereich": "",
-      "name": "kritik legende bild",
-      "min": 142,
-      "s": "2026-12-27T23:17+01:00",
-      "e": "2026-12-27T23:26+01:00",
-      "typ": "geschaetzt"
-     },
-     {
-      "label": "ui-kritik-stehen-mess-9dcfbc",
-      "art": "UI-Test",
-      "bereich": "",
-      "name": "kritik stehen mess",
-      "min": 16,
-      "s": "2026-12-27T23:19+01:00",
-      "e": "2026-12-27T23:44+01:00",
-      "typ": "geschaetzt"
-     },
-     {
-      "label": "k0229-schneiden",
-      "art": "Lauf",
-      "bereich": "Builder: Fixes aus deiner Kritik",
-      "name": "k0229 schneiden",
-      "min": 17,
-      "s": "2026-12-27T23:21+01:00",
-      "e": "2026-12-27T23:25+01:00",
-      "typ": "geschaetzt"
-     },
-     {
-      "label": "kritik-mk9-typ",
       "art": "Lauf",
       "bereich": "",
       "name": "kritik mk9 typ",
-      "min": 18,
-      "s": "2026-12-27T23:22+01:00",
-      "e": "2026-12-27T23:29+01:00",
-      "typ": "geschaetzt"
+      "s": "2026-12-27T23:11+01:00",
+      "e": "2026-12-27T23:15+01:00",
+      "typ": "fertig"
      },
      {
-      "label": "ui-umbau-messungstyp-we-45242c",
-      "art": "UI-Test",
-      "bereich": "Builder-Umbau",
-      "name": "umbau messungstyp we",
-      "min": 2,
-      "s": "2026-12-27T23:22+01:00",
-      "e": "2026-12-27T23:36+01:00",
-      "typ": "geschaetzt"
-     },
-     {
-      "label": "k0231-replace-kern",
-      "art": "Lauf",
-      "bereich": "",
-      "name": "k0231 replace kern",
-      "min": 20,
-      "s": "2026-12-27T23:22+01:00",
-      "e": "2026-12-27T23:30+01:00",
-      "typ": "geschaetzt"
-     },
-     {
-      "label": "ui-kritik-vorschau-192527",
+      "label": "ui-kritik-vorschau-ba298f",
       "art": "UI-Test",
       "bereich": "",
       "name": "kritik vorschau",
-      "min": 20,
-      "s": "2026-12-27T23:24+01:00",
-      "e": "2026-12-27T23:33+01:00",
-      "typ": "geschaetzt"
-     },
-     {
-      "label": "altes-blatt-typ",
-      "art": "Lauf",
-      "bereich": "",
-      "name": "altes blatt typ",
-      "min": 22,
-      "s": "2026-12-27T23:25+01:00",
-      "e": "2026-12-27T23:33+01:00",
-      "typ": "geschaetzt"
-     },
-     {
-      "label": "ui-kritik-fangrang-d84b07",
-      "art": "UI-Test",
-      "bereich": "",
-      "name": "kritik fangrang",
-      "min": 22,
-      "s": "2026-12-27T23:26+01:00",
-      "e": "2026-12-27T23:41+01:00",
-      "typ": "geschaetzt"
-     },
-     {
-      "label": "k0227-kern-rust",
-      "art": "Lauf",
-      "bereich": "Builder: Fixes aus deiner Kritik",
-      "name": "k0227 kern rust",
-      "min": 23,
-      "s": "2026-12-27T23:29+01:00",
-      "e": "2026-12-27T23:37+01:00",
-      "typ": "geschaetzt"
-     },
-     {
-      "label": "k0229-strga-tests5",
-      "art": "Lauf",
-      "bereich": "Builder: Fixes aus deiner Kritik",
-      "name": "k0229 strga tests5",
-      "min": 29,
-      "s": "2026-12-27T23:30+01:00",
-      "e": "2026-12-27T23:38+01:00",
-      "typ": "geschaetzt"
-     },
-     {
-      "label": "ui-kritik-ausschnitt-direkt",
-      "art": "UI-Test",
-      "bereich": "",
-      "name": "kritik ausschnitt direkt",
-      "min": 3,
-      "s": "2026-12-27T23:33+01:00",
-      "e": "2026-12-27T23:41+01:00",
-      "typ": "geschaetzt"
-     },
-     {
-      "label": "ui-kritik-newcloud",
-      "art": "UI-Test",
-      "bereich": "",
-      "name": "kritik newcloud",
-      "min": 4,
-      "s": "2026-12-27T23:33+01:00",
-      "e": "2026-12-27T23:43+01:00",
-      "typ": "geschaetzt"
-     },
-     {
-      "label": "ui-umbau-rechteck-gelad-881996",
-      "art": "UI-Test",
-      "bereich": "Builder-Umbau",
-      "name": "umbau rechteck gelad",
-      "min": 4,
-      "s": "2026-12-27T23:36+01:00",
-      "e": "2026-12-27T23:44+01:00",
+      "s": "2026-12-27T23:18+01:00",
+      "e": "2026-12-27T23:26+01:00",
       "typ": "geschaetzt"
      },
      {
@@ -11296,8 +11082,178 @@
       "art": "UI-Test",
       "bereich": "",
       "name": "k0231 textfuellung",
-      "min": 6,
+      "min": 11,
+      "s": "2026-12-27T23:18+01:00",
+      "e": "2026-12-27T23:26+01:00",
+      "typ": "geschaetzt"
+     },
+     {
+      "label": "k0231-uie-bewegen-typ",
+      "art": "Lauf",
+      "bereich": "",
+      "name": "k0231 uie bewegen typ",
+      "min": 12,
+      "s": "2026-12-27T23:18+01:00",
+      "e": "2026-12-27T23:24+01:00",
+      "typ": "geschaetzt"
+     },
+     {
+      "label": "rechteck-clippy",
+      "art": "Prüfung",
+      "bereich": "",
+      "name": "rechteck clippy",
+      "min": 12,
+      "s": "2026-12-27T23:18+01:00",
+      "e": "2026-12-27T23:37+01:00",
+      "typ": "geschaetzt"
+     },
+     {
+      "label": "ui-kritik-folgen-ea3ae7",
+      "art": "UI-Test",
+      "bereich": "",
+      "name": "kritik folgen",
+      "min": 12,
+      "s": "2026-12-27T23:18+01:00",
+      "e": "2026-12-27T23:26+01:00",
+      "typ": "geschaetzt"
+     },
+     {
+      "label": "kritik-newcloud-typ",
+      "art": "Lauf",
+      "bereich": "",
+      "name": "kritik newcloud typ",
+      "min": 17,
+      "s": "2026-12-27T23:18+01:00",
+      "e": "2026-12-27T23:22+01:00",
+      "typ": "geschaetzt"
+     },
+     {
+      "label": "ui-kritik-stehen-main-9543d4",
+      "art": "UI-Test",
+      "bereich": "",
+      "name": "kritik stehen main",
+      "min": 17,
+      "s": "2026-12-27T23:22+01:00",
+      "e": "2026-12-27T23:30+01:00",
+      "typ": "geschaetzt"
+     },
+     {
+      "label": "exportsel-typ",
+      "art": "Lauf",
+      "bereich": "",
+      "name": "exportsel typ",
+      "min": 19,
+      "s": "2026-12-27T23:22+01:00",
+      "e": "2026-12-27T23:30+01:00",
+      "typ": "geschaetzt"
+     },
+     {
+      "label": "assembler-gp0143",
+      "art": "Lauf",
+      "bereich": "",
+      "name": "assembler gp0143",
+      "min": 2,
+      "s": "2026-12-27T23:24+01:00",
+      "e": "2026-12-27T23:32+01:00",
+      "typ": "geschaetzt"
+     },
+     {
+      "label": "k0230-ebene-typ",
+      "art": "Lauf",
+      "bereich": "",
+      "name": "k0230 ebene typ",
+      "min": 2,
+      "s": "2026-12-27T23:26+01:00",
+      "e": "2026-12-27T23:34+01:00",
+      "typ": "geschaetzt"
+     },
+     {
+      "label": "kritik-vorschau-typ",
+      "art": "Lauf",
+      "bereich": "",
+      "name": "kritik vorschau typ",
+      "min": 2,
+      "s": "2026-12-27T23:26+01:00",
+      "e": "2026-12-27T23:34+01:00",
+      "typ": "geschaetzt"
+     },
+     {
+      "label": "ui-kritik-stehen-mess-9dcfbc",
+      "art": "UI-Test",
+      "bereich": "",
+      "name": "kritik stehen mess",
+      "min": 21,
+      "s": "2026-12-27T23:26+01:00",
+      "e": "2026-12-27T23:51+01:00",
+      "typ": "geschaetzt"
+     },
+     {
+      "label": "k0231-replace-kern",
+      "art": "Lauf",
+      "bereich": "",
+      "name": "k0231 replace kern",
+      "min": 25,
+      "s": "2026-12-27T23:30+01:00",
+      "e": "2026-12-27T23:38+01:00",
+      "typ": "geschaetzt"
+     },
+     {
+      "label": "ui-kritik-vorschau-192527",
+      "art": "UI-Test",
+      "bereich": "",
+      "name": "kritik vorschau",
+      "min": 25,
+      "s": "2026-12-27T23:30+01:00",
+      "e": "2026-12-27T23:39+01:00",
+      "typ": "geschaetzt"
+     },
+     {
+      "label": "altes-blatt-typ",
+      "art": "Lauf",
+      "bereich": "",
+      "name": "altes blatt typ",
+      "min": 27,
+      "s": "2026-12-27T23:32+01:00",
+      "e": "2026-12-27T23:40+01:00",
+      "typ": "geschaetzt"
+     },
+     {
+      "label": "ui-kritik-fangrang-d84b07",
+      "art": "UI-Test",
+      "bereich": "",
+      "name": "kritik fangrang",
+      "min": 27,
+      "s": "2026-12-27T23:34+01:00",
+      "e": "2026-12-27T23:49+01:00",
+      "typ": "geschaetzt"
+     },
+     {
+      "label": "k0227-kern-rust",
+      "art": "Lauf",
+      "bereich": "Builder: Fixes aus deiner Kritik",
+      "name": "k0227 kern rust",
+      "min": 28,
+      "s": "2026-12-27T23:34+01:00",
+      "e": "2026-12-27T23:42+01:00",
+      "typ": "geschaetzt"
+     },
+     {
+      "label": "k0229-strga-tests5",
+      "art": "Lauf",
+      "bereich": "Builder: Fixes aus deiner Kritik",
+      "name": "k0229 strga tests5",
+      "min": 34,
       "s": "2026-12-27T23:37+01:00",
+      "e": "2026-12-27T23:45+01:00",
+      "typ": "geschaetzt"
+     },
+     {
+      "label": "ui-ui-pausen-dc6377",
+      "art": "UI-Test",
+      "bereich": "",
+      "name": "ui pausen",
+      "min": 5,
+      "s": "2026-12-27T23:38+01:00",
       "e": "2026-12-27T23:46+01:00",
       "typ": "geschaetzt"
      },
@@ -11306,39 +11262,19 @@
       "art": "UI-Test",
       "bereich": "Builder-Umbau",
       "name": "umbau fang gesamt",
-      "min": 62,
-      "s": "2026-12-27T23:38+01:00",
-      "e": "2026-12-27T23:46+01:00",
-      "typ": "geschaetzt"
-     },
-     {
-      "label": "k0231-uie-bewegen-typ",
-      "art": "Lauf",
-      "bereich": "",
-      "name": "k0231 uie bewegen typ",
-      "min": 7,
-      "s": "2026-12-27T23:41+01:00",
+      "min": 66,
+      "s": "2026-12-27T23:39+01:00",
       "e": "2026-12-27T23:47+01:00",
       "typ": "geschaetzt"
      },
      {
-      "label": "rechteck-clippy",
-      "art": "Prüfung",
-      "bereich": "",
-      "name": "rechteck clippy",
-      "min": 7,
-      "s": "2026-12-27T23:41+01:00",
-      "e": "2026-12-28T00:00+01:00",
-      "typ": "geschaetzt"
-     },
-     {
-      "label": "ui-kritik-folgen-ea3ae7",
+      "label": "ui-umbau-messungstyp-we-45242c",
       "art": "UI-Test",
-      "bereich": "",
-      "name": "kritik folgen",
+      "bereich": "Builder-Umbau",
+      "name": "umbau messungstyp we",
       "min": 7,
-      "s": "2026-12-27T23:43+01:00",
-      "e": "2026-12-27T23:52+01:00",
+      "s": "2026-12-27T23:40+01:00",
+      "e": "2026-12-27T23:54+01:00",
       "typ": "geschaetzt"
      },
      {
@@ -11346,9 +11282,9 @@
       "art": "Lauf",
       "bereich": "",
       "name": "plom pruef4",
-      "min": 70,
-      "s": "2026-12-27T23:44+01:00",
-      "e": "2026-12-27T23:52+01:00",
+      "min": 75,
+      "s": "2026-12-27T23:42+01:00",
+      "e": "2026-12-27T23:50+01:00",
       "typ": "geschaetzt"
      },
      {
@@ -11356,9 +11292,39 @@
       "art": "UI-Test",
       "bereich": "",
       "name": "kritik zahlen punkte",
-      "min": 71,
-      "s": "2026-12-27T23:44+01:00",
+      "min": 76,
+      "s": "2026-12-27T23:45+01:00",
       "e": "2026-12-27T23:53+01:00",
+      "typ": "geschaetzt"
+     },
+     {
+      "label": "ui-kritik-ausschnitt-direkt",
+      "art": "UI-Test",
+      "bereich": "",
+      "name": "kritik ausschnitt direkt",
+      "min": 8,
+      "s": "2026-12-27T23:46+01:00",
+      "e": "2026-12-27T23:55+01:00",
+      "typ": "geschaetzt"
+     },
+     {
+      "label": "ui-kritik-newcloud",
+      "art": "UI-Test",
+      "bereich": "",
+      "name": "kritik newcloud",
+      "min": 9,
+      "s": "2026-12-27T23:47+01:00",
+      "e": "2026-12-27T23:58+01:00",
+      "typ": "geschaetzt"
+     },
+     {
+      "label": "ui-umbau-rechteck-gelad-881996",
+      "art": "UI-Test",
+      "bereich": "Builder-Umbau",
+      "name": "umbau rechteck gelad",
+      "min": 9,
+      "s": "2026-12-27T23:49+01:00",
+      "e": "2026-12-27T23:58+01:00",
       "typ": "geschaetzt"
      }
     ]
@@ -11388,11 +11354,11 @@
       "dauer": 181
      }
     ],
-    "load5": 13.08,
-    "ram_frei": 26.6,
+    "load5": 25.9,
+    "ram_frei": 28.0,
     "platte_frei": 13,
-    "auslastung": 0.82,
-    "zustand": "ausgelastet",
+    "auslastung": 1.62,
+    "zustand": "überlastet",
     "projects_frei": "3 von 3",
     "kalender": [
      {
@@ -11430,7 +11396,7 @@
     ],
     "wartet": [],
     "plan": [],
-    "ram_frei": 2.4,
+    "ram_frei": 2.5,
     "platte_frei": 9,
     "zustand": "belegt",
     "belegt": "ABNAHME Builder 0.2.32, Runden mit 4a9a736d (Claude, fuer BUILDER-CHEF). Seit 22:44, spaetestens bis Mo 06:45. Kontakt: Thread 4d140322",
@@ -11454,14 +11420,11 @@
   ],
   "landezug": {
    "spitze": "kritik-pruefung-ansichten",
-   "seit": 2,
-   "pruefung": 4,
-   "wartend": 18,
+   "seit": 7,
+   "pruefung": 1,
+   "wartend": 22,
    "prueft": [
-    "kritik-musik-puffer",
-    "kritik-pruefung-ansichten",
-    "layout-gruppen",
-    "layout-legende-aussehen"
+    "kritik-pruefung-ansichten"
    ]
   }
  },
