@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-27T07:46:04+01:00",
+ "stand": "2026-12-27T08:05:32+01:00",
  "env": "11f2da0d-e3f1-4e3b-9ff9-58f1ba7e359a",
  "repos": [
   {
@@ -3205,7 +3205,7 @@
    "tut": "Import-Manager: Fehler bei mehreren Punktwolken behoben, mehrere CSV/DXF-Dateien werden noch nachgeprüft; Videos entfallen (dein Wort 22:54)",
    "lage": "wartet",
    "wartet": "Landungen, dann 0.2.22",
-   "zuletzt": "07:44"
+   "zuletzt": "08:04"
   },
   {
    "id": "k-import",
@@ -3249,7 +3249,7 @@
    "tut": "Kern liest nach Undo/Verschieben nur geänderte Linien (nach 0.2.22)",
    "lage": "laeuft",
    "wartet": "Lauf auf Oracle",
-   "zuletzt": "07:43"
+   "zuletzt": "08:04"
   },
   {
    "id": "k-tempo",
@@ -3260,7 +3260,7 @@
    "tut": "Fenster zeichnet je Linie nur zweimal, UI-Abschnitte ab 14:05",
    "lage": "wartet",
    "wartet": "Platz in der Reihe",
-   "zuletzt": "07:44"
+   "zuletzt": "08:05"
   },
   {
    "id": "k-hilfspunkte",
@@ -3282,7 +3282,7 @@
    "tut": "Prüft 9 Pakete gemeinsam (graue Funktionen F25), Rechtwinkelzug und Bogenmitte zuerst",
    "lage": "wartet",
    "wartet": "Typprüfung grün",
-   "zuletzt": "07:45"
+   "zuletzt": "08:04"
   },
   {
    "id": "k-infra",
@@ -3419,7 +3419,7 @@
    "tut": "Absturz-Fix und gemeinsame Landung; Messung zum geretteten Text startet 21:31 am Laptop, Einschätzung zum Browser bis 21:15",
    "lage": "wartet",
    "wartet": "Kinder",
-   "zuletzt": "07:44"
+   "zuletzt": "08:01"
   },
   {
    "id": "k-text",
@@ -3428,7 +3428,7 @@
    "titel": "Text ändern muss stimmen",
    "tid": "thread:delegated-task:command%3Amcp%3Ab3cff468-c34a-414e-8e0f-247d619ee508%3Adelegate-task%3A4d0db605-4b53-4bde-b32d-9c5309b563f6",
    "tut": "Messlücke geschlossen, große Karte 1,3 s, Bericht mit beiden Zahlen",
-   "lage": "laeuft",
+   "lage": "still",
    "wartet": "Messfenster 15:30",
    "zuletzt": "07:01"
   },
@@ -3474,7 +3474,7 @@
    "tut": "Acht Messläufe warten auf Oracle (Absturz, Speichern, große Karte)",
    "lage": "wartet",
    "wartet": "",
-   "zuletzt": "07:44"
+   "zuletzt": "07:56"
   },
   {
    "id": "c-projects",
@@ -3495,7 +3495,7 @@
    "tut": "PDF mobil: Korrektur für langsamen Speicher in Prüfung (Einzeltests laufen); roter Pfeiltasten-Test ist alter, seltener Fehler und blockiert die Freigabe 22:00 nicht; Hausmodell-Messung am Laptop läuft",
    "lage": "laeuft",
    "wartet": "",
-   "zuletzt": "07:45"
+   "zuletzt": "08:04"
   },
   {
    "id": "k-winpruefer",
@@ -3864,7 +3864,7 @@
    "tid": "thread:delegated-task:command%3Amcp%3Af6e2a8ee-55a8-41c4-9fce-9caef23d194d%3Adelegate-task%3A82f82c74-4fb5-4ead-a9f0-81ce4f4e9cf6",
    "tut": "Release-Pipeline für PDF, Image und Android",
    "lage": "laeuft",
-   "zuletzt": "07:39"
+   "zuletzt": "08:01"
   },
   {
    "id": "k-layout-blind2",
@@ -4152,7 +4152,7 @@
    "tid": "thread:delegated-task:command%3Amcp%3A5fd62d4c-98eb-4731-9bdd-2f486e9a88c9%3Adelegate-task%3A1523364f-aafd-42a6-bab1-9ea17391faa6",
    "tut": "Image 0.1.4 ist auf Windows durchgefallen und hat ungesicherte Arbeit gekostet; Fix ca. 08:15–08:30, könnte mit der PDF-Landung kollidieren",
    "lage": "wartet",
-   "zuletzt": "07:45"
+   "zuletzt": "07:54"
   },
   {
    "id": "k-klicktest-mensch",
@@ -4335,7 +4335,7 @@
   }
  ],
  "rechner": {
-  "stand": "2026-12-27T07:45:37+01:00",
+  "stand": "2026-12-27T08:05:21+01:00",
   "maschinen": [
    {
     "id": "laptop",
@@ -4350,87 +4350,71 @@
     "rolle": "Dein Arbeitsrechner. Entwicklung, alles mit Grafikkarte oder Browser, UI-Tests im unsichtbaren Fenster, Tempo-Messungen.",
     "laeuft": [
      {
-      "label": "labels-ohnetiefe",
+      "label": "fang-probe-gross",
       "art": "Lauf",
       "bereich": "",
-      "name": "labels ohnetiefe",
-      "seit": "07:43",
-      "min": 2,
+      "name": "fang probe gross",
+      "prio": "nachrang",
+      "seit": "08:04",
+      "min": 1,
       "allein": true
      },
      {
-      "label": "labels-ohnetiefe",
+      "label": "fang-probe-gross",
       "art": "Lauf",
       "bereich": "",
-      "name": "labels ohnetiefe",
-      "seit": "07:43",
-      "min": 2,
+      "name": "fang probe gross",
+      "prio": "nachrang",
+      "seit": "08:04",
+      "min": 1,
       "allein": true
      },
      {
-      "label": "labels-ohnetiefe  (ueberzaehlig)",
+      "label": "fang-probe-gross  (ueberzaehlig)",
       "art": "Lauf",
       "bereich": "",
-      "name": "labels ohnetiefe  (ueberzaehlig)",
-      "seit": "07:43",
-      "min": 2,
+      "name": "fang probe gross  (ueberzaehlig)",
+      "prio": "nachrang",
+      "seit": "08:04",
+      "min": 1,
       "allein": true
      },
      {
-      "label": "labels-ohnetiefe  (ueberzaehlig)",
+      "label": "fang-probe-gross  (ueberzaehlig)",
       "art": "Lauf",
       "bereich": "",
-      "name": "labels ohnetiefe  (ueberzaehlig)",
-      "seit": "07:43",
-      "min": 2,
+      "name": "fang probe gross  (ueberzaehlig)",
+      "prio": "nachrang",
+      "seit": "08:04",
+      "min": 1,
       "allein": true
      }
     ],
     "wartet": [
-     {
-      "label": "punkte-messen",
-      "art": "Lauf",
-      "bereich": "",
-      "name": "punkte messen",
-      "seit": "07:14",
-      "min": 31,
-      "allein": true
-     },
-     {
-      "label": "labels-spur",
-      "art": "Lauf",
-      "bereich": "",
-      "name": "labels spur",
-      "seit": "07:23",
-      "min": 22,
-      "allein": true
-     },
      {
       "label": "image-linux",
       "art": "Lauf",
       "bereich": "",
       "name": "image linux",
       "prio": "vorrang",
-      "seit": "07:31",
-      "min": 14,
-      "reserviert": true
+      "seit": "08:03",
+      "min": 2
      },
      {
-      "label": "pdf-linux",
+      "label": "punkte-namen",
       "art": "Lauf",
-      "bereich": "PDF-Editor",
-      "name": "pdf linux",
-      "prio": "vorrang",
-      "seit": "07:38",
-      "min": 7,
-      "reserviert": true
+      "bereich": "",
+      "name": "punkte namen",
+      "prio": "nachrang",
+      "seit": "08:02",
+      "min": 3
      }
     ],
     "plan": [
      {
       "unit": "himmelcad-sccache-waechter",
       "service": "himmelcad-sccache-waechter.service",
-      "wann": "2026-12-27T07:46+01:00",
+      "wann": "2026-12-27T08:05+01:00",
       "wo": "laptop",
       "text": "Geplanter Lauf: himmelcad sccache waechter",
       "gestartet_von": "laptop"
@@ -4445,36 +4429,12 @@
       "dauer": 120
      }
     ],
-    "load5": 4.02,
-    "ram_frei": 14.9,
+    "load5": 3.98,
+    "ram_frei": 12.4,
     "platte_frei": 23,
     "auslastung": 0.5,
     "zustand": "frei",
     "kalender": [
-     {
-      "art": "Lauf",
-      "bereich": "",
-      "name": "import drei node",
-      "s": "2026-12-26T13:44+01:00",
-      "e": "2026-12-26T13:50+01:00",
-      "typ": "fertig"
-     },
-     {
-      "art": "Lauf",
-      "bereich": "",
-      "name": "landen",
-      "s": "2026-12-26T13:48+01:00",
-      "e": "2026-12-26T13:55+01:00",
-      "typ": "fertig"
-     },
-     {
-      "art": "Lauf",
-      "bereich": "",
-      "name": "uie neun",
-      "s": "2026-12-26T13:55+01:00",
-      "e": "2026-12-26T13:59+01:00",
-      "typ": "fertig"
-     },
      {
       "art": "Lauf",
       "bereich": "",
@@ -5689,51 +5649,63 @@
       "typ": "fertig"
      },
      {
-      "label": "labels-ohnetiefe",
       "art": "Lauf",
       "bereich": "",
       "name": "labels ohnetiefe",
-      "seit": "07:43",
-      "min": 2,
-      "allein": true,
       "s": "2026-12-27T07:43+01:00",
-      "e": "2026-12-27T07:49+01:00",
+      "e": "2026-12-27T07:48+01:00",
+      "typ": "fertig"
+     },
+     {
+      "label": "fang-probe-gross",
+      "art": "Lauf",
+      "bereich": "",
+      "name": "fang probe gross",
+      "prio": "nachrang",
+      "seit": "08:04",
+      "min": 1,
+      "allein": true,
+      "s": "2026-12-27T08:04+01:00",
+      "e": "2026-12-27T08:10+01:00",
       "typ": "laeuft"
      },
      {
-      "label": "labels-ohnetiefe",
+      "label": "fang-probe-gross",
       "art": "Lauf",
       "bereich": "",
-      "name": "labels ohnetiefe",
-      "seit": "07:43",
-      "min": 2,
+      "name": "fang probe gross",
+      "prio": "nachrang",
+      "seit": "08:04",
+      "min": 1,
       "allein": true,
-      "s": "2026-12-27T07:43+01:00",
-      "e": "2026-12-27T07:49+01:00",
+      "s": "2026-12-27T08:04+01:00",
+      "e": "2026-12-27T08:10+01:00",
       "typ": "laeuft"
      },
      {
-      "label": "labels-ohnetiefe  (ueberzaehlig)",
+      "label": "fang-probe-gross  (ueberzaehlig)",
       "art": "Lauf",
       "bereich": "",
-      "name": "labels ohnetiefe  (ueberzaehlig)",
-      "seit": "07:43",
-      "min": 2,
+      "name": "fang probe gross  (ueberzaehlig)",
+      "prio": "nachrang",
+      "seit": "08:04",
+      "min": 1,
       "allein": true,
-      "s": "2026-12-27T07:43+01:00",
-      "e": "2026-12-27T07:49+01:00",
+      "s": "2026-12-27T08:04+01:00",
+      "e": "2026-12-27T08:10+01:00",
       "typ": "laeuft"
      },
      {
-      "label": "labels-ohnetiefe  (ueberzaehlig)",
+      "label": "fang-probe-gross  (ueberzaehlig)",
       "art": "Lauf",
       "bereich": "",
-      "name": "labels ohnetiefe  (ueberzaehlig)",
-      "seit": "07:43",
-      "min": 2,
+      "name": "fang probe gross  (ueberzaehlig)",
+      "prio": "nachrang",
+      "seit": "08:04",
+      "min": 1,
       "allein": true,
-      "s": "2026-12-27T07:43+01:00",
-      "e": "2026-12-27T07:49+01:00",
+      "s": "2026-12-27T08:04+01:00",
+      "e": "2026-12-27T08:10+01:00",
       "typ": "laeuft"
      },
      {
@@ -5742,32 +5714,32 @@
       "bereich": "",
       "label": "himmelcad-sccache-waechter",
       "typ": "geplant",
-      "s": "2026-12-27T07:46+01:00",
-      "e": "2026-12-27T08:16+01:00",
+      "s": "2026-12-27T08:05+01:00",
+      "e": "2026-12-27T08:35+01:00",
       "dauer_bekannt": false
      },
      {
-      "label": "punkte-messen",
+      "label": "image-linux",
       "art": "Lauf",
       "bereich": "",
-      "name": "punkte messen",
-      "seit": "07:14",
-      "min": 31,
-      "allein": true,
-      "s": "2026-12-27T07:49+01:00",
-      "e": "2026-12-27T07:56+01:00",
+      "name": "image linux",
+      "prio": "vorrang",
+      "seit": "08:03",
+      "min": 2,
+      "s": "2026-12-27T08:10+01:00",
+      "e": "2026-12-27T08:15+01:00",
       "typ": "geschaetzt"
      },
      {
-      "label": "labels-spur",
+      "label": "punkte-namen",
       "art": "Lauf",
       "bereich": "",
-      "name": "labels spur",
-      "seit": "07:23",
-      "min": 22,
-      "allein": true,
-      "s": "2026-12-27T07:56+01:00",
-      "e": "2026-12-27T08:02+01:00",
+      "name": "punkte namen",
+      "prio": "nachrang",
+      "seit": "08:02",
+      "min": 3,
+      "s": "2026-12-27T08:10+01:00",
+      "e": "2026-12-27T08:16+01:00",
       "typ": "geschaetzt"
      },
      {
@@ -5793,16 +5765,42 @@
      "Radeon Vega 8"
     ],
     "rolle": "Läuft immer. Nachtläufe, Rust-Builds, Landungen über die Flotte, Brücke zu den Oracle-Maschinen, Autodeploy der Websites.",
-    "laeuft": [],
-    "wartet": [
+    "laeuft": [
      {
       "label": "flotte-render-karte",
       "art": "Lauf",
       "bereich": "",
       "name": "flotte render karte",
-      "seit": "07:33",
-      "min": 12,
-      "reserviert": true
+      "seit": "07:50",
+      "min": 15
+     },
+     {
+      "label": "fw-nach-landung",
+      "art": "Lauf",
+      "bereich": "Fernwork",
+      "name": "fw nach landung",
+      "seit": "07:55",
+      "min": 10
+     }
+    ],
+    "wartet": [
+     {
+      "label": "umbau-runde",
+      "art": "Lauf",
+      "bereich": "Builder-Umbau",
+      "name": "umbau runde",
+      "prio": "vorrang",
+      "seit": "07:55",
+      "min": 10
+     },
+     {
+      "label": "image-linux",
+      "art": "Lauf",
+      "bereich": "",
+      "name": "image linux",
+      "prio": "vorrang",
+      "seit": "07:56",
+      "min": 9
      },
      {
       "label": "disk-guard balance",
@@ -5810,42 +5808,35 @@
       "bereich": "Plattenpflege",
       "name": "disk guard balance",
       "seit": "07:37",
-      "min": 8,
+      "min": 28,
       "reserviert": true
      }
     ],
     "plan": [
      {
-      "unit": "fernwork-betroffen",
-      "service": "fernwork-betroffen.service",
-      "wann": "2026-12-27T07:45+01:00",
-      "wo": "pc",
-      "text": "Geplanter Lauf: fernwork betroffen",
-      "gestartet_von": "pc"
-     },
-     {
-      "unit": "pcruhe",
-      "service": "pcruhe.service",
-      "wann": "2026-12-27T07:46+01:00",
-      "wo": "pc",
-      "text": "Geplanter Lauf: pcruhe",
-      "gestartet_von": "pc"
-     },
-     {
       "unit": "himmelcad-sccache-waechter",
       "service": "himmelcad-sccache-waechter.service",
-      "wann": "2026-12-27T07:46+01:00",
+      "wann": "2026-12-27T08:05+01:00",
       "wo": "pc",
       "text": "Geplanter Lauf: himmelcad sccache waechter",
       "gestartet_von": "pc"
      },
      {
+      "unit": "fernwork-betroffen",
+      "service": "fernwork-betroffen.service",
+      "wann": "2026-12-27T08:07+01:00",
+      "wo": "pc",
+      "text": "Geplanter Lauf: fernwork betroffen",
+      "gestartet_von": "pc"
+     },
+     {
       "unit": "git-sicherung-fernwork",
       "service": "git-sicherung-fernwork.service",
-      "wann": "2026-12-27T08:00+01:00",
+      "wann": "2026-12-27T09:00+01:00",
       "wo": "pc",
       "text": "Fernwork: lokale Zweige sichern",
-      "gestartet_von": "pc"
+      "gestartet_von": "pc",
+      "dauer": 1
      },
      {
       "unit": "hc-nightly-wieder",
@@ -5891,20 +5882,12 @@
       "dauer": 1
      }
     ],
-    "load5": 3.93,
-    "ram_frei": 7.8,
-    "platte_frei": 127,
-    "auslastung": 0.98,
-    "zustand": "ausgelastet",
+    "load5": 15.23,
+    "ram_frei": 6.6,
+    "platte_frei": 126,
+    "auslastung": 3.81,
+    "zustand": "überlastet",
     "kalender": [
-     {
-      "art": "Lauf",
-      "bereich": "",
-      "name": "img014 xwin",
-      "s": "2026-12-26T13:48+01:00",
-      "e": "2026-12-26T14:02+01:00",
-      "typ": "fertig"
-     },
      {
       "art": "Lauf",
       "bereich": "Projects",
@@ -6920,24 +6903,26 @@
       "typ": "fertig"
      },
      {
-      "art": "",
-      "name": "Geplanter Lauf: fernwork betroffen",
+      "label": "flotte-render-karte",
+      "art": "Lauf",
       "bereich": "",
-      "label": "fernwork-betroffen",
-      "typ": "geplant",
-      "s": "2026-12-27T07:45+01:00",
-      "e": "2026-12-27T08:15+01:00",
-      "dauer_bekannt": false
+      "name": "flotte render karte",
+      "seit": "07:50",
+      "min": 15,
+      "s": "2026-12-27T07:50+01:00",
+      "e": "2026-12-27T08:08+01:00",
+      "typ": "laeuft"
      },
      {
-      "art": "",
-      "name": "Geplanter Lauf: pcruhe",
-      "bereich": "",
-      "label": "pcruhe",
-      "typ": "geplant",
-      "s": "2026-12-27T07:46+01:00",
-      "e": "2026-12-27T08:16+01:00",
-      "dauer_bekannt": false
+      "label": "fw-nach-landung",
+      "art": "Lauf",
+      "bereich": "Fernwork",
+      "name": "fw nach landung",
+      "seit": "07:55",
+      "min": 10,
+      "s": "2026-12-27T07:55+01:00",
+      "e": "2026-12-27T08:12+01:00",
+      "typ": "laeuft"
      },
      {
       "art": "",
@@ -6945,9 +6930,43 @@
       "bereich": "",
       "label": "himmelcad-sccache-waechter",
       "typ": "geplant",
-      "s": "2026-12-27T07:46+01:00",
-      "e": "2026-12-27T08:16+01:00",
+      "s": "2026-12-27T08:05+01:00",
+      "e": "2026-12-27T08:35+01:00",
       "dauer_bekannt": false
+     },
+     {
+      "art": "",
+      "name": "Geplanter Lauf: fernwork betroffen",
+      "bereich": "",
+      "label": "fernwork-betroffen",
+      "typ": "geplant",
+      "s": "2026-12-27T08:07+01:00",
+      "e": "2026-12-27T08:37+01:00",
+      "dauer_bekannt": false
+     },
+     {
+      "label": "umbau-runde",
+      "art": "Lauf",
+      "bereich": "Builder-Umbau",
+      "name": "umbau runde",
+      "prio": "vorrang",
+      "seit": "07:55",
+      "min": 10,
+      "s": "2026-12-27T08:08+01:00",
+      "e": "2026-12-27T08:14+01:00",
+      "typ": "geschaetzt"
+     },
+     {
+      "label": "image-linux",
+      "art": "Lauf",
+      "bereich": "",
+      "name": "image linux",
+      "prio": "vorrang",
+      "seit": "07:56",
+      "min": 9,
+      "s": "2026-12-27T08:12+01:00",
+      "e": "2026-12-27T08:17+01:00",
+      "typ": "geschaetzt"
      },
      {
       "art": "",
@@ -6955,9 +6974,9 @@
       "bereich": "",
       "label": "git-sicherung-fernwork",
       "typ": "geplant",
-      "s": "2026-12-27T08:00+01:00",
-      "e": "2026-12-27T08:30+01:00",
-      "dauer_bekannt": false
+      "s": "2026-12-27T09:00+01:00",
+      "e": "2026-12-27T09:01+01:00",
+      "dauer_bekannt": true
      },
      {
       "art": "",
@@ -7025,54 +7044,31 @@
     "rolle": "HimmelCAD in der Cloud: Prüfungen vor dem Landen und UI-Tests. Hat einen eigenen Platz nur für Landungen.",
     "laeuft": [
      {
-      "label": "k0229-labels-paketstand",
-      "art": "Lauf",
-      "bereich": "Builder: Fixes aus deiner Kritik",
-      "name": "k0229 labels paketstand",
-      "platz": "2"
-     },
-     {
       "label": "fang-kern-pruef",
       "art": "Lauf",
       "bereich": "",
       "name": "fang kern pruef",
-      "min": 4,
+      "min": 1,
       "platz": "1"
      },
      {
-      "label": "ordnen-3d",
+      "label": "k0229-labels-paketstand",
       "art": "Lauf",
-      "bereich": "",
-      "name": "ordnen 3d",
-      "min": 7,
-      "platz": "4"
+      "bereich": "Builder: Fixes aus deiner Kritik",
+      "name": "k0229 labels paketstand",
+      "min": 20,
+      "platz": "2"
      }
     ],
     "wartet": [],
     "plan": [],
-    "load5": 15.45,
-    "ram_frei": 38.9,
+    "load5": 8.67,
+    "ram_frei": 39.3,
     "platte_frei": 31,
-    "auslastung": 0.97,
-    "zustand": "ausgelastet",
+    "auslastung": 0.54,
+    "zustand": "frei",
     "plaetze": 4,
     "kalender": [
-     {
-      "art": "Tempo-Messung",
-      "bereich": "",
-      "name": "parameter tempo",
-      "s": "2026-12-26T13:25+01:00",
-      "e": "2026-12-26T14:01+01:00",
-      "typ": "fertig"
-     },
-     {
-      "art": "Lauf",
-      "bereich": "",
-      "name": "fang rk2",
-      "s": "2026-12-26T13:36+01:00",
-      "e": "2026-12-26T13:49+01:00",
-      "typ": "fertig"
-     },
      {
       "art": "UI-Test",
       "bereich": "",
@@ -7088,40 +7084,6 @@
       "name": "k0227 fenster",
       "s": "2026-12-26T13:47+01:00",
       "e": "2026-12-26T14:12+01:00",
-      "typ": "fertig",
-      "rot": true
-     },
-     {
-      "art": "Lauf",
-      "bereich": "",
-      "name": "import drei",
-      "s": "2026-12-26T13:48+01:00",
-      "e": "2026-12-26T14:01+01:00",
-      "typ": "fertig"
-     },
-     {
-      "art": "Lauf",
-      "bereich": "Builder: Fixes aus deiner Kritik",
-      "name": "k0227 trimr3",
-      "s": "2026-12-26T13:50+01:00",
-      "e": "2026-12-26T13:56+01:00",
-      "typ": "fertig"
-     },
-     {
-      "art": "Lauf",
-      "bereich": "Builder: Fixes aus deiner Kritik",
-      "name": "k0228 uie rust2",
-      "s": "2026-12-26T13:57+01:00",
-      "e": "2026-12-26T14:01+01:00",
-      "typ": "fertig",
-      "rot": true
-     },
-     {
-      "art": "UI-Test",
-      "bereich": "Builder: Fixes aus deiner Kritik",
-      "name": "k0227 trim schenkel",
-      "s": "2026-12-26T13:58+01:00",
-      "e": "2026-12-26T14:02+01:00",
       "typ": "fertig",
       "rot": true
      },
@@ -9857,35 +9819,66 @@
       "rot": true
      },
      {
-      "label": "ordnen-3d",
       "art": "Lauf",
       "bereich": "",
       "name": "ordnen 3d",
-      "min": 7,
-      "platz": "4",
       "s": "2026-12-27T07:38+01:00",
-      "e": "2026-12-27T07:48+01:00",
-      "typ": "laeuft"
+      "e": "2026-12-27T07:46+01:00",
+      "typ": "fertig"
      },
      {
-      "label": "fang-kern-pruef",
       "art": "Lauf",
       "bereich": "",
       "name": "fang kern pruef",
-      "min": 4,
-      "platz": "1",
       "s": "2026-12-27T07:41+01:00",
-      "e": "2026-12-27T07:48+01:00",
-      "typ": "laeuft"
+      "e": "2026-12-27T07:50+01:00",
+      "typ": "fertig"
      },
      {
       "label": "k0229-labels-paketstand",
       "art": "Lauf",
       "bereich": "Builder: Fixes aus deiner Kritik",
       "name": "k0229 labels paketstand",
+      "min": 20,
       "platz": "2",
       "s": "2026-12-27T07:45+01:00",
-      "e": "2026-12-27T07:53+01:00",
+      "e": "2026-12-27T08:08+01:00",
+      "typ": "laeuft"
+     },
+     {
+      "art": "Lauf",
+      "bereich": "",
+      "name": "pipe voll",
+      "s": "2026-12-27T07:48+01:00",
+      "e": "2026-12-27T07:58+01:00",
+      "typ": "fertig"
+     },
+     {
+      "art": "Landung",
+      "bereich": "Builder: Fixes aus deiner Kritik",
+      "name": "k0229 overlay ohne tiefe k0228 labels",
+      "s": "2026-12-27T07:50+01:00",
+      "e": "2026-12-27T07:55+01:00",
+      "typ": "fertig"
+     },
+     {
+      "art": "Lauf",
+      "bereich": "",
+      "name": "fang kern pruef",
+      "s": "2026-12-27T07:54+01:00",
+      "e": "2026-12-27T08:02+01:00",
+      "typ": "fertig",
+      "rot": true
+     },
+     {
+      "label": "fang-kern-pruef",
+      "art": "Lauf",
+      "bereich": "",
+      "name": "fang kern pruef",
+      "min": 1,
+      "platz": "1",
+      "s": "2026-12-27T08:04+01:00",
+      "e": "2026-12-27T08:10+01:00",
       "typ": "laeuft"
      }
     ]
@@ -9905,10 +9898,10 @@
     "laeuft": [],
     "wartet": [],
     "plan": [],
-    "load5": 18.8,
-    "ram_frei": 15.5,
-    "platte_frei": 19,
-    "auslastung": 1.18,
+    "load5": 16.07,
+    "ram_frei": 21.5,
+    "platte_frei": 20,
+    "auslastung": 1.0,
     "zustand": "ausgelastet",
     "projects_frei": "3 von 3",
     "kalender": []
@@ -9926,20 +9919,12 @@
      "langsame Leitung"
     ],
     "rolle": "Nur was Windows braucht: Installer, installierter Import, Abnahmen. Immer nur ein Auftrag zur Zeit.",
-    "laeuft": [
-     {
-      "label": "",
-      "art": "Lauf",
-      "bereich": "",
-      "name": "Projects-Release (Claude): Image Endpaket, am Ende wieder deinstalliert. Seit 07:37 bis 08:30"
-     }
-    ],
+    "laeuft": [],
     "wartet": [],
     "plan": [],
-    "ram_frei": 3.4,
+    "ram_frei": 3.8,
     "platte_frei": 13,
-    "zustand": "belegt",
-    "belegt": "Projects-Release (Claude): Image Endpaket, am Ende wieder deinstalliert. Seit 07:37 bis 08:30",
+    "zustand": "frei",
     "kalender": []
    },
    {
@@ -9959,11 +9944,13 @@
    }
   ],
   "landezug": {
-   "spitze": "-",
+   "spitze": "pipelines-vollstaendig",
    "seit": 0,
-   "pruefung": 0,
+   "pruefung": 1,
    "wartend": 0,
-   "prueft": []
+   "prueft": [
+    "pipelines-vollstaendig"
+   ]
   }
  },
  "zuletzt": [
