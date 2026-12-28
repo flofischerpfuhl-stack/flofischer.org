@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-28T16:15:59+01:00",
+ "stand": "2026-12-28T16:25:54+01:00",
  "env": "11f2da0d-e3f1-4e3b-9ff9-58f1ba7e359a",
  "repos": [
   {
@@ -2949,6 +2949,45 @@
    "notiz": "28.12. 14:48 auf main gelandet: Strg+C im einen Plan, Strg+V im anderen, für Netze, Körper, Oberflächen, BIM-Objekte, Punktwolken, Splats, Panoramen und Bilder; Fortschrittsanzeige mit Abbruch; Klicktest grün. Zwei Schwächen (Weiterzeichnen nach Strg+C, Esc bricht Kopie ab statt Linie) werden noch behoben",
    "erklaerung": "Du kannst jetzt Elemente aus einem Plan in einen anderen kopieren, auch große Daten wie Punktwolken und Bilder. Das war bei importierten Elementen noch eine Lücke. Gelandet heißt: auf dem Hauptstand, aber noch nicht in einer Testversion. Zwei kleine Schwächen werden noch behoben.",
    "geprueft": "2026-12-28T14:56+01:00"
+  },
+  {
+   "id": "b-hilfslinien-fehlen",
+   "projekt": "builder",
+   "vor": "b-next",
+   "ebene": 1,
+   "titel": "Hilfslinien beim Zeichnen fehlen (sehr lange Hilfslinien verschwinden)",
+   "status": "arbeit",
+   "wer": "-BUILDER-CHEF-",
+   "tid": "4d140322-f176-47e0-a392-14b97bf2fc55",
+   "notiz": "28.12. 16:23 Chef: Ursache ist eine Änderung vom 28.12. 07:07 (Vorschauen in der Draufsicht), nicht die Griffe; Korrektur geschrieben, läuft durch den Klicktest; ob das Ziehen am Griff wirklich abbricht, wird noch geprüft",
+   "erklaerung": "Beim Zeichnen fehlen manchmal die Hilfslinien, weil sehr lange Linien nach hinten rutschen. Die Ursache ist gefunden und eine Korrektur geschrieben. Sie läuft gerade durch den Klicktest.",
+   "geprueft": "2026-12-28T16:25+01:00"
+  },
+  {
+   "id": "b-nachttest-luecke",
+   "projekt": "builder",
+   "vor": "b-next",
+   "ebene": 1,
+   "titel": "Voller nächtlicher Klicktest lief ohne Ergebnis, niemand wurde benachrichtigt",
+   "status": "arbeit",
+   "wer": "-BUILDER-CHEF-",
+   "tid": "4d140322-f176-47e0-a392-14b97bf2fc55",
+   "notiz": "28.12. 16:23 Chef: Test lief am 27.12. ins Zeitlimit, am 28.12. früh ohne freien Testrechner; neuer voller Lauf seit 28.12. 16:26, bis 4,5 Stunden; mit STABSCHEF wird längere Zeit und Meldung auch ohne Ergebnis geklärt",
+   "erklaerung": "Der große Test über das ganze Programm läuft jede Nacht, endete aber zweimal ohne Ergebnis und ohne Meldung. Die Änderungen sind deshalb einzeln getestet, aber noch nicht alle zusammen. Ein voller Lauf läuft seit 28.12. 16:26.",
+   "geprueft": "2026-12-28T16:25+01:00"
+  },
+  {
+   "id": "b-mesh-clip",
+   "projekt": "builder",
+   "vor": "b-next",
+   "ebene": 1,
+   "titel": "Mesh-Liste: Dreiecke löschen und Oberfläche/Netz mit Zaun beschneiden (innen/außen, Vorschau)",
+   "status": "geplant",
+   "wer": "Punktwolke im Layout-Ausschnitt (Astra)",
+   "tid": "-",
+   "notiz": "28.12. 16:10 Chef gibt Florians Worte weiter (Mesh-Liste 10.12., sinngemäß 02.09.): Clip und Löschen für Oberfläche und Netz, Vorschau vor Bestätigen, innen/außen umschaltbar, in einem Schritt rückgängig",
+   "erklaerung": "Florian wünscht, in Netzen und Oberflächen Dreiecke löschen und per Zaun beschneiden zu können. Vorher zeigt eine Vorschau, was wegfällt, und innen/außen ist umschaltbar. Stand: weitergegeben, noch nicht gebaut.",
+   "geprueft": "2026-12-28T16:25+01:00"
   }
  ],
  "fragen": [
@@ -3385,6 +3424,16 @@
    "tid": "4d140322-f176-47e0-a392-14b97bf2fc55",
    "erklaerung": "Der Builder-Chef prüft abends am Laptop zwei Dinge: ob Punktwolken im Ausschnitt des Layoutfensters mit deinen echten Scans gut aussehen, und die Sinkkästen. Die Läufe sind stumm und ohne Fenster, brauchen aber, dass die Maus ruhig bleibt. Fernwork hat Vorrang, die Termine können sich verschieben.",
    "geprueft": "2026-12-28T14:11+01:00"
+  },
+  {
+   "id": "q-grosse-pdf",
+   "projekt": "fw-veroeffentlichung",
+   "gruppe": "schnell",
+   "text": "Sehr große PDFs (ab ca. 100 MB) unter Windows vorerst nicht mit berg:work PDF speichern",
+   "wo": "FINISH-FERNWORK",
+   "tid": "7c0e15a6-cd31-4221-82af-6f4116f53f16",
+   "erklaerung": "Beim Image-Absturz wurde gefunden, dass der Speicher volllaufen kann, wenn eine große Datei am Stück übergeben wird. PDF 0.1.3 (online) speichert ebenfalls am Stück. Ob das bei 50 bis 400 MB großen PDFs unter Windows Probleme macht, wird seit 28.12. 16:23 gemessen; bis Zahlen da sind, lieber nicht speichern.",
+   "geprueft": "2026-12-28T16:25+01:00"
   }
  ],
  "agents": [
@@ -3396,7 +3445,7 @@
    "tut": "Version 0.2.30 vom großen Klicktest freigegeben; Windows-Ergebnis gegen 12:50 erwartet, Platz am PC ab 12:45, Windows bis 13:10 reserviert. Danach Veröffentlichung und Telegram-Nachricht an dich",
    "lage": "laeuft",
    "wartet": "Landungen, dann 0.2.22",
-   "zuletzt": "16:11"
+   "zuletzt": "16:23"
   },
   {
    "id": "k-import",
@@ -3502,9 +3551,9 @@
    "titel": "Builder-Standardbibliothek und Revit-Parität",
    "tid": "e7291c98-e8eb-45b3-ae89-0a3160e7fbff",
    "tut": "Verlorene Layerklicks im Test, Bibliotheksspalten nach 0.2.22",
-   "lage": "still",
+   "lage": "laeuft",
    "wartet": "Kinder",
-   "zuletzt": "15:07"
+   "zuletzt": "16:24"
   },
   {
    "id": "c-assembler",
@@ -3544,7 +3593,7 @@
    "tut": "PC früher frei: Image 0.1.5 wird gebaut, sobald Prüfungen grün und Stand auf main; bis dahin Probebau für ältere Linux-Systeme (nur Vergleich, nichts veröffentlicht)",
    "lage": "laeuft",
    "wartet": "Kinder",
-   "zuletzt": "16:14"
+   "zuletzt": "16:23"
   },
   {
    "id": "k-text",
@@ -3588,7 +3637,7 @@
    "tut": "Export ohne private Daten prüfen",
    "lage": "laeuft",
    "wartet": "Export-Lauf, deine Antworten",
-   "zuletzt": "16:14"
+   "zuletzt": "16:24"
   },
   {
    "id": "k-fwumbau",
@@ -3620,7 +3669,7 @@
    "tut": "Verteiler hält den PC für besetzt wegen zwei zurückgehaltener Aufgaben in der Schlange; sucht, wo er das zählt",
    "lage": "laeuft",
    "wartet": "",
-   "zuletzt": "16:15"
+   "zuletzt": "16:24"
   },
   {
    "id": "k-winpruefer",
@@ -3747,7 +3796,7 @@
    "tid": "thread:delegated-task:command%3Amcp%3Af6e2a8ee-55a8-41c4-9fce-9caef23d194d%3Adelegate-task%3A82f82c74-4fb5-4ead-a9f0-81ce4f4e9cf6",
    "tut": "Release-Pipeline für PDF, Image und Android",
    "lage": "laeuft",
-   "zuletzt": "16:08"
+   "zuletzt": "16:21"
   },
   {
    "id": "c-bauteilplan",
@@ -4034,7 +4083,7 @@
    "titel": "#434 Projects: richtige Mailempfänger, dann gleichzeitiges Bearbeiten (Astra)",
    "tid": "mcp:launch:3b66f3757a677f1c326a74731921dc484a1e8aeb7b401dc744fc044fe732a895",
    "tut": "Prüft per Klicklauf Empfänger im Graph-Aufruf und Zustellung im Testpostfach (Cc/Bcc, ungültige Eingaben, abweichende Adresse im Anzeigenamen); Prüfaufträge warten",
-   "lage": "still",
+   "lage": "ruht",
    "wartet": "Prüfaufträge in der Schlange",
    "zuletzt": "27.12. 16:22"
   },
@@ -4086,7 +4135,7 @@
    "tid": "thread:delegated-task:command%3Amcp%3Ad95cf53a-3373-4eb7-8d6f-1cd9293b352e%3Adelegate-task%3Ae18-schnitt-1",
    "tut": "Schnittmuster an der Viewing Box ruhig und richtig ausgerichtet",
    "lage": "laeuft",
-   "zuletzt": "15:56"
+   "zuletzt": "16:24"
   },
   {
    "id": "k-szene-viewport",
@@ -4285,7 +4334,7 @@
    "tid": "thread:delegated-task:command%3Amcp%3Addefd023-2242-4cc5-968d-4c84b0b91e95%3Adelegate-task%3A80591207-39d6-4af0-810c-99e214f7200b",
    "tut": "Liest Image 0.1.6 gegen und macht es fertig",
    "lage": "laeuft",
-   "zuletzt": "16:15"
+   "zuletzt": "16:23"
   },
   {
    "id": "k-asm-relief-suche",
@@ -4344,7 +4393,7 @@
    "tid": "thread:delegated-task:command%3Amcp%3Af5335d99-19b5-40a7-9ca5-ff7228c0b67e%3Adelegate-task%3Aec61c505-77e2-403e-baeb-7e47b1cee0a1",
    "tut": "Ausschnitte im Layoutfenster nehmen die Punktwolke mit, maximal hübsch gerastert, am Blatt und im PDF gleich",
    "lage": "laeuft",
-   "zuletzt": "16:10"
+   "zuletzt": "16:21"
   },
   {
    "id": "k-graue-eintraege",
@@ -4378,7 +4427,7 @@
   }
  ],
  "rechner": {
-  "stand": "2026-12-28T16:15:31+01:00",
+  "stand": "2026-12-28T16:25:11+01:00",
   "maschinen": [
    {
     "id": "laptop",
@@ -4391,13 +4440,64 @@
      "Intel HD 630 + Quadro M2200"
     ],
     "rolle": "Dein Arbeitsrechner. Entwicklung, alles mit Grafikkarte oder Browser, UI-Tests im unsichtbaren Fenster, Tempo-Messungen.",
-    "laeuft": [],
-    "wartet": [],
+    "laeuft": [
+     {
+      "label": "astra-image016-biref-mess2",
+      "art": "Lauf",
+      "bereich": "",
+      "name": "astra image016 biref mess2",
+      "prio": "vorrang",
+      "seit": "16:21",
+      "min": 4,
+      "allein": true
+     },
+     {
+      "label": "astra-image016-biref-mess2",
+      "art": "Lauf",
+      "bereich": "",
+      "name": "astra image016 biref mess2",
+      "prio": "vorrang",
+      "seit": "16:21",
+      "min": 4,
+      "allein": true
+     },
+     {
+      "label": "astra-image016-biref-mess2",
+      "art": "Lauf",
+      "bereich": "",
+      "name": "astra image016 biref mess2",
+      "prio": "vorrang",
+      "seit": "16:21",
+      "min": 4,
+      "allein": true
+     },
+     {
+      "label": "astra-image016-biref-mess2",
+      "art": "Lauf",
+      "bereich": "",
+      "name": "astra image016 biref mess2",
+      "prio": "vorrang",
+      "seit": "16:21",
+      "min": 4,
+      "allein": true
+     }
+    ],
+    "wartet": [
+     {
+      "label": "astra-image016-ipc-rot",
+      "art": "Lauf",
+      "bereich": "",
+      "name": "astra image016 ipc rot",
+      "prio": "vorrang",
+      "seit": "16:24",
+      "min": 1
+     }
+    ],
     "plan": [
      {
       "unit": "himmelcad-sccache-waechter",
       "service": "himmelcad-sccache-waechter.service",
-      "wann": "2026-12-28T16:16+01:00",
+      "wann": "2026-12-28T16:26+01:00",
       "wo": "laptop",
       "text": "Geplanter Lauf: himmelcad sccache waechter",
       "gestartet_von": "laptop"
@@ -4461,7 +4561,7 @@
      {
       "unit": "himmelcad-builder-ui-nightly",
       "service": "himmelcad-builder-ui-nightly.service",
-      "wann": "2026-12-29T01:00+01:00",
+      "wann": "2026-12-28T23:00+01:00",
       "wo": "laptop",
       "text": "Builder: voller UI-Test auf dem aktuellen main",
       "gestartet_von": "laptop",
@@ -4508,36 +4608,12 @@
       "gestartet_von": "laptop"
      }
     ],
-    "load5": 3.63,
-    "ram_frei": 15.8,
+    "load5": 4.05,
+    "ram_frei": 12.9,
     "platte_frei": 23,
-    "auslastung": 0.45,
+    "auslastung": 0.51,
     "zustand": "frei",
     "kalender": [
-     {
-      "art": "Lauf",
-      "bereich": "PDF-Editor",
-      "name": "pdf appimage",
-      "s": "2026-12-27T22:12+01:00",
-      "e": "2026-12-27T22:21+01:00",
-      "typ": "fertig"
-     },
-     {
-      "art": "Lauf",
-      "bereich": "Builder: Layoutvorlagen",
-      "name": "layout einsetzen beleg",
-      "s": "2026-12-27T22:14+01:00",
-      "e": "2026-12-27T22:17+01:00",
-      "typ": "fertig"
-     },
-     {
-      "art": "Lauf",
-      "bereich": "Builder: Layoutvorlagen",
-      "name": "layout einsetzen beleg",
-      "s": "2026-12-27T22:17+01:00",
-      "e": "2026-12-27T22:22+01:00",
-      "typ": "fertig"
-     },
      {
       "art": "Lauf",
       "bereich": "",
@@ -5195,14 +5271,78 @@
       "typ": "fertig"
      },
      {
+      "label": "astra-image016-biref-mess2",
+      "art": "Lauf",
+      "bereich": "",
+      "name": "astra image016 biref mess2",
+      "prio": "vorrang",
+      "seit": "16:21",
+      "min": 4,
+      "allein": true,
+      "s": "2026-12-28T16:21+01:00",
+      "e": "2026-12-28T16:28+01:00",
+      "typ": "laeuft"
+     },
+     {
+      "label": "astra-image016-biref-mess2",
+      "art": "Lauf",
+      "bereich": "",
+      "name": "astra image016 biref mess2",
+      "prio": "vorrang",
+      "seit": "16:21",
+      "min": 4,
+      "allein": true,
+      "s": "2026-12-28T16:21+01:00",
+      "e": "2026-12-28T16:28+01:00",
+      "typ": "laeuft"
+     },
+     {
+      "label": "astra-image016-biref-mess2",
+      "art": "Lauf",
+      "bereich": "",
+      "name": "astra image016 biref mess2",
+      "prio": "vorrang",
+      "seit": "16:21",
+      "min": 4,
+      "allein": true,
+      "s": "2026-12-28T16:21+01:00",
+      "e": "2026-12-28T16:28+01:00",
+      "typ": "laeuft"
+     },
+     {
+      "label": "astra-image016-biref-mess2",
+      "art": "Lauf",
+      "bereich": "",
+      "name": "astra image016 biref mess2",
+      "prio": "vorrang",
+      "seit": "16:21",
+      "min": 4,
+      "allein": true,
+      "s": "2026-12-28T16:21+01:00",
+      "e": "2026-12-28T16:28+01:00",
+      "typ": "laeuft"
+     },
+     {
       "art": "",
       "name": "Geplanter Lauf: himmelcad sccache waechter",
       "bereich": "",
       "label": "himmelcad-sccache-waechter",
       "typ": "geplant",
-      "s": "2026-12-28T16:16+01:00",
-      "e": "2026-12-28T16:46+01:00",
+      "s": "2026-12-28T16:26+01:00",
+      "e": "2026-12-28T16:56+01:00",
       "dauer_bekannt": false
+     },
+     {
+      "label": "astra-image016-ipc-rot",
+      "art": "Lauf",
+      "bereich": "",
+      "name": "astra image016 ipc rot",
+      "prio": "vorrang",
+      "seit": "16:24",
+      "min": 1,
+      "s": "2026-12-28T16:28+01:00",
+      "e": "2026-12-28T16:33+01:00",
+      "typ": "geschaetzt"
      },
      {
       "art": "",
@@ -5280,8 +5420,8 @@
       "bereich": "",
       "label": "himmelcad-builder-ui-nightly",
       "typ": "geplant",
-      "s": "2026-12-29T01:00+01:00",
-      "e": "2026-12-29T02:00+01:00",
+      "s": "2026-12-28T23:00+01:00",
+      "e": "2026-12-29T00:00+01:00",
       "dauer_bekannt": true
      },
      {
@@ -5354,8 +5494,8 @@
       "bereich": "PDF-Editor",
       "name": "pdf druck nachweis",
       "prio": "vorrang",
-      "seit": "16:08",
-      "min": 7
+      "seit": "16:20",
+      "min": 5
      }
     ],
     "wartet": [
@@ -5365,7 +5505,7 @@
       "bereich": "Plattenpflege",
       "name": "disk guard balance",
       "seit": "11:36",
-      "min": 279,
+      "min": 289,
       "reserviert": true
      }
     ],
@@ -5373,7 +5513,7 @@
      {
       "unit": "himmelcad-sccache-waechter",
       "service": "himmelcad-sccache-waechter.service",
-      "wann": "2026-12-28T16:16+01:00",
+      "wann": "2026-12-28T16:25+01:00",
       "wo": "pc",
       "text": "Geplanter Lauf: himmelcad sccache waechter",
       "gestartet_von": "pc"
@@ -5381,7 +5521,7 @@
      {
       "unit": "fernwork-betroffen",
       "service": "fernwork-betroffen.service",
-      "wann": "2026-12-28T16:16+01:00",
+      "wann": "2026-12-28T16:25+01:00",
       "wo": "pc",
       "text": "Geplanter Lauf: fernwork betroffen",
       "gestartet_von": "pc"
@@ -5438,20 +5578,12 @@
       "gestartet_von": "pc"
      }
     ],
-    "load5": 5.25,
-    "ram_frei": 3.7,
+    "load5": 3.6,
+    "ram_frei": 3.6,
     "platte_frei": 38,
-    "auslastung": 1.31,
-    "zustand": "überlastet",
+    "auslastung": 0.9,
+    "zustand": "ausgelastet",
     "kalender": [
-     {
-      "art": "Lauf",
-      "bereich": "Builder-Umbau",
-      "name": "umbau runde",
-      "s": "2026-12-27T22:20+01:00",
-      "e": "2026-12-27T22:23+01:00",
-      "typ": "fertig"
-     },
      {
       "art": "Landung",
       "bereich": "",
@@ -6332,15 +6464,23 @@
       "typ": "fertig"
      },
      {
+      "art": "Lauf",
+      "bereich": "PDF-Editor",
+      "name": "pdf druck nachweis",
+      "s": "2026-12-28T16:08+01:00",
+      "e": "2026-12-28T16:19+01:00",
+      "typ": "fertig"
+     },
+     {
       "label": "pdf-druck-nachweis",
       "art": "Lauf",
       "bereich": "PDF-Editor",
       "name": "pdf druck nachweis",
       "prio": "vorrang",
-      "seit": "16:08",
-      "min": 7,
-      "s": "2026-12-28T16:08+01:00",
-      "e": "2026-12-28T16:18+01:00",
+      "seit": "16:20",
+      "min": 5,
+      "s": "2026-12-28T16:20+01:00",
+      "e": "2026-12-28T16:31+01:00",
       "typ": "laeuft"
      },
      {
@@ -6349,8 +6489,8 @@
       "bereich": "",
       "label": "himmelcad-sccache-waechter",
       "typ": "geplant",
-      "s": "2026-12-28T16:16+01:00",
-      "e": "2026-12-28T16:46+01:00",
+      "s": "2026-12-28T16:25+01:00",
+      "e": "2026-12-28T16:55+01:00",
       "dauer_bekannt": false
      },
      {
@@ -6359,8 +6499,8 @@
       "bereich": "",
       "label": "fernwork-betroffen",
       "typ": "geplant",
-      "s": "2026-12-28T16:16+01:00",
-      "e": "2026-12-28T16:46+01:00",
+      "s": "2026-12-28T16:25+01:00",
+      "e": "2026-12-28T16:55+01:00",
       "dauer_bekannt": false
      },
      {
@@ -6439,28 +6579,36 @@
     "rolle": "HimmelCAD in der Cloud: Prüfungen vor dem Landen und UI-Tests. Hat einen eigenen Platz nur für Landungen.",
     "laeuft": [
      {
-      "label": "klick-dxf",
-      "art": "Lauf",
-      "bereich": "",
-      "name": "klick dxf",
-      "min": 18,
-      "platz": "1"
+      "label": "ui-HEAD-c7484a",
+      "art": "UI-Test",
+      "bereich": "Builder",
+      "name": "HEAD",
+      "min": 2,
+      "platz": "4"
      },
      {
-      "label": "grau1228-s2-node",
-      "art": "Lauf",
+      "label": "ui-griff-raum-astra-94e9d7",
+      "art": "UI-Test",
       "bereich": "",
-      "name": "grau1228 s2 node",
-      "min": 2,
+      "name": "griff raum astra",
+      "min": 3,
+      "platz": "3"
+     },
+     {
+      "label": "ui-grau1228-s2",
+      "art": "UI-Test",
+      "bereich": "",
+      "name": "grau1228 s2",
+      "min": 7,
       "platz": "2"
      }
     ],
     "wartet": [],
     "plan": [],
-    "load5": 31.88,
-    "ram_frei": 37.5,
-    "platte_frei": 38,
-    "auslastung": 1.99,
+    "load5": 26.56,
+    "ram_frei": 34.0,
+    "platte_frei": 35,
+    "auslastung": 1.66,
     "zustand": "überlastet",
     "plaetze": 5,
     "kalender": [
@@ -6476,72 +6624,10 @@
      {
       "art": "Lauf",
       "bereich": "",
-      "name": "abbr sp45",
-      "s": "2026-12-27T21:24+01:00",
-      "e": "2026-12-27T22:19+01:00",
-      "typ": "fertig",
-      "rot": true
-     },
-     {
-      "art": "Lauf",
-      "bereich": "",
       "name": "k0231 schritt",
       "s": "2026-12-27T21:49+01:00",
       "e": "2026-12-27T22:46+01:00",
       "typ": "fertig"
-     },
-     {
-      "art": "UI-Test",
-      "bereich": "",
-      "name": "kritik stehen mess",
-      "s": "2026-12-27T21:51+01:00",
-      "e": "2026-12-27T22:16+01:00",
-      "typ": "fertig",
-      "rot": true
-     },
-     {
-      "art": "UI-Test",
-      "bereich": "",
-      "name": "kritik felder c",
-      "s": "2026-12-27T22:03+01:00",
-      "e": "2026-12-27T22:17+01:00",
-      "typ": "fertig",
-      "rot": true
-     },
-     {
-      "art": "Lauf",
-      "bereich": "",
-      "name": "kritik set feld typ",
-      "s": "2026-12-27T22:08+01:00",
-      "e": "2026-12-27T22:16+01:00",
-      "typ": "fertig",
-      "rot": true
-     },
-     {
-      "art": "Lauf",
-      "bereich": "",
-      "name": "kritik blockhoehe brt",
-      "s": "2026-12-27T22:12+01:00",
-      "e": "2026-12-27T22:16+01:00",
-      "typ": "fertig"
-     },
-     {
-      "art": "Landung",
-      "bereich": "",
-      "name": "kritik gruppe",
-      "s": "2026-12-27T22:13+01:00",
-      "e": "2026-12-27T22:21+01:00",
-      "typ": "fertig",
-      "rot": true
-     },
-     {
-      "art": "Lauf",
-      "bereich": "",
-      "name": "kritik planoeffnen kern",
-      "s": "2026-12-27T22:16+01:00",
-      "e": "2026-12-27T22:20+01:00",
-      "typ": "fertig",
-      "rot": true
      },
      {
       "art": "Lauf",
@@ -6576,14 +6662,6 @@
       "e": "2026-12-27T22:28+01:00",
       "typ": "fertig",
       "rot": true
-     },
-     {
-      "art": "Lauf",
-      "bereich": "",
-      "name": "kritik set feld typ",
-      "s": "2026-12-27T22:19+01:00",
-      "e": "2026-12-27T22:23+01:00",
-      "typ": "fertig"
      },
      {
       "art": "Landung",
@@ -9302,15 +9380,12 @@
       "rot": true
      },
      {
-      "label": "klick-dxf",
       "art": "Lauf",
       "bereich": "",
       "name": "klick dxf",
-      "min": 18,
-      "platz": "1",
-      "s": "2026-12-28T15:57+01:00",
-      "e": "2026-12-28T16:18+01:00",
-      "typ": "laeuft"
+      "s": "2026-12-28T15:56+01:00",
+      "e": "2026-12-28T16:21+01:00",
+      "typ": "fertig"
      },
      {
       "art": "UI-Test",
@@ -9330,14 +9405,53 @@
       "typ": "fertig"
      },
      {
-      "label": "grau1228-s2-node",
       "art": "Lauf",
       "bereich": "",
       "name": "grau1228 s2 node",
-      "min": 2,
-      "platz": "2",
       "s": "2026-12-28T16:13+01:00",
+      "e": "2026-12-28T16:16+01:00",
+      "typ": "fertig"
+     },
+     {
+      "art": "UI-Test",
+      "bereich": "",
+      "name": "griff raum vorher",
+      "s": "2026-12-28T16:16+01:00",
       "e": "2026-12-28T16:21+01:00",
+      "typ": "fertig",
+      "rot": true
+     },
+     {
+      "label": "ui-grau1228-s2",
+      "art": "UI-Test",
+      "bereich": "",
+      "name": "grau1228 s2",
+      "min": 7,
+      "platz": "2",
+      "s": "2026-12-28T16:18+01:00",
+      "e": "2026-12-28T16:29+01:00",
+      "typ": "laeuft"
+     },
+     {
+      "label": "ui-griff-raum-astra-94e9d7",
+      "art": "UI-Test",
+      "bereich": "",
+      "name": "griff raum astra",
+      "min": 3,
+      "platz": "3",
+      "s": "2026-12-28T16:22+01:00",
+      "e": "2026-12-28T16:32+01:00",
+      "typ": "laeuft"
+     },
+     {
+      "label": "ui-HEAD-c7484a",
+      "art": "UI-Test",
+      "bereich": "Builder",
+      "name": "HEAD",
+      "min": 2,
+      "platz": "4",
+      "s": "2026-12-28T16:23+01:00",
+      "e": "2026-12-28T16:55+01:00",
       "typ": "laeuft"
      }
     ]
@@ -9357,10 +9471,10 @@
     "laeuft": [],
     "wartet": [],
     "plan": [],
-    "load5": 0.07,
+    "load5": 0.1,
     "ram_frei": 28.4,
     "platte_frei": 13,
-    "auslastung": 0.0,
+    "auslastung": 0.01,
     "zustand": "frei",
     "projects_frei": "3 von 3",
     "kalender": []
@@ -9383,15 +9497,15 @@
       "label": "",
       "art": "Lauf",
       "bereich": "",
-      "name": "Projects-Release (Claude): Image KI-Abnahme, räumt auf. Seit 16:14 bis 16:45"
+      "name": "Projects-Release (Claude): Image KI-Abnahme, am Ende wieder deinstalliert. Seit 16:15 bis 16:37"
      }
     ],
     "wartet": [],
     "plan": [],
-    "ram_frei": 4.5,
+    "ram_frei": 3.7,
     "platte_frei": 16,
     "zustand": "belegt",
-    "belegt": "Projects-Release (Claude): Image KI-Abnahme, räumt auf. Seit 16:14 bis 16:45",
+    "belegt": "Projects-Release (Claude): Image KI-Abnahme, am Ende wieder deinstalliert. Seit 16:15 bis 16:37",
     "kalender": []
    },
    {
