@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-28T14:50:39+01:00",
+ "stand": "2026-12-28T14:56:09+01:00",
  "env": "11f2da0d-e3f1-4e3b-9ff9-58f1ba7e359a",
  "repos": [
   {
@@ -220,9 +220,9 @@
    "titel": "Ausgegraute Drafting-Funktionen bauen, abgeglichen mit dem RIB-Handbuch",
    "status": "arbeit",
    "wer": "Block-, DXF-, Auswahl-Kind",
-   "notiz": "9 Pakete aus RIB-ABGLEICH.md, Kinder bauen sie seit 26.12.; kein neuerer Stand seit 26.12.",
+   "notiz": "9 Pakete aus RIB-ABGLEICH.md, Kinder bauen sie seit 26.12.; 28.12. 14:50 Chef: als Nächstes Grundkörper (Linienzug zeichnen, Fläche bilden, zum Körper ziehen), danach Quader mit drei Klicks",
    "erklaerung": "Das ist dein Wunsch von heute 6:48: Nach den Fixes sollen alle in Drafting ausgegrauten Funktionen gebaut werden, und dabei soll mit dem RIB-Handbuch (dein PDF) abgeglichen werden, wie RIB es macht. Der Abgleich hat 36 ausgegraute Funktionen ergeben, geordnet in 9 Pakete nach Nutzen für einen Lageplan. In jeder Zeile steht die passende RIB-Handbuchstelle, und beim Bauen schlagen die Agents dort nach. Beispiel von 14:44: Für die Bandbemaßung wurde im Handbuch nachgelesen, dass RIB nur die geraden Stücke bemaßt und Bögen auslässt; so wird es jetzt auch gebaut. Gerade prüft der Block-Agent seine neun fertigen Pakete gemeinsam (Rechtwinkelzug, Bogenmitte, Tangentenschnitt, graue Einträge, Teilungspunkte, Messen …). Rechtwinkelzug und Bogenmitte kommen zuerst, weil sie neue Symbole anlegen. Eingereiht wird erst nach einem eigenen grünen Lauf im Programm.",
-   "geprueft": "2026-12-28T07:02+01:00"
+   "geprueft": "2026-12-28T14:56+01:00"
   },
   {
    "id": "b-umbau2",
@@ -2819,7 +2819,7 @@
    "tid": "4d140322-f176-47e0-a392-14b97bf2fc55",
    "notiz": "28.12. 07:45 du: Punktwolken und Bilder sollen sich auch spiegeln lassen. 28.12. 12:18 BUILDER-CHEF: Spiegeln für Netze, IFC-Bauteile, Punktwolken, Bilder und Splats im echten Programm geprüft, Höhenraster und Panoramen nur durch automatische Tests. Ausnahmen: Layout-Ausschnitte werden nicht gespiegelt, LandXML-Achsen lassen sich noch nicht verschieben/drehen/spiegeln (Lücke notiert), Einfügen in anderen Plan baut Astra als Nächstes",
    "erklaerung": "Im Telegram-Update stand „Spiegeln von Importiertem“ als eigener offener Punkt. Du findest, Spiegeln darf nicht davon abhängen, woher ein Element kommt, und fragst, ob die Architektur noch nicht stimmt. Der Chef hat noch nicht geantwortet (Stand 28.12. 07:11).",
-   "geprueft": "2026-12-28T12:26+01:00"
+   "geprueft": "2026-12-28T14:56+01:00"
   },
   {
    "id": "b-wolke-compare",
@@ -2936,6 +2936,19 @@
    "notiz": "deine Kritik 28.12. 09:58: Erklärung des Chefs ist mangelhaft",
    "erklaerung": "Florian findet die Erklärung des Chefs zu den neuen Punktwolken-Funktionen lückenhaft. Sie nennt nicht alles, was entschieden werden muss. Der Chef soll die offenen Entscheidungen vollständig auflisten. Gebaut wird noch nichts.",
    "geprueft": "2026-12-28T10:02+01:00"
+  },
+  {
+   "id": "b-kopie-anderer-plan",
+   "projekt": "builder",
+   "vor": "b-next",
+   "ebene": 1,
+   "titel": "Kopieren in einen anderen Plan (Strg+C / Strg+V) für alle Arten, auch Punktwolken, Netze, Bilder",
+   "status": "gelandet",
+   "wer": "-BUILDER-CHEF-",
+   "tid": "4d140322-f176-47e0-a392-14b97bf2fc55",
+   "notiz": "28.12. 14:48 auf main gelandet: Strg+C im einen Plan, Strg+V im anderen, für Netze, Körper, Oberflächen, BIM-Objekte, Punktwolken, Splats, Panoramen und Bilder; Fortschrittsanzeige mit Abbruch; Klicktest grün. Zwei Schwächen (Weiterzeichnen nach Strg+C, Esc bricht Kopie ab statt Linie) werden noch behoben",
+   "erklaerung": "Du kannst jetzt Elemente aus einem Plan in einen anderen kopieren, auch große Daten wie Punktwolken und Bilder. Das war bei importierten Elementen noch eine Lücke. Gelandet heißt: auf dem Hauptstand, aber noch nicht in einer Testversion. Zwei kleine Schwächen werden noch behoben.",
+   "geprueft": "2026-12-28T14:56+01:00"
   }
  ],
  "fragen": [
@@ -3531,7 +3544,7 @@
    "tut": "PC früher frei: Image 0.1.5 wird gebaut, sobald Prüfungen grün und Stand auf main; bis dahin Probebau für ältere Linux-Systeme (nur Vergleich, nichts veröffentlicht)",
    "lage": "laeuft",
    "wartet": "Kinder",
-   "zuletzt": "14:50"
+   "zuletzt": "14:51"
   },
   {
    "id": "k-text",
@@ -3607,7 +3620,7 @@
    "tut": "Verteiler hält den PC für besetzt wegen zwei zurückgehaltener Aufgaben in der Schlange; sucht, wo er das zählt",
    "lage": "laeuft",
    "wartet": "",
-   "zuletzt": "14:41"
+   "zuletzt": "14:54"
   },
   {
    "id": "k-winpruefer",
@@ -3714,7 +3727,7 @@
    "tid": "thread:delegated-task:command%3Amcp%3A4e317c1f-a505-4b95-a5b7-e9d0c6eff09f%3Adelegate-task%3A78b344c9-c1e6-4f21-a4a9-f226ac3ffb18",
    "tut": "bergwork.app neu nach W2 umziehen",
    "lage": "laeuft",
-   "zuletzt": "14:49"
+   "zuletzt": "14:55"
   },
   {
    "id": "k-pdfmobil",
@@ -3734,7 +3747,7 @@
    "tid": "thread:delegated-task:command%3Amcp%3Af6e2a8ee-55a8-41c4-9fce-9caef23d194d%3Adelegate-task%3A82f82c74-4fb5-4ead-a9f0-81ce4f4e9cf6",
    "tut": "Release-Pipeline für PDF, Image und Android",
    "lage": "laeuft",
-   "zuletzt": "14:44"
+   "zuletzt": "14:54"
   },
   {
    "id": "c-bauteilplan",
@@ -3832,7 +3845,7 @@
    "tid": "thread:delegated-task:command%3Amcp%3Aeec7e6f7-3976-4d19-bda7-ad5d55c944fd%3Adelegate-task%3A4d889d8d-7477-4df8-8d6e-da888d37a8b7",
    "tut": "Klickt den PDF-Editor für Version 0.1.3 wie ein Mensch durch",
    "lage": "laeuft",
-   "zuletzt": "14:49"
+   "zuletzt": "14:54"
   },
   {
    "id": "c-layoutfenster",
@@ -4093,7 +4106,7 @@
    "tid": "thread:delegated-task:command%3Amcp%3Ad95cf53a-3373-4eb7-8d6f-1cd9293b352e%3Adelegate-task%3Ae18-schnitt-1",
    "tut": "Schnittmuster an der Viewing Box ruhig und richtig ausgerichtet",
    "lage": "laeuft",
-   "zuletzt": "14:49"
+   "zuletzt": "14:50"
   },
   {
    "id": "k-szene-viewport",
@@ -4292,7 +4305,7 @@
    "tid": "thread:delegated-task:command%3Amcp%3Addefd023-2242-4cc5-968d-4c84b0b91e95%3Adelegate-task%3A80591207-39d6-4af0-810c-99e214f7200b",
    "tut": "Liest Image 0.1.6 gegen und macht es fertig",
    "lage": "laeuft",
-   "zuletzt": "14:46"
+   "zuletzt": "14:53"
   },
   {
    "id": "k-asm-relief-suche",
@@ -4361,7 +4374,7 @@
    "tid": "thread:delegated-task:command%3Amcp%3Af5335d99-19b5-40a7-9ca5-ff7228c0b67e%3Adelegate-task%3Af14b0ee8-29f4-45b4-b65f-380f9610be72",
    "tut": "Zwischenstand sichern, Höhenlinien mit sofortiger Vorschau, Archivieren und Kopieren an die Originalkoordinaten; überflüssige Einträge fallen weg",
    "lage": "laeuft",
-   "zuletzt": "14:50"
+   "zuletzt": "14:54"
   },
   {
    "id": "k-darstellung-entwurf",
@@ -4385,7 +4398,7 @@
   }
  ],
  "rechner": {
-  "stand": "2026-12-28T14:50:24+01:00",
+  "stand": "2026-12-28T14:55:28+01:00",
   "maschinen": [
    {
     "id": "laptop",
@@ -4404,7 +4417,7 @@
      {
       "unit": "himmelcad-sccache-waechter",
       "service": "himmelcad-sccache-waechter.service",
-      "wann": "2026-12-28T14:51+01:00",
+      "wann": "2026-12-28T14:56+01:00",
       "wo": "laptop",
       "text": "Geplanter Lauf: himmelcad sccache waechter",
       "gestartet_von": "laptop"
@@ -4515,28 +4528,12 @@
       "gestartet_von": "laptop"
      }
     ],
-    "load5": 14.62,
-    "ram_frei": 13.2,
+    "load5": 10.29,
+    "ram_frei": 16.9,
     "platte_frei": 22,
-    "auslastung": 1.83,
-    "zustand": "überlastet",
+    "auslastung": 1.29,
+    "zustand": "ausgelastet",
     "kalender": [
-     {
-      "art": "Lauf",
-      "bereich": "",
-      "name": "webseite image home en",
-      "s": "2026-12-27T20:45+01:00",
-      "e": "2026-12-27T20:52+01:00",
-      "typ": "fertig"
-     },
-     {
-      "art": "Lauf",
-      "bereich": "",
-      "name": "img016 muster",
-      "s": "2026-12-27T20:47+01:00",
-      "e": "2026-12-27T20:53+01:00",
-      "typ": "fertig"
-     },
      {
       "art": "Lauf",
       "bereich": "",
@@ -5264,8 +5261,8 @@
       "bereich": "",
       "label": "himmelcad-sccache-waechter",
       "typ": "geplant",
-      "s": "2026-12-28T14:51+01:00",
-      "e": "2026-12-28T15:21+01:00",
+      "s": "2026-12-28T14:56+01:00",
+      "e": "2026-12-28T15:26+01:00",
       "dauer_bekannt": false
      },
      {
@@ -5411,7 +5408,17 @@
      "Radeon Vega 8"
     ],
     "rolle": "Läuft immer. Nachtläufe, Rust-Builds, Landungen über die Flotte, Brücke zu den Oracle-Maschinen, Autodeploy der Websites.",
-    "laeuft": [],
+    "laeuft": [
+     {
+      "label": "pdf-16k-3g",
+      "art": "Lauf",
+      "bereich": "PDF-Editor",
+      "name": "pdf 16k 3g",
+      "prio": "vorrang",
+      "seit": "14:54",
+      "min": 1
+     }
+    ],
     "wartet": [
      {
       "label": "disk-guard balance",
@@ -5419,7 +5426,7 @@
       "bereich": "Plattenpflege",
       "name": "disk guard balance",
       "seit": "11:36",
-      "min": 194,
+      "min": 199,
       "reserviert": true
      }
     ],
@@ -5427,7 +5434,7 @@
      {
       "unit": "himmelcad-sccache-waechter",
       "service": "himmelcad-sccache-waechter.service",
-      "wann": "2026-12-28T14:51+01:00",
+      "wann": "2026-12-28T14:56+01:00",
       "wo": "pc",
       "text": "Geplanter Lauf: himmelcad sccache waechter",
       "gestartet_von": "pc"
@@ -5435,7 +5442,7 @@
      {
       "unit": "fernwork-betroffen",
       "service": "fernwork-betroffen.service",
-      "wann": "2026-12-28T14:51+01:00",
+      "wann": "2026-12-28T14:57+01:00",
       "wo": "pc",
       "text": "Geplanter Lauf: fernwork betroffen",
       "gestartet_von": "pc"
@@ -5492,11 +5499,11 @@
       "gestartet_von": "pc"
      }
     ],
-    "load5": 3.34,
-    "ram_frei": 6.7,
-    "platte_frei": 41,
-    "auslastung": 0.83,
-    "zustand": "ausgelastet",
+    "load5": 5.25,
+    "ram_frei": 4.9,
+    "platte_frei": 42,
+    "auslastung": 1.31,
+    "zustand": "überlastet",
     "kalender": [
      {
       "art": "Lauf",
@@ -6396,13 +6403,25 @@
       "typ": "fertig"
      },
      {
+      "label": "pdf-16k-3g",
+      "art": "Lauf",
+      "bereich": "PDF-Editor",
+      "name": "pdf 16k 3g",
+      "prio": "vorrang",
+      "seit": "14:54",
+      "min": 1,
+      "s": "2026-12-28T14:54+01:00",
+      "e": "2026-12-28T15:01+01:00",
+      "typ": "laeuft"
+     },
+     {
       "art": "",
       "name": "Geplanter Lauf: himmelcad sccache waechter",
       "bereich": "",
       "label": "himmelcad-sccache-waechter",
       "typ": "geplant",
-      "s": "2026-12-28T14:51+01:00",
-      "e": "2026-12-28T15:21+01:00",
+      "s": "2026-12-28T14:56+01:00",
+      "e": "2026-12-28T15:26+01:00",
       "dauer_bekannt": false
      },
      {
@@ -6411,8 +6430,8 @@
       "bereich": "",
       "label": "fernwork-betroffen",
       "typ": "geplant",
-      "s": "2026-12-28T14:51+01:00",
-      "e": "2026-12-28T15:21+01:00",
+      "s": "2026-12-28T14:57+01:00",
+      "e": "2026-12-28T15:27+01:00",
       "dauer_bekannt": false
      },
      {
@@ -6489,13 +6508,22 @@
      "200 GB Platte"
     ],
     "rolle": "HimmelCAD in der Cloud: Prüfungen vor dem Landen und UI-Tests. Hat einen eigenen Platz nur für Landungen.",
-    "laeuft": [],
+    "laeuft": [
+     {
+      "label": "mehrere-o5",
+      "art": "Lauf",
+      "bereich": "",
+      "name": "mehrere o5",
+      "min": 1,
+      "platz": "5"
+     }
+    ],
     "wartet": [],
     "plan": [],
-    "load5": 13.37,
-    "ram_frei": 44.7,
-    "platte_frei": 39,
-    "auslastung": 0.84,
+    "load5": 9.66,
+    "ram_frei": 44.4,
+    "platte_frei": 37,
+    "auslastung": 0.6,
     "zustand": "ausgelastet",
     "plaetze": 5,
     "kalender": [
@@ -6515,14 +6543,6 @@
       "e": "2026-12-27T20:58+01:00",
       "typ": "fertig",
       "rot": true
-     },
-     {
-      "art": "Lauf",
-      "bereich": "",
-      "name": "k0231 uie rust5",
-      "s": "2026-12-27T20:36+01:00",
-      "e": "2026-12-27T20:52+01:00",
-      "typ": "fertig"
      },
      {
       "art": "Lauf",
@@ -6551,15 +6571,6 @@
       "rot": true
      },
      {
-      "art": "UI-Test",
-      "bereich": "",
-      "name": "kritik blockhoehe",
-      "s": "2026-12-27T20:43+01:00",
-      "e": "2026-12-27T20:51+01:00",
-      "typ": "fertig",
-      "rot": true
-     },
-     {
       "art": "Lauf",
       "bereich": "",
       "name": "plom green2",
@@ -6567,14 +6578,6 @@
       "e": "2026-12-27T21:45+01:00",
       "typ": "fertig",
       "rot": true
-     },
-     {
-      "art": "Lauf",
-      "bereich": "",
-      "name": "kritik gruppe gyu",
-      "s": "2026-12-27T20:46+01:00",
-      "e": "2026-12-27T20:54+01:00",
-      "typ": "fertig"
      },
      {
       "art": "UI-Test",
@@ -9625,6 +9628,17 @@
       "s": "2026-12-28T14:42+01:00",
       "e": "2026-12-28T14:48+01:00",
       "typ": "fertig"
+     },
+     {
+      "label": "mehrere-o5",
+      "art": "Lauf",
+      "bereich": "",
+      "name": "mehrere o5",
+      "min": 1,
+      "platz": "5",
+      "s": "2026-12-28T14:54+01:00",
+      "e": "2026-12-28T15:02+01:00",
+      "typ": "laeuft"
      }
     ]
    },
@@ -9643,10 +9657,10 @@
     "laeuft": [],
     "wartet": [],
     "plan": [],
-    "load5": 1.91,
-    "ram_frei": 28.4,
+    "load5": 1.08,
+    "ram_frei": 23.5,
     "platte_frei": 13,
-    "auslastung": 0.12,
+    "auslastung": 0.07,
     "zustand": "frei",
     "projects_frei": "3 von 3",
     "kalender": []
@@ -9669,15 +9683,15 @@
       "label": "",
       "art": "Lauf",
       "bereich": "",
-      "name": "Projects-Release (Claude): Image KI-Abnahme, am Ende wieder deinstalliert. Seit 14:45 bis 15:05"
+      "name": "Projects-Release (Claude): Image KI-Abnahme, am Ende wieder deinstalliert. Seit 14:55 bis 15:15"
      }
     ],
     "wartet": [],
     "plan": [],
-    "ram_frei": 4.3,
+    "ram_frei": 4.6,
     "platte_frei": 16,
     "zustand": "belegt",
-    "belegt": "Projects-Release (Claude): Image KI-Abnahme, am Ende wieder deinstalliert. Seit 14:45 bis 15:05",
+    "belegt": "Projects-Release (Claude): Image KI-Abnahme, am Ende wieder deinstalliert. Seit 14:55 bis 15:15",
     "kalender": []
    },
    {
