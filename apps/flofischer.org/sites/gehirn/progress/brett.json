@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-28T11:31:39+01:00",
+ "stand": "2026-12-28T11:40:57+01:00",
  "env": "11f2da0d-e3f1-4e3b-9ff9-58f1ba7e359a",
  "repos": [
   {
@@ -2845,7 +2845,7 @@
    "wer": "#439",
    "notiz": "Stand 27.12. 22:18: Rotlauf startet, voller Prüflauf nicht vor 28.12. 05:00; danach Bau, Prüfung, Veröffentlichung",
    "erklaerung": "Eine unabhängige Durchsicht fand in Projects Fehler, bei denen Mails vom falschen Konto oder mit unbestätigtem Inhalt an Gäste gehen und Zusagen trotz Strg+Z bleiben. Diese werden jetzt behoben, das schützt vor falschen Mails und Datenverlust. Stand 27.12. 22:18: Rotlauf startet, der volle Prüflauf kommt frühestens 28.12. 05:00.",
-   "geprueft": "2026-12-27T23:19+01:00"
+   "geprueft": "2026-12-28T11:40+01:00"
   },
   {
    "id": "fw-testfehler",
@@ -3455,6 +3455,15 @@
    "tid": "7c0e15a6-cd31-4221-82af-6f4116f53f16",
    "erklaerung": "Frage von FINISH-FERNWORK am 28.12. 08:15 zur Startseite.",
    "geprueft": "2026-12-28T08:16+01:00"
+  },
+  {
+   "id": "q-usb-debugging",
+   "projekt": "projects",
+   "gruppe": "schnell",
+   "text": "Handy entsperren und „USB-Debugging zulassen“ mit „immer zulassen“ bestätigen (Handy per USB am Rechner)",
+   "wo": "FINISH-FERNWORK",
+   "erklaerung": "Die Handy-App von Projects ließ sich auf deinem Handy nicht installieren. Damit der Agent das Installieren auf einem echten Gerät statt nur im Emulator prüfen kann, muss das Handy per USB am Rechner hängen und die Frage bestätigt werden. Stand 28.12. 10:32: Handy wartet noch auf deine Bestätigung.",
+   "geprueft": "2026-12-28T11:40+01:00"
   }
  ],
  "agents": [
@@ -3508,7 +3517,7 @@
    "titel": "Fang-Anzeige, Mittelpunkte, Cursor",
    "tid": "thread:delegated-task:command%3Amcp%3A3a6ab082-428e-4dfa-8795-ef515934c665%3Adelegate-task%3Ab8cc0da8-3662-40e9-a8e4-f6d36e3595de",
    "tut": "Kern liest nach Undo/Verschieben nur geänderte Linien (nach 0.2.22)",
-   "lage": "laeuft",
+   "lage": "still",
    "wartet": "Lauf auf Oracle",
    "zuletzt": "10:34"
   },
@@ -3614,7 +3623,7 @@
    "tut": "PC früher frei: Image 0.1.5 wird gebaut, sobald Prüfungen grün und Stand auf main; bis dahin Probebau für ältere Linux-Systeme (nur Vergleich, nichts veröffentlicht)",
    "lage": "laeuft",
    "wartet": "Kinder",
-   "zuletzt": "11:28"
+   "zuletzt": "11:32"
   },
   {
    "id": "k-text",
@@ -3656,9 +3665,9 @@
    "titel": "Öffentliches Repo vorbereiten",
    "tid": "thread:delegated-task:command%3Amcp%3A2fc9ce96-d8e7-41bb-bd25-11462f77bfe8%3Adelegate-task%3Ab8299cea-b0a5-49cd-b8b5-f010cb7317f0",
    "tut": "Export ohne private Daten prüfen",
-   "lage": "still",
+   "lage": "laeuft",
    "wartet": "Export-Lauf, deine Antworten",
-   "zuletzt": "10:08"
+   "zuletzt": "11:33"
   },
   {
    "id": "k-fwumbau",
@@ -3796,8 +3805,8 @@
    "titel": "bergwork.app neu nach W2",
    "tid": "thread:delegated-task:command%3Amcp%3A4e317c1f-a505-4b95-a5b7-e9d0c6eff09f%3Adelegate-task%3A78b344c9-c1e6-4f21-a4a9-f226ac3ffb18",
    "tut": "bergwork.app neu nach W2 umziehen",
-   "lage": "still",
-   "zuletzt": "08:15"
+   "lage": "laeuft",
+   "zuletzt": "11:32"
   },
   {
    "id": "k-pdfmobil",
@@ -3817,7 +3826,7 @@
    "tid": "thread:delegated-task:command%3Amcp%3Af6e2a8ee-55a8-41c4-9fce-9caef23d194d%3Adelegate-task%3A82f82c74-4fb5-4ead-a9f0-81ce4f4e9cf6",
    "tut": "Release-Pipeline für PDF, Image und Android",
    "lage": "laeuft",
-   "zuletzt": "11:27"
+   "zuletzt": "11:32"
   },
   {
    "id": "c-bauteilplan",
@@ -4434,7 +4443,7 @@
    "tid": "thread:delegated-task:command%3Amcp%3Addefd023-2242-4cc5-968d-4c84b0b91e95%3Adelegate-task%3A80591207-39d6-4af0-810c-99e214f7200b",
    "tut": "Liest Image 0.1.6 gegen und macht es fertig",
    "lage": "laeuft",
-   "zuletzt": "11:14"
+   "zuletzt": "11:35"
   },
   {
    "id": "k-asm-relief-suche",
@@ -4527,7 +4536,7 @@
   }
  ],
  "rechner": {
-  "stand": "2026-12-28T11:30:50+01:00",
+  "stand": "2026-12-28T11:35:47+01:00",
   "maschinen": [
    {
     "id": "laptop",
@@ -4548,25 +4557,16 @@
       "name": "astra karte live",
       "prio": "nachrang",
       "seit": "11:27",
-      "min": 3
+      "min": 8
      },
      {
-      "label": "astra-pdf014-main-end-mixed (ueberzaehlig)",
+      "label": "landen",
       "art": "Lauf",
       "bereich": "",
-      "name": "astra pdf014 main end mixed (ueberzaehlig)",
-      "prio": "nachrang",
-      "seit": "11:06",
-      "min": 24
-     },
-     {
-      "label": "pdf-apk-laptop (ueberzaehlig)",
-      "art": "Lauf",
-      "bereich": "PDF-Editor",
-      "name": "pdf apk laptop (ueberzaehlig)",
+      "name": "landen",
       "prio": "vorrang",
-      "seit": "11:27",
-      "min": 3
+      "seit": "11:34",
+      "min": 1
      }
     ],
     "wartet": [],
@@ -4574,7 +4574,7 @@
      {
       "unit": "himmelcad-sccache-waechter",
       "service": "himmelcad-sccache-waechter.service",
-      "wann": "2026-12-28T11:31+01:00",
+      "wann": "2026-12-28T11:36+01:00",
       "wo": "laptop",
       "text": "Geplanter Lauf: himmelcad sccache waechter",
       "gestartet_von": "laptop"
@@ -4582,7 +4582,7 @@
      {
       "unit": "himmelcad-render-karte",
       "service": "himmelcad-render-karte.service",
-      "wann": "2026-12-28T11:33+01:00",
+      "wann": "2026-12-28T11:44+01:00",
       "wo": "laptop",
       "text": "Geplanter Lauf: himmelcad render karte",
       "gestartet_von": "laptop"
@@ -4685,11 +4685,11 @@
       "gestartet_von": "laptop"
      }
     ],
-    "load5": 16.43,
-    "ram_frei": 15.2,
+    "load5": 9.15,
+    "ram_frei": 16.2,
     "platte_frei": 26,
-    "auslastung": 2.05,
-    "zustand": "überlastet",
+    "auslastung": 1.14,
+    "zustand": "ausgelastet",
     "kalender": [
      {
       "art": "Lauf",
@@ -5276,16 +5276,13 @@
       "typ": "fertig"
      },
      {
-      "label": "astra-pdf014-main-end-mixed (ueberzaehlig)",
       "art": "Lauf",
       "bereich": "",
-      "name": "astra pdf014 main end mixed (ueberzaehlig)",
-      "prio": "nachrang",
-      "seit": "11:06",
-      "min": 24,
+      "name": "astra pdf014 main end mixed",
       "s": "2026-12-28T11:06+01:00",
       "e": "2026-12-28T11:33+01:00",
-      "typ": "laeuft"
+      "typ": "fertig",
+      "rot": true
      },
      {
       "art": "Lauf",
@@ -5310,21 +5307,21 @@
       "name": "astra karte live",
       "prio": "nachrang",
       "seit": "11:27",
-      "min": 3,
+      "min": 8,
       "s": "2026-12-28T11:27+01:00",
       "e": "2026-12-28T11:40+01:00",
       "typ": "laeuft"
      },
      {
-      "label": "pdf-apk-laptop (ueberzaehlig)",
+      "label": "landen",
       "art": "Lauf",
-      "bereich": "PDF-Editor",
-      "name": "pdf apk laptop (ueberzaehlig)",
+      "bereich": "",
+      "name": "landen",
       "prio": "vorrang",
-      "seit": "11:27",
-      "min": 3,
-      "s": "2026-12-28T11:27+01:00",
-      "e": "2026-12-28T11:33+01:00",
+      "seit": "11:34",
+      "min": 1,
+      "s": "2026-12-28T11:34+01:00",
+      "e": "2026-12-28T11:43+01:00",
       "typ": "laeuft"
      },
      {
@@ -5333,8 +5330,8 @@
       "bereich": "",
       "label": "himmelcad-sccache-waechter",
       "typ": "geplant",
-      "s": "2026-12-28T11:31+01:00",
-      "e": "2026-12-28T12:01+01:00",
+      "s": "2026-12-28T11:36+01:00",
+      "e": "2026-12-28T12:06+01:00",
       "dauer_bekannt": false
      },
      {
@@ -5343,8 +5340,8 @@
       "bereich": "",
       "label": "himmelcad-render-karte",
       "typ": "geplant",
-      "s": "2026-12-28T11:33+01:00",
-      "e": "2026-12-28T12:03+01:00",
+      "s": "2026-12-28T11:44+01:00",
+      "e": "2026-12-28T12:14+01:00",
       "dauer_bekannt": false
      },
      {
@@ -5480,33 +5477,23 @@
      "Radeon Vega 8"
     ],
     "rolle": "Läuft immer. Nachtläufe, Rust-Builds, Landungen über die Flotte, Brücke zu den Oracle-Maschinen, Autodeploy der Websites.",
-    "laeuft": [
-     {
-      "label": "public-export-pruefen",
-      "art": "Lauf",
-      "bereich": "",
-      "name": "public export pruefen",
-      "prio": "nachrang",
-      "seit": "11:27",
-      "min": 3
-     }
-    ],
+    "laeuft": [],
     "wartet": [],
     "plan": [
      {
-      "unit": "himmelcad-sccache-waechter",
-      "service": "himmelcad-sccache-waechter.service",
-      "wann": "2026-12-28T11:31+01:00",
+      "unit": "fernwork-betroffen",
+      "service": "fernwork-betroffen.service",
+      "wann": "2026-12-28T11:35+01:00",
       "wo": "pc",
-      "text": "Geplanter Lauf: himmelcad sccache waechter",
+      "text": "Geplanter Lauf: fernwork betroffen",
       "gestartet_von": "pc"
      },
      {
-      "unit": "fernwork-betroffen",
-      "service": "fernwork-betroffen.service",
-      "wann": "2026-12-28T11:32+01:00",
+      "unit": "himmelcad-sccache-waechter",
+      "service": "himmelcad-sccache-waechter.service",
+      "wann": "2026-12-28T11:36+01:00",
       "wo": "pc",
-      "text": "Geplanter Lauf: fernwork betroffen",
+      "text": "Geplanter Lauf: himmelcad sccache waechter",
       "gestartet_von": "pc"
      },
      {
@@ -5561,11 +5548,11 @@
       "gestartet_von": "pc"
      }
     ],
-    "load5": 2.43,
+    "load5": 1.46,
     "ram_frei": 7.5,
     "platte_frei": 53,
-    "auslastung": 0.61,
-    "zustand": "ausgelastet",
+    "auslastung": 0.36,
+    "zustand": "frei",
     "kalender": [
      {
       "art": "Lauf",
@@ -6460,26 +6447,13 @@
       "rot": true
      },
      {
-      "label": "public-export-pruefen",
       "art": "Lauf",
       "bereich": "",
       "name": "public export pruefen",
-      "prio": "nachrang",
-      "seit": "11:27",
-      "min": 3,
       "s": "2026-12-28T11:27+01:00",
-      "e": "2026-12-28T11:38+01:00",
-      "typ": "laeuft"
-     },
-     {
-      "art": "",
-      "name": "Geplanter Lauf: himmelcad sccache waechter",
-      "bereich": "",
-      "label": "himmelcad-sccache-waechter",
-      "typ": "geplant",
-      "s": "2026-12-28T11:31+01:00",
-      "e": "2026-12-28T12:01+01:00",
-      "dauer_bekannt": false
+      "e": "2026-12-28T11:32+01:00",
+      "typ": "fertig",
+      "rot": true
      },
      {
       "art": "",
@@ -6487,8 +6461,18 @@
       "bereich": "",
       "label": "fernwork-betroffen",
       "typ": "geplant",
-      "s": "2026-12-28T11:32+01:00",
-      "e": "2026-12-28T12:02+01:00",
+      "s": "2026-12-28T11:35+01:00",
+      "e": "2026-12-28T12:05+01:00",
+      "dauer_bekannt": false
+     },
+     {
+      "art": "",
+      "name": "Geplanter Lauf: himmelcad sccache waechter",
+      "bereich": "",
+      "label": "himmelcad-sccache-waechter",
+      "typ": "geplant",
+      "s": "2026-12-28T11:36+01:00",
+      "e": "2026-12-28T12:06+01:00",
       "dauer_bekannt": false
      },
      {
@@ -6567,28 +6551,20 @@
     "rolle": "HimmelCAD in der Cloud: Prüfungen vor dem Landen und UI-Tests. Hat einen eigenen Platz nur für Landungen.",
     "laeuft": [
      {
-      "label": "kritik-zaun-loch-rust",
-      "art": "Lauf",
-      "bereich": "",
-      "name": "kritik zaun loch rust",
-      "min": 2,
-      "platz": "3"
-     },
-     {
       "label": "land-push-k0231-replace-schutz-k0231-replace-",
       "art": "Landung",
       "bereich": "",
       "name": "k0231 replace schutz k0231 replace",
-      "min": 4,
+      "min": 9,
       "platz": "land"
      }
     ],
     "wartet": [],
     "plan": [],
-    "load5": 25.91,
-    "ram_frei": 33.0,
-    "platte_frei": 35,
-    "auslastung": 1.62,
+    "load5": 22.33,
+    "ram_frei": 42.9,
+    "platte_frei": 34,
+    "auslastung": 1.4,
     "zustand": "überlastet",
     "plaetze": 5,
     "kalender": [
@@ -6614,14 +6590,6 @@
       "name": "land neon passpunkte main photolab neon landung",
       "s": "2026-12-27T17:22+01:00",
       "e": "2026-12-27T17:45+01:00",
-      "typ": "fertig"
-     },
-     {
-      "art": "Landung",
-      "bereich": "",
-      "name": "wasm clippy land neon passpunkte main photolab neon landung",
-      "s": "2026-12-27T17:23+01:00",
-      "e": "2026-12-27T17:31+01:00",
       "typ": "fertig"
      },
      {
@@ -10363,22 +10331,20 @@
       "art": "Landung",
       "bereich": "",
       "name": "k0231 replace schutz k0231 replace",
-      "min": 4,
+      "min": 9,
       "platz": "land",
       "s": "2026-12-28T11:26+01:00",
-      "e": "2026-12-28T11:34+01:00",
+      "e": "2026-12-28T11:38+01:00",
       "typ": "laeuft"
      },
      {
-      "label": "kritik-zaun-loch-rust",
       "art": "Lauf",
       "bereich": "",
       "name": "kritik zaun loch rust",
-      "min": 2,
-      "platz": "3",
       "s": "2026-12-28T11:28+01:00",
-      "e": "2026-12-28T11:33+01:00",
-      "typ": "laeuft"
+      "e": "2026-12-28T11:35+01:00",
+      "typ": "fertig",
+      "rot": true
      }
     ]
    },
@@ -10397,10 +10363,10 @@
     "laeuft": [],
     "wartet": [],
     "plan": [],
-    "load5": 2.05,
+    "load5": 0.82,
     "ram_frei": 28.5,
     "platte_frei": 16,
-    "auslastung": 0.13,
+    "auslastung": 0.05,
     "zustand": "frei",
     "projects_frei": "3 von 3",
     "kalender": []
@@ -10423,15 +10389,15 @@
       "label": "",
       "art": "Lauf",
       "bereich": "",
-      "name": "Projects-Release (Claude): win seit ~11:20 AUS (Strom, Vorrechner win-gw auch neu gestartet). Wenn win wieder da ist: Reste meiner Image-Prüfung räume ICH zuerst auf (Image 0.1.6 installiert, C:\\work\\"
+      "name": "Projects-Release (Claude): Image KI-Abnahme, am Ende wieder deinstalliert. Seit 11:32 bis 11:50"
      }
     ],
     "wartet": [],
     "plan": [],
-    "ram_frei": 4.0,
+    "ram_frei": 4.2,
     "platte_frei": 16,
     "zustand": "belegt",
-    "belegt": "Projects-Release (Claude): win seit ~11:20 AUS (Strom, Vorrechner win-gw auch neu gestartet). Wenn win wieder da ist: Reste meiner Image-Prüfung räume ICH zuerst auf (Image 0.1.6 installiert, C:\\work\\p-pdf13). Stand 11:28",
+    "belegt": "Projects-Release (Claude): Image KI-Abnahme, am Ende wieder deinstalliert. Seit 11:32 bis 11:50",
     "kalender": []
    },
    {
@@ -10452,9 +10418,9 @@
   ],
   "landezug": {
    "spitze": "k0231-replace-schutz",
-   "seit": 5,
+   "seit": 10,
    "pruefung": 1,
-   "wartend": 1,
+   "wartend": 2,
    "prueft": [
     "k0231-replace-schutz"
    ]
