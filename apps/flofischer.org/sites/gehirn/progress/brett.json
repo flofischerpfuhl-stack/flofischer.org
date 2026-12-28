@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-28T21:26:12+01:00",
+ "stand": "2026-12-28T21:30:48+01:00",
  "env": "11f2da0d-e3f1-4e3b-9ff9-58f1ba7e359a",
  "repos": [
   {
@@ -2742,7 +2742,7 @@
    "tid": "mcp:60add86c-49f5-47df-877b-1e93d2a811f7",
    "notiz": "27.12. 22:25 du: ja ok, so machen. 28.12. 08:19 geändert: Ground ist Teil von Sample (Ground extraction) statt Classify; Klasse steht am einzelnen Punkt. 28.12. 08:25 du: Properties der Wolke ohne Checkboxen je Klasse, nur Punktzahl pro Klasse und kleines Intensitäts-Diagramm; einzelne Klassen an/aus erst nach Sample in neue Wolken. 28.12. 08:29 Chef: geändert, Klick auf Klasse macht nichts, Sample nur als Vorschlag im Rechtsklick. Gebaut wird noch nichts",
    "erklaerung": "Florian will, dass die Bodenerkennung in Punktwolken eine neue Wolke erzeugt, ohne dass man vorher etwas markieren muss. Wer mehr entfernen will, schneidet die neue Wolke danach wie jede andere zu. Bewährte Boden-Algorithmen sollen dafür genutzt werden. Stand: wird noch besprochen, gebaut wird nichts.",
-   "geprueft": "2026-12-28T08:30+01:00"
+   "geprueft": "2026-12-28T21:30+01:00"
   },
   {
    "id": "p-versandfehler",
@@ -2870,7 +2870,7 @@
    "tid": "mcp:60add86c-49f5-47df-877b-1e93d2a811f7",
    "notiz": "28.12. 08:18 du: Aufteilung des Chefs schlechter als deine, Segment hat Unterfunktionen (Polygon, Freihand). 28.12. 08:19 Chef übernimmt deine Aufteilung: Segment (Polygon, Freihand, Rechteck, Kreis), Sample, Classify (nur Klasse am Punkt, keine neue Wolke), Rasterize. 28.12. 08:28 du: Rasterize war falsch beschrieben. 28.12. 08:29 Chef: Rasterize teilt die Wolke in gleich große Zellen, jede bekommt eine Höhe. 28.12. 08:33 du: Rasterize bleibt eine eigene Funktion (erzeugt eine neue Wolke, sampelt nicht), Ergebnis nur eine Punktwolke; 28.12. 08:34 Chef: so geändert, das Höhenraster fällt weg. Gebaut wird noch nichts",
    "erklaerung": "Es geht darum, wie die Punktwolken-Funktionen sauber eingeteilt werden: welche nur sortieren (Segment, Classify) und welche etwas Neues ableiten (Sample, Rasterize). Das ist wichtig, damit der Builder für den Nutzer verständlich bleibt. Der Chef hat am 28.12. 08:12 eine Aufteilung vorgeschlagen; deine Rückmeldung steht noch aus.",
-   "geprueft": "2026-12-28T08:35+01:00"
+   "geprueft": "2026-12-28T21:30+01:00"
   },
   {
    "id": "b-textur-material",
@@ -3193,9 +3193,9 @@
    "status": "geplant",
    "wer": "Punktwolken-Funktionen von Grund auf neu (mit Florian)",
    "tid": "mcp:60add86c-49f5-47df-877b-1e93d2a811f7",
-   "notiz": "28.12. 20:57 du: Ansicht wirkt überladen; Bild frei, Auswahl in der Liste rechts. 21:11/21:14 du: Issues und Fixes nicht trennen; pro Issue bevorzugten Fix wählen, bei „Quick fix“ allgemeine Regeln, die alle Issues lösen (Bündel möglich), gutes Ranking nötig. 28.12. 21:21 du: Quick-fix-Optionen ausklappbar nach Art (Teil-Fixes), nicht je einzelnem Fix; bei Regeln wie „Punkte x cm um Bruchkante ignorieren“ x selbst eingeben, dann Neuprüfung rot/grün, Startwert sinnvoll; fragst, ob die Struktur der Konflikte und Fixes wirklich vollständig ist und ob eine minimale Kantenlänge nötig ist. 28.12. 21:24 Chef: rechenbar (3.000 Issues ca. 3 s); 21 Konflikte hergeleitet, heute erkannt: 9 ganz, 2 halb, 10 gar nicht; Ausklappen mit Wert änderbar gezeichnet (Startwert aus Punktabstand); minimale Kantenlänge würde er nicht einbauen (Bordstein 1–2 cm). Gebaut wird noch nichts",
+   "notiz": "28.12. 20:57 du: Ansicht wirkt überladen; Bild frei, Auswahl in der Liste rechts. 21:11/21:14 du: Issues und Fixes nicht trennen; pro Issue bevorzugten Fix wählen, bei „Quick fix“ allgemeine Regeln mit Bündeln, gutes Ranking nötig. 28.12. 21:21 du: Quick-fix-Optionen ausklappbar nach Art, Wert (z. B. x cm um Bruchkante) selbst eingeben, dann Neuprüfung rot/grün. 28.12. 21:24 Chef: 21 Konflikte hergeleitet, heute erkannt 9 ganz, 2 halb, 10 gar nicht. 28.12. 21:29 du: Die Konfliktliste ist noch nicht vollständig (z. B. unerkannte Teile eines BIM-Modells als Surface); Chef soll das Wiki durchsehen, was dort geplant war. Mockup sieht grundsätzlich gut aus, soll sich aber an der aktuellen Darstellung orientieren (muss dem umsetzenden Agent klar sein). Minimale Kantenlänge: du dachtest eher an ca. 1 mm oder als Option. Gebaut wird noch nichts",
    "erklaerung": "Im Fenster zum Erzeugen von Oberflächen soll man Fehler wie sich kreuzende Bruchkanten direkt im Bild beheben, mit Vorschau vor dem Klick. Dabei wurde ein echter Fehler gefunden: Der Knopf This löscht heute Wolkenpunkte an allen Bruchkanten statt nur an der gewählten. Der Fehler steht auf der Merkliste, gebaut wird noch nichts.",
-   "geprueft": "2026-12-28T21:26+01:00"
+   "geprueft": "2026-12-28T21:30+01:00"
   },
   {
    "id": "b-schnitt-darstellung",
@@ -3206,9 +3206,9 @@
    "status": "offen",
    "wer": "Builder-Standardbibliothek und Revit-Parität",
    "tid": "e7291c98-e8eb-45b3-ae89-0a3160e7fbff",
-   "notiz": "Deine Nachricht 28.12. 21:25: Telegram-Screenshot der neu gebauten Schnitte und Kamerapositionen gesehen, wirkt nicht so hübsch wie Revit; Frage, ob es eigene Objekttypen mit Spezifikation sind, ob es schon verschiedene Darstellungen in der Default-Bibliothek gibt, und ob Schnitte eine Beschriftung (z. B. Name) brauchen. Antwort steht aus",
+   "notiz": "Deine Nachricht 28.12. 21:25: Telegram-Screenshot der neu gebauten Schnitte und Kamerapositionen wirkt nicht so hübsch wie Revit; Frage nach eigenen Objekttypen, Darstellungen in der Default-Bibliothek und Beschriftung (Name). 28.12. 21:28 Bibliotheks-Chef: Vorschlag liegt vor, wartet auf deine zwei Antworten (passt der Vorschlag; Standard 1 klassisch oder 2 wie Revit), siehe Frage",
    "erklaerung": "Schnitte und gespeicherte Ansichten bekommen im Plan jetzt eine Linie und Pfeile. Florian findet sie noch nicht so schön wie in Revit und möchte mehrere Darstellungen in der Standardbibliothek sowie einen Namen als Beschriftung am Schnitt. Der Agent hat noch nicht geantwortet.",
-   "geprueft": "2026-12-28T21:26+01:00"
+   "geprueft": "2026-12-28T21:30+01:00"
   }
  ],
  "fragen": [
@@ -3314,7 +3314,7 @@
    "wo": "BRAINSTORM PHOTOLAB",
    "tid": "db3da61d-7a4d-457b-8e63-5cdf8b21cd23",
    "erklaerung": "Das Konzept fürs Zusammenspiel liegt unter HimmelCAD/ui-schichten/konzept-zusammenspiel.html. Die Empfehlungen: 1) beim neuen Builder-Plan aus PhotoLab vorab dichte Wolke, Oberflächenmodell, Ortho und Passpunkte, 2) Builder weist still auf neuere PhotoLab-Fassung hin, Übernahme nur auf Klick, 3) geänderte Assembler-Vorlagen ziehen gesetzte Objekte erst auf Klick nach, 4) für den Anfang feste Varianten, 5) erste Objekte Winkelstein, Schachtabdeckung, Straßenablauf, 6) PhotoLab bekommt eine eigene Endung (z. B. .hcphoto), 7) Agent arbeitet im Auftragsordner frei, außerhalb fragt er einmal, Löschen immer bestätigen. Ohne Antwort bleibt es beim Konzept.",
-   "geprueft": "2026-12-28T08:35+01:00"
+   "geprueft": "2026-12-28T21:30+01:00"
   },
   {
    "id": "q-touchgroesse",
@@ -3324,7 +3324,7 @@
    "wo": "YouTube-Video ansehen",
    "tid": "d6e9d5cc-226a-499d-97ff-8e4d855af672",
    "erklaerung": "Die Knöpfe sind auf Handy und Tablet jetzt so klein wie am Rechner und auf der Website live. Geprüft wurde nur mit simuliertem Touch, nicht am echten Gerät. Deshalb brauchen wir dein Urteil.",
-   "geprueft": "2026-12-28T08:35+01:00"
+   "geprueft": "2026-12-28T21:30+01:00"
   },
   {
    "id": "q-befehle",
@@ -3334,7 +3334,7 @@
    "wo": "Weitere Builder Funktionen",
    "tid": "3c787a9c-33e8-4fee-8185-ac4de27eb562",
    "erklaerung": "Der Builder-Chef hat den Plan für Befehle eintippen, Rechtsklick-Menü und Einstellungen geprüft. Acht Detailfragen sind offen; wenn die Vorschläge für dich passen, genügt ein „passt“. Danach kann die Reihenfolge festgelegt werden.",
-   "geprueft": "2026-12-28T08:35+01:00"
+   "geprueft": "2026-12-28T21:30+01:00"
   },
   {
    "id": "q-hoerprobe",
@@ -3344,7 +3344,7 @@
    "wo": "Neues Soundtrack-Lied entwickeln",
    "tid": "ceb29ea1-a8d0-4f76-90a4-69dd464304b9",
    "erklaerung": "Der Soundtrack-Thread hat eine Hörprobe für das nahtlose Umschalten auf die Lo-Fi-Fassung gebaut. Wenn der Übergang passt, ist dieser Teil fertig. Wenn dir ein einzelnes Lied nicht gefällt, genügt die Nummer.",
-   "geprueft": "2026-12-28T08:35+01:00"
+   "geprueft": "2026-12-28T21:30+01:00"
   },
   {
    "id": "q-kanontafel",
@@ -3355,7 +3355,7 @@
    "tid": "61859286-a25e-4cbc-bed6-9b186e08d3aa",
    "frist": "19:00",
    "erklaerung": "Die Fräsdateien aus v20 sind fertig. Die Fräskonturen sind sauber, nur die Höhenlinien haben einen kleinen Rest aus dem Netz. Bevor du alles an den Fräsbetrieb gibst, sag, ob die Linie weg soll und ob der ungleiche Falz-Abstand beim Wenden passt.",
-   "geprueft": "2026-12-28T08:35+01:00"
+   "geprueft": "2026-12-28T21:30+01:00"
   },
   {
    "id": "q-symboltafel",
@@ -3365,7 +3365,7 @@
    "wo": "BRAINSTORM PHOTOLAB",
    "tid": "db3da61d-7a4d-457b-8e63-5cdf8b21cd23",
    "erklaerung": "Die gemeinsame Symbolbibliothek für Builder, PhotoLab und Assembler ist fertig überarbeitet, die Tafel hat BRAINSTORM PHOTOLAB dir gezeigt. Ohne dein Ja werden die neuen Zeichen nicht ins Programm übernommen. Es fehlen nur noch die Prüfläufe auf Oracle.",
-   "geprueft": "2026-12-28T08:35+01:00"
+   "geprueft": "2026-12-28T21:30+01:00"
   },
   {
    "id": "q-schnitt-hoehe",
@@ -3655,6 +3655,16 @@
    "tid": "7c0e15a6-cd31-4221-82af-6f4116f53f16",
    "erklaerung": "Du wolltest den Vermesser-Bezug aus der Außendarstellung von berg:work entfernen. In Projects gibt es aber noch eine Branchenvorlage für Vermessungsbüros. Der Chef würde sie als eine von mehreren Branchen lassen. Das hält heute nichts auf.",
    "geprueft": "2026-12-28T19:12+01:00"
+  },
+  {
+   "id": "q-schnitt-standard",
+   "projekt": "builder",
+   "gruppe": "entscheiden",
+   "text": "Schnitte und Kamerapositionen: Passt der Vorschlag der Bibliothek-Chefin, und soll Darstellung 1 (klassisch) oder 2 (wie Revit) der Standard sein?",
+   "wo": "Builder-Standardbibliothek und Revit-Parität",
+   "tid": "e7291c98-e8eb-45b3-ae89-0a3160e7fbff",
+   "erklaerung": "Die neu gebauten Schnitte und Kamerapositionen sollen im Plan hübscher aussehen. Der Agent braucht von dir zwei Antworten: ob sein Vorschlag passt und welche der zwei Darstellungen Standard wird. Stand 28.12. 21:28: Antwort steht aus.",
+   "geprueft": "2026-12-28T21:30+01:00"
   }
  ],
  "agents": [
@@ -3666,7 +3676,7 @@
    "tut": "Version 0.2.30 vom großen Klicktest freigegeben; Windows-Ergebnis gegen 12:50 erwartet, Platz am PC ab 12:45, Windows bis 13:10 reserviert. Danach Veröffentlichung und Telegram-Nachricht an dich",
    "lage": "laeuft",
    "wartet": "Landungen, dann 0.2.22",
-   "zuletzt": "21:25"
+   "zuletzt": "21:28"
   },
   {
    "id": "k-import",
@@ -3774,7 +3784,7 @@
    "tut": "Verlorene Layerklicks im Test, Bibliotheksspalten nach 0.2.22",
    "lage": "laeuft",
    "wartet": "Kinder",
-   "zuletzt": "21:25"
+   "zuletzt": "21:28"
   },
   {
    "id": "c-assembler",
@@ -3814,7 +3824,7 @@
    "tut": "PC früher frei: Image 0.1.5 wird gebaut, sobald Prüfungen grün und Stand auf main; bis dahin Probebau für ältere Linux-Systeme (nur Vergleich, nichts veröffentlicht)",
    "lage": "laeuft",
    "wartet": "Kinder",
-   "zuletzt": "21:25"
+   "zuletzt": "21:30"
   },
   {
    "id": "k-text",
@@ -3858,7 +3868,7 @@
    "tut": "Acht Messläufe warten auf Oracle (Absturz, Speichern, große Karte)",
    "lage": "laeuft",
    "wartet": "",
-   "zuletzt": "21:25"
+   "zuletzt": "21:26"
   },
   {
    "id": "c-projects",
@@ -3986,7 +3996,7 @@
    "tid": "thread:delegated-task:command%3Amcp%3A4e317c1f-a505-4b95-a5b7-e9d0c6eff09f%3Adelegate-task%3A78b344c9-c1e6-4f21-a4a9-f226ac3ffb18",
    "tut": "bergwork.app neu nach W2 umziehen",
    "lage": "laeuft",
-   "zuletzt": "21:23"
+   "zuletzt": "21:28"
   },
   {
    "id": "k-pdfmobil",
@@ -4006,7 +4016,7 @@
    "tid": "thread:delegated-task:command%3Amcp%3Af6e2a8ee-55a8-41c4-9fce-9caef23d194d%3Adelegate-task%3A82f82c74-4fb5-4ead-a9f0-81ce4f4e9cf6",
    "tut": "Release-Pipeline für PDF, Image und Android",
    "lage": "laeuft",
-   "zuletzt": "21:14"
+   "zuletzt": "21:29"
   },
   {
    "id": "c-bauteilplan",
@@ -4325,7 +4335,7 @@
    "tid": "thread:delegated-task:command%3Amcp%3Ad95cf53a-3373-4eb7-8d6f-1cd9293b352e%3Adelegate-task%3Ae18-schnitt-1",
    "tut": "Schnittmuster an der Viewing Box ruhig und richtig ausgerichtet",
    "lage": "laeuft",
-   "zuletzt": "21:25"
+   "zuletzt": "21:30"
   },
   {
    "id": "k-szene-viewport",
@@ -4365,7 +4375,7 @@
    "tut": "Denkt mit dir die Punktwolken-Funktionen neu durch (Trennen und Ableiten), gebaut wird noch nichts",
    "lage": "laeuft",
    "wartet": "Deine 3 Antworten",
-   "zuletzt": "21:24"
+   "zuletzt": "21:29"
   },
   {
    "id": "k-e18-bibliothek",
@@ -4583,7 +4593,7 @@
    "tid": "thread:delegated-task:command%3Amcp%3Af5335d99-19b5-40a7-9ca5-ff7228c0b67e%3Adelegate-task%3Aec61c505-77e2-403e-baeb-7e47b1cee0a1",
    "tut": "Ausschnitte im Layoutfenster nehmen die Punktwolke mit, maximal hübsch gerastert, am Blatt und im PDF gleich",
    "lage": "laeuft",
-   "zuletzt": "21:13"
+   "zuletzt": "21:29"
   },
   {
    "id": "k-graue-eintraege",
@@ -4593,7 +4603,7 @@
    "tid": "thread:delegated-task:command%3Amcp%3Af5335d99-19b5-40a7-9ca5-ff7228c0b67e%3Adelegate-task%3Af14b0ee8-29f4-45b4-b65f-380f9610be72",
    "tut": "Zwischenstand sichern, Höhenlinien mit sofortiger Vorschau, Archivieren und Kopieren an die Originalkoordinaten; überflüssige Einträge fallen weg",
    "lage": "laeuft",
-   "zuletzt": "21:04"
+   "zuletzt": "21:29"
   },
   {
    "id": "k-darstellung-entwurf",
@@ -4623,7 +4633,7 @@
    "tid": "thread:delegated-task:command%3Amcp%3Af5335d99-19b5-40a7-9ca5-ff7228c0b67e%3Adelegate-task%3A451f114d-e5de-4cac-9814-cffd04efc6a7",
    "tut": "Schnitte und gespeicherte Ansichten bekommen im Plan ihre Linie, Pfeile und den Namen; anklickbar, fangbar, ausblendbar wie eine Linie",
    "lage": "laeuft",
-   "zuletzt": "21:18"
+   "zuletzt": "21:27"
   },
   {
    "id": "k-android-knoepfe",
@@ -4657,7 +4667,7 @@
   }
  ],
  "rechner": {
-  "stand": "2026-12-28T21:25:43+01:00",
+  "stand": "2026-12-28T21:30:22+01:00",
   "maschinen": [
    {
     "id": "laptop",
@@ -4678,7 +4688,7 @@
       "bereich": "Plattenpflege",
       "name": "disk guard balance",
       "seit": "20:12",
-      "min": 73,
+      "min": 78,
       "reserviert": true
      }
     ],
@@ -4686,7 +4696,7 @@
      {
       "unit": "himmelcad-sccache-waechter",
       "service": "himmelcad-sccache-waechter.service",
-      "wann": "2026-12-28T21:26+01:00",
+      "wann": "2026-12-28T21:30+01:00",
       "wo": "laptop",
       "text": "Geplanter Lauf: himmelcad sccache waechter",
       "gestartet_von": "laptop"
@@ -4797,11 +4807,11 @@
       "gestartet_von": "laptop"
      }
     ],
-    "load5": 3.86,
-    "ram_frei": 15.7,
+    "load5": 8.68,
+    "ram_frei": 16.1,
     "platte_frei": 22,
-    "auslastung": 0.48,
-    "zustand": "frei",
+    "auslastung": 1.08,
+    "zustand": "ausgelastet",
     "kalender": [
      {
       "art": "Lauf",
@@ -5738,8 +5748,8 @@
       "bereich": "",
       "label": "himmelcad-sccache-waechter",
       "typ": "geplant",
-      "s": "2026-12-28T21:26+01:00",
-      "e": "2026-12-28T21:56+01:00",
+      "s": "2026-12-28T21:30+01:00",
+      "e": "2026-12-28T22:00+01:00",
       "dauer_bekannt": false
      },
      {
@@ -5893,16 +5903,7 @@
       "name": "public export pruefen",
       "prio": "nachrang",
       "seit": "21:16",
-      "min": 9
-     },
-     {
-      "label": "pdf-android",
-      "art": "Lauf",
-      "bereich": "PDF-Editor",
-      "name": "pdf android",
-      "prio": "vorrang",
-      "seit": "21:13",
-      "min": 12
+      "min": 14
      }
     ],
     "wartet": [
@@ -5912,7 +5913,7 @@
       "bereich": "Plattenpflege",
       "name": "disk guard balance",
       "seit": "11:36",
-      "min": 589,
+      "min": 594,
       "reserviert": true
      },
      {
@@ -5922,7 +5923,7 @@
       "name": "projects neutral rust",
       "prio": "nachrang",
       "seit": "19:13",
-      "min": 132,
+      "min": 137,
       "reserviert": true
      }
     ],
@@ -5930,7 +5931,7 @@
      {
       "unit": "himmelcad-sccache-waechter",
       "service": "himmelcad-sccache-waechter.service",
-      "wann": "2026-12-28T21:26+01:00",
+      "wann": "2026-12-28T21:30+01:00",
       "wo": "pc",
       "text": "Geplanter Lauf: himmelcad sccache waechter",
       "gestartet_von": "pc"
@@ -5938,7 +5939,7 @@
      {
       "unit": "fernwork-betroffen",
       "service": "fernwork-betroffen.service",
-      "wann": "2026-12-28T21:26+01:00",
+      "wann": "2026-12-28T21:32+01:00",
       "wo": "pc",
       "text": "Geplanter Lauf: fernwork betroffen",
       "gestartet_von": "pc"
@@ -5995,10 +5996,10 @@
       "gestartet_von": "pc"
      }
     ],
-    "load5": 10.6,
-    "ram_frei": 4.3,
-    "platte_frei": 31,
-    "auslastung": 2.65,
+    "load5": 9.77,
+    "ram_frei": 6.0,
+    "platte_frei": 30,
+    "auslastung": 2.44,
     "zustand": "überlastet",
     "kalender": [
      {
@@ -6928,16 +6929,12 @@
       "typ": "fertig"
      },
      {
-      "label": "pdf-android",
       "art": "Lauf",
       "bereich": "PDF-Editor",
       "name": "pdf android",
-      "prio": "vorrang",
-      "seit": "21:13",
-      "min": 12,
       "s": "2026-12-28T21:13+01:00",
-      "e": "2026-12-28T21:34+01:00",
-      "typ": "laeuft"
+      "e": "2026-12-28T21:28+01:00",
+      "typ": "fertig"
      },
      {
       "label": "public-export-pruefen",
@@ -6946,9 +6943,9 @@
       "name": "public export pruefen",
       "prio": "nachrang",
       "seit": "21:16",
-      "min": 9,
+      "min": 14,
       "s": "2026-12-28T21:16+01:00",
-      "e": "2026-12-28T21:28+01:00",
+      "e": "2026-12-28T21:33+01:00",
       "typ": "laeuft"
      },
      {
@@ -6957,8 +6954,8 @@
       "bereich": "",
       "label": "himmelcad-sccache-waechter",
       "typ": "geplant",
-      "s": "2026-12-28T21:26+01:00",
-      "e": "2026-12-28T21:56+01:00",
+      "s": "2026-12-28T21:30+01:00",
+      "e": "2026-12-28T22:00+01:00",
       "dauer_bekannt": false
      },
      {
@@ -6967,8 +6964,8 @@
       "bereich": "",
       "label": "fernwork-betroffen",
       "typ": "geplant",
-      "s": "2026-12-28T21:26+01:00",
-      "e": "2026-12-28T21:56+01:00",
+      "s": "2026-12-28T21:32+01:00",
+      "e": "2026-12-28T22:02+01:00",
       "dauer_bekannt": false
      },
      {
@@ -7047,51 +7044,36 @@
     "rolle": "HimmelCAD in der Cloud: Prüfungen vor dem Landen und UI-Tests. Hat einen eigenen Platz nur für Landungen.",
     "laeuft": [
      {
-      "label": "clip-netz-fuellen6-rost",
+      "label": "ui-grau1228-d1",
+      "art": "UI-Test",
+      "bereich": "",
+      "name": "grau1228 d1",
+      "min": 1,
+      "platz": "1"
+     },
+     {
+      "label": "clip-netz-fliese-vor3",
       "art": "Lauf",
       "bereich": "",
-      "name": "clip netz fuellen6 rost",
+      "name": "clip netz fliese vor3",
+      "min": 1,
       "platz": "4"
      },
      {
-      "label": "ui-ansicht-marken-astra-ced6df",
-      "art": "UI-Test",
+      "label": "land-push-ansicht-marken-astra",
+      "art": "Landung",
       "bereich": "",
       "name": "ansicht marken astra",
       "min": 1,
-      "platz": "2"
-     },
-     {
-      "label": "ansicht-auge-d-typ",
-      "art": "Lauf",
-      "bereich": "",
-      "name": "ansicht auge d typ",
-      "min": 1,
-      "platz": "6"
-     },
-     {
-      "label": "layout-stumm-paket",
-      "art": "Lauf",
-      "bereich": "Builder: Layoutvorlagen",
-      "name": "layout stumm paket",
-      "min": 25,
-      "platz": "5"
-     },
-     {
-      "label": "ui-grau1228-k4",
-      "art": "UI-Test",
-      "bereich": "",
-      "name": "grau1228 k4",
-      "min": 47,
-      "platz": "1"
+      "platz": "land"
      }
     ],
     "wartet": [],
     "plan": [],
-    "load5": 33.6,
-    "ram_frei": 38.6,
-    "platte_frei": 28,
-    "auslastung": 2.1,
+    "load5": 23.49,
+    "ram_frei": 36.0,
+    "platte_frei": 25,
+    "auslastung": 1.47,
     "zustand": "überlastet",
     "plaetze": 5,
     "kalender": [
@@ -9742,15 +9724,13 @@
       "rot": true
      },
      {
-      "label": "ui-grau1228-k4",
       "art": "UI-Test",
       "bereich": "",
       "name": "grau1228 k4",
-      "min": 47,
-      "platz": "1",
       "s": "2026-12-28T20:38+01:00",
       "e": "2026-12-28T21:28+01:00",
-      "typ": "laeuft"
+      "typ": "fertig",
+      "rot": true
      },
      {
       "art": "Lauf",
@@ -9827,15 +9807,12 @@
       "typ": "fertig"
      },
      {
-      "label": "layout-stumm-paket",
       "art": "Lauf",
       "bereich": "Builder: Layoutvorlagen",
       "name": "layout stumm paket",
-      "min": 25,
-      "platz": "5",
       "s": "2026-12-28T21:00+01:00",
-      "e": "2026-12-28T21:28+01:00",
-      "typ": "laeuft"
+      "e": "2026-12-28T21:30+01:00",
+      "typ": "fertig"
      },
      {
       "art": "UI-Test",
@@ -9888,35 +9865,45 @@
       "rot": true
      },
      {
-      "label": "ui-ansicht-marken-astra-ced6df",
-      "art": "UI-Test",
-      "bereich": "",
-      "name": "ansicht marken astra",
-      "min": 1,
-      "platz": "2",
-      "s": "2026-12-28T21:24+01:00",
-      "e": "2026-12-28T21:28+01:00",
-      "typ": "laeuft"
-     },
-     {
-      "label": "ansicht-auge-d-typ",
-      "art": "Lauf",
-      "bereich": "",
-      "name": "ansicht auge d typ",
-      "min": 1,
-      "platz": "6",
-      "s": "2026-12-28T21:24+01:00",
-      "e": "2026-12-28T21:31+01:00",
-      "typ": "laeuft"
-     },
-     {
-      "label": "clip-netz-fuellen6-rost",
       "art": "Lauf",
       "bereich": "",
       "name": "clip netz fuellen6 rost",
-      "platz": "4",
       "s": "2026-12-28T21:25+01:00",
-      "e": "2026-12-28T21:32+01:00",
+      "e": "2026-12-28T21:28+01:00",
+      "typ": "fertig",
+      "rot": true
+     },
+     {
+      "label": "ui-grau1228-d1",
+      "art": "UI-Test",
+      "bereich": "",
+      "name": "grau1228 d1",
+      "min": 1,
+      "platz": "1",
+      "s": "2026-12-28T21:29+01:00",
+      "e": "2026-12-28T21:39+01:00",
+      "typ": "laeuft"
+     },
+     {
+      "label": "clip-netz-fliese-vor3",
+      "art": "Lauf",
+      "bereich": "",
+      "name": "clip netz fliese vor3",
+      "min": 1,
+      "platz": "4",
+      "s": "2026-12-28T21:29+01:00",
+      "e": "2026-12-28T21:36+01:00",
+      "typ": "laeuft"
+     },
+     {
+      "label": "land-push-ansicht-marken-astra",
+      "art": "Landung",
+      "bereich": "",
+      "name": "ansicht marken astra",
+      "min": 1,
+      "platz": "land",
+      "s": "2026-12-28T21:29+01:00",
+      "e": "2026-12-28T21:33+01:00",
       "typ": "laeuft"
      }
     ]
@@ -9936,10 +9923,10 @@
     "laeuft": [],
     "wartet": [],
     "plan": [],
-    "load5": 3.06,
+    "load5": 1.29,
     "ram_frei": 28.2,
     "platte_frei": 20,
-    "auslastung": 0.19,
+    "auslastung": 0.08,
     "zustand": "frei",
     "projects_frei": "3 von 3",
     "kalender": []
@@ -9982,11 +9969,13 @@
    }
   ],
   "landezug": {
-   "spitze": "-",
-   "seit": 0,
-   "pruefung": 0,
-   "wartend": 0,
-   "prueft": []
+   "spitze": "ansicht-marken-astra",
+   "seit": 2,
+   "pruefung": 1,
+   "wartend": 1,
+   "prueft": [
+    "ansicht-marken-astra"
+   ]
   }
  },
  "zuletzt": [
