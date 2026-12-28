@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-28T06:56:00+01:00",
+ "stand": "2026-12-28T07:02:36+01:00",
  "env": "11f2da0d-e3f1-4e3b-9ff9-58f1ba7e359a",
  "repos": [
   {
@@ -116,14 +116,6 @@
    "erklaerung": "Builder 0.2.30 ist seit dem 27.12. gegen 12:52 online, mit neuem Layoutfenster und der Korrektur am Import-Manager. Du testest sie heute. Alles, was hier hängt, ist noch offen oder kam erst danach. Gebaut wird die nächste Version nicht von selbst, sondern erst, wenn du es sagst (deine Ansage vom 26.12. 18:08)."
   },
   {
-   "id": "a-next2",
-   "projekt": "assembler",
-   "reihe": 1,
-   "titel": "Assembler: nächste Version (nach 0.1.42)",
-   "wann": "noch kein Termin, klären BUILDER-CHEF und Assembler-Agent ab 27.12. 13:00",
-   "erklaerung": "Assembler 0.1.42 ist seit dem 26.12. um 20:25 online und wurde vorher auf Windows durchgeklickt. Musik, Materialien, Sonnenschatten, Scan-Import und Lizenz-Unterlagen sind damit draußen. Auf dem Hauptstand, aber noch in keiner Version: große Scans laden und drehen deutlich schneller, Scans lassen sich verschieben und drehen, und 31 Fehler aus der Durchsicht sind behoben."
-  },
-  {
    "id": "img016",
    "projekt": "pdf",
    "titel": "Image 0.1.6",
@@ -138,6 +130,14 @@
    "wann": "noch kein Termin",
    "reihe": 3,
    "erklaerung": "Die nächste Projects-Version nach 0.1.106. Sie sammelt die Korrekturen aus den laufenden Prüfungen, vor allem Versandfehler und Datenverluste. Noch kein Termin."
+  },
+  {
+   "id": "a-next3",
+   "projekt": "assembler",
+   "titel": "Assembler: nächste Version (nach 0.1.43)",
+   "wann": "noch kein Termin",
+   "reihe": 3,
+   "erklaerung": "Die Version nach 0.1.43. Sie soll das Relief aus Scan-Ansichten und elf Fehlerkorrekturen bringen."
   }
  ],
  "items": [
@@ -162,7 +162,7 @@
    "wer": "Windows-Prüfer",
    "notiz": "Altpläne öffnen ohne Verschiebung · 3 Fehler an Altplänen (Parallele per Klick, Maßkette, Tangentenbogen) · Gelände grün · prüft jetzt Startfenster",
    "erklaerung": "Die letzte Hürde: 0.2.22 wird als echter Installer gebaut und auf dem Windows-PC so installiert, wie du es tust, als Update über 0.2.21. Gute Nachricht: Alle vier Altpläne öffnen ohne jede Verschiebung, Geländehöhen sind exakt gleich, und Kopieren, Drehen, Spiegeln, Trimmen, Beschriften und Rückgängig stimmen. Schlecht: An Plänen, deren Import früher gedreht oder verschoben wurde, liefern Parallele per Klick, Maßkette und Tangentenbogen unsinnige Werte (tausende Kilometer). Das wird gerade gemeinsam korrigiert, danach folgt ein zweiter Bau und eine kürzere Prüfung. Der Prüfer testet unter Windows weiter, damit weitere Funde noch mit hineinkommen.",
-   "geprueft": "2026-12-27T12:56+01:00"
+   "geprueft": "2026-12-28T07:02+01:00"
   },
   {
    "id": "b-kritik2",
@@ -182,7 +182,7 @@
    "wer": "Zeichenwerkzeuge zu langsam",
    "notiz": "auf main, aber noch rot (70 statt 78 ms); kein neuerer Stand seit 23.12.",
    "erklaerung": "Beim Zeichnen dauert es nach dem Klick zu lange, bis ein Hilfspunkt erscheint. Ein erster Fix ist im Hauptstand und hat es verbessert, laut Kritik-Prüfer (11:40) aber noch nicht genug: im leeren Plan im Mittel 70 ms (vorher 78 ms), über einer Pflasterfläche 79 ms, höchstens 101 ms. Der Tempo-Agent arbeitet weiter daran, und das Paket „Fenster zeichnet je Linie nur zweimal“ soll zusätzlich helfen. Kommt nach 0.2.22.",
-   "geprueft": "2026-12-27T12:56+01:00"
+   "geprueft": "2026-12-28T07:02+01:00"
   },
   {
    "id": "f04b",
@@ -192,7 +192,7 @@
    "wer": "E18-Bibliothek",
    "erklaerung": "Der Rest von F04: Beschriftungen sollen sich wie eigene Elemente auch kopieren und ausblenden lassen. Das ist noch nicht gebaut. Der Bibliotheks-Agent macht damit weiter, sobald der Kritik-Prüfer seinen Nachlauf mit dem dritten Testpaket hat, also nach 0.2.22.",
    "notiz": "Stand 23.12.: Ziehen, Löschen und einzelnes Wählen gehen, Kopieren geht bewusst nicht (Programm sagt warum); Ausblenden ungeprüft; kein neuerer Stand seit 26.12.",
-   "geprueft": "2026-12-27T12:56+01:00"
+   "geprueft": "2026-12-28T07:02+01:00"
   },
   {
    "id": "f12b",
@@ -212,7 +212,7 @@
    "wer": "Auswahl: Tab-Wechsel",
    "erklaerung": "Du hast gefragt, ob Explode auch dafür da sein sollte, zum Beispiel die Parallele (Begleitlinie) einzeln zu wählen. Die Antwort war ja, in zwei Teilen: Teil A (Begleitlinien wählen, fangen, messen) zuerst, Teil B später. Teil A war schon grün. Nach 0.2.22 wird er auf dem neuen Hauptstand noch einmal geprüft und dann eingereiht, danach folgen Teil B und das Bemaßen aus dem RIB-Abgleich.",
    "notiz": "Teil A war grün, wird nach 0.2.22 neu geprüft und eingereiht; kein neuerer Stand seit 23.12.",
-   "geprueft": "2026-12-27T12:56+01:00"
+   "geprueft": "2026-12-28T07:02+01:00"
   },
   {
    "id": "f25",
@@ -222,7 +222,7 @@
    "wer": "Block-, DXF-, Auswahl-Kind",
    "notiz": "9 Pakete aus RIB-ABGLEICH.md, Kinder bauen sie seit 26.12.; kein neuerer Stand seit 26.12.",
    "erklaerung": "Das ist dein Wunsch von heute 6:48: Nach den Fixes sollen alle in Drafting ausgegrauten Funktionen gebaut werden, und dabei soll mit dem RIB-Handbuch (dein PDF) abgeglichen werden, wie RIB es macht. Der Abgleich hat 36 ausgegraute Funktionen ergeben, geordnet in 9 Pakete nach Nutzen für einen Lageplan. In jeder Zeile steht die passende RIB-Handbuchstelle, und beim Bauen schlagen die Agents dort nach. Beispiel von 14:44: Für die Bandbemaßung wurde im Handbuch nachgelesen, dass RIB nur die geraden Stücke bemaßt und Bögen auslässt; so wird es jetzt auch gebaut. Gerade prüft der Block-Agent seine neun fertigen Pakete gemeinsam (Rechtwinkelzug, Bogenmitte, Tangentenschnitt, graue Einträge, Teilungspunkte, Messen …). Rechtwinkelzug und Bogenmitte kommen zuerst, weil sie neue Symbole anlegen. Eingereiht wird erst nach einem eigenen grünen Lauf im Programm.",
-   "geprueft": "2026-12-27T12:56+01:00"
+   "geprueft": "2026-12-28T07:02+01:00"
   },
   {
    "id": "b-umbau2",
@@ -1743,9 +1743,9 @@
    "status": "arbeit",
    "wer": "FINISH-FERNWORK",
    "tid": "7c0e15a6-cd31-4221-82af-6f4116f53f16",
-   "notiz": "dein Auftrag 24.12. 22:56: spätestens Sonntag fertig, Qualitätsstandard bleibt; 26.12. 21:50 deine Frage, warum Fernwork trotz mehr Astra-Kontingent noch nicht fertig ist: Antwort steht aus",
+   "notiz": "dein Auftrag 24.12. 22:56: spätestens Sonntag fertig; 28.12. 03:49 deine Frage, wann Fernwork endlich fertig ist: Antwort steht aus; 28.12. 06:28 Chef: Handy-App-Test im Emulator ab 28.12. 07:05, Windows-Check und Update-Test von PDF 0.1.3 folgen",
    "erklaerung": "Florian will Fernwork spätestens bis Sonntag fertig haben. Bis dahin gibt es keine weiteren halbfertigen Releases, außer er will eine Version ausdrücklich zum Testen. Treten mehr Probleme auf als gelöst werden, soll der Chef den Ansatz grundsätzlich überdenken, ohne die Qualitätsstandards zu senken.",
-   "geprueft": "2026-12-27T12:59+01:00"
+   "geprueft": "2026-12-28T07:02+01:00"
   },
   {
    "id": "b-csv-spalten",
@@ -2395,9 +2395,9 @@
    "status": "arbeit",
    "wer": "Astra-Kontingent effizient verbrauchen",
    "tid": "75c5da7f-8c86-46a4-9d56-9b12285d88e0",
-   "notiz": "27.12. 21:11: Astra bei 97 %, Rest bleibt wie gewünscht übrig; Kinder sichern Stand und hören auf. Codex-Reset laut Tweet bis 28.12. 01:00, Chef prüft halbstündlich und fragt dich dann, ob das neue Kontingent wieder genutzt wird",
+   "notiz": "28.12. 03:47 du: Reset ist da; 04:28 du: leg los mit 50 %. 28.12. 06:00 Astra bei 7 %, knapp 5 % pro Stunde, 50 % gegen 15 Uhr; nächste Messung 28.12. 07:30",
    "erklaerung": "Das Kontingent des Codex-Agenten soll nach dem Reset zur Hälfte verbraucht werden, wo es am meisten bringt. Reihenfolge: Fernwork, dann Assembler, dann PhotoLab. Der Agent prüft regelmäßig, ob der Reset da ist. Stand: Reset noch nicht da.",
-   "geprueft": "2026-12-27T21:26+01:00"
+   "geprueft": "2026-12-28T07:02+01:00"
   },
   {
    "id": "r-nichts-halbfertig",
@@ -2526,7 +2526,7 @@
    "tid": "7c0e15a6-cd31-4221-82af-6f4116f53f16",
    "notiz": "dein Auftrag 27.12. 10:23: bauen, aber gescheit wie in PowerPoint; Chef 10:25: realistisch Montag, Bild ersetzen gibt es teils schon",
    "erklaerung": "Im PDF-Editor sollen Suchen und Ersetzen, Bild ersetzen und Bild zuschneiden funktionieren wie in PowerPoint. Du hast es am 27.12. um 10:23 in Auftrag gegeben. Es fasst die Stellen an, die heute Nacht am meisten repariert wurden, deshalb kommen danach noch etwa 5 Stunden Tests dazu. Ein Agent baut es seit 10:24, realistisch ist Montag.",
-   "geprueft": "2026-12-27T12:55+01:00"
+   "geprueft": "2026-12-28T07:02+01:00"
   },
   {
    "id": "b-import-minimiert",
@@ -2542,42 +2542,29 @@
    "geprueft": "2026-12-27T12:59+01:00"
   },
   {
-   "id": "a-scan-tempo",
-   "projekt": "assembler",
-   "vor": "a-next2",
-   "ebene": 1,
-   "status": "gelandet",
-   "wer": "YouTube-Video ansehen",
-   "tid": "d6e9d5cc-226a-499d-97ff-8e4d855af672",
-   "titel": "Große Scans schneller laden und drehen, Scans verschieben",
-   "notiz": "auf main seit 26.12. abends, noch in keiner Version",
-   "erklaerung": "Große Scans ruckelten beim Drehen, in 0.1.42 kommen sie auf etwa 6 Bilder pro Sekunde. Mit dem neuen Stand lädt das Autoteil in 5 bis 6,6 statt 9 bis 10 Sekunden und dreht am Laptop mit 60 Bildern pro Sekunde. Scans lassen sich außerdem verschieben und drehen. Das ist fertig und kommt mit der nächsten Version.",
-   "geprueft": "2026-12-27T12:54+01:00"
-  },
-  {
    "id": "a-scan-rest",
    "projekt": "assembler",
-   "vor": "a-next2",
+   "vor": "a-next3",
    "ebene": 1,
    "status": "arbeit",
    "wer": "YouTube-Video ansehen",
    "tid": "d6e9d5cc-226a-499d-97ff-8e4d855af672",
    "titel": "Assembler: Rest der Scan-Arbeit und Import-Fehler",
-   "notiz": "zwei Agents bauen, Stand 27.12. 12:49",
+   "notiz": "28.12. 05:59: Scan-Arbeit und Import-Fehler in 0.1.43 online; Relief aus Scan-Ansicht und 11 Fehler gebaut, noch nicht gelandet, zwei Agents prüfen",
    "erklaerung": "Zwei Agents erledigen gerade die letzten Punkte: verlorene Farben beim 3MF-Import, gespiegelte Kurven beim DXF-Import, Import von Höhenbildern und Strg+Z fürs Einlesen von Scans. Von 34 Fehlern aus der letzten Prüfung sind 31 behoben.",
-   "geprueft": "2026-12-27T12:54+01:00"
+   "geprueft": "2026-12-28T07:02+01:00"
   },
   {
    "id": "a-bau-next",
    "projekt": "assembler",
-   "vor": "a-next2",
+   "vor": "a-next3",
    "ebene": 2,
-   "status": "offen",
+   "status": "fertig",
    "wer": "YouTube-Video ansehen",
    "tid": "d6e9d5cc-226a-499d-97ff-8e4d855af672",
    "titel": "Nächste Version bauen, auf Windows prüfen, dann veröffentlichen",
    "erklaerung": "Ab der nächsten Version gilt die Reihenfolge: erst auf dem Windows-Testrechner durchklicken, dann online stellen. Wann gebaut wird, steht noch nicht fest.",
-   "geprueft": "2026-12-27T12:54+01:00"
+   "geprueft": "2026-12-28T07:02+01:00"
   },
   {
    "id": "p-0106-bau",
@@ -2729,9 +2716,9 @@
    "status": "arbeit",
    "wer": "Windows 11 auf Laptop prüfen",
    "tid": "7d3d2a78-ed58-477b-853f-13eb79b95674",
-   "notiz": "27.12. 22:26 du: Aussehen wie Windows 10, ohne Passwort (22:27 bestätigt, später selbst setzbar), beide dürfen installieren, dazu WhatsApp-Symbol und E-Mail-Programm. 27.12. 22:29 Chef: Mint lädt noch ca. eine halbe Stunde, auf der SSD ist noch nichts geschrieben; danach richtet er sie automatisch neu ein, beide Laptops anlassen, HP am Strom, ThinkPad nicht zuklappen",
+   "notiz": "28.12. 03:54 Chef: Windows-10-Look bei Siggi und Melli drauf (Mauszeiger, Fenster, Symbole, Schrift); wartet auf dein „passt“ nach Ansehen am HP",
    "erklaerung": "Florian hat am 27.12. 17:53 einen weiteren Laptop per Ethernet angeschlossen. Der Agent soll klären, ob dort noch ein startbares Windows liegt. Falls nicht, ist die Frage, ob Linux draufkommt oder ob man Windows 11 kostenlos bekommt. Stand: Prüfung gerade begonnen.",
-   "geprueft": "2026-12-27T22:30+01:00"
+   "geprueft": "2026-12-28T07:02+01:00"
   },
   {
    "id": "b-wolke-segmentieren",
@@ -2859,6 +2846,45 @@
    "notiz": "Stand 27.12. 22:18: Rotlauf startet, voller Prüflauf nicht vor 28.12. 05:00; danach Bau, Prüfung, Veröffentlichung",
    "erklaerung": "Eine unabhängige Durchsicht fand in Projects Fehler, bei denen Mails vom falschen Konto oder mit unbestätigtem Inhalt an Gäste gehen und Zusagen trotz Strg+Z bleiben. Diese werden jetzt behoben, das schützt vor falschen Mails und Datenverlust. Stand 27.12. 22:18: Rotlauf startet, der volle Prüflauf kommt frühestens 28.12. 05:00.",
    "geprueft": "2026-12-27T23:19+01:00"
+  },
+  {
+   "id": "fw-testfehler",
+   "projekt": "fw-veroeffentlichung",
+   "vor": "fw-fertig",
+   "ebene": 1,
+   "titel": "Rote Tests: wie oft war der Test schuld statt des Programms, pro Testart",
+   "status": "offen",
+   "wer": "FINISH-FERNWORK",
+   "tid": "7c0e15a6-cd31-4221-82af-6f4116f53f16",
+   "notiz": "Deine Nachricht 28.12. 03:49",
+   "erklaerung": "Du willst wissen, wie oft ein roter Test nur ein Fehler im Test war und nicht im Programm, getrennt nach Testart. Solche Fehlalarme sollen keine Zeit mehr kosten. Stand 28.12.: noch keine Antwort des Agenten.",
+   "geprueft": "2026-12-28T07:02+01:00"
+  },
+  {
+   "id": "b-punkte-aus-text",
+   "projekt": "builder",
+   "vor": "b-next",
+   "ebene": 1,
+   "titel": "„Points from texts“: Punktnummern und Höhen aus Text neben Punkt, Block, Kreis oder Kreuz zu Vermessungspunkten machen",
+   "status": "arbeit",
+   "wer": "-BUILDER-CHEF-",
+   "tid": "4d140322-f176-47e0-a392-14b97bf2fc55",
+   "notiz": "Chef 28.12. 00:30: zweiter Klicklauf nach dem Nachtauftrag, frühestens 28.12. 05:05; Vorschau jedes Punkts erst weitergeben, wenn er grün ist",
+   "erklaerung": "Bei fremden Plänen stehen Nummer und Höhe oft nur als Text neben dem Punkt. Die Funktion macht daraus Vermessungspunkte, du siehst sie vorher alle, Enter setzt alle in einem Schritt. Nicht Eindeutiges bleibt liegen und ist danach gewählt.",
+   "geprueft": "2026-12-28T07:02+01:00"
+  },
+  {
+   "id": "a-bau-next3",
+   "projekt": "assembler",
+   "vor": "a-next3",
+   "ebene": 2,
+   "titel": "Nächste Assembler-Version bauen, auf Windows prüfen, dann veröffentlichen",
+   "status": "offen",
+   "wer": "YouTube-Video ansehen",
+   "tid": "d6e9d5cc-226a-499d-97ff-8e4d855af672",
+   "notiz": "28.12. 05:59: Assembler 0.1.43 ist online; Relief aus Scan-Ansichten und 11 Fehlerkorrekturen gebaut, noch nicht gelandet, unabhängige Prüfung läuft",
+   "erklaerung": "Die nächste Assembler-Version wird erst gebaut, wenn das Relief aus Scan-Ansichten gelandet und geprüft ist. Landen heißt: auf den Hauptstand übernehmen. Ein zweiter Agent prüft es gerade unabhängig.",
+   "geprueft": "2026-12-28T07:02+01:00"
   }
  ],
  "fragen": [
@@ -3284,6 +3310,27 @@
    "tid": "mcp:60add86c-49f5-47df-877b-1e93d2a811f7",
    "erklaerung": "Der Chef will das Segmentieren von Punktwolken abschließen und braucht dafür drei kleine Entscheidungen von dir. Danach käme Längsprofil live zusammen mit dem Ausschnitt auf dem Plan. Stand 27.12. 22:26: gebaut wird noch nichts.",
    "geprueft": "2026-12-27T22:30+01:00"
+  },
+  {
+   "id": "q-win11-passt",
+   "projekt": "rechner",
+   "gruppe": "testen",
+   "text": "Zusatz-Laptop mit Windows-10-Look am HP ansehen: Aus-/Einschalten, WLAN, Ton, Aussehen. Gefällt es, schreib „passt“, dann wird gesichert und aufgeräumt.",
+   "wo": "Windows 11 auf Laptop prüfen",
+   "tid": "7d3d2a78-ed58-477b-853f-13eb79b95674",
+   "erklaerung": "Du wolltest, dass der Laptop wie Windows 10 aussieht. Der Agent hat Mauszeiger, Fenster, Symbole und Schrift angepasst (Stand 28.12. 03:54). Erst nach deinem „passt“ macht er die erste Sicherung.",
+   "geprueft": "2026-12-28T07:02+01:00"
+  },
+  {
+   "id": "q-laptop-messung",
+   "projekt": "builder",
+   "gruppe": "schnell",
+   "text": "Laptop 28.12. von 10:26 bis 10:43 nicht benutzen (Maus nicht bewegen): Messung, wie schnell große Pläne öffnen.",
+   "wo": "-BUILDER-CHEF-",
+   "tid": "4d140322-f176-47e0-a392-14b97bf2fc55",
+   "frist": "10:26",
+   "erklaerung": "Ein Builder-Agent misst am Laptop unsichtbar und stumm die Öffnungszeit großer Pläne (alt gegen neu). Bewegst du die Maus, fällt die Messung aus.",
+   "geprueft": "2026-12-28T07:02+01:00"
   }
  ],
  "agents": [
@@ -3295,7 +3342,7 @@
    "tut": "Version 0.2.30 vom großen Klicktest freigegeben; Windows-Ergebnis gegen 12:50 erwartet, Platz am PC ab 12:45, Windows bis 13:10 reserviert. Danach Veröffentlichung und Telegram-Nachricht an dich",
    "lage": "laeuft",
    "wartet": "Landungen, dann 0.2.22",
-   "zuletzt": "06:53"
+   "zuletzt": "06:59"
   },
   {
    "id": "k-import",
@@ -3317,7 +3364,7 @@
    "tut": "Geländefix gelandet, Klicklauf Gelände ab 14:00",
    "lage": "laeuft",
    "wartet": "Landung, ab 14:00 Paket B",
-   "zuletzt": "06:54"
+   "zuletzt": "07:00"
   },
   {
    "id": "k-dxflinie",
@@ -3326,7 +3373,7 @@
    "titel": "DXF-Linien unscharf",
    "tid": "thread:delegated-task:command%3Amcp%3A3a6ab082-428e-4dfa-8795-ef515934c665%3Adelegate-task%3Adbb8174b-9169-4e16-a265-09340be2cfc9",
    "tut": "Deckkraft für DXF-Flächen: Ansicht durchscheinend, Blatt/PDF voll schwarz",
-   "lage": "laeuft",
+   "lage": "still",
    "wartet": "Landung",
    "zuletzt": "05:56"
   },
@@ -3370,9 +3417,9 @@
    "titel": "Block drehen und spiegeln",
    "tid": "thread:delegated-task:command%3Amcp%3A3a6ab082-428e-4dfa-8795-ef515934c665%3Adelegate-task%3Ab245ae42-8efa-4a0d-b625-13ffaeb1521f",
    "tut": "Prüft 9 Pakete gemeinsam (graue Funktionen F25), Rechtwinkelzug und Bogenmitte zuerst",
-   "lage": "still",
+   "lage": "laeuft",
    "wartet": "Typprüfung grün",
-   "zuletzt": "05:44"
+   "zuletzt": "07:00"
   },
   {
    "id": "c-umbau",
@@ -3411,7 +3458,7 @@
    "titel": "YouTube-Video ansehen",
    "tid": "d6e9d5cc-226a-499d-97ff-8e4d855af672",
    "tut": "Assembler 0.1.42 gebaut und auf Windows geprüft, Download-Eintrag auf der Website wird übernommen (zuletzt noch 0.1.41); Import-Fehler im nächsten Paket behoben, Klickproben laufen; Ruhe bis So 13:00, nur Tempo-Messung heute 22:55",
-   "lage": "laeuft",
+   "lage": "still",
    "zuletzt": "05:59",
    "wartet": "dein Zeichen für win und Landungen"
   },
@@ -3496,7 +3543,7 @@
    "titel": "HimmelCAD-Umbau auf Fernwork übertragen",
    "tid": "thread:delegated-task:command%3Amcp%3A0a7ecdc7-331f-4b71-bf5b-bd6f676ee93e%3Adelegate-task%3A61b30aaa-8e67-43fa-aea6-07c706c7845d",
    "tut": "Acht Messläufe warten auf Oracle (Absturz, Speichern, große Karte)",
-   "lage": "laeuft",
+   "lage": "still",
    "wartet": "",
    "zuletzt": "05:57"
   },
@@ -3519,7 +3566,7 @@
    "tut": "Verteiler hält den PC für besetzt wegen zwei zurückgehaltener Aufgaben in der Schlange; sucht, wo er das zählt",
    "lage": "laeuft",
    "wartet": "",
-   "zuletzt": "06:52"
+   "zuletzt": "06:58"
   },
   {
    "id": "k-winpruefer",
@@ -3529,7 +3576,7 @@
    "tid": "thread:delegated-task:command%3Amcp%3A3a6ab082-428e-4dfa-8795-ef515934c665%3Adelegate-task%3A93db7b4f-2655-4229-9028-b534c2d0b3f4",
    "tut": "Windows-Abnahme 0.2.22: Altpläne 3× rot, Gelände grün, jetzt Startfenster bei 125 %",
    "lage": "laeuft",
-   "zuletzt": "06:08"
+   "zuletzt": "06:58"
   },
   {
    "id": "k-kritikpruefer",
@@ -3566,7 +3613,7 @@
    "titel": "BRAINSTORM PHOTOLAB",
    "tid": "db3da61d-7a4d-457b-8e63-5cdf8b21cd23",
    "tut": "Übernimmt PhotoLab: UI-Schichten, Symbolbibliothek, Altzweige, Konzepte Startbildschirm und Zusammenspiel",
-   "lage": "laeuft",
+   "lage": "still",
    "zuletzt": "05:59"
   },
   {
@@ -3587,7 +3634,7 @@
    "tid": "thread:delegated-task:command%3Amcp%3A3a6ab082-428e-4dfa-8795-ef515934c665%3Adelegate-task%3A7d1db1ed-e3c1-4960-a26f-1e07bdcf7c78",
    "tut": "Auswahl beim Tab-Wechsel und blaue DXF-Darstellung",
    "lage": "laeuft",
-   "zuletzt": "06:47"
+   "zuletzt": "06:58"
   },
   {
    "id": "c-perf",
@@ -3646,7 +3693,7 @@
    "tid": "thread:delegated-task:command%3Amcp%3Af6e2a8ee-55a8-41c4-9fce-9caef23d194d%3Adelegate-task%3A82f82c74-4fb5-4ead-a9f0-81ce4f4e9cf6",
    "tut": "Release-Pipeline für PDF, Image und Android",
    "lage": "laeuft",
-   "zuletzt": "06:29"
+   "zuletzt": "06:59"
   },
   {
    "id": "c-bauteilplan",
@@ -3685,7 +3732,7 @@
    "tid": "thread:delegated-task:command%3Amcp%3A66bba472-4409-4e5a-b22f-58183f3dd2b6%3Adelegate-task%3Ab6dda07a-5930-49af-9662-4f30fae24e6e",
    "tut": "Entwirft einen Vorschlag zum Layoutfenster",
    "lage": "laeuft",
-   "zuletzt": "06:54"
+   "zuletzt": "06:59"
   },
   {
    "id": "k-ansichten-neu",
@@ -3705,7 +3752,7 @@
    "tid": "thread:delegated-task:command%3Amcp%3A66bba472-4409-4e5a-b22f-58183f3dd2b6%3Adelegate-task%3Aa6cbdb6f-fe3a-427e-952e-e8390af073a7",
    "tut": "Vereinheitlicht Eingabefelder mit Vorschlag und Suche",
    "lage": "laeuft",
-   "zuletzt": "06:54"
+   "zuletzt": "06:59"
   },
   {
    "id": "c-astra",
@@ -3713,7 +3760,7 @@
    "titel": "Astra-Kontingent effizient verbrauchen",
    "tid": "75c5da7f-8c86-46a4-9d56-9b12285d88e0",
    "tut": "Astra bei 97 % (27.12. 21:11), Kinder sichern Stand und hören auf; Rest von PDF 0.1.3 macht Opus (Claude-Konto bei 31 %); wartet auf Codex-Reset bis 28.12. 01:00",
-   "lage": "laeuft",
+   "lage": "still",
    "zuletzt": "06:00"
   },
   {
@@ -3723,7 +3770,7 @@
    "titel": "PhotoLab .hcscan-Export + Objekt-Ortho fertig",
    "tid": "thread:delegated-task:command%3Amcp%3A1955e990-84ed-4967-a729-34f8bf102dbc%3Adelegate-task%3A0bac9d2a-26c2-490e-8fa1-36912cc59ab0",
    "tut": "Export des Scan-Pakets (.hcscan) für den Assembler und Orthofoto vom Objekt sind fertig",
-   "lage": "laeuft",
+   "lage": "still",
    "zuletzt": "05:59"
   },
   {
@@ -3744,17 +3791,7 @@
    "tid": "thread:delegated-task:command%3Amcp%3Aeec7e6f7-3976-4d19-bda7-ad5d55c944fd%3Adelegate-task%3A4d889d8d-7477-4df8-8d6e-da888d37a8b7",
    "tut": "Klickt den PDF-Editor für Version 0.1.3 wie ein Mensch durch",
    "lage": "laeuft",
-   "zuletzt": "06:51"
-  },
-  {
-   "id": "k-klicktest-image",
-   "projekt": "pdf",
-   "chef": "c-fernwork",
-   "titel": "Klicktest Image wie ein Mensch",
-   "tid": "thread:delegated-task:command%3Amcp%3A0f5a759a-cb1a-4c9e-a2c7-61f3f1afee4e%3Adelegate-task%3A2d2c3b9d-635d-4f97-bc01-be4454ee945d",
-   "tut": "Klickt den Image-Editor wie ein Nutzer durch (Astra)",
-   "lage": "ruht",
-   "zuletzt": "26.12. 18:57"
+   "zuletzt": "07:00"
   },
   {
    "id": "c-layoutfenster",
@@ -4064,7 +4101,7 @@
    "tid": "thread:delegated-task:command%3Amcp%3A2e0f06e6-31cb-49a8-a092-b9051a6f44b7%3Adelegate-task%3Aeeb149f1-1be1-422c-b415-2f13127fcb00",
    "tut": "Setzt die Linienregel P5+P3 um: Statusleiste und Symbolpunkt",
    "lage": "laeuft",
-   "zuletzt": "06:53"
+   "zuletzt": "06:59"
   },
   {
    "id": "k-e18-schnitt",
@@ -4254,10 +4291,69 @@
    "tut": "Bringt die fertig geschriebenen PhotoLab-Pakete einzeln auf main, danach neuer PDF-Bericht",
    "lage": "still",
    "zuletzt": "01:15"
+  },
+  {
+   "id": "k-pdf014",
+   "projekt": "fw-veroeffentlichung",
+   "chef": "c-fernwork",
+   "titel": "Astra: PDF 0.1.4 fertig und landereif",
+   "tid": "thread:delegated-task:command%3Amcp%3Addefd023-2242-4cc5-968d-4c84b0b91e95%3Adelegate-task%3A77e56eeb-f824-44c3-9db2-470a995aca47",
+   "tut": "Macht PDF 0.1.4 fertig und landereif",
+   "lage": "laeuft",
+   "zuletzt": "04:30"
+  },
+  {
+   "id": "k-image016",
+   "projekt": "fw-veroeffentlichung",
+   "chef": "c-fernwork",
+   "titel": "Astra: Image 0.1.6 gegenlesen und fertig machen",
+   "tid": "thread:delegated-task:command%3Amcp%3Addefd023-2242-4cc5-968d-4c84b0b91e95%3Adelegate-task%3A80591207-39d6-4af0-810c-99e214f7200b",
+   "tut": "Liest Image 0.1.6 gegen und macht es fertig",
+   "lage": "laeuft",
+   "zuletzt": "04:30"
+  },
+  {
+   "id": "k-asm-relief-suche",
+   "projekt": "assembler",
+   "chef": "c-assembler",
+   "titel": "Assembler: Relief aus Scan-Ansichten, zweite Fehlersuche",
+   "tid": "thread:delegated-task:command%3Amcp%3A230a46ae-c1ff-41f5-a7c6-185bf03cd663%3Adelegate-task%3Aasm-relief-suche2-1228-0120",
+   "tut": "Sucht Fehler im Relief aus Scan-Ansichten",
+   "lage": "laeuft",
+   "zuletzt": "04:31"
+  },
+  {
+   "id": "k-asm-relief-pruefung",
+   "projekt": "assembler",
+   "chef": "c-assembler",
+   "titel": "Assembler: Relief-Paket blind prüfen, zwei bekannte Fehler",
+   "tid": "thread:delegated-task:command%3Amcp%3A230a46ae-c1ff-41f5-a7c6-185bf03cd663%3Adelegate-task%3Aasm-relief-pruefung-1228-0600",
+   "tut": "Prüft das Relief-Paket unabhängig und kümmert sich um zwei bekannte Fehler (u. a. Stillstand beim Löcherfüllen)",
+   "lage": "laeuft",
+   "zuletzt": "05:59"
+  },
+  {
+   "id": "k-pl-fast-fertig",
+   "projekt": "photolab",
+   "chef": "c-bsphoto",
+   "titel": "PhotoLab: fast fertige Pakete auf main bringen (Astra)",
+   "tid": "thread:delegated-task:command%3Amcp%3Af6c448b5-a618-45f0-b7d6-6410c06d08c0%3Adelegate-task%3Aabb66681-a98d-49d0-896d-303110055658",
+   "tut": "Bringt fast fertige PhotoLab-Pakete auf main",
+   "lage": "laeuft",
+   "zuletzt": "04:31"
+  },
+  {
+   "id": "k-projects-durchsicht4",
+   "projekt": "projects",
+   "titel": "Projects nächste Version: zweite unabhängige Durchsicht, danach Funde beheben",
+   "tid": "mcp:launch:00d6c1fec0429cf8c35ae400f01e8dcd36abb272cde5b175e9711e0b44cf9c46",
+   "tut": "Prüft Projects unabhängig; 28.12. 04:55 Verlust der zweiten Eingabe bei Gästeterminen bestätigt",
+   "lage": "laeuft",
+   "zuletzt": "04:55"
   }
  ],
  "rechner": {
-  "stand": "2026-12-28T06:55:29+01:00",
+  "stand": "2026-12-28T07:00:52+01:00",
   "maschinen": [
    {
     "id": "laptop",
@@ -4278,16 +4374,15 @@
       "name": "land push gpu kritik zaun kacheln (zaun kacheln)",
       "prio": "vorrang",
       "seit": "06:52",
-      "min": 3
+      "min": 8
      },
      {
-      "label": "klick-weg-bau",
+      "label": "ausschnitt-blatt",
       "art": "Lauf",
       "bereich": "",
-      "name": "klick weg bau",
-      "prio": "vorrang",
-      "seit": "06:54",
-      "min": 1
+      "name": "ausschnitt blatt",
+      "seit": "06:58",
+      "min": 2
      }
     ],
     "wartet": [
@@ -4297,16 +4392,8 @@
       "bereich": "Builder: Layoutvorlagen",
       "name": "layout landung commit",
       "prio": "vorrang",
-      "seit": "06:53",
+      "seit": "06:58",
       "min": 2
-     },
-     {
-      "label": "ausschnitt-blatt",
-      "art": "Lauf",
-      "bereich": "",
-      "name": "ausschnitt blatt",
-      "seit": "06:47",
-      "min": 8
      },
      {
       "label": "pl-astra-klick2",
@@ -4314,7 +4401,8 @@
       "bereich": "PhotoLab",
       "name": "pl astra klick2",
       "prio": "nachrang",
-      "seit": "06:55"
+      "seit": "06:55",
+      "min": 5
      },
      {
       "label": "astra-pdf014-middle-red",
@@ -4322,14 +4410,24 @@
       "bereich": "",
       "name": "astra pdf014 middle red",
       "prio": "nachrang",
-      "seit": "06:55"
+      "seit": "06:55",
+      "min": 5
+     },
+     {
+      "label": "astra-image016-noch3neu",
+      "art": "Lauf",
+      "bereich": "",
+      "name": "astra image016 noch3neu",
+      "prio": "nachrang",
+      "seit": "06:55",
+      "min": 5
      }
     ],
     "plan": [
      {
       "unit": "himmelcad-sccache-waechter",
       "service": "himmelcad-sccache-waechter.service",
-      "wann": "2026-12-28T06:56+01:00",
+      "wann": "2026-12-28T07:01+01:00",
       "wo": "laptop",
       "text": "Geplanter Lauf: himmelcad sccache waechter",
       "gestartet_von": "laptop"
@@ -4359,6 +4457,14 @@
       "gestartet_von": "laptop"
      },
      {
+      "unit": "gross-oeffnen-reihe",
+      "service": "gross-oeffnen-reihe.service",
+      "wann": "2026-12-28T10:26+01:00",
+      "wo": "laptop",
+      "text": "Geplanter Lauf: gross oeffnen reihe",
+      "gestartet_von": "laptop"
+     },
+     {
       "unit": "himmelcad-builder-ui-nightly",
       "service": "himmelcad-builder-ui-nightly.service",
       "wann": "2026-12-29T01:00+01:00",
@@ -4368,10 +4474,10 @@
       "dauer": 60
      }
     ],
-    "load5": 17.54,
-    "ram_frei": 9.3,
+    "load5": 24.66,
+    "ram_frei": 12.7,
     "platte_frei": 26,
-    "auslastung": 2.19,
+    "auslastung": 3.08,
     "zustand": "überlastet",
     "kalender": [
      {
@@ -5004,21 +5110,20 @@
       "name": "land push gpu kritik zaun kacheln (zaun kacheln)",
       "prio": "vorrang",
       "seit": "06:52",
-      "min": 3,
+      "min": 8,
       "s": "2026-12-28T06:52+01:00",
-      "e": "2026-12-28T06:58+01:00",
+      "e": "2026-12-28T07:03+01:00",
       "typ": "laeuft"
      },
      {
-      "label": "klick-weg-bau",
+      "label": "ausschnitt-blatt",
       "art": "Lauf",
       "bereich": "",
-      "name": "klick weg bau",
-      "prio": "vorrang",
-      "seit": "06:54",
-      "min": 1,
-      "s": "2026-12-28T06:54+01:00",
-      "e": "2026-12-28T06:59+01:00",
+      "name": "ausschnitt blatt",
+      "seit": "06:58",
+      "min": 2,
+      "s": "2026-12-28T06:58+01:00",
+      "e": "2026-12-28T07:03+01:00",
       "typ": "laeuft"
      },
      {
@@ -5027,32 +5132,9 @@
       "bereich": "",
       "label": "himmelcad-sccache-waechter",
       "typ": "geplant",
-      "s": "2026-12-28T06:56+01:00",
-      "e": "2026-12-28T07:26+01:00",
+      "s": "2026-12-28T07:01+01:00",
+      "e": "2026-12-28T07:31+01:00",
       "dauer_bekannt": false
-     },
-     {
-      "label": "layout-landung-commit",
-      "art": "Commit-Prüfung",
-      "bereich": "Builder: Layoutvorlagen",
-      "name": "layout landung commit",
-      "prio": "vorrang",
-      "seit": "06:53",
-      "min": 2,
-      "s": "2026-12-28T06:58+01:00",
-      "e": "2026-12-28T07:08+01:00",
-      "typ": "geschaetzt"
-     },
-     {
-      "label": "ausschnitt-blatt",
-      "art": "Lauf",
-      "bereich": "",
-      "name": "ausschnitt blatt",
-      "seit": "06:47",
-      "min": 8,
-      "s": "2026-12-28T06:59+01:00",
-      "e": "2026-12-28T07:04+01:00",
-      "typ": "geschaetzt"
      },
      {
       "art": "",
@@ -5065,14 +5147,27 @@
       "dauer_bekannt": false
      },
      {
+      "label": "layout-landung-commit",
+      "art": "Commit-Prüfung",
+      "bereich": "Builder: Layoutvorlagen",
+      "name": "layout landung commit",
+      "prio": "vorrang",
+      "seit": "06:58",
+      "min": 2,
+      "s": "2026-12-28T07:03+01:00",
+      "e": "2026-12-28T07:13+01:00",
+      "typ": "geschaetzt"
+     },
+     {
       "label": "pl-astra-klick2",
       "art": "Lauf",
       "bereich": "PhotoLab",
       "name": "pl astra klick2",
       "prio": "nachrang",
       "seit": "06:55",
-      "s": "2026-12-28T07:04+01:00",
-      "e": "2026-12-28T07:09+01:00",
+      "min": 5,
+      "s": "2026-12-28T07:03+01:00",
+      "e": "2026-12-28T07:08+01:00",
       "typ": "geschaetzt"
      },
      {
@@ -5082,8 +5177,21 @@
       "name": "astra pdf014 middle red",
       "prio": "nachrang",
       "seit": "06:55",
+      "min": 5,
       "s": "2026-12-28T07:08+01:00",
       "e": "2026-12-28T07:13+01:00",
+      "typ": "geschaetzt"
+     },
+     {
+      "label": "astra-image016-noch3neu",
+      "art": "Lauf",
+      "bereich": "",
+      "name": "astra image016 noch3neu",
+      "prio": "nachrang",
+      "seit": "06:55",
+      "min": 5,
+      "s": "2026-12-28T07:13+01:00",
+      "e": "2026-12-28T07:18+01:00",
       "typ": "geschaetzt"
      },
      {
@@ -5104,6 +5212,16 @@
       "typ": "geplant",
       "s": "2026-12-28T10:00+01:00",
       "e": "2026-12-28T10:30+01:00",
+      "dauer_bekannt": false
+     },
+     {
+      "art": "",
+      "name": "Geplanter Lauf: gross oeffnen reihe",
+      "bereich": "",
+      "label": "gross-oeffnen-reihe",
+      "typ": "geplant",
+      "s": "2026-12-28T10:26+01:00",
+      "e": "2026-12-28T10:56+01:00",
       "dauer_bekannt": false
      },
      {
@@ -5137,7 +5255,7 @@
       "name": "pdf android",
       "prio": "vorrang",
       "seit": "06:51",
-      "min": 4
+      "min": 9
      }
     ],
     "wartet": [],
@@ -5145,7 +5263,7 @@
      {
       "unit": "himmelcad-sccache-waechter",
       "service": "himmelcad-sccache-waechter.service",
-      "wann": "2026-12-28T06:55+01:00",
+      "wann": "2026-12-28T07:01+01:00",
       "wo": "pc",
       "text": "Geplanter Lauf: himmelcad sccache waechter",
       "gestartet_von": "pc"
@@ -5153,7 +5271,7 @@
      {
       "unit": "fernwork-betroffen",
       "service": "fernwork-betroffen.service",
-      "wann": "2026-12-28T06:56+01:00",
+      "wann": "2026-12-28T07:03+01:00",
       "wo": "pc",
       "text": "Geplanter Lauf: fernwork betroffen",
       "gestartet_von": "pc"
@@ -5161,7 +5279,7 @@
      {
       "unit": "git-sicherung-fernwork",
       "service": "git-sicherung-fernwork.service",
-      "wann": "2026-12-28T07:00+01:00",
+      "wann": "2026-12-28T08:00+01:00",
       "wo": "pc",
       "text": "Fernwork: lokale Zweige sichern",
       "gestartet_von": "pc"
@@ -5226,21 +5344,12 @@
       "gestartet_von": "pc"
      }
     ],
-    "load5": 12.41,
-    "ram_frei": 5.3,
-    "platte_frei": 61,
-    "auslastung": 3.1,
+    "load5": 9.53,
+    "ram_frei": 7.9,
+    "platte_frei": 59,
+    "auslastung": 2.38,
     "zustand": "überlastet",
     "kalender": [
-     {
-      "art": "Lauf",
-      "bereich": "",
-      "name": "public export bauen",
-      "s": "2026-12-27T12:54+01:00",
-      "e": "2026-12-27T12:57+01:00",
-      "typ": "fertig",
-      "rot": true
-     },
      {
       "art": "Lauf",
       "bereich": "",
@@ -6282,9 +6391,9 @@
       "name": "pdf android",
       "prio": "vorrang",
       "seit": "06:51",
-      "min": 4,
+      "min": 9,
       "s": "2026-12-28T06:51+01:00",
-      "e": "2026-12-28T07:12+01:00",
+      "e": "2026-12-28T07:13+01:00",
       "typ": "laeuft"
      },
      {
@@ -6293,8 +6402,8 @@
       "bereich": "",
       "label": "himmelcad-sccache-waechter",
       "typ": "geplant",
-      "s": "2026-12-28T06:55+01:00",
-      "e": "2026-12-28T07:25+01:00",
+      "s": "2026-12-28T07:01+01:00",
+      "e": "2026-12-28T07:31+01:00",
       "dauer_bekannt": false
      },
      {
@@ -6303,8 +6412,8 @@
       "bereich": "",
       "label": "fernwork-betroffen",
       "typ": "geplant",
-      "s": "2026-12-28T06:56+01:00",
-      "e": "2026-12-28T07:26+01:00",
+      "s": "2026-12-28T07:03+01:00",
+      "e": "2026-12-28T07:33+01:00",
       "dauer_bekannt": false
      },
      {
@@ -6313,8 +6422,8 @@
       "bereich": "",
       "label": "git-sicherung-fernwork",
       "typ": "geplant",
-      "s": "2026-12-28T07:00+01:00",
-      "e": "2026-12-28T07:30+01:00",
+      "s": "2026-12-28T08:00+01:00",
+      "e": "2026-12-28T08:30+01:00",
       "dauer_bekannt": false
      },
      {
@@ -6403,70 +6512,46 @@
     "rolle": "HimmelCAD in der Cloud: Prüfungen vor dem Landen und UI-Tests. Hat einen eigenen Platz nur für Landungen.",
     "laeuft": [
      {
+      "label": "assembler-rpf2",
+      "art": "Lauf",
+      "bereich": "",
+      "name": "assembler rpf2",
+      "platz": "1"
+     },
+     {
       "label": "kritik-pixel-typ",
       "art": "Lauf",
       "bereich": "",
       "name": "kritik pixel typ",
+      "min": 1,
       "platz": "4"
      },
-     {
-      "label": "k0231-fuell-rust-voll",
-      "art": "Lauf",
-      "bereich": "",
-      "name": "k0231 fuell rust voll",
-      "min": 1,
-      "platz": "1"
-     },
-     {
-      "label": "ui-k0230-oeffnen-stueck-58aff2",
-      "art": "UI-Test",
-      "bereich": "",
-      "name": "k0230 oeffnen stueck",
-      "min": 3,
-      "platz": "2"
-     },
-     {
-      "label": "ui-k0228-auswahl-tempo-491cb1",
-      "art": "UI-Test",
-      "bereich": "Builder: Fixes aus deiner Kritik",
-      "name": "k0228 auswahl tempo",
-      "min": 6,
-      "platz": "3"
-     }
-    ],
-    "wartet": [
      {
       "label": "ui-e18-punktsymbole-6bc51e",
       "art": "UI-Test",
       "bereich": "Builder",
       "name": "e18 punktsymbole",
-      "min": 13
+      "min": 2,
+      "platz": "2"
      },
      {
       "label": "k0231-replace-kern",
       "art": "Lauf",
       "bereich": "",
       "name": "k0231 replace kern",
-      "min": 2
+      "min": 2,
+      "platz": "3"
      }
     ],
+    "wartet": [],
     "plan": [],
-    "load5": 34.91,
-    "ram_frei": 34.1,
-    "platte_frei": 37,
-    "auslastung": 2.18,
+    "load5": 33.28,
+    "ram_frei": 38.5,
+    "platte_frei": 36,
+    "auslastung": 2.08,
     "zustand": "überlastet",
     "plaetze": 3,
     "kalender": [
-     {
-      "art": "Lauf",
-      "bereich": "",
-      "name": "assembler vor neon15",
-      "s": "2026-12-27T12:54+01:00",
-      "e": "2026-12-27T12:59+01:00",
-      "typ": "fertig",
-      "rot": true
-     },
      {
       "art": "Lauf",
       "bereich": "",
@@ -10425,57 +10510,49 @@
       "rot": true
      },
      {
-      "label": "ui-k0228-auswahl-tempo-491cb1",
+      "art": "UI-Test",
+      "bereich": "",
+      "name": "kritik ausschnitt",
+      "s": "2026-12-28T06:48+01:00",
+      "e": "2026-12-28T06:59+01:00",
+      "typ": "fertig",
+      "rot": true
+     },
+     {
       "art": "UI-Test",
       "bereich": "Builder: Fixes aus deiner Kritik",
       "name": "k0228 auswahl tempo",
-      "min": 6,
-      "platz": "3",
       "s": "2026-12-28T06:49+01:00",
-      "e": "2026-12-28T07:00+01:00",
-      "typ": "laeuft"
+      "e": "2026-12-28T06:58+01:00",
+      "typ": "fertig"
      },
      {
-      "label": "ui-k0230-oeffnen-stueck-58aff2",
       "art": "UI-Test",
       "bereich": "",
       "name": "k0230 oeffnen stueck",
-      "min": 3,
-      "platz": "2",
       "s": "2026-12-28T06:52+01:00",
-      "e": "2026-12-28T07:03+01:00",
-      "typ": "laeuft"
+      "e": "2026-12-28T06:58+01:00",
+      "typ": "fertig"
      },
      {
-      "label": "k0231-fuell-rust-voll",
       "art": "Lauf",
       "bereich": "",
       "name": "k0231 fuell rust voll",
-      "min": 1,
-      "platz": "1",
       "s": "2026-12-28T06:54+01:00",
-      "e": "2026-12-28T06:58+01:00",
-      "typ": "laeuft"
-     },
-     {
-      "label": "kritik-pixel-typ",
-      "art": "Lauf",
-      "bereich": "",
-      "name": "kritik pixel typ",
-      "platz": "4",
-      "s": "2026-12-28T06:55+01:00",
-      "e": "2026-12-28T06:58+01:00",
-      "typ": "laeuft"
+      "e": "2026-12-28T07:00+01:00",
+      "typ": "fertig",
+      "rot": true
      },
      {
       "label": "ui-e18-punktsymbole-6bc51e",
       "art": "UI-Test",
       "bereich": "Builder",
       "name": "e18 punktsymbole",
-      "min": 13,
+      "min": 2,
+      "platz": "2",
       "s": "2026-12-28T06:58+01:00",
       "e": "2026-12-28T07:09+01:00",
-      "typ": "geschaetzt"
+      "typ": "laeuft"
      },
      {
       "label": "k0231-replace-kern",
@@ -10483,9 +10560,31 @@
       "bereich": "",
       "name": "k0231 replace kern",
       "min": 2,
+      "platz": "3",
       "s": "2026-12-28T06:58+01:00",
       "e": "2026-12-28T07:06+01:00",
-      "typ": "geschaetzt"
+      "typ": "laeuft"
+     },
+     {
+      "label": "kritik-pixel-typ",
+      "art": "Lauf",
+      "bereich": "",
+      "name": "kritik pixel typ",
+      "min": 1,
+      "platz": "4",
+      "s": "2026-12-28T06:59+01:00",
+      "e": "2026-12-28T07:03+01:00",
+      "typ": "laeuft"
+     },
+     {
+      "label": "assembler-rpf2",
+      "art": "Lauf",
+      "bereich": "",
+      "name": "assembler rpf2",
+      "platz": "1",
+      "s": "2026-12-28T07:00+01:00",
+      "e": "2026-12-28T07:08+01:00",
+      "typ": "laeuft"
      }
     ]
    },
@@ -10503,30 +10602,30 @@
     "rolle": "Fernwork- und Projects-Tests, dazu einige HimmelCAD-Plätze. Testkonto ohne Kosten, Oracle kann sie jederzeit einziehen.",
     "laeuft": [
      {
-      "label": "ui-kritik-ausschnitt-f58b49",
-      "art": "UI-Test",
+      "label": "kritik-ausschnitt-rust",
+      "art": "Lauf",
       "bereich": "",
-      "name": "kritik ausschnitt",
-      "min": 7
+      "name": "kritik ausschnitt rust",
+      "min": 1
      }
     ],
     "wartet": [],
     "plan": [],
-    "load5": 12.09,
-    "ram_frei": 22.2,
-    "platte_frei": 14,
-    "auslastung": 0.76,
+    "load5": 13.42,
+    "ram_frei": 21.9,
+    "platte_frei": 13,
+    "auslastung": 0.84,
     "zustand": "ausgelastet",
     "projects_frei": "2 von 3",
     "kalender": [
      {
-      "label": "ui-kritik-ausschnitt-f58b49",
-      "art": "UI-Test",
+      "label": "kritik-ausschnitt-rust",
+      "art": "Lauf",
       "bereich": "",
-      "name": "kritik ausschnitt",
-      "min": 7,
-      "s": "2026-12-28T06:48+01:00",
-      "e": "2026-12-28T07:35+01:00",
+      "name": "kritik ausschnitt rust",
+      "min": 1,
+      "s": "2026-12-28T06:59+01:00",
+      "e": "2026-12-28T07:07+01:00",
       "typ": "laeuft"
      }
     ]
@@ -10554,7 +10653,7 @@
     ],
     "wartet": [],
     "plan": [],
-    "ram_frei": 3.0,
+    "ram_frei": 3.6,
     "platte_frei": 6,
     "zustand": "belegt",
     "belegt": "Projects-Release (Claude): Update-Fix PDF, am Ende wieder deinstalliert. Seit 06:53 bis 07:15",
@@ -10578,9 +10677,9 @@
   ],
   "landezug": {
    "spitze": "kritik-zaun-kacheln",
-   "seit": 35,
+   "seit": 40,
    "pruefung": 1,
-   "wartend": 14,
+   "wartend": 15,
    "prueft": [
     "kritik-zaun-kacheln"
    ]
