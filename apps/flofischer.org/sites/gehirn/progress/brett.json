@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-28T21:00:36+01:00",
+ "stand": "2026-12-28T21:16:41+01:00",
  "env": "11f2da0d-e3f1-4e3b-9ff9-58f1ba7e359a",
  "repos": [
   {
@@ -108,14 +108,6 @@
    "erklaerung": "Builder 0.2.30 ist seit dem 27.12. gegen 12:52 online, mit neuem Layoutfenster und der Korrektur am Import-Manager. Du testest sie heute. Alles, was hier hängt, ist noch offen oder kam erst danach. Gebaut wird die nächste Version nicht von selbst, sondern erst, wenn du es sagst (deine Ansage vom 26.12. 18:08)."
   },
   {
-   "id": "img016",
-   "projekt": "pdf",
-   "titel": "Image 0.1.6",
-   "wann": "nach Image 0.1.5, noch kein Termin",
-   "reihe": 3,
-   "erklaerung": "Nächste Version des Bildeditors Image. Sie kommt nach 0.1.5, das am 27.12. veröffentlicht wurde. Noch kein Termin."
-  },
-  {
    "id": "p0107",
    "projekt": "projects",
    "titel": "Projects 0.1.107 (nächste Version, Rückfragen und Versandfehler)",
@@ -138,6 +130,14 @@
    "wann": "noch kein Termin",
    "reihe": 2,
    "erklaerung": "Die nächste Version des PDF-Editors nach 0.1.3. Hier landen alle Punkte, die in 0.1.3 noch nicht fertig geworden sind. Stand 28.12.: PDF 0.1.3 ist online, 0.1.4 wird vorbereitet."
+  },
+  {
+   "id": "img017",
+   "projekt": "pdf",
+   "titel": "Image 0.1.7 (nach Image 0.1.6, noch kein Termin)",
+   "wann": "noch kein Termin",
+   "reihe": 3,
+   "erklaerung": "Nächste Version des Bildeditors berg:work Image nach 0.1.6."
   }
  ],
  "items": [
@@ -1395,7 +1395,7 @@
    "tid": "4d140322-f176-47e0-a392-14b97bf2fc55",
    "notiz": "Dein Auftrag 24.12. 13:13; drei Nachbau-Agenten ab 24.12. 13:21; kein neuerer Stand seit 24.12.",
    "erklaerung": "Du hast um 13:13 vorgeschlagen, dass Subagents ein paar Pläne aus deinen Geigerunterlagen im Builder nachzeichnen, um noch Fehler zu finden. Das soll starten, sobald alles für die Testversion drin ist, weil du erst morgen wieder zum Testen kommst. Stand: noch nicht begonnen.",
-   "geprueft": "2026-12-28T08:21+01:00"
+   "geprueft": "2026-12-28T21:16+01:00"
   },
   {
    "id": "pdf-strgb",
@@ -1404,7 +1404,7 @@
    "status": "arbeit",
    "erklaerung": "Im PDF-Editor gehen nach Strg+B die ersten getippten Buchstaben verloren. Der erste Fix hat den Test nicht bestanden (28 von 39 Durchläufen in Ordnung), eine Korrektur ist schon da. Bis 17 Uhr sind noch zwei vorgezogene Testläufe erlaubt, bleibt er rot, hält der Editor Tasten kurz zurück. Bis dahin nach Strg+B kurz warten, bevor du weitertippst.",
    "notiz": "Messung nach den Fixes lief am 26.12. 20:58; Ergebnis steht noch aus, kein neuerer Stand seit 26.12.",
-   "geprueft": "2026-12-28T08:21+01:00"
+   "geprueft": "2026-12-28T21:16+01:00"
   },
   {
    "id": "b-flaechenschwerpunkt",
@@ -1442,7 +1442,7 @@
    "tid": "7b0e2b9b-2801-4b95-a2a9-95c9f6cc6b59",
    "notiz": "24.12. 17:09 gemeldet; Korrektur geschrieben, offen: gelöschter Ausschnitt lässt Rahmen in der Draufsicht; kein neuerer Stand seit 24.12.",
    "erklaerung": "Hast du auf dem Blatt in den Plan geklickt und Entf gedrückt, verschwand nur das Bild, der leere Rahmen blieb, und im PDF fehlte der Plan. Jetzt wählt ein Klick Rahmen, Bild und Namen zusammen, Entf nimmt alles weg und Strg+Z bringt alles zurück. Die Änderung ist geschrieben und wartet auf den Commit.",
-   "geprueft": "2026-12-28T08:21+01:00"
+   "geprueft": "2026-12-28T21:16+01:00"
   },
   {
    "id": "pdf-wortabstand",
@@ -1450,7 +1450,7 @@
    "titel": "Wortabstände verschwinden bei Fett oder Enter",
    "status": "arbeit",
    "erklaerung": "In manchen PDFs klebt die ganze Zeile zusammen, wenn man ein Wort fett macht oder Enter drückt, auch in der gespeicherten Datei. Das fand der Rundgang mit elf echten PDFs. Der Fehler ist verteilt und wird zuerst behoben. Bis dahin nach Fett oder Enter die Zeile prüfen, Strg+Z hilft.",
-   "geprueft": "2026-12-28T08:21+01:00"
+   "geprueft": "2026-12-28T21:16+01:00"
   },
   {
    "id": "pdf-enterfett",
@@ -1459,7 +1459,7 @@
    "status": "arbeit",
    "erklaerung": "Bei Enter in einer Textzeile rutscht die alte Zeile etwas nach unten, und Fett geht manchmal verloren. Außerdem wurde einmal eine ganze Zeile fett, obwohl nur ein Wort geändert wurde. Beides ist verteilt und wird behoben.",
    "notiz": "Ausgangszahl vor den Fixes (24.12. 20:58): Enter in einer Zeile 9 von 181 Fällen ohne Fehler, 0 von 91 PDFs fehlerfrei; Stand 26.12. 22:52: Enter mitten im Text liegt neue Zeile noch auf dem Text darunter",
-   "geprueft": "2026-12-28T08:21+01:00"
+   "geprueft": "2026-12-28T21:16+01:00"
   },
   {
    "id": "pdf-formspeichern",
@@ -1467,7 +1467,7 @@
    "titel": "PDF lässt sich nach Text in neuer Form nicht speichern",
    "status": "arbeit",
    "erklaerung": "Eine PDF ließ sich nicht mehr speichern, nachdem Text in eine neue Form geschrieben wurde. Dazu kommen kleinere Fehler: Strg+Z springt auf Seite 1, und die Schrift in neuen Textfeldern ist beim Tippen fast unsichtbar hellgrau. Alles ist verteilt, danach wird der Rundgang wiederholt.",
-   "geprueft": "2026-12-28T08:21+01:00"
+   "geprueft": "2026-12-28T21:16+01:00"
   },
   {
    "id": "b-masskette-wandern",
@@ -1480,7 +1480,7 @@
    "tid": "4d140322-f176-47e0-a392-14b97bf2fc55",
    "notiz": "Fehler gab es schon in 0.2.22, fällt auf, seit „Dimension sides“ an jede Seite eine Kette setzt; Fix wurde am 24.12. gebaut; kein neuerer Stand seit 24.12.",
    "erklaerung": "Bei Maßketten an mehreren Seiten verrutschen die Ketten. Jede Maßlinie soll künftig ihren Abstand zu ihrer eigenen Seite behalten. Der Fehler ist nicht neu, fiel aber erst jetzt auf. Die Korrektur wird gebaut.",
-   "geprueft": "2026-12-28T08:21+01:00"
+   "geprueft": "2026-12-28T21:16+01:00"
   },
   {
    "id": "b-hoehenlinien",
@@ -1493,7 +1493,7 @@
    "tid": "4d140322-f176-47e0-a392-14b97bf2fc55",
    "notiz": "24.12. 19:00 Fix gelandet, Gegenprobe mit altem Code hängt; kein Klicklauf; kein neuerer Stand seit 24.12.",
    "erklaerung": "Beim Erzeugen von Höhenlinien blieb das Programm hängen, wenn ein Punkt genau auf einer Höhe lag. Ebene Stellen und Grate genau auf der Höhe bekommen ihre Linie jetzt genau einmal, auch falsch herum laufende Linien sind behoben. Der Chef hat es nur mit Rechnungen belegt, nicht durch Klicken im Programm.",
-   "geprueft": "2026-12-28T08:21+01:00"
+   "geprueft": "2026-12-28T21:16+01:00"
   },
   {
    "id": "b-vermesspunkt",
@@ -2991,7 +2991,7 @@
   },
   {
    "id": "img-wiederherstellen",
-   "vor": "img016",
+   "vor": "img017",
    "projekt": "pdf",
    "ebene": 1,
    "titel": "Image: nach Absturz wiederhergestelltes sehr großes Bild zeigt die eigenen Änderungen erst nach dem Zoomen",
@@ -3193,9 +3193,9 @@
    "status": "geplant",
    "wer": "Punktwolken-Funktionen von Grund auf neu (mit Florian)",
    "tid": "mcp:60add86c-49f5-47df-877b-1e93d2a811f7",
-   "notiz": "28.12. 20:57 du: Ansicht wirkt überladen; Bild soll frei bleiben, höchstens Zoom auf die Stelle, ausgewählt wird in der Liste der möglichen Fixes rechts. 28.12. 20:59 Chef: so umgebaut (Issue anklicken, Fixes klappen auf, Fix anklicken zeigt Änderung vorher gestrichelt/nachher gelb, Zeile für alle gleichen Stellen); ein Loch ist kein Fehler und steht nicht in der Liste, beim Mesh meist leer; technische Fehler: eindeutige (doppeltes Dreieck) sind unser Fehler, nicht eindeutige (Durchdringung) kommen ins Aufräumen. Gebaut wird noch nichts",
+   "notiz": "28.12. 20:57 du: Ansicht wirkt überladen; Bild soll frei bleiben, ausgewählt wird in der Liste rechts. 20:59 Chef: umgebaut (Issue anklicken, Fixes klappen auf, Vorher/Nachher im Bild); Löcher sind kein Fehler; eindeutige technische Fehler (doppeltes Dreieck) sind unser Fehler, nicht eindeutige kommen ins Aufräumen. 21:11 du: Issues und Fixes dürfen nicht getrennt sein; bei Issues wählst du pro Issue deinen bevorzugten Fix (z. B. pro Bruchkante), bei „Quick fix“ wählst du zwischen allgemeinen Regeln, die alle Issues auf einmal lösen (z. B. Punkte im Lageabstand x ignorieren). 21:14 du: jede Quick-fix-Option löst alle Issues, kann ein Bündel verschiedener Fixes sein; es braucht einen guten Ranking-Algorithmus. Chef baut dafür schwierigere Testfälle. Gebaut wird noch nichts",
    "erklaerung": "Im Fenster zum Erzeugen von Oberflächen soll man Fehler wie sich kreuzende Bruchkanten direkt im Bild beheben, mit Vorschau vor dem Klick. Dabei wurde ein echter Fehler gefunden: Der Knopf This löscht heute Wolkenpunkte an allen Bruchkanten statt nur an der gewählten. Der Fehler steht auf der Merkliste, gebaut wird noch nichts.",
-   "geprueft": "2026-12-28T21:00+01:00"
+   "geprueft": "2026-12-28T21:16+01:00"
   }
  ],
  "fragen": [
@@ -3653,7 +3653,7 @@
    "tut": "Version 0.2.30 vom großen Klicktest freigegeben; Windows-Ergebnis gegen 12:50 erwartet, Platz am PC ab 12:45, Windows bis 13:10 reserviert. Danach Veröffentlichung und Telegram-Nachricht an dich",
    "lage": "laeuft",
    "wartet": "Landungen, dann 0.2.22",
-   "zuletzt": "20:53"
+   "zuletzt": "21:01"
   },
   {
    "id": "k-import",
@@ -3738,7 +3738,7 @@
    "titel": "BUILDER UMBAU",
    "tid": "7b0e2b9b-2801-4b95-a2a9-95c9f6cc6b59",
    "tut": "Umbau von Zielen und Fangen seit 27.12. 14:08 auf main (nicht in 0.2.30); Vergleich alt/neu läuft wegen vier zuerst roter Prüfungen",
-   "lage": "laeuft",
+   "lage": "still",
    "wartet": "Zweiter Durchlauf 19:07: 3762 Prüfungen, nur eine rot (weißer Ausschnitt im neuen Layout, Klärung bis 22:30); Windows-Prüfung heute Nacht",
    "zuletzt": "20:06"
   },
@@ -3801,7 +3801,7 @@
    "tut": "PC früher frei: Image 0.1.5 wird gebaut, sobald Prüfungen grün und Stand auf main; bis dahin Probebau für ältere Linux-Systeme (nur Vergleich, nichts veröffentlicht)",
    "lage": "laeuft",
    "wartet": "Kinder",
-   "zuletzt": "21:00"
+   "zuletzt": "21:15"
   },
   {
    "id": "k-text",
@@ -3834,7 +3834,7 @@
    "tut": "Export ohne private Daten prüfen",
    "lage": "laeuft",
    "wartet": "Export-Lauf, deine Antworten",
-   "zuletzt": "21:00"
+   "zuletzt": "21:13"
   },
   {
    "id": "k-fwumbau",
@@ -3845,7 +3845,7 @@
    "tut": "Acht Messläufe warten auf Oracle (Absturz, Speichern, große Karte)",
    "lage": "laeuft",
    "wartet": "",
-   "zuletzt": "20:58"
+   "zuletzt": "21:08"
   },
   {
    "id": "c-projects",
@@ -3866,7 +3866,7 @@
    "tut": "Verteiler hält den PC für besetzt wegen zwei zurückgehaltener Aufgaben in der Schlange; sucht, wo er das zählt",
    "lage": "laeuft",
    "wartet": "",
-   "zuletzt": "20:59"
+   "zuletzt": "21:13"
   },
   {
    "id": "k-winpruefer",
@@ -3972,8 +3972,8 @@
    "titel": "bergwork.app neu nach W2",
    "tid": "thread:delegated-task:command%3Amcp%3A4e317c1f-a505-4b95-a5b7-e9d0c6eff09f%3Adelegate-task%3A78b344c9-c1e6-4f21-a4a9-f226ac3ffb18",
    "tut": "bergwork.app neu nach W2 umziehen",
-   "lage": "still",
-   "zuletzt": "19:36"
+   "lage": "laeuft",
+   "zuletzt": "21:13"
   },
   {
    "id": "k-pdfmobil",
@@ -3993,7 +3993,7 @@
    "tid": "thread:delegated-task:command%3Amcp%3Af6e2a8ee-55a8-41c4-9fce-9caef23d194d%3Adelegate-task%3A82f82c74-4fb5-4ead-a9f0-81ce4f4e9cf6",
    "tut": "Release-Pipeline für PDF, Image und Android",
    "lage": "laeuft",
-   "zuletzt": "20:58"
+   "zuletzt": "21:14"
   },
   {
    "id": "c-bauteilplan",
@@ -4060,8 +4060,8 @@
    "titel": "Astra-Kontingent effizient verbrauchen",
    "tid": "75c5da7f-8c86-46a4-9d56-9b12285d88e0",
    "tut": "Astra bei 97 % (27.12. 21:11), Kinder sichern Stand und hören auf; Rest von PDF 0.1.3 macht Opus (Claude-Konto bei 31 %); wartet auf Codex-Reset bis 28.12. 01:00",
-   "lage": "still",
-   "zuletzt": "19:30"
+   "lage": "laeuft",
+   "zuletzt": "21:00"
   },
   {
    "id": "k-hcscan",
@@ -4091,7 +4091,7 @@
    "tid": "thread:delegated-task:command%3Amcp%3Aeec7e6f7-3976-4d19-bda7-ad5d55c944fd%3Adelegate-task%3A4d889d8d-7477-4df8-8d6e-da888d37a8b7",
    "tut": "Klickt den PDF-Editor für Version 0.1.3 wie ein Mensch durch",
    "lage": "laeuft",
-   "zuletzt": "21:00"
+   "zuletzt": "21:12"
   },
   {
    "id": "c-layoutfenster",
@@ -4200,7 +4200,7 @@
    "titel": "Astra: Image, Reste nach dem Release",
    "tid": "thread:delegated-task:command%3Amcp%3A10c73217-d59b-4b8e-a1d7-6425325832d5%3Adelegate-task%3A096bbbff-9bcb-4a6e-af0a-1cca3acf2bba",
    "tut": "Erledigt Reste im Image-Editor nach dem Release",
-   "lage": "still",
+   "lage": "ruht",
    "zuletzt": "27.12. 21:08"
   },
   {
@@ -4312,7 +4312,7 @@
    "tid": "thread:delegated-task:command%3Amcp%3Ad95cf53a-3373-4eb7-8d6f-1cd9293b352e%3Adelegate-task%3Ae18-schnitt-1",
    "tut": "Schnittmuster an der Viewing Box ruhig und richtig ausgerichtet",
    "lage": "laeuft",
-   "zuletzt": "20:49"
+   "zuletzt": "21:13"
   },
   {
    "id": "k-szene-viewport",
@@ -4352,7 +4352,7 @@
    "tut": "Denkt mit dir die Punktwolken-Funktionen neu durch (Trennen und Ableiten), gebaut wird noch nichts",
    "lage": "laeuft",
    "wartet": "Deine 3 Antworten",
-   "zuletzt": "20:59"
+   "zuletzt": "21:14"
   },
   {
    "id": "k-e18-bibliothek",
@@ -4460,7 +4460,7 @@
    "titel": "#437 Projects nächste Version: Notiz-Sprung nach dem Start, gleichzeitiges Umbenennen",
    "tid": "mcp:launch:a9b07579538505c2c9e0ce88d89a9206f81b0b6bc3cd42ece23b47b89b1431e8",
    "tut": "Prüft Notiz-Sprung nach dem Start und gleichzeitiges Umbenennen, auch wenn Name oder Nummer des Kollegen schon während des Tippens eintrifft; erste Gegenprobe läuft auf Oracle",
-   "lage": "still",
+   "lage": "ruht",
    "zuletzt": "27.12. 21:12"
   },
   {
@@ -4511,7 +4511,7 @@
    "tid": "thread:delegated-task:command%3Amcp%3Addefd023-2242-4cc5-968d-4c84b0b91e95%3Adelegate-task%3A80591207-39d6-4af0-810c-99e214f7200b",
    "tut": "Liest Image 0.1.6 gegen und macht es fertig",
    "lage": "laeuft",
-   "zuletzt": "20:57"
+   "zuletzt": "21:01"
   },
   {
    "id": "k-asm-relief-suche",
@@ -4570,7 +4570,7 @@
    "tid": "thread:delegated-task:command%3Amcp%3Af5335d99-19b5-40a7-9ca5-ff7228c0b67e%3Adelegate-task%3Aec61c505-77e2-403e-baeb-7e47b1cee0a1",
    "tut": "Ausschnitte im Layoutfenster nehmen die Punktwolke mit, maximal hübsch gerastert, am Blatt und im PDF gleich",
    "lage": "laeuft",
-   "zuletzt": "20:46"
+   "zuletzt": "21:13"
   },
   {
    "id": "k-graue-eintraege",
@@ -4580,7 +4580,7 @@
    "tid": "thread:delegated-task:command%3Amcp%3Af5335d99-19b5-40a7-9ca5-ff7228c0b67e%3Adelegate-task%3Af14b0ee8-29f4-45b4-b65f-380f9610be72",
    "tut": "Zwischenstand sichern, Höhenlinien mit sofortiger Vorschau, Archivieren und Kopieren an die Originalkoordinaten; überflüssige Einträge fallen weg",
    "lage": "laeuft",
-   "zuletzt": "20:38"
+   "zuletzt": "21:04"
   },
   {
    "id": "k-darstellung-entwurf",
@@ -4610,7 +4610,7 @@
    "tid": "thread:delegated-task:command%3Amcp%3Af5335d99-19b5-40a7-9ca5-ff7228c0b67e%3Adelegate-task%3A451f114d-e5de-4cac-9814-cffd04efc6a7",
    "tut": "Schnitte und gespeicherte Ansichten bekommen im Plan ihre Linie, Pfeile und den Namen; anklickbar, fangbar, ausblendbar wie eine Linie",
    "lage": "laeuft",
-   "zuletzt": "20:48"
+   "zuletzt": "21:14"
   },
   {
    "id": "k-android-knoepfe",
@@ -4619,7 +4619,7 @@
    "titel": "Astra: Android-Knöpfe von berg:work PDF",
    "tid": "thread:delegated-task:command%3Amcp%3A8edd0ca5-5da5-424b-9b0a-0fb021e46ef3%3Adelegate-task%3Aeb2d9bbd-6fb7-40e6-8093-47fd02b93ffe",
    "tut": "Prüft alle übrigen Knöpfe der Android-App von berg:work PDF und behebt kleine Fehler gleich",
-   "lage": "laeuft",
+   "lage": "still",
    "zuletzt": "20:12"
   },
   {
@@ -4644,7 +4644,7 @@
   }
  ],
  "rechner": {
-  "stand": "2026-12-28T21:00:16+01:00",
+  "stand": "2026-12-28T21:15:51+01:00",
   "maschinen": [
    {
     "id": "laptop",
@@ -4657,17 +4657,7 @@
      "Intel HD 630 + Quadro M2200"
     ],
     "rolle": "Dein Arbeitsrechner. Entwicklung, alles mit Grafikkarte oder Browser, UI-Tests im unsichtbaren Fenster, Tempo-Messungen.",
-    "laeuft": [
-     {
-      "label": "astra-image016-stream",
-      "art": "Lauf",
-      "bereich": "",
-      "name": "astra image016 stream",
-      "prio": "vorrang",
-      "seit": "20:59",
-      "min": 1
-     }
-    ],
+    "laeuft": [],
     "wartet": [
      {
       "label": "disk-guard balance",
@@ -4675,7 +4665,7 @@
       "bereich": "Plattenpflege",
       "name": "disk guard balance",
       "seit": "20:12",
-      "min": 48,
+      "min": 63,
       "reserviert": true
      }
     ],
@@ -4683,19 +4673,27 @@
      {
       "unit": "himmelcad-sccache-waechter",
       "service": "himmelcad-sccache-waechter.service",
-      "wann": "2026-12-28T21:00+01:00",
+      "wann": "2026-12-28T21:16+01:00",
       "wo": "laptop",
       "text": "Geplanter Lauf: himmelcad sccache waechter",
       "gestartet_von": "laptop"
      },
      {
+      "unit": "himmelcad-render-karte",
+      "service": "himmelcad-render-karte.service",
+      "wann": "2026-12-28T21:24+01:00",
+      "wo": "laptop",
+      "text": "Geplanter Lauf: himmelcad render karte",
+      "gestartet_von": "laptop",
+      "dauer": 60
+     },
+     {
       "unit": "himmelcad-landetempo",
       "service": "himmelcad-landetempo.service",
-      "wann": "2026-12-28T21:06+01:00",
+      "wann": "2026-12-28T22:06+01:00",
       "wo": "laptop",
       "text": "Geplanter Lauf: himmelcad landetempo",
-      "gestartet_von": "laptop",
-      "dauer": 1
+      "gestartet_von": "laptop"
      },
      {
       "unit": "himmelcad-builder-ui-nightly",
@@ -4795,11 +4793,11 @@
       "gestartet_von": "laptop"
      }
     ],
-    "load5": 2.99,
-    "ram_frei": 15.9,
-    "platte_frei": 21,
-    "auslastung": 0.37,
-    "zustand": "frei",
+    "load5": 8.17,
+    "ram_frei": 13.3,
+    "platte_frei": 22,
+    "auslastung": 1.02,
+    "zustand": "ausgelastet",
     "kalender": [
      {
       "art": "Lauf",
@@ -5731,26 +5729,24 @@
       "typ": "fertig"
      },
      {
-      "label": "astra-image016-stream",
-      "art": "Lauf",
-      "bereich": "",
-      "name": "astra image016 stream",
-      "prio": "vorrang",
-      "seit": "20:59",
-      "min": 1,
-      "s": "2026-12-28T20:59+01:00",
-      "e": "2026-12-28T21:03+01:00",
-      "typ": "laeuft"
-     },
-     {
       "art": "",
       "name": "Geplanter Lauf: himmelcad sccache waechter",
       "bereich": "",
       "label": "himmelcad-sccache-waechter",
       "typ": "geplant",
-      "s": "2026-12-28T21:00+01:00",
-      "e": "2026-12-28T21:30+01:00",
+      "s": "2026-12-28T21:16+01:00",
+      "e": "2026-12-28T21:46+01:00",
       "dauer_bekannt": false
+     },
+     {
+      "art": "",
+      "name": "Geplanter Lauf: himmelcad render karte",
+      "bereich": "",
+      "label": "himmelcad-render-karte",
+      "typ": "geplant",
+      "s": "2026-12-28T21:24+01:00",
+      "e": "2026-12-28T22:24+01:00",
+      "dauer_bekannt": true
      },
      {
       "art": "",
@@ -5758,9 +5754,9 @@
       "bereich": "",
       "label": "himmelcad-landetempo",
       "typ": "geplant",
-      "s": "2026-12-28T21:06+01:00",
-      "e": "2026-12-28T21:07+01:00",
-      "dauer_bekannt": true
+      "s": "2026-12-28T22:06+01:00",
+      "e": "2026-12-28T22:36+01:00",
+      "dauer_bekannt": false
      },
      {
       "art": "",
@@ -5897,22 +5893,22 @@
     "rolle": "Läuft immer. Nachtläufe, Rust-Builds, Landungen über die Flotte, Brücke zu den Oracle-Maschinen, Autodeploy der Websites.",
     "laeuft": [
      {
-      "label": "pdf-win",
+      "label": "public-export-bauen",
       "art": "Lauf",
-      "bereich": "PDF-Editor",
-      "name": "pdf win",
-      "prio": "vorrang",
-      "seit": "20:58",
-      "min": 2
+      "bereich": "",
+      "name": "public export bauen",
+      "prio": "nachrang",
+      "seit": "21:12",
+      "min": 3
      },
      {
-      "label": "pdf-android-vor",
+      "label": "pdf-android",
       "art": "Lauf",
       "bereich": "PDF-Editor",
-      "name": "pdf android vor",
+      "name": "pdf android",
       "prio": "vorrang",
-      "seit": "20:39",
-      "min": 21
+      "seit": "21:13",
+      "min": 2
      }
     ],
     "wartet": [
@@ -5922,7 +5918,7 @@
       "bereich": "Plattenpflege",
       "name": "disk guard balance",
       "seit": "11:36",
-      "min": 564,
+      "min": 579,
       "reserviert": true
      },
      {
@@ -5932,17 +5928,7 @@
       "name": "projects neutral rust",
       "prio": "nachrang",
       "seit": "19:13",
-      "min": 107,
-      "reserviert": true
-     },
-     {
-      "label": "public-export-bauen",
-      "art": "Lauf",
-      "bereich": "",
-      "name": "public export bauen",
-      "prio": "nachrang",
-      "seit": "20:59",
-      "min": 1,
+      "min": 122,
       "reserviert": true
      }
     ],
@@ -5950,7 +5936,7 @@
      {
       "unit": "himmelcad-sccache-waechter",
       "service": "himmelcad-sccache-waechter.service",
-      "wann": "2026-12-28T21:00+01:00",
+      "wann": "2026-12-28T21:16+01:00",
       "wo": "pc",
       "text": "Geplanter Lauf: himmelcad sccache waechter",
       "gestartet_von": "pc"
@@ -5958,9 +5944,17 @@
      {
       "unit": "fernwork-betroffen",
       "service": "fernwork-betroffen.service",
-      "wann": "2026-12-28T21:02+01:00",
+      "wann": "2026-12-28T21:17+01:00",
       "wo": "pc",
       "text": "Geplanter Lauf: fernwork betroffen",
+      "gestartet_von": "pc"
+     },
+     {
+      "unit": "git-sicherung-fernwork",
+      "service": "git-sicherung-fernwork.service",
+      "wann": "2026-12-28T22:00+01:00",
+      "wo": "pc",
+      "text": "Fernwork: lokale Zweige sichern",
       "gestartet_von": "pc"
      },
      {
@@ -6007,10 +6001,10 @@
       "gestartet_von": "pc"
      }
     ],
-    "load5": 19.41,
-    "ram_frei": 4.0,
+    "load5": 10.05,
+    "ram_frei": 6.9,
     "platte_frei": 30,
-    "auslastung": 4.85,
+    "auslastung": 2.51,
     "zustand": "überlastet",
     "kalender": [
      {
@@ -6907,16 +6901,13 @@
       "typ": "fertig"
      },
      {
-      "label": "pdf-android-vor",
       "art": "Lauf",
       "bereich": "PDF-Editor",
       "name": "pdf android vor",
-      "prio": "vorrang",
-      "seit": "20:39",
-      "min": 21,
       "s": "2026-12-28T20:39+01:00",
-      "e": "2026-12-28T21:03+01:00",
-      "typ": "laeuft"
+      "e": "2026-12-28T21:04+01:00",
+      "typ": "fertig",
+      "rot": true
      },
      {
       "art": "Lauf",
@@ -6927,15 +6918,35 @@
       "typ": "fertig"
      },
      {
-      "label": "pdf-win",
       "art": "Lauf",
       "bereich": "PDF-Editor",
       "name": "pdf win",
-      "prio": "vorrang",
-      "seit": "20:58",
-      "min": 2,
       "s": "2026-12-28T20:58+01:00",
       "e": "2026-12-28T21:03+01:00",
+      "typ": "fertig"
+     },
+     {
+      "label": "public-export-bauen",
+      "art": "Lauf",
+      "bereich": "",
+      "name": "public export bauen",
+      "prio": "nachrang",
+      "seit": "21:12",
+      "min": 3,
+      "s": "2026-12-28T21:12+01:00",
+      "e": "2026-12-28T21:18+01:00",
+      "typ": "laeuft"
+     },
+     {
+      "label": "pdf-android",
+      "art": "Lauf",
+      "bereich": "PDF-Editor",
+      "name": "pdf android",
+      "prio": "vorrang",
+      "seit": "21:13",
+      "min": 2,
+      "s": "2026-12-28T21:13+01:00",
+      "e": "2026-12-28T21:34+01:00",
       "typ": "laeuft"
      },
      {
@@ -6944,8 +6955,8 @@
       "bereich": "",
       "label": "himmelcad-sccache-waechter",
       "typ": "geplant",
-      "s": "2026-12-28T21:00+01:00",
-      "e": "2026-12-28T21:30+01:00",
+      "s": "2026-12-28T21:16+01:00",
+      "e": "2026-12-28T21:46+01:00",
       "dauer_bekannt": false
      },
      {
@@ -6954,8 +6965,18 @@
       "bereich": "",
       "label": "fernwork-betroffen",
       "typ": "geplant",
-      "s": "2026-12-28T21:02+01:00",
-      "e": "2026-12-28T21:32+01:00",
+      "s": "2026-12-28T21:17+01:00",
+      "e": "2026-12-28T21:47+01:00",
+      "dauer_bekannt": false
+     },
+     {
+      "art": "",
+      "name": "Fernwork: lokale Zweige sichern",
+      "bereich": "",
+      "label": "git-sicherung-fernwork",
+      "typ": "geplant",
+      "s": "2026-12-28T22:00+01:00",
+      "e": "2026-12-28T22:30+01:00",
       "dauer_bekannt": false
      },
      {
@@ -7024,43 +7045,28 @@
     "rolle": "HimmelCAD in der Cloud: Prüfungen vor dem Landen und UI-Tests. Hat einen eigenen Platz nur für Landungen.",
     "laeuft": [
      {
-      "label": "ui-clip-netz-fuellen-421414",
-      "art": "UI-Test",
-      "bereich": "",
-      "name": "clip netz fuellen",
-      "platz": "4"
+      "label": "layout-stumm-paket",
+      "art": "Lauf",
+      "bereich": "Builder: Layoutvorlagen",
+      "name": "layout stumm paket",
+      "min": 15,
+      "platz": "5"
      },
      {
       "label": "ui-grau1228-k4",
       "art": "UI-Test",
       "bereich": "",
       "name": "grau1228 k4",
-      "min": 21,
+      "min": 37,
       "platz": "1"
-     },
-     {
-      "label": "grau1228-f1-node",
-      "art": "Lauf",
-      "bereich": "",
-      "name": "grau1228 f1 node",
-      "min": 5,
-      "platz": "2"
-     },
-     {
-      "label": "klick-dxf5",
-      "art": "Lauf",
-      "bereich": "",
-      "name": "klick dxf5",
-      "min": 9,
-      "platz": "3"
      }
     ],
     "wartet": [],
     "plan": [],
-    "load5": 61.5,
-    "ram_frei": 28.0,
-    "platte_frei": 29,
-    "auslastung": 3.84,
+    "load5": 30.42,
+    "ram_frei": 37.1,
+    "platte_frei": 28,
+    "auslastung": 1.9,
     "zustand": "überlastet",
     "plaetze": 5,
     "kalender": [
@@ -9728,23 +9734,23 @@
       "rot": true
      },
      {
+      "label": "ui-grau1228-k4",
+      "art": "UI-Test",
+      "bereich": "",
+      "name": "grau1228 k4",
+      "min": 37,
+      "platz": "1",
+      "s": "2026-12-28T20:38+01:00",
+      "e": "2026-12-28T21:18+01:00",
+      "typ": "laeuft"
+     },
+     {
       "art": "Lauf",
       "bereich": "",
       "name": "klick dxf4",
       "s": "2026-12-28T20:39+01:00",
       "e": "2026-12-28T20:46+01:00",
       "typ": "fertig"
-     },
-     {
-      "label": "ui-grau1228-k4",
-      "art": "UI-Test",
-      "bereich": "",
-      "name": "grau1228 k4",
-      "min": 21,
-      "platz": "1",
-      "s": "2026-12-28T20:39+01:00",
-      "e": "2026-12-28T21:03+01:00",
-      "typ": "laeuft"
      },
      {
       "art": "Lauf",
@@ -9764,15 +9770,12 @@
       "typ": "fertig"
      },
      {
-      "label": "klick-dxf5",
       "art": "Lauf",
       "bereich": "",
       "name": "klick dxf5",
-      "min": 9,
-      "platz": "3",
       "s": "2026-12-28T20:51+01:00",
-      "e": "2026-12-28T21:03+01:00",
-      "typ": "laeuft"
+      "e": "2026-12-28T21:11+01:00",
+      "typ": "fertig"
      },
      {
       "art": "Lauf",
@@ -9800,25 +9803,48 @@
       "typ": "fertig"
      },
      {
-      "label": "grau1228-f1-node",
       "art": "Lauf",
       "bereich": "",
       "name": "grau1228 f1 node",
-      "min": 5,
-      "platz": "2",
       "s": "2026-12-28T20:55+01:00",
       "e": "2026-12-28T21:03+01:00",
-      "typ": "laeuft"
+      "typ": "fertig"
      },
      {
-      "label": "ui-clip-netz-fuellen-421414",
       "art": "UI-Test",
       "bereich": "",
       "name": "clip netz fuellen",
-      "platz": "4",
       "s": "2026-12-28T21:00+01:00",
-      "e": "2026-12-28T21:13+01:00",
+      "e": "2026-12-28T21:08+01:00",
+      "typ": "fertig"
+     },
+     {
+      "label": "layout-stumm-paket",
+      "art": "Lauf",
+      "bereich": "Builder: Layoutvorlagen",
+      "name": "layout stumm paket",
+      "min": 15,
+      "platz": "5",
+      "s": "2026-12-28T21:00+01:00",
+      "e": "2026-12-28T21:18+01:00",
       "typ": "laeuft"
+     },
+     {
+      "art": "UI-Test",
+      "bereich": "",
+      "name": "ansicht marken astra",
+      "s": "2026-12-28T21:05+01:00",
+      "e": "2026-12-28T21:09+01:00",
+      "typ": "fertig",
+      "rot": true
+     },
+     {
+      "art": "Lauf",
+      "bereich": "",
+      "name": "clip netz fuellen6 typ",
+      "s": "2026-12-28T21:10+01:00",
+      "e": "2026-12-28T21:14+01:00",
+      "typ": "fertig"
      }
     ]
    },
@@ -9837,10 +9863,10 @@
     "laeuft": [],
     "wartet": [],
     "plan": [],
-    "load5": 5.81,
-    "ram_frei": 23.3,
-    "platte_frei": 18,
-    "auslastung": 0.36,
+    "load5": 6.59,
+    "ram_frei": 24.6,
+    "platte_frei": 20,
+    "auslastung": 0.41,
     "zustand": "frei",
     "projects_frei": "3 von 3",
     "kalender": []
@@ -9858,12 +9884,20 @@
      "langsame Leitung"
     ],
     "rolle": "Nur was Windows braucht: Installer, installierter Import, Abnahmen. Immer nur ein Auftrag zur Zeit.",
-    "laeuft": [],
+    "laeuft": [
+     {
+      "label": "",
+      "art": "Lauf",
+      "bereich": "",
+      "name": "Projects-Release (Claude): Update-Fix PDF, am Ende wieder deinstalliert. Seit 21:13 bis 21:33"
+     }
+    ],
     "wartet": [],
     "plan": [],
-    "ram_frei": 4.3,
-    "platte_frei": 15,
-    "zustand": "frei",
+    "ram_frei": 4.0,
+    "platte_frei": 14,
+    "zustand": "belegt",
+    "belegt": "Projects-Release (Claude): Update-Fix PDF, am Ende wieder deinstalliert. Seit 21:13 bis 21:33",
     "kalender": []
    },
    {
@@ -9883,11 +9917,13 @@
    }
   ],
   "landezug": {
-   "spitze": "-",
-   "seit": 0,
-   "pruefung": 0,
+   "spitze": "punktblock",
+   "seit": 1,
+   "pruefung": 1,
    "wartend": 0,
-   "prueft": []
+   "prueft": [
+    "punktblock"
+   ]
   }
  },
  "zuletzt": [
@@ -9931,9 +9967,9 @@
   {
    "projekt": "pdf",
    "name": "Image",
-   "version": "0.1.5",
-   "seit": "2026-12-27T17:30:10+01:00",
-   "vorher": "0.1.3"
+   "version": "0.1.6",
+   "seit": "2026-12-28T21:15:40+01:00",
+   "vorher": "0.1.5"
   }
  ]
 }
