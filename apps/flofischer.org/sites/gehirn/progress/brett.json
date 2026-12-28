@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-28T13:55:53+01:00",
+ "stand": "2026-12-28T14:11:02+01:00",
  "env": "11f2da0d-e3f1-4e3b-9ff9-58f1ba7e359a",
  "repos": [
   {
@@ -2819,9 +2819,9 @@
    "status": "arbeit",
    "wer": "FINISH-FERNWORK",
    "tid": "7c0e15a6-cd31-4221-82af-6f4116f53f16",
-   "notiz": "28.12. 13:14 FINISH-FERNWORK: Ursache bestätigt (zwei Ausschneiden für einen Tastendruck), auch in der veröffentlichten 0.1.2; Lauf mit Korrektur läuft. 28.12. 13:15 STABSCHEF: PDF 0.1.3 hat ein mögliches Hindernis: Ausschneiden/Einfügen geht in der Linux-AppImage am PC meist schief (alte Oracle 20 von 20, Windows 5 von 5 ok); Klicktester stellt es am Laptop nach (Programm oder überlastete Prüfung). Echter Fehler wird vor Veröffentlichung behoben, dann PDF erst Nachmittag/Abend 28.12.",
+   "notiz": "28.12. 13:14 FINISH-FERNWORK: Ursache bestätigt (zwei Ausschneiden für einen Tastendruck), auch in der veröffentlichten 0.1.2; Lauf mit Korrektur läuft. 28.12. 14:08: Der Test mit mittlerer Maustaste neben die Seite und Entf war einmal rot (eine nicht sichtbare Zeile gelöscht), in 9 weiteren Läufen nicht wieder, mit Strg+Z kommt die Zeile zurück; 40 Wiederholungen laufen. Ausschneiden im AppImage war in 44 von 44 Versuchen richtig. PDF 0.1.3 für Windows und Linux ist freigegeben und wird veröffentlicht, noch nicht online",
    "erklaerung": "Klickt man knapp neben eine Zeile ins Leere und drückt blitzschnell Entf, löscht der PDF-Editor noch das vorher Gewählte auf einer anderen Seite. Das klappt nur bei 60 bis 150 Millisekunden Abstand, also kaum von Hand. Der Chef misst auf langsamen Rechnern und entscheidet bis etwa 22:00. Je nach Ergebnis kommt die Korrektur in 0.1.3 (Montag dann eher später) oder in 0.1.4.",
-   "geprueft": "2026-12-28T13:15+01:00"
+   "geprueft": "2026-12-28T14:10+01:00"
   },
   {
    "id": "b-wolke-boden",
@@ -3417,17 +3417,6 @@
    "geprueft": "2026-12-28T07:02+01:00"
   },
   {
-   "id": "q-laptop-messung",
-   "projekt": "builder",
-   "gruppe": "schnell",
-   "text": "Laptop 28.12. von 10:26 bis 10:43 nicht benutzen (Maus nicht bewegen): Messung, wie schnell große Pläne öffnen.",
-   "wo": "-BUILDER-CHEF-",
-   "tid": "4d140322-f176-47e0-a392-14b97bf2fc55",
-   "frist": "10:26",
-   "erklaerung": "Ein Builder-Agent misst am Laptop unsichtbar und stumm die Öffnungszeit großer Pläne (alt gegen neu). Bewegst du die Maus, fällt die Messung aus.",
-   "geprueft": "2026-12-28T07:02+01:00"
-  },
-  {
    "id": "q-github-org",
    "projekt": "fw-veroeffentlichung",
    "gruppe": "schnell",
@@ -3465,6 +3454,16 @@
    "wo": "FINISH-FERNWORK",
    "erklaerung": "Die Handy-App von Projects ließ sich auf deinem Handy nicht installieren. Damit der Agent das Installieren auf einem echten Gerät statt nur im Emulator prüfen kann, muss das Handy per USB am Rechner hängen und die Frage bestätigt werden. Stand 28.12. 10:32: Handy wartet noch auf deine Bestätigung.",
    "geprueft": "2026-12-28T11:40+01:00"
+  },
+  {
+   "id": "q-laptop-abend",
+   "projekt": "builder",
+   "gruppe": "schnell",
+   "text": "Laptop am 28.12. 17:45–18:00 und 18:05–18:25 nicht benutzen (Maus nicht bewegen): Punktwolke im Layout-Ausschnitt mit echtem Scan prüfen, danach Test mit den echten Sinkkästen. Wer vorher die Maus bewegt, verhindert den Start.",
+   "wo": "-BUILDER-CHEF-",
+   "tid": "4d140322-f176-47e0-a392-14b97bf2fc55",
+   "erklaerung": "Der Builder-Chef prüft abends am Laptop zwei Dinge: ob Punktwolken im Ausschnitt des Layoutfensters mit deinen echten Scans gut aussehen, und die Sinkkästen. Die Läufe sind stumm und ohne Fenster, brauchen aber, dass die Maus ruhig bleibt. Fernwork hat Vorrang, die Termine können sich verschieben.",
+   "geprueft": "2026-12-28T14:11+01:00"
   }
  ],
  "agents": [
@@ -3624,7 +3623,7 @@
    "tut": "PC früher frei: Image 0.1.5 wird gebaut, sobald Prüfungen grün und Stand auf main; bis dahin Probebau für ältere Linux-Systeme (nur Vergleich, nichts veröffentlicht)",
    "lage": "laeuft",
    "wartet": "Kinder",
-   "zuletzt": "13:52"
+   "zuletzt": "14:10"
   },
   {
    "id": "k-text",
@@ -3668,7 +3667,7 @@
    "tut": "Export ohne private Daten prüfen",
    "lage": "laeuft",
    "wartet": "Export-Lauf, deine Antworten",
-   "zuletzt": "13:53"
+   "zuletzt": "13:56"
   },
   {
    "id": "k-fwumbau",
@@ -3700,7 +3699,7 @@
    "tut": "Verteiler hält den PC für besetzt wegen zwei zurückgehaltener Aufgaben in der Schlange; sucht, wo er das zählt",
    "lage": "laeuft",
    "wartet": "",
-   "zuletzt": "13:55"
+   "zuletzt": "14:08"
   },
   {
    "id": "k-winpruefer",
@@ -3806,8 +3805,8 @@
    "titel": "bergwork.app neu nach W2",
    "tid": "thread:delegated-task:command%3Amcp%3A4e317c1f-a505-4b95-a5b7-e9d0c6eff09f%3Adelegate-task%3A78b344c9-c1e6-4f21-a4a9-f226ac3ffb18",
    "tut": "bergwork.app neu nach W2 umziehen",
-   "lage": "still",
-   "zuletzt": "12:54"
+   "lage": "laeuft",
+   "zuletzt": "14:09"
   },
   {
    "id": "k-pdfmobil",
@@ -3827,7 +3826,7 @@
    "tid": "thread:delegated-task:command%3Amcp%3Af6e2a8ee-55a8-41c4-9fce-9caef23d194d%3Adelegate-task%3A82f82c74-4fb5-4ead-a9f0-81ce4f4e9cf6",
    "tut": "Release-Pipeline für PDF, Image und Android",
    "lage": "laeuft",
-   "zuletzt": "13:54"
+   "zuletzt": "14:06"
   },
   {
    "id": "c-bauteilplan",
@@ -3925,7 +3924,7 @@
    "tid": "thread:delegated-task:command%3Amcp%3Aeec7e6f7-3976-4d19-bda7-ad5d55c944fd%3Adelegate-task%3A4d889d8d-7477-4df8-8d6e-da888d37a8b7",
    "tut": "Klickt den PDF-Editor für Version 0.1.3 wie ein Mensch durch",
    "lage": "laeuft",
-   "zuletzt": "13:54"
+   "zuletzt": "14:08"
   },
   {
    "id": "c-layoutfenster",
@@ -4206,7 +4205,7 @@
    "tid": "thread:delegated-task:command%3Amcp%3Ad95cf53a-3373-4eb7-8d6f-1cd9293b352e%3Adelegate-task%3Ae18-schnitt-1",
    "tut": "Schnittmuster an der Viewing Box ruhig und richtig ausgerichtet",
    "lage": "laeuft",
-   "zuletzt": "13:48"
+   "zuletzt": "14:07"
   },
   {
    "id": "k-szene-viewport",
@@ -4405,7 +4404,7 @@
    "tid": "thread:delegated-task:command%3Amcp%3Addefd023-2242-4cc5-968d-4c84b0b91e95%3Adelegate-task%3A80591207-39d6-4af0-810c-99e214f7200b",
    "tut": "Liest Image 0.1.6 gegen und macht es fertig",
    "lage": "laeuft",
-   "zuletzt": "13:47"
+   "zuletzt": "14:07"
   },
   {
    "id": "k-asm-relief-suche",
@@ -4474,7 +4473,7 @@
    "tid": "thread:delegated-task:command%3Amcp%3Af5335d99-19b5-40a7-9ca5-ff7228c0b67e%3Adelegate-task%3Af14b0ee8-29f4-45b4-b65f-380f9610be72",
    "tut": "Zwischenstand sichern, Höhenlinien mit sofortiger Vorschau, Archivieren und Kopieren an die Originalkoordinaten; überflüssige Einträge fallen weg",
    "lage": "laeuft",
-   "zuletzt": "13:51"
+   "zuletzt": "14:00"
   },
   {
    "id": "k-darstellung-entwurf",
@@ -4498,7 +4497,7 @@
   }
  ],
  "rechner": {
-  "stand": "2026-12-28T13:55:29+01:00",
+  "stand": "2026-12-28T14:10:19+01:00",
   "maschinen": [
    {
     "id": "laptop",
@@ -4513,59 +4512,35 @@
     "rolle": "Dein Arbeitsrechner. Entwicklung, alles mit Grafikkarte oder Browser, UI-Tests im unsichtbaren Fenster, Tempo-Messungen.",
     "laeuft": [
      {
-      "label": "landen",
+      "label": "webseite-pdf-bilder",
       "art": "Lauf",
       "bereich": "",
-      "name": "landen",
-      "prio": "vorrang",
-      "seit": "13:54",
-      "min": 1
+      "name": "webseite pdf bilder",
+      "seit": "14:10"
      },
      {
-      "label": "pdf-cut-rest",
+      "label": "webseite-pruefung",
       "art": "Lauf",
-      "bereich": "PDF-Editor",
-      "name": "pdf cut rest",
-      "prio": "vorrang",
-      "seit": "13:27",
-      "min": 28
+      "bereich": "",
+      "name": "webseite pruefung",
+      "seit": "14:08",
+      "min": 2
      },
      {
-      "label": "pdf-appimage (ueberzaehlig)",
+      "label": "landen (ueberzaehlig)",
       "art": "Lauf",
-      "bereich": "PDF-Editor",
-      "name": "pdf appimage (ueberzaehlig)",
+      "bereich": "",
+      "name": "landen (ueberzaehlig)",
       "prio": "vorrang",
-      "seit": "13:52",
-      "min": 3
+      "seit": "14:10"
      }
     ],
-    "wartet": [
-     {
-      "label": "grau1228-transfer",
-      "art": "Lauf",
-      "bereich": "",
-      "name": "grau1228 transfer",
-      "seit": "13:52",
-      "min": 3,
-      "reserviert": true
-     },
-     {
-      "label": "webseite-image-dunkel",
-      "art": "Lauf",
-      "bereich": "",
-      "name": "webseite image dunkel",
-      "prio": "nachrang",
-      "seit": "13:54",
-      "min": 1,
-      "reserviert": true
-     }
-    ],
+    "wartet": [],
     "plan": [
      {
       "unit": "himmelcad-sccache-waechter",
       "service": "himmelcad-sccache-waechter.service",
-      "wann": "2026-12-28T13:55+01:00",
+      "wann": "2026-12-28T14:10+01:00",
       "wo": "laptop",
       "text": "Geplanter Lauf: himmelcad sccache waechter",
       "gestartet_von": "laptop"
@@ -4573,7 +4548,7 @@
      {
       "unit": "himmelcad-landetempo",
       "service": "himmelcad-landetempo.service",
-      "wann": "2026-12-28T14:03+01:00",
+      "wann": "2026-12-28T15:03+01:00",
       "wo": "laptop",
       "text": "Geplanter Lauf: himmelcad landetempo",
       "gestartet_von": "laptop"
@@ -4676,20 +4651,12 @@
       "gestartet_von": "laptop"
      }
     ],
-    "load5": 13.93,
-    "ram_frei": 13.0,
+    "load5": 17.69,
+    "ram_frei": 13.9,
     "platte_frei": 22,
-    "auslastung": 1.74,
+    "auslastung": 2.21,
     "zustand": "überlastet",
     "kalender": [
-     {
-      "art": "Lauf",
-      "bereich": "",
-      "name": "punkte gross",
-      "s": "2026-12-27T19:51+01:00",
-      "e": "2026-12-27T19:58+01:00",
-      "typ": "fertig"
-     },
      {
       "art": "Lauf",
       "bereich": "",
@@ -5346,16 +5313,13 @@
       "typ": "fertig"
      },
      {
-      "label": "pdf-cut-rest",
       "art": "Lauf",
       "bereich": "PDF-Editor",
       "name": "pdf cut rest",
-      "prio": "vorrang",
-      "seit": "13:27",
-      "min": 28,
       "s": "2026-12-28T13:27+01:00",
-      "e": "2026-12-28T13:58+01:00",
-      "typ": "laeuft"
+      "e": "2026-12-28T14:00+01:00",
+      "typ": "fertig",
+      "rot": true
      },
      {
       "art": "Lauf",
@@ -5366,27 +5330,51 @@
       "typ": "fertig"
      },
      {
-      "label": "pdf-appimage (ueberzaehlig)",
       "art": "Lauf",
       "bereich": "PDF-Editor",
-      "name": "pdf appimage (ueberzaehlig)",
-      "prio": "vorrang",
-      "seit": "13:52",
-      "min": 3,
+      "name": "pdf appimage",
       "s": "2026-12-28T13:52+01:00",
       "e": "2026-12-28T13:58+01:00",
+      "typ": "fertig"
+     },
+     {
+      "art": "Lauf",
+      "bereich": "",
+      "name": "webseite image dunkel",
+      "s": "2026-12-28T13:59+01:00",
+      "e": "2026-12-28T14:05+01:00",
+      "typ": "fertig"
+     },
+     {
+      "label": "webseite-pruefung",
+      "art": "Lauf",
+      "bereich": "",
+      "name": "webseite pruefung",
+      "seit": "14:08",
+      "min": 2,
+      "s": "2026-12-28T14:08+01:00",
+      "e": "2026-12-28T14:13+01:00",
       "typ": "laeuft"
      },
      {
-      "label": "landen",
+      "label": "webseite-pdf-bilder",
       "art": "Lauf",
       "bereich": "",
-      "name": "landen",
+      "name": "webseite pdf bilder",
+      "seit": "14:10",
+      "s": "2026-12-28T14:10+01:00",
+      "e": "2026-12-28T14:13+01:00",
+      "typ": "laeuft"
+     },
+     {
+      "label": "landen (ueberzaehlig)",
+      "art": "Lauf",
+      "bereich": "",
+      "name": "landen (ueberzaehlig)",
       "prio": "vorrang",
-      "seit": "13:54",
-      "min": 1,
-      "s": "2026-12-28T13:54+01:00",
-      "e": "2026-12-28T13:58+01:00",
+      "seit": "14:10",
+      "s": "2026-12-28T14:10+01:00",
+      "e": "2026-12-28T14:15+01:00",
       "typ": "laeuft"
      },
      {
@@ -5395,8 +5383,8 @@
       "bereich": "",
       "label": "himmelcad-sccache-waechter",
       "typ": "geplant",
-      "s": "2026-12-28T13:55+01:00",
-      "e": "2026-12-28T14:25+01:00",
+      "s": "2026-12-28T14:10+01:00",
+      "e": "2026-12-28T14:40+01:00",
       "dauer_bekannt": false
      },
      {
@@ -5405,8 +5393,8 @@
       "bereich": "",
       "label": "himmelcad-landetempo",
       "typ": "geplant",
-      "s": "2026-12-28T14:03+01:00",
-      "e": "2026-12-28T14:33+01:00",
+      "s": "2026-12-28T15:03+01:00",
+      "e": "2026-12-28T15:33+01:00",
       "dauer_bekannt": false
      },
      {
@@ -5550,7 +5538,7 @@
       "name": "pdf android 3dd0 einzeln",
       "prio": "vorrang",
       "seit": "13:54",
-      "min": 1
+      "min": 16
      }
     ],
     "wartet": [
@@ -5560,7 +5548,7 @@
       "bereich": "Plattenpflege",
       "name": "disk guard balance",
       "seit": "11:36",
-      "min": 139,
+      "min": 154,
       "reserviert": true
      }
     ],
@@ -5568,7 +5556,7 @@
      {
       "unit": "himmelcad-sccache-waechter",
       "service": "himmelcad-sccache-waechter.service",
-      "wann": "2026-12-28T13:55+01:00",
+      "wann": "2026-12-28T14:10+01:00",
       "wo": "pc",
       "text": "Geplanter Lauf: himmelcad sccache waechter",
       "gestartet_von": "pc"
@@ -5576,7 +5564,7 @@
      {
       "unit": "fernwork-betroffen",
       "service": "fernwork-betroffen.service",
-      "wann": "2026-12-28T13:56+01:00",
+      "wann": "2026-12-28T14:11+01:00",
       "wo": "pc",
       "text": "Geplanter Lauf: fernwork betroffen",
       "gestartet_von": "pc"
@@ -5584,7 +5572,7 @@
      {
       "unit": "git-sicherung-fernwork",
       "service": "git-sicherung-fernwork.service",
-      "wann": "2026-12-28T14:00+01:00",
+      "wann": "2026-12-28T15:00+01:00",
       "wo": "pc",
       "text": "Fernwork: lokale Zweige sichern",
       "gestartet_von": "pc"
@@ -5633,10 +5621,10 @@
       "gestartet_von": "pc"
      }
     ],
-    "load5": 7.65,
-    "ram_frei": 4.1,
+    "load5": 5.23,
+    "ram_frei": 4.7,
     "platte_frei": 43,
-    "auslastung": 1.91,
+    "auslastung": 1.31,
     "zustand": "überlastet",
     "kalender": [
      {
@@ -5645,22 +5633,6 @@
       "name": "projects 0106 echt apk",
       "s": "2026-12-27T19:53+01:00",
       "e": "2026-12-27T20:15+01:00",
-      "typ": "fertig"
-     },
-     {
-      "art": "Lauf",
-      "bereich": "Projects",
-      "name": "projects 0106 echt rust",
-      "s": "2026-12-27T19:56+01:00",
-      "e": "2026-12-27T20:05+01:00",
-      "typ": "fertig"
-     },
-     {
-      "art": "Lauf",
-      "bereich": "",
-      "name": "flotte kritik ausschnitt typ",
-      "s": "2026-12-27T20:03+01:00",
-      "e": "2026-12-27T20:08+01:00",
       "typ": "fertig"
      },
      {
@@ -6550,9 +6522,9 @@
       "name": "pdf android 3dd0 einzeln",
       "prio": "vorrang",
       "seit": "13:54",
-      "min": 1,
+      "min": 16,
       "s": "2026-12-28T13:54+01:00",
-      "e": "2026-12-28T14:01+01:00",
+      "e": "2026-12-28T14:13+01:00",
       "typ": "laeuft"
      },
      {
@@ -6561,8 +6533,8 @@
       "bereich": "",
       "label": "himmelcad-sccache-waechter",
       "typ": "geplant",
-      "s": "2026-12-28T13:55+01:00",
-      "e": "2026-12-28T14:25+01:00",
+      "s": "2026-12-28T14:10+01:00",
+      "e": "2026-12-28T14:40+01:00",
       "dauer_bekannt": false
      },
      {
@@ -6571,8 +6543,8 @@
       "bereich": "",
       "label": "fernwork-betroffen",
       "typ": "geplant",
-      "s": "2026-12-28T13:56+01:00",
-      "e": "2026-12-28T14:26+01:00",
+      "s": "2026-12-28T14:11+01:00",
+      "e": "2026-12-28T14:41+01:00",
       "dauer_bekannt": false
      },
      {
@@ -6581,8 +6553,8 @@
       "bereich": "",
       "label": "git-sicherung-fernwork",
       "typ": "geplant",
-      "s": "2026-12-28T14:00+01:00",
-      "e": "2026-12-28T14:30+01:00",
+      "s": "2026-12-28T15:00+01:00",
+      "e": "2026-12-28T15:30+01:00",
       "dauer_bekannt": false
      },
      {
@@ -6651,29 +6623,37 @@
     "rolle": "HimmelCAD in der Cloud: Prüfungen vor dem Landen und UI-Tests. Hat einen eigenen Platz nur für Landungen.",
     "laeuft": [
      {
-      "label": "kritik-wolke-astra-aktuell",
-      "art": "Lauf",
+      "label": "land-push-drehgriff-land-e18-drehgriff-",
+      "art": "Landung",
       "bereich": "",
-      "name": "kritik wolke astra aktuell",
-      "min": 12,
-      "platz": "3"
+      "name": "drehgriff land e18 drehgriff",
+      "min": 1,
+      "platz": "land"
      },
      {
-      "label": "ui-drehgriff-land-888fcf",
+      "label": "mehrere-o3",
+      "art": "Lauf",
+      "bereich": "",
+      "name": "mehrere o3",
+      "min": 2,
+      "platz": "5"
+     },
+     {
+      "label": "ui-grau1228-t6",
       "art": "UI-Test",
       "bereich": "",
-      "name": "drehgriff land",
-      "min": 6,
-      "platz": "5"
+      "name": "grau1228 t6",
+      "min": 8,
+      "platz": "4"
      }
     ],
     "wartet": [],
     "plan": [],
-    "load5": 9.47,
-    "ram_frei": 40.2,
-    "platte_frei": 36,
-    "auslastung": 0.59,
-    "zustand": "frei",
+    "load5": 18.45,
+    "ram_frei": 35.6,
+    "platte_frei": 38,
+    "auslastung": 1.15,
+    "zustand": "ausgelastet",
     "plaetze": 5,
     "kalender": [
      {
@@ -6682,48 +6662,6 @@
       "name": "kritik gruppe",
       "s": "2026-12-27T19:44+01:00",
       "e": "2026-12-27T20:19+01:00",
-      "typ": "fertig",
-      "rot": true
-     },
-     {
-      "art": "Lauf",
-      "bereich": "",
-      "name": "kritik blockhoehe bjr",
-      "s": "2026-12-27T19:46+01:00",
-      "e": "2026-12-27T20:04+01:00",
-      "typ": "fertig"
-     },
-     {
-      "art": "UI-Test",
-      "bereich": "",
-      "name": "kritik gruppe",
-      "s": "2026-12-27T19:50+01:00",
-      "e": "2026-12-27T20:07+01:00",
-      "typ": "fertig"
-     },
-     {
-      "art": "UI-Test",
-      "bereich": "",
-      "name": "kritik gitter",
-      "s": "2026-12-27T19:51+01:00",
-      "e": "2026-12-27T20:03+01:00",
-      "typ": "fertig",
-      "rot": true
-     },
-     {
-      "art": "Landung",
-      "bereich": "Builder-Umbau",
-      "name": "umbau nicht auf blatt umbau blatt arten",
-      "s": "2026-12-27T19:55+01:00",
-      "e": "2026-12-27T20:01+01:00",
-      "typ": "fertig"
-     },
-     {
-      "art": "Lauf",
-      "bereich": "PhotoLab",
-      "name": "pl h7 h5",
-      "s": "2026-12-27T19:55+01:00",
-      "e": "2026-12-27T20:05+01:00",
       "typ": "fertig",
       "rot": true
      },
@@ -9899,25 +9837,61 @@
       "typ": "fertig"
      },
      {
-      "label": "kritik-wolke-astra-aktuell",
       "art": "Lauf",
       "bereich": "",
       "name": "kritik wolke astra aktuell",
-      "min": 12,
-      "platz": "3",
       "s": "2026-12-28T13:43+01:00",
-      "e": "2026-12-28T13:58+01:00",
-      "typ": "laeuft"
+      "e": "2026-12-28T14:03+01:00",
+      "typ": "fertig"
      },
      {
-      "label": "ui-drehgriff-land-888fcf",
       "art": "UI-Test",
       "bereich": "",
       "name": "drehgriff land",
-      "min": 6,
-      "platz": "5",
       "s": "2026-12-28T13:49+01:00",
-      "e": "2026-12-28T14:02+01:00",
+      "e": "2026-12-28T13:57+01:00",
+      "typ": "fertig",
+      "rot": true
+     },
+     {
+      "art": "UI-Test",
+      "bereich": "",
+      "name": "drehgriff land",
+      "s": "2026-12-28T14:00+01:00",
+      "e": "2026-12-28T14:05+01:00",
+      "typ": "fertig"
+     },
+     {
+      "label": "ui-grau1228-t6",
+      "art": "UI-Test",
+      "bereich": "",
+      "name": "grau1228 t6",
+      "min": 8,
+      "platz": "4",
+      "s": "2026-12-28T14:02+01:00",
+      "e": "2026-12-28T14:15+01:00",
+      "typ": "laeuft"
+     },
+     {
+      "label": "mehrere-o3",
+      "art": "Lauf",
+      "bereich": "",
+      "name": "mehrere o3",
+      "min": 2,
+      "platz": "5",
+      "s": "2026-12-28T14:08+01:00",
+      "e": "2026-12-28T14:16+01:00",
+      "typ": "laeuft"
+     },
+     {
+      "label": "land-push-drehgriff-land-e18-drehgriff-",
+      "art": "Landung",
+      "bereich": "",
+      "name": "drehgriff land e18 drehgriff",
+      "min": 1,
+      "platz": "land",
+      "s": "2026-12-28T14:09+01:00",
+      "e": "2026-12-28T14:16+01:00",
       "typ": "laeuft"
      }
     ]
@@ -9937,10 +9911,10 @@
     "laeuft": [],
     "wartet": [],
     "plan": [],
-    "load5": 5.84,
-    "ram_frei": 26.1,
+    "load5": 1.8,
+    "ram_frei": 28.4,
     "platte_frei": 13,
-    "auslastung": 0.36,
+    "auslastung": 0.11,
     "zustand": "frei",
     "projects_frei": "3 von 3",
     "kalender": []
@@ -9958,20 +9932,11 @@
      "langsame Leitung"
     ],
     "rolle": "Nur was Windows braucht: Installer, installierter Import, Abnahmen. Immer nur ein Auftrag zur Zeit.",
-    "laeuft": [
-     {
-      "label": "",
-      "art": "Lauf",
-      "bereich": "",
-      "name": "Projects-Release (Claude): Update-Fix PDF, am Ende wieder deinstalliert. Seit 13:53 bis 14:31"
-     }
-    ],
+    "laeuft": [],
     "wartet": [],
     "plan": [],
-    "ram_frei": 3.9,
-    "platte_frei": 16,
-    "zustand": "belegt",
-    "belegt": "Projects-Release (Claude): Update-Fix PDF, am Ende wieder deinstalliert. Seit 13:53 bis 14:31",
+    "ram_frei": 0.0,
+    "zustand": "frei",
     "kalender": []
    },
    {
@@ -9991,11 +9956,13 @@
    }
   ],
   "landezug": {
-   "spitze": "-",
-   "seit": 0,
-   "pruefung": 0,
+   "spitze": "drehgriff",
+   "seit": 3,
+   "pruefung": 1,
    "wartend": 0,
-   "prueft": []
+   "prueft": [
+    "drehgriff"
+   ]
   }
  },
  "zuletzt": [
