@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-28T19:27:08+01:00",
+ "stand": "2026-12-28T19:31:14+01:00",
  "env": "11f2da0d-e3f1-4e3b-9ff9-58f1ba7e359a",
  "repos": [
   {
@@ -433,7 +433,7 @@
    "status": "arbeit",
    "erklaerung": "Heute brechen PhotoLab-Läufe an mehreren Stellen ab, obwohl du willst, dass sie durchlaufen: Ausrichtung, Optimierung, Zusammenführen und Mesh überstehen keinen Neustart, Tiefenkarten brechen ab, wenn die Grafikkarte kurz wegfällt, und ein einzelnes schwaches Foto reißt den ganzen Punktwolken-Auftrag mit. Zu große Mesh-Aufträge scheitern, weil die Aufteilung in Kacheln mit sauber verschweißten Nähten fehlt. Für Nutzer heißt das: stundenlange Rechnung umsonst. Ist der größte Brocken für die Testversion, noch offen und von niemandem in Arbeit.",
    "notiz": "Stand 26.12.: fünf Abbruchursachen behoben, warten auf Einbau; zweites Paket (6 Fixes) wartet auf BUILDER-CHEF, voraussichtlich 27.12. nach 13:00. Noch nicht belegt: echter GPU-Ausfall, gleiche Punktwolke nach Unterbrechung, Windows",
-   "geprueft": "2026-12-28T07:11+01:00"
+   "geprueft": "2026-12-28T19:31+01:00"
   },
   {
    "id": "pl-naht",
@@ -441,7 +441,7 @@
    "titel": "Naht-Raster im Orthomosaik (92,4 statt 95 %)",
    "status": "offen",
    "erklaerung": "Im Orthomosaik (dem aus vielen Drohnenfotos zusammengesetzten, entzerrten Luftbild von oben) sieht man die Nähte als Raster, und Autos an diesen Nähten sehen zerstückelt aus. Außerdem deckt das Bild nur 92,4 % der Fläche ab, Ziel sind 95 %. Das fällt Kunden sofort auf, weil das Luftbild oft das erste Ergebnis ist, das sie ansehen. Offen, noch niemand dran.",
-   "geprueft": "2026-12-28T07:11+01:00"
+   "geprueft": "2026-12-28T19:31+01:00"
   },
   {
    "id": "pl-koord",
@@ -450,7 +450,7 @@
    "status": "arbeit",
    "erklaerung": "Beim Export für andere Programme (COLMAP-Format) und beim Datensatz für die 3D-Splat-Ansicht werden Kamerapositionen in zwei verschiedenen Koordinatensystemen gemischt, absolut und lokal. Dadurch können die Kameras im anderen Programm an der falschen Stelle stehen, das Ergebnis ist dort unbrauchbar. Bekannt aus dem Wiki, zuletzt nicht neu nachgemessen. Offen, noch niemand dran.",
    "notiz": "Stand 26.12. 01:49: erster Koordinaten-Fix auf main, zweiter fertig, aber noch nicht gelandet",
-   "geprueft": "2026-12-28T07:11+01:00"
+   "geprueft": "2026-12-28T19:31+01:00"
   },
   {
    "id": "pl-mesh",
@@ -458,7 +458,7 @@
    "titel": "Mesh-Probleme",
    "status": "offen",
    "erklaerung": "Beim 3D-Modell (Mesh) gibt es drei Schwächen: Der Knopf „Textured Mesh“ rechnet standardmäßig aus dem Höhenmodell statt aus der genaueren Punktwolke, die Reparatur hat eine feste Untergrenze von 2 cm, die bei Nahaufnahmen Details zerstört, und die Fotos werden für jeden Schritt neu entzerrt statt einmal, was Zeit kostet. Das betrifft Qualität und Rechenzeit jedes Meshes. Offen, noch niemand dran.",
-   "geprueft": "2026-12-28T07:11+01:00"
+   "geprueft": "2026-12-28T19:31+01:00"
   },
   {
    "id": "pl-ausricht",
@@ -466,7 +466,7 @@
    "titel": "Ausrichtung reparieren S4–S6",
    "status": "offen",
    "erklaerung": "„Ausrichtung reparieren“ hilft, wenn PhotoLab einzelne Kameras falsch einsortiert hat. Die ersten drei Schritte sind schon drin: Kameras in der Ansicht per Rahmen auswählen und nur diese neu ausrichten. Offen sind die Schritte 4 bis 6: Marker (Passpunkte) dafür nutzen, anzeigen, welche Ergebnisse danach veraltet sind, und das Ganze im Bericht festhalten. Offen, noch niemand dran.",
-   "geprueft": "2026-12-28T07:11+01:00"
+   "geprueft": "2026-12-28T19:31+01:00"
   },
   {
    "id": "pl-zweige",
@@ -486,7 +486,7 @@
    "status": "arbeit",
    "notiz": "neue angedockte Hülle wird gebaut (Dock-Bausteine, 37 Tests grün) · Builder-Panelgriff wird mitbenutzt, ohne sichtbare Änderung im Builder",
    "erklaerung": "PhotoLab bekommt eine neue Oberfläche, bisher ist erst ein Viertel umgestellt (Funktionsleiste, Menüs, Tooltips, Statusleiste). Seit 12:55 baut ein Kind von BRAINSTORM PHOTOLAB die neue angedockte Hülle nach dem Entwurf, der dir gefallen hat (Flüge als Reiter, eigener Reiter für den vereinten Block). Die Dock-Bausteine stehen, 37 Tests sind grün, die Browser-Prüfung folgt. Der Griff zum Größerziehen von Panels wird aus dem Builder mitbenutzt; BUILDER UMBAU hat zugestimmt unter der Bedingung, dass sich im Builder nichts sichtbar ändert.",
-   "geprueft": "2026-12-28T07:16+01:00"
+   "geprueft": "2026-12-28T19:31+01:00"
   },
   {
    "id": "pl-pakete",
@@ -505,7 +505,7 @@
    "titel": "PDF-Bericht neu gestalten",
    "status": "offen",
    "erklaerung": "Der PDF-Bericht, den PhotoLab nach einer Auswertung erzeugt, ist laut dir „unübersichtlich, fast nichts grafisch dargestellt und nicht hübsch“. Er soll neu gestaltet werden, mit viel mehr Grafiken. Das steht seit 07.12. auf der Liste und nach deiner Ansage kommt er erst nach der neuen Oberfläche dran. Offen, noch niemand dran.",
-   "geprueft": "2026-12-28T07:16+01:00"
+   "geprueft": "2026-12-28T19:31+01:00"
   },
   {
    "id": "pl-video",
@@ -515,7 +515,7 @@
    "status": "offen",
    "erklaerung": "Die Abnahme von PhotoLab soll ein Video sein, in dem ein Agent wie in einem YouTube-Tutorial eine ganze Drohnenbefliegung und ein Handyvideo auswertet, inklusive Sonderfällen wie Nachausrichten und mehrere Flüge zusammenführen (lange Rechenschritte werden herausgeschnitten). Dafür fehlt noch einiges, etwa ein sichtbarer Mauszeiger, Bedienung der Datei-Dialoge und freigegebene Beispieldaten. Du hast am 18.12. festgelegt: Das Video kommt erst ganz am Schluss, wenn alle anderen Punkte erledigt sind.",
    "notiz": "23.12. 23:33 bestätigt: kommt als letzter Punkt, wenn Backend, Laufzeitpakete und Oberfläche fertig sind; kein neuerer Stand seit 23.12.",
-   "geprueft": "2026-12-28T07:16+01:00"
+   "geprueft": "2026-12-28T19:31+01:00"
   },
   {
    "id": "hc-schichten",
@@ -3092,6 +3092,32 @@
    "notiz": "28.12. 18:45 du: „wie ist das bitte möglich so ein Fehler?“ 28.12. 19:15 Chef: Fehler war seiner, nicht der des Programms: bei E57 behält jeder Punkt die Nummer seines Scans (veraltete Wiki-Zeile geglaubt). Es fehlt nur die Bedienung: nach Station färben und einzelne Stationen herausholen",
    "erklaerung": "Beim Import einer Punktwolke geht heute verloren, von welcher Scan-Station ein Punkt stammt. Damit ließen sich doppelte Wände erkennen und einzelne Stationen ausblenden. Du hast kritisiert, dass das überhaupt passieren konnte; eine Antwort des Chefs steht aus.",
    "geprueft": "2026-12-28T19:21+01:00"
+  },
+  {
+   "id": "b-quick-surface",
+   "projekt": "builder",
+   "vor": "b-next",
+   "ebene": 1,
+   "titel": "Quick Surface: Fläche aus einem gewählten Element ohne Rückfragen (z. B. geschlossene 3D-Linie oder Punktwolke)",
+   "status": "geplant",
+   "wer": "Punktwolken-Funktionen von Grund auf neu (mit Florian)",
+   "tid": "mcp:60add86c-49f5-47df-877b-1e93d2a811f7",
+   "notiz": "28.12. 19:30 du: Quick Surface, wenn nur ein passendes Element gewählt ist, ohne Rückfragen; fragst nach Einwänden, Antwort vom Chef steht aus. Gebaut wird noch nichts",
+   "erklaerung": "Florian wünscht eine schnelle Fläche: Wählt man nur ein passendes Element, etwa eine geschlossene 3D-Linie oder eine Punktwolke, entsteht die Fläche sofort ohne Rückfragen. Das spart Klicks bei einer häufigen Arbeit. Stand: Vorschlag vom 28.12. 19:30, der Chef hat noch nicht geantwortet.",
+   "geprueft": "2026-12-28T19:31+01:00"
+  },
+  {
+   "id": "b-extrudieren-eben",
+   "projekt": "builder",
+   "vor": "b-next",
+   "ebene": 1,
+   "titel": "Eben extrudieren: Fläche bis zum tiefsten Punkt ziehen (z. B. Haufwerk), Standardebene XY, Schräge wählbar",
+   "status": "geplant",
+   "wer": "Punktwolken-Funktionen von Grund auf neu (mit Florian)",
+   "tid": "mcp:60add86c-49f5-47df-877b-1e93d2a811f7",
+   "notiz": "28.12. 19:30 du: Extrudieren auch eben; Standardebene XY, per Klick andere Ebene oder Schräge (z. B. bei einer Wand) wählbar; fragst nach Einwänden, Antwort vom Chef steht aus. Gebaut wird noch nichts",
+   "erklaerung": "Beim Extrudieren soll man auch eben extrudieren können, etwa die Oberfläche eines Haufwerks einfach bis zum untersten Punkt nach unten ziehen. Standard ist die XY-Ebene, man kann aber eine andere Ebene oder Schräge anklicken, zum Beispiel bei einer Wand. Stand: Vorschlag vom 28.12. 19:30, der Chef hat noch nicht geantwortet.",
+   "geprueft": "2026-12-28T19:31+01:00"
   }
  ],
  "fragen": [
@@ -3697,7 +3723,7 @@
    "tut": "PC früher frei: Image 0.1.5 wird gebaut, sobald Prüfungen grün und Stand auf main; bis dahin Probebau für ältere Linux-Systeme (nur Vergleich, nichts veröffentlicht)",
    "lage": "laeuft",
    "wartet": "Kinder",
-   "zuletzt": "19:23"
+   "zuletzt": "19:30"
   },
   {
    "id": "k-text",
@@ -3752,7 +3778,7 @@
    "tut": "Acht Messläufe warten auf Oracle (Absturz, Speichern, große Karte)",
    "lage": "laeuft",
    "wartet": "",
-   "zuletzt": "19:22"
+   "zuletzt": "19:29"
   },
   {
    "id": "c-projects",
@@ -3773,7 +3799,7 @@
    "tut": "Verteiler hält den PC für besetzt wegen zwei zurückgehaltener Aufgaben in der Schlange; sucht, wo er das zählt",
    "lage": "laeuft",
    "wartet": "",
-   "zuletzt": "19:25"
+   "zuletzt": "19:30"
   },
   {
    "id": "k-winpruefer",
@@ -3900,7 +3926,7 @@
    "tid": "thread:delegated-task:command%3Amcp%3Af6e2a8ee-55a8-41c4-9fce-9caef23d194d%3Adelegate-task%3A82f82c74-4fb5-4ead-a9f0-81ce4f4e9cf6",
    "tut": "Release-Pipeline für PDF, Image und Android",
    "lage": "laeuft",
-   "zuletzt": "19:23"
+   "zuletzt": "19:30"
   },
   {
    "id": "c-bauteilplan",
@@ -3968,7 +3994,7 @@
    "tid": "75c5da7f-8c86-46a4-9d56-9b12285d88e0",
    "tut": "Astra bei 97 % (27.12. 21:11), Kinder sichern Stand und hören auf; Rest von PDF 0.1.3 macht Opus (Claude-Konto bei 31 %); wartet auf Codex-Reset bis 28.12. 01:00",
    "lage": "laeuft",
-   "zuletzt": "18:48"
+   "zuletzt": "19:30"
   },
   {
    "id": "k-hcscan",
@@ -3998,7 +4024,7 @@
    "tid": "thread:delegated-task:command%3Amcp%3Aeec7e6f7-3976-4d19-bda7-ad5d55c944fd%3Adelegate-task%3A4d889d8d-7477-4df8-8d6e-da888d37a8b7",
    "tut": "Klickt den PDF-Editor für Version 0.1.3 wie ein Mensch durch",
    "lage": "laeuft",
-   "zuletzt": "19:24"
+   "zuletzt": "19:29"
   },
   {
    "id": "c-layoutfenster",
@@ -4269,7 +4295,7 @@
    "tut": "Denkt mit dir die Punktwolken-Funktionen neu durch (Trennen und Ableiten), gebaut wird noch nichts",
    "lage": "laeuft",
    "wartet": "Deine 3 Antworten",
-   "zuletzt": "19:25"
+   "zuletzt": "19:26"
   },
   {
    "id": "k-e18-bibliothek",
@@ -4487,7 +4513,7 @@
    "tid": "thread:delegated-task:command%3Amcp%3Af5335d99-19b5-40a7-9ca5-ff7228c0b67e%3Adelegate-task%3Aec61c505-77e2-403e-baeb-7e47b1cee0a1",
    "tut": "Ausschnitte im Layoutfenster nehmen die Punktwolke mit, maximal hübsch gerastert, am Blatt und im PDF gleich",
    "lage": "laeuft",
-   "zuletzt": "19:20"
+   "zuletzt": "19:28"
   },
   {
    "id": "k-graue-eintraege",
@@ -4527,7 +4553,7 @@
    "tid": "thread:delegated-task:command%3Amcp%3Af5335d99-19b5-40a7-9ca5-ff7228c0b67e%3Adelegate-task%3A451f114d-e5de-4cac-9814-cffd04efc6a7",
    "tut": "Schnitte und gespeicherte Ansichten bekommen im Plan ihre Linie, Pfeile und den Namen; anklickbar, fangbar, ausblendbar wie eine Linie",
    "lage": "laeuft",
-   "zuletzt": "19:22"
+   "zuletzt": "19:27"
   },
   {
    "id": "k-android-knoepfe",
@@ -4537,11 +4563,11 @@
    "tid": "thread:delegated-task:command%3Amcp%3A8edd0ca5-5da5-424b-9b0a-0fb021e46ef3%3Adelegate-task%3Aeb2d9bbd-6fb7-40e6-8093-47fd02b93ffe",
    "tut": "Prüft alle übrigen Knöpfe der Android-App von berg:work PDF und behebt kleine Fehler gleich",
    "lage": "laeuft",
-   "zuletzt": "19:23"
+   "zuletzt": "19:30"
   }
  ],
  "rechner": {
-  "stand": "2026-12-28T19:26:07+01:00",
+  "stand": "2026-12-28T19:30:34+01:00",
   "maschinen": [
    {
     "id": "laptop",
@@ -4562,7 +4588,16 @@
       "name": "pdf letzte pruefung",
       "prio": "vorrang",
       "seit": "19:21",
-      "min": 4
+      "min": 9
+     },
+     {
+      "label": "pdf-apk-block",
+      "art": "Lauf",
+      "bereich": "PDF-Editor",
+      "name": "pdf apk block",
+      "prio": "vorrang",
+      "seit": "19:28",
+      "min": 2
      },
      {
       "label": "pdf-appimage (ueberzaehlig)",
@@ -4571,7 +4606,7 @@
       "name": "pdf appimage (ueberzaehlig)",
       "prio": "vorrang",
       "seit": "19:00",
-      "min": 25
+      "min": 30
      }
     ],
     "wartet": [],
@@ -4579,7 +4614,7 @@
      {
       "unit": "himmelcad-sccache-waechter",
       "service": "himmelcad-sccache-waechter.service",
-      "wann": "2026-12-28T19:26+01:00",
+      "wann": "2026-12-28T19:30+01:00",
       "wo": "laptop",
       "text": "Geplanter Lauf: himmelcad sccache waechter",
       "gestartet_von": "laptop"
@@ -4698,11 +4733,11 @@
       "gestartet_von": "laptop"
      }
     ],
-    "load5": 9.63,
-    "ram_frei": 10.1,
+    "load5": 18.99,
+    "ram_frei": 8.7,
     "platte_frei": 20,
-    "auslastung": 1.2,
-    "zustand": "ausgelastet",
+    "auslastung": 2.37,
+    "zustand": "überlastet",
     "kalender": [
      {
       "art": "Lauf",
@@ -5534,9 +5569,9 @@
       "name": "pdf appimage (ueberzaehlig)",
       "prio": "vorrang",
       "seit": "19:00",
-      "min": 25,
-      "s": "2026-12-28T19:01+01:00",
-      "e": "2026-12-28T19:29+01:00",
+      "min": 30,
+      "s": "2026-12-28T19:00+01:00",
+      "e": "2026-12-28T19:33+01:00",
       "typ": "laeuft"
      },
      {
@@ -5554,9 +5589,21 @@
       "name": "pdf letzte pruefung",
       "prio": "vorrang",
       "seit": "19:21",
-      "min": 4,
-      "s": "2026-12-28T19:22+01:00",
-      "e": "2026-12-28T19:29+01:00",
+      "min": 9,
+      "s": "2026-12-28T19:21+01:00",
+      "e": "2026-12-28T19:33+01:00",
+      "typ": "laeuft"
+     },
+     {
+      "label": "pdf-apk-block",
+      "art": "Lauf",
+      "bereich": "PDF-Editor",
+      "name": "pdf apk block",
+      "prio": "vorrang",
+      "seit": "19:28",
+      "min": 2,
+      "s": "2026-12-28T19:28+01:00",
+      "e": "2026-12-28T19:36+01:00",
       "typ": "laeuft"
      },
      {
@@ -5565,8 +5612,8 @@
       "bereich": "",
       "label": "himmelcad-sccache-waechter",
       "typ": "geplant",
-      "s": "2026-12-28T19:26+01:00",
-      "e": "2026-12-28T19:56+01:00",
+      "s": "2026-12-28T19:30+01:00",
+      "e": "2026-12-28T20:00+01:00",
       "dauer_bekannt": false
      },
      {
@@ -5730,7 +5777,7 @@
       "bereich": "Plattenpflege",
       "name": "disk guard balance",
       "seit": "11:36",
-      "min": 469,
+      "min": 474,
       "reserviert": true
      },
      {
@@ -5740,25 +5787,85 @@
       "name": "projects neutral rust",
       "prio": "nachrang",
       "seit": "19:13",
-      "min": 12,
+      "min": 17,
       "reserviert": true
      }
     ],
-    "plan": [],
-    "load5": 14.39,
-    "ram_frei": 5.9,
-    "platte_frei": 39,
-    "auslastung": 3.6,
+    "plan": [
+     {
+      "unit": "himmelcad-sccache-waechter",
+      "service": "himmelcad-sccache-waechter.service",
+      "wann": "2026-12-28T19:31+01:00",
+      "wo": "pc",
+      "text": "Geplanter Lauf: himmelcad sccache waechter",
+      "gestartet_von": "pc"
+     },
+     {
+      "unit": "fernwork-betroffen",
+      "service": "fernwork-betroffen.service",
+      "wann": "2026-12-28T19:33+01:00",
+      "wo": "pc",
+      "text": "Geplanter Lauf: fernwork betroffen",
+      "gestartet_von": "pc"
+     },
+     {
+      "unit": "git-sicherung-fernwork",
+      "service": "git-sicherung-fernwork.service",
+      "wann": "2026-12-28T20:00+01:00",
+      "wo": "pc",
+      "text": "Fernwork: lokale Zweige sichern",
+      "gestartet_von": "pc"
+     },
+     {
+      "unit": "fernwork-nightly-abend",
+      "service": "fernwork-nightly-abend.service",
+      "wann": "2026-12-28T22:30+01:00",
+      "wo": "pc",
+      "text": "Geplanter Lauf: fernwork nightly abend",
+      "gestartet_von": "pc"
+     },
+     {
+      "unit": "nucleon-nacht-an",
+      "service": "nucleon-sync.service",
+      "wann": "2026-12-28T23:00+01:00",
+      "wo": "pc",
+      "text": "Proton-Dateiabgleich startet (läuft nur nachts)",
+      "gestartet_von": "pc",
+      "dauer": 465
+     },
+     {
+      "unit": "himmelcad-verify-nightly",
+      "service": "himmelcad-verify-nightly.service",
+      "wann": "2026-12-29T03:00+01:00",
+      "wo": "pc",
+      "text": "HimmelCAD: komplette Nachtprüfung des aktuellen main",
+      "gestartet_von": "pc",
+      "dauer": 101
+     },
+     {
+      "unit": "fernwork-smoke",
+      "service": "fernwork-smoke.service",
+      "wann": "2026-12-29T04:30+01:00",
+      "wo": "pc",
+      "text": "Fernwork: Grundfunktionen mit echten Dateien gegen fernwork.net",
+      "gestartet_von": "pc",
+      "dauer": 7
+     },
+     {
+      "unit": "nucleon-nacht-aus",
+      "service": "nucleon-nacht-aus.service",
+      "wann": "2026-12-29T06:45+01:00",
+      "wo": "pc",
+      "text": "Proton-Dateiabgleich hält an",
+      "gestartet_von": "pc"
+     }
+    ],
+    "load5": 9.06,
+    "ram_frei": 6.3,
+    "platte_frei": 37,
+    "auslastung": 2.27,
     "zustand": "überlastet",
     "kalender": [
-     {
-      "art": "Lauf",
-      "bereich": "PDF-Editor",
-      "name": "pdf android",
-      "s": "2026-12-28T01:21+01:00",
-      "e": "2026-12-28T01:30+01:00",
-      "typ": "fertig"
-     },
      {
       "art": "Lauf",
       "bereich": "",
@@ -6660,6 +6767,86 @@
       "s": "2026-12-28T19:21+01:00",
       "e": "2026-12-28T19:24+01:00",
       "typ": "fertig"
+     },
+     {
+      "art": "",
+      "name": "Geplanter Lauf: himmelcad sccache waechter",
+      "bereich": "",
+      "label": "himmelcad-sccache-waechter",
+      "typ": "geplant",
+      "s": "2026-12-28T19:31+01:00",
+      "e": "2026-12-28T20:01+01:00",
+      "dauer_bekannt": false
+     },
+     {
+      "art": "",
+      "name": "Geplanter Lauf: fernwork betroffen",
+      "bereich": "",
+      "label": "fernwork-betroffen",
+      "typ": "geplant",
+      "s": "2026-12-28T19:33+01:00",
+      "e": "2026-12-28T20:03+01:00",
+      "dauer_bekannt": false
+     },
+     {
+      "art": "",
+      "name": "Fernwork: lokale Zweige sichern",
+      "bereich": "",
+      "label": "git-sicherung-fernwork",
+      "typ": "geplant",
+      "s": "2026-12-28T20:00+01:00",
+      "e": "2026-12-28T20:30+01:00",
+      "dauer_bekannt": false
+     },
+     {
+      "art": "",
+      "name": "Geplanter Lauf: fernwork nightly abend",
+      "bereich": "",
+      "label": "fernwork-nightly-abend",
+      "typ": "geplant",
+      "s": "2026-12-28T22:30+01:00",
+      "e": "2026-12-28T23:00+01:00",
+      "dauer_bekannt": false
+     },
+     {
+      "art": "",
+      "name": "Proton-Dateiabgleich startet (läuft nur nachts)",
+      "bereich": "",
+      "label": "nucleon-nacht-an",
+      "typ": "geplant",
+      "s": "2026-12-28T23:00+01:00",
+      "e": "2026-12-29T06:45+01:00",
+      "dauer_bekannt": true
+     },
+     {
+      "art": "",
+      "name": "HimmelCAD: komplette Nachtprüfung des aktuellen main",
+      "bereich": "",
+      "label": "himmelcad-verify-nightly",
+      "typ": "geplant",
+      "s": "2026-12-29T03:00+01:00",
+      "e": "2026-12-29T04:41+01:00",
+      "dauer_bekannt": true
+     },
+     {
+      "art": "",
+      "name": "Fernwork: Grundfunktionen mit echten Dateien gegen fernwork.net",
+      "bereich": "",
+      "label": "fernwork-smoke",
+      "typ": "geplant",
+      "s": "2026-12-29T04:30+01:00",
+      "e": "2026-12-29T04:37+01:00",
+      "dauer_bekannt": true
+     },
+     {
+      "art": "",
+      "name": "Proton-Dateiabgleich hält an",
+      "bereich": "",
+      "label": "nucleon-nacht-aus",
+      "typ": "geplant",
+      "s": "2026-12-29T06:45+01:00",
+      "e": "2026-12-29T07:15+01:00",
+      "dauer_bekannt": false
      }
     ]
    },
@@ -6675,10 +6862,47 @@
      "200 GB Platte"
     ],
     "rolle": "HimmelCAD in der Cloud: Prüfungen vor dem Landen und UI-Tests. Hat einen eigenen Platz nur für Landungen.",
-    "laeuft": [],
+    "laeuft": [
+     {
+      "label": "clip-netz-mess2",
+      "art": "Lauf",
+      "bereich": "",
+      "name": "clip netz mess2",
+      "platz": "land2"
+     },
+     {
+      "label": "land-push-ansicht-marken-astra",
+      "art": "Landung",
+      "bereich": "",
+      "name": "ansicht marken astra",
+      "min": 1,
+      "platz": "land"
+     },
+     {
+      "label": "pb4-alles",
+      "art": "Lauf",
+      "bereich": "",
+      "name": "pb4 alles",
+      "min": 16,
+      "platz": "3"
+     },
+     {
+      "label": "grau1228-zh-node",
+      "art": "Lauf",
+      "bereich": "",
+      "name": "grau1228 zh node",
+      "min": 3,
+      "platz": "5"
+     }
+    ],
     "wartet": [],
     "plan": [],
-    "plaetze": null,
+    "load5": 52.27,
+    "ram_frei": 31.7,
+    "platte_frei": 35,
+    "auslastung": 3.27,
+    "zustand": "überlastet",
+    "plaetze": 5,
     "kalender": [
      {
       "art": "Lauf",
@@ -6720,22 +6944,6 @@
       "name": "kritik vorschau aussehen sgr2",
       "s": "2026-12-28T01:15+01:00",
       "e": "2026-12-28T01:41+01:00",
-      "typ": "fertig"
-     },
-     {
-      "art": "Lauf",
-      "bereich": "",
-      "name": "kritik pixel typ",
-      "s": "2026-12-28T01:23+01:00",
-      "e": "2026-12-28T01:27+01:00",
-      "typ": "fertig"
-     },
-     {
-      "art": "Lauf",
-      "bereich": "Builder: deine Wünsche",
-      "name": "florian k0230l rust",
-      "s": "2026-12-28T01:23+01:00",
-      "e": "2026-12-28T01:29+01:00",
       "typ": "fertig"
      },
      {
@@ -9430,6 +9638,17 @@
       "typ": "fertig"
      },
      {
+      "label": "pb4-alles",
+      "art": "Lauf",
+      "bereich": "",
+      "name": "pb4 alles",
+      "min": 16,
+      "platz": "3",
+      "s": "2026-12-28T19:14+01:00",
+      "e": "2026-12-28T19:33+01:00",
+      "typ": "laeuft"
+     },
+     {
       "art": "UI-Test",
       "bereich": "",
       "name": "ansicht marken astra",
@@ -9444,6 +9663,54 @@
       "s": "2026-12-28T19:21+01:00",
       "e": "2026-12-28T19:26+01:00",
       "typ": "fertig"
+     },
+     {
+      "art": "UI-Test",
+      "bereich": "",
+      "name": "clip netz loeschen",
+      "s": "2026-12-28T19:21+01:00",
+      "e": "2026-12-28T19:27+01:00",
+      "typ": "fertig"
+     },
+     {
+      "art": "UI-Test",
+      "bereich": "",
+      "name": "ansicht marken astra",
+      "s": "2026-12-28T19:23+01:00",
+      "e": "2026-12-28T19:28+01:00",
+      "typ": "fertig"
+     },
+     {
+      "label": "grau1228-zh-node",
+      "art": "Lauf",
+      "bereich": "",
+      "name": "grau1228 zh node",
+      "min": 3,
+      "platz": "5",
+      "s": "2026-12-28T19:27+01:00",
+      "e": "2026-12-28T19:35+01:00",
+      "typ": "laeuft"
+     },
+     {
+      "label": "land-push-ansicht-marken-astra",
+      "art": "Landung",
+      "bereich": "",
+      "name": "ansicht marken astra",
+      "min": 1,
+      "platz": "land",
+      "s": "2026-12-28T19:29+01:00",
+      "e": "2026-12-28T19:34+01:00",
+      "typ": "laeuft"
+     },
+     {
+      "label": "clip-netz-mess2",
+      "art": "Lauf",
+      "bereich": "",
+      "name": "clip netz mess2",
+      "platz": "land2",
+      "s": "2026-12-28T19:30+01:00",
+      "e": "2026-12-28T19:38+01:00",
+      "typ": "laeuft"
      }
     ]
    },
@@ -9462,84 +9729,13 @@
     "laeuft": [],
     "wartet": [],
     "plan": [],
-    "load5": 17.95,
-    "ram_frei": 14.7,
+    "load5": 21.37,
+    "ram_frei": 22.8,
     "platte_frei": 12,
-    "auslastung": 1.12,
-    "zustand": "ausgelastet",
+    "auslastung": 1.34,
+    "zustand": "überlastet",
     "projects_frei": "3 von 3",
-    "fwschlange": [
-     {
-      "label": "affected --specs",
-      "art": "Fernwork-Test",
-      "min": 6,
-      "bereich": "Fernwork",
-      "name": "  specs"
-     },
-     {
-      "label": "critical >",
-      "art": "Fernwork-Test",
-      "min": 4,
-      "bereich": "Fernwork",
-      "name": ">"
-     },
-     {
-      "label": "unit >",
-      "art": "Fernwork-Test",
-      "min": 4,
-      "bereich": "Fernwork",
-      "name": ">"
-     },
-     {
-      "label": "affected --specs",
-      "art": "Fernwork-Test",
-      "min": 1,
-      "bereich": "Fernwork",
-      "name": "  specs"
-     }
-    ],
-    "kalender": [
-     {
-      "label": "affected --specs",
-      "art": "Fernwork-Test",
-      "min": 6,
-      "bereich": "Fernwork",
-      "name": "  specs",
-      "s": "2026-12-28T19:20+01:00",
-      "e": "2026-12-28T19:36+01:00",
-      "typ": "laeuft"
-     },
-     {
-      "label": "critical >",
-      "art": "Fernwork-Test",
-      "min": 4,
-      "bereich": "Fernwork",
-      "name": ">",
-      "s": "2026-12-28T19:22+01:00",
-      "e": "2026-12-28T19:36+01:00",
-      "typ": "laeuft"
-     },
-     {
-      "label": "unit >",
-      "art": "Fernwork-Test",
-      "min": 4,
-      "bereich": "Fernwork",
-      "name": ">",
-      "s": "2026-12-28T19:22+01:00",
-      "e": "2026-12-28T19:36+01:00",
-      "typ": "laeuft"
-     },
-     {
-      "label": "affected --specs",
-      "art": "Fernwork-Test",
-      "min": 1,
-      "bereich": "Fernwork",
-      "name": "  specs",
-      "s": "2026-12-28T19:25+01:00",
-      "e": "2026-12-28T19:36+01:00",
-      "typ": "laeuft"
-     }
-    ]
+    "kalender": []
    },
    {
     "id": "win",
@@ -9559,15 +9755,15 @@
       "label": "",
       "art": "Lauf",
       "bereich": "",
-      "name": "Projects-Release (Claude): Image KI-Abnahme, am Ende wieder deinstalliert. Seit 19:21 bis 19:56"
+      "name": "Projects-Release (Claude): Image Klicktest, am Ende wieder deinstalliert. Seit 19:30 bis 19:55"
      }
     ],
     "wartet": [],
     "plan": [],
-    "ram_frei": 3.7,
+    "ram_frei": 4.7,
     "platte_frei": 16,
     "zustand": "belegt",
-    "belegt": "Projects-Release (Claude): Image KI-Abnahme, am Ende wieder deinstalliert. Seit 19:21 bis 19:56",
+    "belegt": "Projects-Release (Claude): Image Klicktest, am Ende wieder deinstalliert. Seit 19:30 bis 19:55",
     "kalender": []
    },
    {
@@ -9587,11 +9783,13 @@
    }
   ],
   "landezug": {
-   "spitze": "-",
-   "seit": 0,
-   "pruefung": 0,
+   "spitze": "ansicht-marken-astra",
+   "seit": 3,
+   "pruefung": 1,
    "wartend": 0,
-   "prueft": []
+   "prueft": [
+    "ansicht-marken-astra"
+   ]
   }
  },
  "zuletzt": [
