@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-28T13:00:57+01:00",
+ "stand": "2026-12-28T13:15:53+01:00",
  "env": "11f2da0d-e3f1-4e3b-9ff9-58f1ba7e359a",
  "repos": [
   {
@@ -2602,9 +2602,9 @@
    "wer": "-BUILDER-CHEF-",
    "tid": "4d140322-f176-47e0-a392-14b97bf2fc55",
    "titel": "Layoutfenster: Punktwolken und Luftbilder auf dem Blatt",
-   "notiz": "28.12. 07:47 Astra-Agent gestartet: Ausschnitte nehmen die Punktwolke mit, maximal hübsch gerastert, am Blatt und im PDF gleich; Vergleich mit deinen echten Scans macht der Chef am Laptop",
+   "notiz": "28.12. 07:47 Astra-Agent gestartet: Ausschnitte nehmen die Punktwolke mit, maximal hübsch gerastert, am Blatt und im PDF gleich. 28.12. 13:12 BUILDER-CHEF: fertig geprüft, neuer Klicktest grün (inkl. Speichern und Wiederöffnen), wird zum Landen eingereiht; Vergleich mit deinen echten Scans am Laptop folgt",
    "erklaerung": "In Ausschnitten auf dem Blatt sind Punktwolken und Luftbilder noch nicht zu sehen. Die Höhenskala steht deshalb ohne die passenden Farben da. Fehlt in 0.2.30.",
-   "geprueft": "2026-12-28T07:50+01:00"
+   "geprueft": "2026-12-28T13:15+01:00"
   },
   {
    "id": "b-blatt-scharf",
@@ -2819,9 +2819,9 @@
    "status": "arbeit",
    "wer": "FINISH-FERNWORK",
    "tid": "7c0e15a6-cd31-4221-82af-6f4116f53f16",
-   "notiz": "28.12. 09:19 FINISH-FERNWORK: PDF 0.1.3 noch nicht freigegeben. Auf einen Kern gebremst geht Entf in 13 von 24 verloren (Zeile doppelt), normale Rechner 26 von 26 ok. Entf wird nur noch zurückgehalten, wenn noch ein Klick unterwegs sein kann; Landung ca. 28.12. 10:15, dann Bau und Kurztest, Freigabe gegen Mittag 28.12.",
+   "notiz": "28.12. 13:14 FINISH-FERNWORK: Ursache bestätigt (zwei Ausschneiden für einen Tastendruck), auch in der veröffentlichten 0.1.2; Lauf mit Korrektur läuft. 28.12. 13:15 STABSCHEF: PDF 0.1.3 hat ein mögliches Hindernis: Ausschneiden/Einfügen geht in der Linux-AppImage am PC meist schief (alte Oracle 20 von 20, Windows 5 von 5 ok); Klicktester stellt es am Laptop nach (Programm oder überlastete Prüfung). Echter Fehler wird vor Veröffentlichung behoben, dann PDF erst Nachmittag/Abend 28.12.",
    "erklaerung": "Klickt man knapp neben eine Zeile ins Leere und drückt blitzschnell Entf, löscht der PDF-Editor noch das vorher Gewählte auf einer anderen Seite. Das klappt nur bei 60 bis 150 Millisekunden Abstand, also kaum von Hand. Der Chef misst auf langsamen Rechnern und entscheidet bis etwa 22:00. Je nach Ergebnis kommt die Korrektur in 0.1.3 (Montag dann eher später) oder in 0.1.4.",
-   "geprueft": "2026-12-28T09:21+01:00"
+   "geprueft": "2026-12-28T13:15+01:00"
   },
   {
    "id": "b-wolke-boden",
@@ -3476,7 +3476,7 @@
    "tut": "Version 0.2.30 vom großen Klicktest freigegeben; Windows-Ergebnis gegen 12:50 erwartet, Platz am PC ab 12:45, Windows bis 13:10 reserviert. Danach Veröffentlichung und Telegram-Nachricht an dich",
    "lage": "laeuft",
    "wartet": "Landungen, dann 0.2.22",
-   "zuletzt": "13:00"
+   "zuletzt": "13:12"
   },
   {
    "id": "k-import",
@@ -3624,7 +3624,7 @@
    "tut": "PC früher frei: Image 0.1.5 wird gebaut, sobald Prüfungen grün und Stand auf main; bis dahin Probebau für ältere Linux-Systeme (nur Vergleich, nichts veröffentlicht)",
    "lage": "laeuft",
    "wartet": "Kinder",
-   "zuletzt": "12:54"
+   "zuletzt": "13:14"
   },
   {
    "id": "k-text",
@@ -3700,7 +3700,7 @@
    "tut": "Verteiler hält den PC für besetzt wegen zwei zurückgehaltener Aufgaben in der Schlange; sucht, wo er das zählt",
    "lage": "laeuft",
    "wartet": "",
-   "zuletzt": "13:00"
+   "zuletzt": "13:10"
   },
   {
    "id": "k-winpruefer",
@@ -3827,7 +3827,7 @@
    "tid": "thread:delegated-task:command%3Amcp%3Af6e2a8ee-55a8-41c4-9fce-9caef23d194d%3Adelegate-task%3A82f82c74-4fb5-4ead-a9f0-81ce4f4e9cf6",
    "tut": "Release-Pipeline für PDF, Image und Android",
    "lage": "laeuft",
-   "zuletzt": "13:00"
+   "zuletzt": "13:02"
   },
   {
    "id": "c-bauteilplan",
@@ -3925,7 +3925,7 @@
    "tid": "thread:delegated-task:command%3Amcp%3Aeec7e6f7-3976-4d19-bda7-ad5d55c944fd%3Adelegate-task%3A4d889d8d-7477-4df8-8d6e-da888d37a8b7",
    "tut": "Klickt den PDF-Editor für Version 0.1.3 wie ein Mensch durch",
    "lage": "laeuft",
-   "zuletzt": "13:00"
+   "zuletzt": "13:15"
   },
   {
    "id": "c-layoutfenster",
@@ -3948,16 +3948,6 @@
    "zuletzt": "27.12. 13:16"
   },
   {
-   "id": "k-projects-drosselung",
-   "projekt": "projects",
-   "titel": "Projects: Drosselung und schreibgeschützte Kalender (Astra)",
-   "tid": "mcp:launch:73d6aff1d9ec26df1774a66610ca978755932fa42d5ef73ee878fcf15706e4aa",
-   "tut": "Prüft Drosselung bei Graph (Anfragen kurz vor Ablauf einer Sperre) und schreibgeschützte Kalender; Rotprobe vorbereitet",
-   "lage": "ruht",
-   "wartet": "Jobs bei heavy",
-   "zuletzt": "27.12. 01:10"
-  },
-  {
    "id": "k-pdf-endstand",
    "projekt": "pdf",
    "chef": "c-fernwork",
@@ -3976,16 +3966,6 @@
    "tut": "Prüft den Endstand von Image 0.1.4 kurz von Hand",
    "lage": "ruht",
    "zuletzt": "27.12. 05:59"
-  },
-  {
-   "id": "k-projects-durchsicht2",
-   "projekt": "projects",
-   "chef": "c-projects",
-   "titel": "Projects 0.1.105: zweite Durchsicht nach Nachbesserung (Astra)",
-   "tid": "mcp:launch:19d7083786b772cfe47ed888beb92709be4d6f810a690230e9366038092167e0",
-   "tut": "Urteil 01:03: Nachbesserung nicht ausliefern, weitere Datenverluste und ein Doppelversand gefunden",
-   "lage": "ruht",
-   "zuletzt": "27.12. 01:03"
   },
   {
    "id": "k-projects-429",
@@ -4134,7 +4114,7 @@
    "titel": "#432 Projects: Löschen erst nach Bedenkzeit, Papierkorb, schreibgeschützte Termine",
    "tid": "mcp:launch:5c2c8b06f7545491c9b8867af4e5227971aec320cc22c109051f46da1c1f99be",
    "tut": "Gegenproben zu Löschreihenfolge, Ersatzordner und schreibgeschütztem Serientermin liegen bereit; wartet auf Freigabe des PCs",
-   "lage": "still",
+   "lage": "ruht",
    "zuletzt": "27.12. 13:08"
   },
   {
@@ -4414,7 +4394,7 @@
    "titel": "Astra: PDF 0.1.4 fertig und landereif",
    "tid": "thread:delegated-task:command%3Amcp%3Addefd023-2242-4cc5-968d-4c84b0b91e95%3Adelegate-task%3A77e56eeb-f824-44c3-9db2-470a995aca47",
    "tut": "Macht PDF 0.1.4 fertig und landereif",
-   "lage": "laeuft",
+   "lage": "still",
    "zuletzt": "12:13"
   },
   {
@@ -4425,7 +4405,7 @@
    "tid": "thread:delegated-task:command%3Amcp%3Addefd023-2242-4cc5-968d-4c84b0b91e95%3Adelegate-task%3A80591207-39d6-4af0-810c-99e214f7200b",
    "tut": "Liest Image 0.1.6 gegen und macht es fertig",
    "lage": "laeuft",
-   "zuletzt": "12:59"
+   "zuletzt": "13:14"
   },
   {
    "id": "k-asm-relief-suche",
@@ -4484,7 +4464,7 @@
    "tid": "thread:delegated-task:command%3Amcp%3Af5335d99-19b5-40a7-9ca5-ff7228c0b67e%3Adelegate-task%3Aec61c505-77e2-403e-baeb-7e47b1cee0a1",
    "tut": "Ausschnitte im Layoutfenster nehmen die Punktwolke mit, maximal hübsch gerastert, am Blatt und im PDF gleich",
    "lage": "laeuft",
-   "zuletzt": "13:00"
+   "zuletzt": "13:12"
   },
   {
    "id": "k-graue-eintraege",
@@ -4494,7 +4474,7 @@
    "tid": "thread:delegated-task:command%3Amcp%3Af5335d99-19b5-40a7-9ca5-ff7228c0b67e%3Adelegate-task%3Af14b0ee8-29f4-45b4-b65f-380f9610be72",
    "tut": "Zwischenstand sichern, Höhenlinien mit sofortiger Vorschau, Archivieren und Kopieren an die Originalkoordinaten; überflüssige Einträge fallen weg",
    "lage": "laeuft",
-   "zuletzt": "12:58"
+   "zuletzt": "13:14"
   },
   {
    "id": "k-darstellung-entwurf",
@@ -4518,7 +4498,7 @@
   }
  ],
  "rechner": {
-  "stand": "2026-12-28T13:00:35+01:00",
+  "stand": "2026-12-28T13:15:15+01:00",
   "maschinen": [
    {
     "id": "laptop",
@@ -4538,41 +4518,43 @@
       "bereich": "",
       "name": "public fremd",
       "seit": "12:22",
-      "min": 38
+      "min": 53
      },
      {
-      "label": "webseite-image-home-de",
+      "label": "webseite-image-move-de",
       "art": "Lauf",
       "bereich": "",
-      "name": "webseite image home de",
+      "name": "webseite image move de",
       "prio": "nachrang",
-      "seit": "12:56",
+      "seit": "13:11",
       "min": 4
      },
      {
-      "label": "astra-image016-dialogsprache (ueberzaehlig)",
+      "label": "pdf-cut-gruen (ueberzaehlig)",
       "art": "Lauf",
-      "bereich": "",
-      "name": "astra image016 dialogsprache (ueberzaehlig)",
-      "prio": "nachrang",
-      "seit": "13:00"
+      "bereich": "PDF-Editor",
+      "name": "pdf cut gruen (ueberzaehlig)",
+      "prio": "vorrang",
+      "seit": "13:14",
+      "min": 1
      }
     ],
     "wartet": [
      {
-      "label": "wolke-lint",
-      "art": "Lauf",
+      "label": "wolke-layout-commit",
+      "art": "Commit-Prüfung",
       "bereich": "",
-      "name": "wolke lint",
-      "seit": "12:59",
-      "min": 1
+      "name": "wolke layout commit",
+      "prio": "vorrang",
+      "seit": "13:13",
+      "min": 2
      }
     ],
     "plan": [
      {
       "unit": "himmelcad-sccache-waechter",
       "service": "himmelcad-sccache-waechter.service",
-      "wann": "2026-12-28T13:00+01:00",
+      "wann": "2026-12-28T13:15+01:00",
       "wo": "laptop",
       "text": "Geplanter Lauf: himmelcad sccache waechter",
       "gestartet_von": "laptop"
@@ -4580,7 +4562,7 @@
      {
       "unit": "himmelcad-landetempo",
       "service": "himmelcad-landetempo.service",
-      "wann": "2026-12-28T13:03+01:00",
+      "wann": "2026-12-28T14:03+01:00",
       "wo": "laptop",
       "text": "Geplanter Lauf: himmelcad landetempo",
       "gestartet_von": "laptop"
@@ -4667,20 +4649,12 @@
       "gestartet_von": "laptop"
      }
     ],
-    "load5": 11.41,
-    "ram_frei": 9.9,
+    "load5": 9.99,
+    "ram_frei": 10.2,
     "platte_frei": 20,
-    "auslastung": 1.43,
-    "zustand": "überlastet",
+    "auslastung": 1.25,
+    "zustand": "ausgelastet",
     "kalender": [
-     {
-      "art": "Lauf",
-      "bereich": "",
-      "name": "astra image hochskalieren",
-      "s": "2026-12-27T18:55+01:00",
-      "e": "2026-12-27T19:01+01:00",
-      "typ": "fertig"
-     },
      {
       "art": "Lauf",
       "bereich": "",
@@ -5238,9 +5212,9 @@
       "bereich": "",
       "name": "public fremd",
       "seit": "12:22",
-      "min": 38,
+      "min": 53,
       "s": "2026-12-28T12:22+01:00",
-      "e": "2026-12-28T13:03+01:00",
+      "e": "2026-12-28T13:18+01:00",
       "typ": "laeuft"
      },
      {
@@ -5300,26 +5274,51 @@
       "typ": "fertig"
      },
      {
-      "label": "webseite-image-home-de",
       "art": "Lauf",
       "bereich": "",
       "name": "webseite image home de",
-      "prio": "nachrang",
-      "seit": "12:56",
-      "min": 4,
       "s": "2026-12-28T12:56+01:00",
-      "e": "2026-12-28T13:03+01:00",
+      "e": "2026-12-28T13:01+01:00",
+      "typ": "fertig"
+     },
+     {
+      "art": "Lauf",
+      "bereich": "PDF-Editor",
+      "name": "pdf appimage",
+      "s": "2026-12-28T13:02+01:00",
+      "e": "2026-12-28T13:06+01:00",
+      "typ": "fertig"
+     },
+     {
+      "art": "Lauf",
+      "bereich": "",
+      "name": "webseite image move en",
+      "s": "2026-12-28T13:06+01:00",
+      "e": "2026-12-28T13:11+01:00",
+      "typ": "fertig"
+     },
+     {
+      "label": "webseite-image-move-de",
+      "art": "Lauf",
+      "bereich": "",
+      "name": "webseite image move de",
+      "prio": "nachrang",
+      "seit": "13:11",
+      "min": 4,
+      "s": "2026-12-28T13:11+01:00",
+      "e": "2026-12-28T13:18+01:00",
       "typ": "laeuft"
      },
      {
-      "label": "astra-image016-dialogsprache (ueberzaehlig)",
+      "label": "pdf-cut-gruen (ueberzaehlig)",
       "art": "Lauf",
-      "bereich": "",
-      "name": "astra image016 dialogsprache (ueberzaehlig)",
-      "prio": "nachrang",
-      "seit": "13:00",
-      "s": "2026-12-28T13:00+01:00",
-      "e": "2026-12-28T13:06+01:00",
+      "bereich": "PDF-Editor",
+      "name": "pdf cut gruen (ueberzaehlig)",
+      "prio": "vorrang",
+      "seit": "13:14",
+      "min": 1,
+      "s": "2026-12-28T13:14+01:00",
+      "e": "2026-12-28T13:19+01:00",
       "typ": "laeuft"
      },
      {
@@ -5328,19 +5327,20 @@
       "bereich": "",
       "label": "himmelcad-sccache-waechter",
       "typ": "geplant",
-      "s": "2026-12-28T13:00+01:00",
-      "e": "2026-12-28T13:30+01:00",
+      "s": "2026-12-28T13:15+01:00",
+      "e": "2026-12-28T13:45+01:00",
       "dauer_bekannt": false
      },
      {
-      "label": "wolke-lint",
-      "art": "Lauf",
+      "label": "wolke-layout-commit",
+      "art": "Commit-Prüfung",
       "bereich": "",
-      "name": "wolke lint",
-      "seit": "12:59",
-      "min": 1,
-      "s": "2026-12-28T13:03+01:00",
-      "e": "2026-12-28T13:09+01:00",
+      "name": "wolke layout commit",
+      "prio": "vorrang",
+      "seit": "13:13",
+      "min": 2,
+      "s": "2026-12-28T13:18+01:00",
+      "e": "2026-12-28T13:28+01:00",
       "typ": "geschaetzt"
      },
      {
@@ -5349,8 +5349,8 @@
       "bereich": "",
       "label": "himmelcad-landetempo",
       "typ": "geplant",
-      "s": "2026-12-28T13:03+01:00",
-      "e": "2026-12-28T13:33+01:00",
+      "s": "2026-12-28T14:03+01:00",
+      "e": "2026-12-28T14:33+01:00",
       "dauer_bekannt": false
      },
      {
@@ -5474,7 +5474,7 @@
       "bereich": "Plattenpflege",
       "name": "disk guard balance",
       "seit": "11:36",
-      "min": 84,
+      "min": 99,
       "reserviert": true
      }
     ],
@@ -5482,7 +5482,7 @@
      {
       "unit": "himmelcad-sccache-waechter",
       "service": "himmelcad-sccache-waechter.service",
-      "wann": "2026-12-28T13:00+01:00",
+      "wann": "2026-12-28T13:15+01:00",
       "wo": "pc",
       "text": "Geplanter Lauf: himmelcad sccache waechter",
       "gestartet_von": "pc"
@@ -5490,7 +5490,7 @@
      {
       "unit": "fernwork-betroffen",
       "service": "fernwork-betroffen.service",
-      "wann": "2026-12-28T13:01+01:00",
+      "wann": "2026-12-28T13:16+01:00",
       "wo": "pc",
       "text": "Geplanter Lauf: fernwork betroffen",
       "gestartet_von": "pc"
@@ -5547,29 +5547,12 @@
       "gestartet_von": "pc"
      }
     ],
-    "load5": 2.75,
-    "ram_frei": 7.2,
+    "load5": 9.05,
+    "ram_frei": 6.7,
     "platte_frei": 45,
-    "auslastung": 0.69,
-    "zustand": "ausgelastet",
+    "auslastung": 2.26,
+    "zustand": "überlastet",
     "kalender": [
-     {
-      "art": "Lauf",
-      "bereich": "Projects",
-      "name": "projects 0106 echt bau",
-      "s": "2026-12-27T18:59+01:00",
-      "e": "2026-12-27T19:12+01:00",
-      "typ": "fertig",
-      "rot": true
-     },
-     {
-      "art": "Lauf",
-      "bereich": "PDF-Editor",
-      "name": "pdf linux",
-      "s": "2026-12-27T19:04+01:00",
-      "e": "2026-12-27T19:12+01:00",
-      "typ": "fertig"
-     },
      {
       "art": "Lauf",
       "bereich": "",
@@ -6480,8 +6463,8 @@
       "bereich": "",
       "label": "himmelcad-sccache-waechter",
       "typ": "geplant",
-      "s": "2026-12-28T13:00+01:00",
-      "e": "2026-12-28T13:30+01:00",
+      "s": "2026-12-28T13:15+01:00",
+      "e": "2026-12-28T13:45+01:00",
       "dauer_bekannt": false
      },
      {
@@ -6490,8 +6473,8 @@
       "bereich": "",
       "label": "fernwork-betroffen",
       "typ": "geplant",
-      "s": "2026-12-28T13:01+01:00",
-      "e": "2026-12-28T13:31+01:00",
+      "s": "2026-12-28T13:16+01:00",
+      "e": "2026-12-28T13:46+01:00",
       "dauer_bekannt": false
      },
      {
@@ -6568,21 +6551,13 @@
      "200 GB Platte"
     ],
     "rolle": "HimmelCAD in der Cloud: Prüfungen vor dem Landen und UI-Tests. Hat einen eigenen Platz nur für Landungen.",
-    "laeuft": [
-     {
-      "label": "kritik-wolke-astra-land-typ",
-      "art": "Lauf",
-      "bereich": "",
-      "name": "kritik wolke astra land typ",
-      "platz": "3"
-     }
-    ],
+    "laeuft": [],
     "wartet": [],
     "plan": [],
-    "load5": 8.74,
-    "ram_frei": 42.4,
-    "platte_frei": 38,
-    "auslastung": 0.55,
+    "load5": 6.69,
+    "ram_frei": 43.0,
+    "platte_frei": 41,
+    "auslastung": 0.42,
     "zustand": "frei",
     "plaetze": 5,
     "kalender": [
@@ -6595,14 +6570,6 @@
       "typ": "fertig"
      },
      {
-      "art": "Lauf",
-      "bereich": "",
-      "name": "kritik blockhoehe bhr",
-      "s": "2026-12-27T18:49+01:00",
-      "e": "2026-12-27T19:03+01:00",
-      "typ": "fertig"
-     },
-     {
       "art": "Tempo-Messung",
       "bereich": "",
       "name": "kritik tempo rust",
@@ -6610,39 +6577,6 @@
       "e": "2026-12-27T19:24+01:00",
       "typ": "fertig",
       "rot": true
-     },
-     {
-      "art": "UI-Test",
-      "bereich": "",
-      "name": "kritik einsetzen",
-      "s": "2026-12-27T18:52+01:00",
-      "e": "2026-12-27T19:01+01:00",
-      "typ": "fertig"
-     },
-     {
-      "art": "UI-Test",
-      "bereich": "",
-      "name": "kritik felder",
-      "s": "2026-12-27T18:53+01:00",
-      "e": "2026-12-27T19:12+01:00",
-      "typ": "fertig"
-     },
-     {
-      "art": "UI-Test",
-      "bereich": "",
-      "name": "kritik pinsel",
-      "s": "2026-12-27T18:58+01:00",
-      "e": "2026-12-27T19:03+01:00",
-      "typ": "fertig",
-      "rot": true
-     },
-     {
-      "art": "Lauf",
-      "bereich": "",
-      "name": "kritik masskette typ",
-      "s": "2026-12-27T19:00+01:00",
-      "e": "2026-12-27T19:03+01:00",
-      "typ": "fertig"
      },
      {
       "art": "UI-Test",
@@ -6660,15 +6594,6 @@
       "s": "2026-12-27T19:03+01:00",
       "e": "2026-12-27T19:26+01:00",
       "typ": "fertig"
-     },
-     {
-      "art": "UI-Test",
-      "bereich": "",
-      "name": "kritik gruppe",
-      "s": "2026-12-27T19:04+01:00",
-      "e": "2026-12-27T19:11+01:00",
-      "typ": "fertig",
-      "rot": true
      },
      {
       "art": "Lauf",
@@ -10042,14 +9967,20 @@
       "typ": "fertig"
      },
      {
-      "label": "kritik-wolke-astra-land-typ",
+      "art": "UI-Test",
+      "bereich": "",
+      "name": "kritik wolke astra",
+      "s": "2026-12-28T13:02+01:00",
+      "e": "2026-12-28T13:05+01:00",
+      "typ": "fertig"
+     },
+     {
       "art": "Lauf",
       "bereich": "",
-      "name": "kritik wolke astra land typ",
-      "platz": "3",
-      "s": "2026-12-28T13:00+01:00",
-      "e": "2026-12-28T13:08+01:00",
-      "typ": "laeuft"
+      "name": "kritik wolke astra pruf",
+      "s": "2026-12-28T13:06+01:00",
+      "e": "2026-12-28T13:10+01:00",
+      "typ": "fertig"
      }
     ]
    },
@@ -10068,10 +9999,10 @@
     "laeuft": [],
     "wartet": [],
     "plan": [],
-    "load5": 0.51,
-    "ram_frei": 28.5,
-    "platte_frei": 16,
-    "auslastung": 0.03,
+    "load5": 0.84,
+    "ram_frei": 27.3,
+    "platte_frei": 15,
+    "auslastung": 0.05,
     "zustand": "frei",
     "projects_frei": "3 von 3",
     "kalender": []
@@ -10099,7 +10030,7 @@
     ],
     "wartet": [],
     "plan": [],
-    "ram_frei": 3.9,
+    "ram_frei": 3.6,
     "platte_frei": 16,
     "zustand": "belegt",
     "belegt": "Projects-Release (Claude): Image KI-Abnahme, am Ende wieder deinstalliert. Seit 12:53 bis 13:38",
