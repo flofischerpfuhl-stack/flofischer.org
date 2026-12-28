@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-28T14:26:16+01:00",
+ "stand": "2026-12-28T14:35:26+01:00",
  "env": "11f2da0d-e3f1-4e3b-9ff9-58f1ba7e359a",
  "repos": [
   {
@@ -84,14 +84,6 @@
    "erklaerung": "„Album 2“ ist die überarbeitete Fassung deines HimmelCAD-Soundtracks (220 Musikstücke, knapp 9 Stunden, plus 30 kurze Klangzeichen), bei der die komisch klingenden Instrumente repariert sind, ergänzt um zehn neue Melodien. Vorher muss Astra alle 115 Instrumente fertig angehört haben und der Soundtrack-Agent die restlichen Korrekturen einbauen, dann wird das ganze Album neu aufgenommen und Astra hört alle Stücke noch einmal durch. Einen Termin gibt es nicht; zuerst bekommst du per Telegram die zehn neuen Melodien. Was du jetzt auf Telegram hast, ist noch die alte Fassung."
   },
   {
-   "id": "pdf013",
-   "projekt": "pdf",
-   "titel": "PDF 0.1.3 (mit erster APK)",
-   "wann": "frühestens 27.12. 22:00, eher Montagvormittag 28.12.",
-   "reihe": 1,
-   "erklaerung": "Live ist PDF 0.1.2 vom 22.12. Der Stand für 0.1.3 ist seit dem 27.12. um 08:35 auf dem Hauptstand und im Browser auf fernwork.net. Du hast am 27.12. um 10:23 entschieden, dass Suchen und Ersetzen, Bild ersetzen und Bild zuschneiden noch hinein sollen. Danach folgen der große Testlauf, eine Prüfung von Hand und der Bau. Wichtig bis dahin: 0.1.2 lässt geschwärzten Text in der Datei stehen, also damit nichts Vertrauliches schwärzen."
-  },
-  {
    "id": "fw-fertig",
    "projekt": "fw-veroeffentlichung",
    "titel": "Fernwork öffentlich und fertig",
@@ -138,6 +130,14 @@
    "wann": "noch kein Termin",
    "reihe": 3,
    "erklaerung": "Die Version nach 0.1.43. Sie soll das Relief aus Scan-Ansichten und elf Fehlerkorrekturen bringen."
+  },
+  {
+   "id": "pdf014",
+   "projekt": "pdf",
+   "titel": "PDF 0.1.4 (nächste Version)",
+   "wann": "noch kein Termin",
+   "reihe": 2,
+   "erklaerung": "Die nächste Version des PDF-Editors nach 0.1.3. Hier landen alle Punkte, die in 0.1.3 noch nicht fertig geworden sind. Stand 28.12.: PDF 0.1.3 ist online, 0.1.4 wird vorbereitet."
   }
  ],
  "items": [
@@ -591,34 +591,14 @@
    "geprueft": "2026-12-28T07:16+01:00"
   },
   {
-   "id": "pdf-landung",
-   "projekt": "pdf",
-   "vor": "pdf013",
-   "ebene": 1,
-   "titel": "Gemeinsame Landung: spätes Bild, Formen, Marker",
-   "status": "gelandet",
-   "wer": "PDFium-Agent",
-   "notiz": "28.12. 12:12 STABSCHEF: endgültige PDF 0.1.3 gelandet, alle Prüfungen grün; Bau am PC ab ca. 28.12. 12:25, Klicktest gegen 12:35",
-   "erklaerung": "Drei fertige Verbesserungen werden in einem Rutsch auf den Hauptstand übernommen („gemeinsame Landung“): das Bild nach Strg+Z kommt nicht mehr zu spät, Formen verhalten sich wie in PowerPoint, Unterstreichungen, Marker und Links wandern beim Textändern mit. Der Pflichttest und die 47 Zieh-Tests sind grün, offen sind noch die Unit-Tests (automatischer Testsatz) und der letzte Formen-Lauf. Für die Formen gilt eine Frist bis 13:15, sonst gehen die anderen beiden ohne sie raus. Alles muss vor 15:10 laufen, weil der Testrechner in der Cloud (Oracle) danach für die Tempo-Messung reserviert ist. Dahinter warten schon mehrere fertige Fixes, die erst nach dieser Landung dürfen.",
-   "geprueft": "2026-12-28T12:26+01:00"
-  },
-  {
    "id": "pdf-text",
    "projekt": "pdf",
-   "vor": "pdf013",
+   "vor": "pdf014",
    "ebene": 1,
    "titel": "Text ändern muss stimmen",
    "wer": "Text-Agent",
    "notiz": "Messlücke gefunden und geschlossen: „ganze Zeile löschen“ fehlte · Zahlen 60/91 und 55/90 gelten nur für die alten 5 Bedienungen · nach dem Absturz-Fix wird neu gezählt",
    "erklaerung": "Wer in einer fremden PDF eine Zeile ändert, soll danach eine saubere Zeile sehen: richtige Schrift, keine verschluckten Leerzeichen, nichts abgeschnitten. Gemessen wird an 100 echten PDFs. Ohne deutlichen Fehler sind jetzt 60 von 91 Überschriften und 55 von 90 Fließtext-Zeilen (online vorher rund 25 und 11), Ziel sind 9 von 10. Die Zahlen können noch sinken, weil die Messung stehengebliebene Linien und Rahmen bisher oft übersieht. Das ist ein Blocker für PDF 0.1.3, der Text-Agent arbeitet daran."
-  },
-  {
-   "id": "pdf-vorschau",
-   "in": "pdf-text",
-   "titel": "Alter Text bleibt nach dem Tippen stehen",
-   "status": "fertig",
-   "notiz": "live 11:18",
-   "erklaerung": "Nach dem Tippen blieb 5 bis über 10 Sekunden der alte Text stehen und Speichern war langsam, weil der Editor erst eine 10-MB-Schrift (chinesisch) lud. Der Fix ist seit 11:15 online und um 11:18 geprüft: Neuer Text erscheint nach 0,5 Sekunden, jede Taste braucht im Mittel 45 Millisekunden. Erledigt."
   },
   {
    "id": "pdf-schwer",
@@ -659,7 +639,7 @@
   {
    "id": "pdf-formen",
    "projekt": "pdf",
-   "vor": "pdf013",
+   "vor": "pdf014",
    "ebene": 1,
    "titel": "Formen und Formulare",
    "wer": "Formen-Agent",
@@ -684,34 +664,9 @@
    "geprueft": "2026-12-28T07:20+01:00"
   },
   {
-   "id": "pdf-sig",
-   "in": "pdf-formen",
-   "titel": "Unterschriften fälschlich „valid“",
-   "status": "gelandet",
-   "notiz": "live seit ca. 12:15, Acrobat-Test durch dich offen",
-   "erklaerung": "Digitale Unterschriften mit Umlaut oder Sonderzeichen im Zertifikatsnamen waren in Wahrheit ungültig, unsere Anzeige sagte aber „gültig“. Der Fix ist seit etwa 12:15 online und auf fernwork.net mit einem zweiten Prüfprogramm bestätigt, eine nachträglich geänderte Datei zeigt richtig „ungültig“. Betroffene Dateien müssen neu unterschrieben werden. Offen ist nur noch dein Gegentest in Acrobat Reader."
-  },
-  {
-   "id": "pdf-ziehen",
-   "in": "pdf-formen",
-   "titel": "Ziehen fremder Formen",
-   "status": "gelandet",
-   "erklaerung": "Rechtecke oder Freihand-Zeichnungen aus einer fremden PDF wurden beim Ziehen unsichtbar. Das ist behoben, im Browser für alle zehn geprüften fremden Formarten grün. Der Fix steckt in der gemeinsamen Landung und geht mit ihr online.",
-   "notiz": "27.12. 08:55: gemeinsamer PDF-Stand auf dem Hauptstand (PDF 0.1.3), Veröffentlichung steht noch aus",
-   "geprueft": "2026-12-27T12:58+01:00"
-  },
-  {
-   "id": "pdf-shape-text",
-   "in": "pdf-formen",
-   "titel": "Text in einer Form",
-   "status": "gelandet",
-   "notiz": "live geprüft, 48 Tests grün; nur beim allerersten Text ~15 s warten (Schriften laden)",
-   "erklaerung": "Per Doppelklick soll man wie in PowerPoint Text in eine Form schreiben können, zum Beispiel in ein Rechteck. Der Formen-Agent hat das auf einem eigenen Stand fast fertig. Es kommt ganz zuletzt, weil es Teile des Textänderns benutzt, die gerade noch umgebaut werden."
-  },
-  {
    "id": "pdf-mobil",
    "projekt": "pdf",
-   "vor": "pdf013",
+   "vor": "pdf014",
    "ebene": 1,
    "titel": "PDF mobil Runde 4: 5 Handy-Blocker",
    "status": "niemand",
@@ -722,7 +677,7 @@
   {
    "id": "pdf-android",
    "projekt": "pdf",
-   "vor": "pdf013",
+   "vor": "pdf014",
    "ebene": 1,
    "titel": "Android-Prüfung #399/#400b",
    "status": "arbeit",
@@ -733,7 +688,7 @@
   {
    "id": "pdf-fett",
    "projekt": "pdf",
-   "vor": "pdf013",
+   "vor": "pdf014",
    "ebene": 2,
    "titel": "Fett und Pfeil-Schritt gehen nach dem Ziehen verloren",
    "status": "offen",
@@ -745,7 +700,7 @@
   {
    "id": "pdf-klein",
    "projekt": "pdf",
-   "vor": "pdf013",
+   "vor": "pdf014",
    "ebene": 2,
    "titel": "Kleinkram: Linkrahmen, kursives Wort, Rückgängig-Reihenfolge, Felder beim Zoom",
    "status": "niemand",
@@ -755,7 +710,7 @@
   {
    "id": "pdf-testwoche",
    "projekt": "pdf",
-   "vor": "pdf013",
+   "vor": "pdf014",
    "ebene": 3,
    "titel": "Deine Testwoche auf echten Handys",
    "status": "du",
@@ -1001,27 +956,6 @@
    "erklaerung": "Die Platte des Laptops wächst gerade um etwa 3 GB pro Stunde, weil die Agents beim Bauen und Testen viele Zwischenstände anlegen. Um 12:40 waren nach dem Löschen alter Builder-Bauten wieder 45 GB frei. Der Stabschef hat eine Ursache gefunden (ein Arbeitsordner wuchs in 45 Minuten um 2 GB) und beobachtet weiter; ohne dein Ja löscht er nichts von dir.",
    "ebene": 1,
    "geprueft": "2026-12-28T07:50+01:00"
-  },
-  {
-   "id": "pdf-absturz",
-   "projekt": "pdf",
-   "vor": "pdf013",
-   "ebene": 1,
-   "titel": "Absturz beim Leeren einer ganzen Textzeile (fast jede PDF)",
-   "status": "gelandet",
-   "wer": "PDFium-Agent",
-   "notiz": "Absturz-Fix seit 23.12. auf main (Stand 23.12. 14:30); online seit mind. 18.12.; kein neuerer Stand seit 23.12.",
-   "erklaerung": "Löscht man beim Schreiben eine ganze Zeile leer, stürzt der PDF-Kern ab, nicht nur im CAD-Plan, sondern in 96 von 100 geprüften PDFs, online schon seit mindestens 18. Dezember. Danach gilt das Dokument als beschädigt. Bis zum Fix: Zeile beim Schreiben nicht ganz leeren, vorher speichern. Der Fix ist gebaut: Eine geleerte Zeile wird jetzt wie mit der Entf-Taste gelöscht; in 100 Dateien gibt es keinen Absturz mehr (vorher 825 von 867 Zeilen). Der neue Browser-Test läuft mit Vorrang, danach geht der Fix direkt nach der gemeinsamen Landung online. Die Tests hatten es übersehen, weil sie nie eine ganze Zeile gelöscht haben; das ist jetzt fest drin.",
-   "geprueft": "2026-12-27T12:58+01:00"
-  },
-  {
-   "id": "pdf-pfeil",
-   "in": "pdf-formen",
-   "titel": "Fremde Linien werden beim Verschieben als Pfeil gespeichert",
-   "status": "gelandet",
-   "notiz": "Fix seit 23.12. 15:14 auf main und fernwork.net; Live-Test stand am 23.12. noch aus, kein neuerer Stand seit 23.12.",
-   "erklaerung": "Verschiebt man eine Linie, die ein anderes Programm gezeichnet hat, speichert der Editor sie danach als Pfeil. Das passiert in 6 von 8 Testfällen und ist so schon online. Es ist ein Blocker für 0.1.3. Der Fix ist fertig und wird direkt nach der gemeinsamen Landung übernommen.",
-   "geprueft": "2026-12-27T12:58+01:00"
   },
   {
    "id": "pdf-groesse",
@@ -1789,7 +1723,7 @@
   {
    "id": "pdf-textfeld-loeschen",
    "projekt": "pdf",
-   "vor": "pdf013",
+   "vor": "pdf014",
    "ebene": 1,
    "titel": "Neues Textfeld lässt sich nicht löschen",
    "status": "arbeit",
@@ -1801,7 +1735,7 @@
   {
    "id": "pdf-sperrt",
    "projekt": "pdf",
-   "vor": "pdf013",
+   "vor": "pdf014",
    "ebene": 1,
    "titel": "Editor sperrt sich",
    "status": "arbeit",
@@ -1912,7 +1846,7 @@
   {
    "id": "pdf-wiederherstellen",
    "projekt": "pdf",
-   "vor": "pdf013",
+   "vor": "pdf014",
    "ebene": 1,
    "titel": "Datenverlust beim Wiederherstellen: andere Dokumente verschwinden aus dem Browser-Speicher",
    "status": "eingereiht",
@@ -2064,19 +1998,6 @@
    "geprueft": "2026-12-27T12:59+01:00"
   },
   {
-   "id": "pdf-masstab",
-   "projekt": "pdf",
-   "vor": "pdf013",
-   "ebene": 1,
-   "titel": "Maßstab umstellen rechnet fertige Maße mit um",
-   "status": "gelandet",
-   "wer": "FINISH-FERNWORK",
-   "tid": "7c0e15a6-cd31-4221-82af-6f4116f53f16",
-   "notiz": "Klicktest-Fund 26.12. 08:57; 26.12. 15:10: Rückfrage beim Maßstabwechsel (neue Maße oder auch die vorhandenen umrechnen) live auf fernwork.net; PDF-Version mit APK steht noch aus",
-   "erklaerung": "Stellst du im PDF-Editor den Maßstab um, rechnen sich alle schon gesetzten Maße auf der Seite still mit um, auch in der gespeicherten Datei. Das ist auch auf der Live-Seite so. Künftig soll jedes Maß seinen Maßstab behalten und der Editor fragen, ob nur neue oder auch vorhandene Maße umgerechnet werden. Der Agent hat gerade begonnen.",
-   "geprueft": "2026-12-27T12:59+01:00"
-  },
-  {
    "id": "b-rotate-ansicht",
    "projekt": "builder",
    "vor": "b-next",
@@ -2140,19 +2061,6 @@
    "notiz": "dein Auftrag 26.12. 11:13: Figur mit Tachymeter im Hero raus, keine anderen Berufe; Repo nach Vermesser-Idee durchsucht, Regel in AGENTS.md; Beispieldaten erst nach dem Release; kein neuerer Stand seit 26.12.",
    "erklaerung": "berg:work ist für keine Branche speziell, aber Agenten haben Vermessung als Motiv in die Webseite gebracht. Der Hero wird bereinigt, alle 34 Seiten und Bilder werden nach Vermessungsmotiven durchsucht. Zusätzlich sucht ein Agent im Repo nach dem Ursprung der Idee und schreibt eine klare Regel. Stand: läuft seit 11:15.",
    "geprueft": "2026-12-28T09:21+01:00"
-  },
-  {
-   "id": "pdf-lange",
-   "projekt": "pdf",
-   "vor": "pdf013",
-   "ebene": 1,
-   "titel": "Lange PDFs werden nicht fertig gezeichnet",
-   "status": "gelandet",
-   "wer": "FINISH-FERNWORK",
-   "tid": "7c0e15a6-cd31-4221-82af-6f4116f53f16",
-   "notiz": "26.12. 12:16 FINISH-FERNWORK: lange PDFs werden auf fernwork.net wieder vollständig gezeichnet",
-   "erklaerung": "Lange PDFs wurden im Editor nicht fertig gezeichnet. Der Fehler ist online und blockiert das PDF-Release. Die Reparatur ist geprüft und wartet aufs Landen (Übernahme auf den Hauptstand), danach kommen die Handy-Reparaturen und der Maßstab dran.",
-   "geprueft": "2026-12-27T13:01+01:00"
   },
   {
    "id": "b-layout-kritik",
@@ -2519,7 +2427,7 @@
   {
    "id": "pdf-suchen-bild",
    "projekt": "pdf",
-   "vor": "pdf013",
+   "vor": "pdf014",
    "ebene": 1,
    "titel": "PDF: Suchen und Ersetzen, Bild ersetzen, Bild zuschneiden (wie in PowerPoint)",
    "status": "arbeit",
@@ -2698,7 +2606,7 @@
   {
    "id": "pdf-bild-geloescht",
    "projekt": "pdf",
-   "vor": "pdf013",
+   "vor": "pdf014",
    "ebene": 1,
    "titel": "Gelöschte Bilder bleiben in der PDF-Datei erhalten",
    "status": "arbeit",
@@ -2813,7 +2721,7 @@
   {
    "id": "pdf-entf-rest",
    "projekt": "pdf",
-   "vor": "pdf013",
+   "vor": "pdf014",
    "ebene": 1,
    "titel": "PDF: Entf löscht nach Klick ins Leere noch die vorige Auswahl auf anderer Seite",
    "status": "arbeit",
@@ -3623,7 +3531,7 @@
    "tut": "PC früher frei: Image 0.1.5 wird gebaut, sobald Prüfungen grün und Stand auf main; bis dahin Probebau für ältere Linux-Systeme (nur Vergleich, nichts veröffentlicht)",
    "lage": "laeuft",
    "wartet": "Kinder",
-   "zuletzt": "14:24"
+   "zuletzt": "14:35"
   },
   {
    "id": "k-text",
@@ -3667,7 +3575,7 @@
    "tut": "Export ohne private Daten prüfen",
    "lage": "laeuft",
    "wartet": "Export-Lauf, deine Antworten",
-   "zuletzt": "14:22"
+   "zuletzt": "14:25"
   },
   {
    "id": "k-fwumbau",
@@ -3699,7 +3607,7 @@
    "tut": "Verteiler hält den PC für besetzt wegen zwei zurückgehaltener Aufgaben in der Schlange; sucht, wo er das zählt",
    "lage": "laeuft",
    "wartet": "",
-   "zuletzt": "14:23"
+   "zuletzt": "14:34"
   },
   {
    "id": "k-winpruefer",
@@ -3806,7 +3714,7 @@
    "tid": "thread:delegated-task:command%3Amcp%3A4e317c1f-a505-4b95-a5b7-e9d0c6eff09f%3Adelegate-task%3A78b344c9-c1e6-4f21-a4a9-f226ac3ffb18",
    "tut": "bergwork.app neu nach W2 umziehen",
    "lage": "laeuft",
-   "zuletzt": "14:24"
+   "zuletzt": "14:34"
   },
   {
    "id": "k-pdfmobil",
@@ -3826,7 +3734,7 @@
    "tid": "thread:delegated-task:command%3Amcp%3Af6e2a8ee-55a8-41c4-9fce-9caef23d194d%3Adelegate-task%3A82f82c74-4fb5-4ead-a9f0-81ce4f4e9cf6",
    "tut": "Release-Pipeline für PDF, Image und Android",
    "lage": "laeuft",
-   "zuletzt": "14:24"
+   "zuletzt": "14:34"
   },
   {
    "id": "c-bauteilplan",
@@ -3893,7 +3801,7 @@
    "titel": "Astra-Kontingent effizient verbrauchen",
    "tid": "75c5da7f-8c86-46a4-9d56-9b12285d88e0",
    "tut": "Astra bei 97 % (27.12. 21:11), Kinder sichern Stand und hören auf; Rest von PDF 0.1.3 macht Opus (Claude-Konto bei 31 %); wartet auf Codex-Reset bis 28.12. 01:00",
-   "lage": "laeuft",
+   "lage": "still",
    "zuletzt": "13:30"
   },
   {
@@ -4195,7 +4103,7 @@
    "tid": "thread:delegated-task:command%3Amcp%3Ad95cf53a-3373-4eb7-8d6f-1cd9293b352e%3Adelegate-task%3Ae18-schnitt-1",
    "tut": "Schnittmuster an der Viewing Box ruhig und richtig ausgerichtet",
    "lage": "laeuft",
-   "zuletzt": "14:12"
+   "zuletzt": "14:33"
   },
   {
    "id": "k-szene-viewport",
@@ -4394,7 +4302,7 @@
    "tid": "thread:delegated-task:command%3Amcp%3Addefd023-2242-4cc5-968d-4c84b0b91e95%3Adelegate-task%3A80591207-39d6-4af0-810c-99e214f7200b",
    "tut": "Liest Image 0.1.6 gegen und macht es fertig",
    "lage": "laeuft",
-   "zuletzt": "14:25"
+   "zuletzt": "14:34"
   },
   {
    "id": "k-asm-relief-suche",
@@ -4463,7 +4371,7 @@
    "tid": "thread:delegated-task:command%3Amcp%3Af5335d99-19b5-40a7-9ca5-ff7228c0b67e%3Adelegate-task%3Af14b0ee8-29f4-45b4-b65f-380f9610be72",
    "tut": "Zwischenstand sichern, Höhenlinien mit sofortiger Vorschau, Archivieren und Kopieren an die Originalkoordinaten; überflüssige Einträge fallen weg",
    "lage": "laeuft",
-   "zuletzt": "14:18"
+   "zuletzt": "14:28"
   },
   {
    "id": "k-darstellung-entwurf",
@@ -4487,7 +4395,7 @@
   }
  ],
  "rechner": {
-  "stand": "2026-12-28T14:25:55+01:00",
+  "stand": "2026-12-28T14:35:13+01:00",
   "maschinen": [
    {
     "id": "laptop",
@@ -4500,23 +4408,23 @@
      "Intel HD 630 + Quadro M2200"
     ],
     "rolle": "Dein Arbeitsrechner. Entwicklung, alles mit Grafikkarte oder Browser, UI-Tests im unsichtbaren Fenster, Tempo-Messungen.",
-    "laeuft": [],
-    "wartet": [
+    "laeuft": [
      {
-      "label": "webseite-pruefung",
+      "label": "landen",
       "art": "Lauf",
       "bereich": "",
-      "name": "webseite pruefung",
-      "seit": "14:24",
-      "min": 1,
-      "reserviert": true
+      "name": "landen",
+      "prio": "vorrang",
+      "seit": "14:34",
+      "min": 1
      }
     ],
+    "wartet": [],
     "plan": [
      {
       "unit": "himmelcad-sccache-waechter",
       "service": "himmelcad-sccache-waechter.service",
-      "wann": "2026-12-28T14:26+01:00",
+      "wann": "2026-12-28T14:36+01:00",
       "wo": "laptop",
       "text": "Geplanter Lauf: himmelcad sccache waechter",
       "gestartet_von": "laptop"
@@ -4627,11 +4535,11 @@
       "gestartet_von": "laptop"
      }
     ],
-    "load5": 10.91,
-    "ram_frei": 14.1,
+    "load5": 7.47,
+    "ram_frei": 13.8,
     "platte_frei": 23,
-    "auslastung": 1.36,
-    "zustand": "überlastet",
+    "auslastung": 0.93,
+    "zustand": "ausgelastet",
     "kalender": [
      {
       "art": "Lauf",
@@ -5346,13 +5254,25 @@
       "typ": "fertig"
      },
      {
+      "label": "landen",
+      "art": "Lauf",
+      "bereich": "",
+      "name": "landen",
+      "prio": "vorrang",
+      "seit": "14:34",
+      "min": 1,
+      "s": "2026-12-28T14:34+01:00",
+      "e": "2026-12-28T14:38+01:00",
+      "typ": "laeuft"
+     },
+     {
       "art": "",
       "name": "Geplanter Lauf: himmelcad sccache waechter",
       "bereich": "",
       "label": "himmelcad-sccache-waechter",
       "typ": "geplant",
-      "s": "2026-12-28T14:26+01:00",
-      "e": "2026-12-28T14:56+01:00",
+      "s": "2026-12-28T14:36+01:00",
+      "e": "2026-12-28T15:06+01:00",
       "dauer_bekannt": false
      },
      {
@@ -5500,13 +5420,13 @@
     "rolle": "Läuft immer. Nachtläufe, Rust-Builds, Landungen über die Flotte, Brücke zu den Oracle-Maschinen, Autodeploy der Websites.",
     "laeuft": [
      {
-      "label": "image-pruefbau-win",
+      "label": "pdf-e-16k-2g",
       "art": "Lauf",
-      "bereich": "",
-      "name": "image pruefbau win",
+      "bereich": "PDF-Editor",
+      "name": "pdf e 16k 2g",
       "prio": "vorrang",
-      "seit": "14:22",
-      "min": 3
+      "seit": "14:27",
+      "min": 8
      }
     ],
     "wartet": [
@@ -5516,7 +5436,7 @@
       "bereich": "Plattenpflege",
       "name": "disk guard balance",
       "seit": "11:36",
-      "min": 169,
+      "min": 179,
       "reserviert": true
      }
     ],
@@ -5524,7 +5444,7 @@
      {
       "unit": "himmelcad-sccache-waechter",
       "service": "himmelcad-sccache-waechter.service",
-      "wann": "2026-12-28T14:26+01:00",
+      "wann": "2026-12-28T14:36+01:00",
       "wo": "pc",
       "text": "Geplanter Lauf: himmelcad sccache waechter",
       "gestartet_von": "pc"
@@ -5532,7 +5452,7 @@
      {
       "unit": "fernwork-betroffen",
       "service": "fernwork-betroffen.service",
-      "wann": "2026-12-28T14:27+01:00",
+      "wann": "2026-12-28T14:36+01:00",
       "wo": "pc",
       "text": "Geplanter Lauf: fernwork betroffen",
       "gestartet_von": "pc"
@@ -5589,10 +5509,10 @@
       "gestartet_von": "pc"
      }
     ],
-    "load5": 6.49,
-    "ram_frei": 7.6,
+    "load5": 10.24,
+    "ram_frei": 4.8,
     "platte_frei": 42,
-    "auslastung": 1.62,
+    "auslastung": 2.56,
     "zustand": "überlastet",
     "kalender": [
      {
@@ -6468,15 +6388,23 @@
       "rot": true
      },
      {
-      "label": "image-pruefbau-win",
       "art": "Lauf",
       "bereich": "",
       "name": "image pruefbau win",
-      "prio": "vorrang",
-      "seit": "14:22",
-      "min": 3,
       "s": "2026-12-28T14:22+01:00",
-      "e": "2026-12-28T14:28+01:00",
+      "e": "2026-12-28T14:26+01:00",
+      "typ": "fertig"
+     },
+     {
+      "label": "pdf-e-16k-2g",
+      "art": "Lauf",
+      "bereich": "PDF-Editor",
+      "name": "pdf e 16k 2g",
+      "prio": "vorrang",
+      "seit": "14:27",
+      "min": 8,
+      "s": "2026-12-28T14:27+01:00",
+      "e": "2026-12-28T14:38+01:00",
       "typ": "laeuft"
      },
      {
@@ -6485,8 +6413,8 @@
       "bereich": "",
       "label": "himmelcad-sccache-waechter",
       "typ": "geplant",
-      "s": "2026-12-28T14:26+01:00",
-      "e": "2026-12-28T14:56+01:00",
+      "s": "2026-12-28T14:36+01:00",
+      "e": "2026-12-28T15:06+01:00",
       "dauer_bekannt": false
      },
      {
@@ -6495,8 +6423,8 @@
       "bereich": "",
       "label": "fernwork-betroffen",
       "typ": "geplant",
-      "s": "2026-12-28T14:27+01:00",
-      "e": "2026-12-28T14:57+01:00",
+      "s": "2026-12-28T14:36+01:00",
+      "e": "2026-12-28T15:06+01:00",
       "dauer_bekannt": false
      },
      {
@@ -6573,28 +6501,38 @@
      "200 GB Platte"
     ],
     "rolle": "HimmelCAD in der Cloud: Prüfungen vor dem Landen und UI-Tests. Hat einen eigenen Platz nur für Landungen.",
-    "laeuft": [],
-    "wartet": [],
-    "plan": [],
-    "plaetze": null,
-    "kalender": [
+    "laeuft": [
      {
-      "art": "UI-Test",
-      "bereich": "",
-      "name": "kritik gruppe",
-      "s": "2026-12-27T20:20+01:00",
-      "e": "2026-12-27T20:26+01:00",
-      "typ": "fertig",
-      "rot": true
-     },
-     {
+      "label": "grau1228-t7-node",
       "art": "Lauf",
       "bereich": "",
-      "name": "kritik mk dxf",
-      "s": "2026-12-27T20:22+01:00",
-      "e": "2026-12-27T20:26+01:00",
-      "typ": "fertig"
+      "name": "grau1228 t7 node",
+      "platz": "4"
      },
+     {
+      "label": "ui-e18-punktsymbole-594ca1",
+      "art": "UI-Test",
+      "bereich": "Builder",
+      "name": "e18 punktsymbole",
+      "platz": "5"
+     },
+     {
+      "label": "mehrere-o4-typ",
+      "art": "Lauf",
+      "bereich": "",
+      "name": "mehrere o4 typ",
+      "platz": "7"
+     }
+    ],
+    "wartet": [],
+    "plan": [],
+    "load5": 14.01,
+    "ram_frei": 39.3,
+    "platte_frei": 39,
+    "auslastung": 0.88,
+    "zustand": "ausgelastet",
+    "plaetze": 5,
+    "kalender": [
      {
       "art": "UI-Test",
       "bereich": "",
@@ -6621,22 +6559,6 @@
       "typ": "fertig"
      },
      {
-      "art": "Landung",
-      "bereich": "",
-      "name": "kritik griff k0229 griff",
-      "s": "2026-12-27T20:26+01:00",
-      "e": "2026-12-27T20:31+01:00",
-      "typ": "fertig"
-     },
-     {
-      "art": "Lauf",
-      "bereich": "",
-      "name": "k0231 kennung rust",
-      "s": "2026-12-27T20:26+01:00",
-      "e": "2026-12-27T20:35+01:00",
-      "typ": "fertig"
-     },
-     {
       "art": "Lauf",
       "bereich": "",
       "name": "kritik planoeffnen kern",
@@ -6644,14 +6566,6 @@
       "e": "2026-12-27T20:58+01:00",
       "typ": "fertig",
       "rot": true
-     },
-     {
-      "art": "Lauf",
-      "bereich": "",
-      "name": "kritik direkt typ",
-      "s": "2026-12-27T20:27+01:00",
-      "e": "2026-12-27T20:31+01:00",
-      "typ": "fertig"
      },
      {
       "art": "Lauf",
@@ -9728,6 +9642,62 @@
       "s": "2026-12-28T14:21+01:00",
       "e": "2026-12-28T14:25+01:00",
       "typ": "fertig"
+     },
+     {
+      "art": "Landung",
+      "bereich": "",
+      "name": "grau1228 transfer",
+      "s": "2026-12-28T14:21+01:00",
+      "e": "2026-12-28T14:26+01:00",
+      "typ": "fertig",
+      "rot": true
+     },
+     {
+      "art": "UI-Test",
+      "bereich": "Builder",
+      "name": "e18 punktsymbole",
+      "s": "2026-12-28T14:21+01:00",
+      "e": "2026-12-28T14:32+01:00",
+      "typ": "fertig",
+      "rot": true
+     },
+     {
+      "art": "UI-Test",
+      "bereich": "",
+      "name": "grau1228 t7",
+      "s": "2026-12-28T14:29+01:00",
+      "e": "2026-12-28T14:34+01:00",
+      "typ": "fertig"
+     },
+     {
+      "label": "grau1228-t7-node",
+      "art": "Lauf",
+      "bereich": "",
+      "name": "grau1228 t7 node",
+      "platz": "4",
+      "s": "2026-12-28T14:35+01:00",
+      "e": "2026-12-28T14:43+01:00",
+      "typ": "laeuft"
+     },
+     {
+      "label": "ui-e18-punktsymbole-594ca1",
+      "art": "UI-Test",
+      "bereich": "Builder",
+      "name": "e18 punktsymbole",
+      "platz": "5",
+      "s": "2026-12-28T14:35+01:00",
+      "e": "2026-12-28T14:46+01:00",
+      "typ": "laeuft"
+     },
+     {
+      "label": "mehrere-o4-typ",
+      "art": "Lauf",
+      "bereich": "",
+      "name": "mehrere o4 typ",
+      "platz": "7",
+      "s": "2026-12-28T14:35+01:00",
+      "e": "2026-12-28T14:43+01:00",
+      "typ": "laeuft"
      }
     ]
    },
@@ -9746,7 +9716,7 @@
     "laeuft": [],
     "wartet": [],
     "plan": [],
-    "load5": 0.2,
+    "load5": 0.13,
     "ram_frei": 28.4,
     "platte_frei": 13,
     "auslastung": 0.01,
@@ -9792,13 +9762,11 @@
    }
   ],
   "landezug": {
-   "spitze": "grau1228-transfer",
-   "seit": 6,
-   "pruefung": 1,
+   "spitze": "-",
+   "seit": 0,
+   "pruefung": 0,
    "wartend": 0,
-   "prueft": [
-    "grau1228-transfer"
-   ]
+   "prueft": []
   }
  },
  "zuletzt": [
