@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-28T07:20:58+01:00",
+ "stand": "2026-12-28T07:36:45+01:00",
  "env": "11f2da0d-e3f1-4e3b-9ff9-58f1ba7e359a",
  "repos": [
   {
@@ -759,7 +759,7 @@
    "titel": "Deine Testwoche auf echten Handys",
    "status": "du",
    "erklaerung": "Manche Dinge lassen sich nur auf echten Handys prüfen, nicht im Emulator. Dazu gehören vier Handy-Blocker (Finger-Auswahl mit Griffen auf iOS, Zwei-Finger-Zoom und -Drehen, Antippen der Seite, Bildspeicher auf iOS), dazu die Akzenttaste und das Bearbeiten deines Businessplans. Diese Zeit zählt nicht zur Arbeitszeit der Agents. Ohne deine Tests kann PDF 0.1.3 mit der Handy-App nicht raus.",
-   "geprueft": "2026-12-27T12:58+01:00"
+   "geprueft": "2026-12-28T07:36+01:00"
   },
   {
    "id": "pdf-de",
@@ -768,7 +768,7 @@
    "titel": "PDF-Editor auf Deutsch",
    "status": "offen",
    "erklaerung": "Der PDF-Editor selbst ist bisher nur auf Englisch, nur die Hülle drumherum (z. B. „Für Firmen“) folgt der Sprache des Geräts, deshalb sieht man gemischte Sprache. Du hast am 22.12. entschieden: Deutsch kommt nach dem Start, also nicht für 0.1.3. Noch nicht geplant.",
-   "geprueft": "2026-12-27T12:58+01:00"
+   "geprueft": "2026-12-28T07:36+01:00"
   },
   {
    "id": "pdf-shell",
@@ -778,7 +778,7 @@
    "status": "geplant",
    "wer": "HimmelCAD-Umbau auf Fernwork übertragen",
    "erklaerung": "Der Kern des PDF-Editors ist eine einzige riesige Datei mit über 51.000 Zeilen, die fast jede Änderung berührt. Deshalb kommen sich die Agents dauernd in die Quere und es laufen bei jeder Änderung sehr viele Tests. Teil B zerlegt diese Datei, so wie es bei HimmelCAD schon gemacht wurde. Das macht die Tests nicht schneller, verhindert aber Konflikte. Geplant erst nach PDF 0.1.3 und nach Freigabe durch den Koordinator.",
-   "geprueft": "2026-12-27T12:58+01:00"
+   "geprueft": "2026-12-28T07:36+01:00"
   },
   {
    "id": "pdf-after",
@@ -787,7 +787,7 @@
    "titel": "218 Punkte „release: after“ in den Notizen",
    "status": "offen",
    "erklaerung": "In den Notizen zum PDF-Editor stehen 218 Punkte, die bewusst erst nach dem Release drankommen: 7 bald, 53 als Nächstes, 141 später, 17 Ideen zum Ausprobieren. Das sind Schönheitsfehler in seltenen Fällen, Aufräumarbeiten und neue Funktionen, die nicht für den Start ausgewählt wurden. Sie halten 0.1.3 nicht auf.",
-   "geprueft": "2026-12-27T12:58+01:00"
+   "geprueft": "2026-12-28T07:36+01:00"
   },
   {
    "id": "fw-bisher",
@@ -806,7 +806,7 @@
    "status": "arbeit",
    "notiz": "A1–A6 gelandet, B/C teils offen",
    "erklaerung": "Damit Fehler früh auffallen, wurde das Testen umgebaut: nächtlicher Testlauf am PC, Testrechner in der Cloud (Oracle), nur betroffene Tests bei einer Änderung. Die erste Stufe (A1–A6) ist schon auf dem Hauptstand. Offen sind noch Teile von B (Tests im Android-Emulator) und C (Tests vor der Release-Pipeline). Daran arbeitet zum Teil der Umbau-Agent, der Verbesserungen aus HimmelCAD überträgt.",
-   "geprueft": "2026-12-27T12:58+01:00"
+   "geprueft": "2026-12-28T07:36+01:00"
   },
   {
    "id": "fw-s1",
@@ -822,7 +822,7 @@
    "status": "pausiert",
    "notiz": "Runde 4 offen",
    "erklaerung": "Der PDF-Editor soll am Handy gut bedienbar sein, vor allem Text ändern mit der Bildschirmtastatur. Die ersten drei Runden sind online, darunter der Schutz, dass ein zweiter Tab keinen neueren Entwurf überschreibt. Runde 4 (Zurück-Taste, Griffe, Safari) ist seit 22.12. pausiert, Details stehen bei „PDF mobil Runde 4“ im PDF-Editor.",
-   "geprueft": "2026-12-27T12:58+01:00"
+   "geprueft": "2026-12-28T07:36+01:00"
   },
   {
    "id": "fw-s3",
@@ -862,7 +862,7 @@
    "status": "arbeit",
    "notiz": "siehe PDF-Editor",
    "erklaerung": "Schritt 7 ist die Veröffentlichung von PDF 0.1.3 samt erster Handy-App. Das ist derselbe Meilenstein wie im Projekt PDF-Editor, alle Details und Blocker stehen dort. Erst danach geht es mit dem öffentlichen Repo weiter.",
-   "geprueft": "2026-12-27T12:58+01:00"
+   "geprueft": "2026-12-28T07:36+01:00"
   },
   {
    "id": "fw-export",
@@ -874,7 +874,7 @@
    "wer": "Öffentliches Repo vorbereiten",
    "notiz": "Tägliche Prüfung meldet 3 Treffer in 2 deutschen Projects-Clips (evtl. Zufall); wird geprüft, bei echtem Fund kommen die Clips sofort raus (Stand 27.12. 12:45)",
    "erklaerung": "Bevor der Code öffentlich wird, baut ein Skript eine Kopie ohne alles Private (Kundendokumente, Namen, Chatzitate) und vergleicht sie mit dem Inhalt von 1.669 privaten Quellen. Die volle Prüfung des aktuellen Stands fand heute keinen neuen Treffer, alle 8.609 Dateien waren lesbar. Gerade läuft am PC der Bestätigungslauf, gut eine Stunde, also bis etwa 13:45. Wichtig: Innerhalb eines Tages kamen wieder ein privater Text und drei Zitate in den Code, die Prüfung muss deshalb bis zum Umzug nach jeder größeren Änderung laufen.",
-   "geprueft": "2026-12-27T12:58+01:00"
+   "geprueft": "2026-12-28T07:36+01:00"
   },
   {
    "id": "fw-s7b",
@@ -2110,9 +2110,9 @@
    "status": "geplant",
    "wer": "BRAINSTORM SOUNDTRACK",
    "tid": "313a3217-f907-4476-9c05-dda4ab4d3074",
-   "notiz": "dein Ja 26.12. 10:55; kein neuerer Stand seit 26.12.",
+   "notiz": "dein Ja 26.12. 10:55; Tektur-Cover fertig gerendert (19 Stück), noch nicht hochgeladen. 28.12. 07:33 du: kommen sie mit dem nächsten Update? 28.12. 07:34 Chef: nein; Player zeigt Cover ohne Schrift, Paket enthält noch Kamikaze-Fassung; wartet auf dein Ja",
    "erklaerung": "Die Albumcover sollen in der Schrift Tektur neu gestaltet und danach hochgeladen werden, passend zum neuen Logo. Du hast am 26.12. um 10:55 Ja gesagt. Noch nicht begonnen.",
-   "geprueft": "2026-12-27T12:59+01:00"
+   "geprueft": "2026-12-28T07:36+01:00"
   },
   {
    "id": "st-r2-limit",
@@ -2908,22 +2908,22 @@
    "status": "offen",
    "wer": "-BUILDER-CHEF-",
    "tid": "4d140322-f176-47e0-a392-14b97bf2fc55",
-   "notiz": "Deine Nachricht 28.12. 07:10; Antwort vom Chef steht aus",
+   "notiz": "Deine Nachricht 28.12. 07:10; 28.12. 07:21 Chef: Test gebaut und wird geprüft, geht jede Elementart mit jeder Funktion durch (Verschieben, Drehen, Spiegeln, Kopieren, Duplizieren, Einfügen), selbst gezeichnet und aus Datei müssen sich gleich verhalten; Wort „Importiertes“ verschwindet aus den Meldungen",
    "erklaerung": "Im Telegram-Update stand „Spiegeln von Importiertem“ als eigener offener Punkt. Du findest, Spiegeln darf nicht davon abhängen, woher ein Element kommt, und fragst, ob die Architektur noch nicht stimmt. Der Chef hat noch nicht geantwortet (Stand 28.12. 07:11).",
-   "geprueft": "2026-12-28T07:11+01:00"
+   "geprueft": "2026-12-28T07:36+01:00"
   },
   {
    "id": "b-wolke-compare",
    "projekt": "builder",
    "vor": null,
    "ebene": 1,
-   "titel": "Punktwolken: Compare als eine Funktion (Wolke gegen Wolke, Oberfläche, Ebene, Wandlotrechte)",
+   "titel": "Punktwolken: Vergleich über Volumenkörper und Färbung „nach Höhe/Dicke“ statt eigener Compare-Funktion",
    "status": "geplant",
    "wer": "Punktwolken-Funktionen von Grund auf neu (mit Florian)",
    "tid": "mcp:60add86c-49f5-47df-877b-1e93d2a811f7",
-   "notiz": "28.12. 07:14 du: Linien ja passt; fragst, wie Compare aufgezogen würde; 07:15 Chef: Vorschlag eine Funktion mit zwei Feldern (was geprüft wird, womit), Ergebnis als Abstandsfärbung oder Karte, Toleranz-Farben; gebaut wird noch nichts",
+   "notiz": "28.12. 07:32 du: Compare vielleicht keine Funktion, sondern Volumenkörper erzeugen und in den Properties „nach Höhe“ wählen; Wolke gegen Wand über eine Ansicht mit der Wand unten; Höhenskala im Layoutfenster, Raster aus Volumen. 28.12. 07:33 Chef: dein Weg ist besser, Compare wird gestrichen; zusätzlich „nach Dicke“, Körper merken sich die Ebene (nicht die Ansicht), Farbbereich einstellbar (z. B. ±2 cm); gebaut wird noch nichts",
    "erklaerung": "Es geht darum, wie Punktwolken verglichen werden: mit einem späteren Scan, einem Modell, einer Ebene oder einer lotrechten Wand. Statt drei getrennter Funktionen schlägt der Chef eine einzige vor. Du hast nach dem Vorschlag gefragt, er liegt vor, gebaut wird noch nichts.",
-   "geprueft": "2026-12-28T07:16+01:00"
+   "geprueft": "2026-12-28T07:36+01:00"
   },
   {
    "id": "fw-osm-karten",
@@ -3364,6 +3364,16 @@
    "tid": "75c5da7f-8c86-46a4-9d56-9b12285d88e0",
    "erklaerung": "Für den öffentlichen Code braucht der Chef eine leere, private Ablage auf GitHub. Je früher sie steht, desto sicherer ist der Name. Öffentlich stellst du sie ganz am Ende selbst mit einem Klick, wenn die Prüfung auf Privates grün ist.",
    "geprueft": "2026-12-28T07:20+01:00"
+  },
+  {
+   "id": "q-cover-paket",
+   "projekt": "soundtrack",
+   "gruppe": "entscheiden",
+   "text": "Albumcover mit Tektur-Schrift: im Player anzeigen oder jetzt ins Musikpaket, auch ohne Musikänderung? Ein neues Paket heißt 1,8 GB neu laden für alle, auf R2 wird es eng.",
+   "wo": "BRAINSTORM SOUNDTRACK",
+   "tid": "313a3217-f907-4476-9c05-dda4ab4d3074",
+   "erklaerung": "Du hast gefragt, ob die Cover mit der neuen Schrift im nächsten Update kommen. Heute zeigt der Player die Cover ohne Schrift, im Musikpaket liegen noch die Fassungen mit alter Schrift. Für beides, Anzeige im Player oder sofort ins Paket, braucht der Chef dein Ja.",
+   "geprueft": "2026-12-28T07:36+01:00"
   }
  ],
  "agents": [
@@ -3375,7 +3385,7 @@
    "tut": "Version 0.2.30 vom großen Klicktest freigegeben; Windows-Ergebnis gegen 12:50 erwartet, Platz am PC ab 12:45, Windows bis 13:10 reserviert. Danach Veröffentlichung und Telegram-Nachricht an dich",
    "lage": "laeuft",
    "wartet": "Landungen, dann 0.2.22",
-   "zuletzt": "07:18"
+   "zuletzt": "07:28"
   },
   {
    "id": "k-import",
@@ -3441,7 +3451,7 @@
    "tut": "8 Punkteingabe-Pakete grün, wartet auf Klickläufe nach 0.2.22",
    "lage": "laeuft",
    "wartet": "Release-Commit",
-   "zuletzt": "06:49"
+   "zuletzt": "07:26"
   },
   {
    "id": "k-block",
@@ -3462,7 +3472,7 @@
    "tut": "Umbau von Zielen und Fangen seit 27.12. 14:08 auf main (nicht in 0.2.30); Vergleich alt/neu läuft wegen vier zuerst roter Prüfungen",
    "lage": "laeuft",
    "wartet": "Zweiter Durchlauf 19:07: 3762 Prüfungen, nur eine rot (weißer Ausschnitt im neuen Layout, Klärung bis 22:30); Windows-Prüfung heute Nacht",
-   "zuletzt": "07:12"
+   "zuletzt": "07:26"
   },
   {
    "id": "k-uitest",
@@ -3471,9 +3481,9 @@
    "titel": "Voller UI-Test unter 15 Minuten",
    "tid": "thread:delegated-task:command%3Amcp%3Aaada864b-aaf0-43d5-9e7c-a6a655b39d63%3Adelegate-task%3A627a4b16-7980-4f73-b9b4-a0aa3bafc986",
    "tut": "Probe Firmenmanager als eigenes Fenster: Rundgang wartet auf Platz, dann Bericht",
-   "lage": "still",
+   "lage": "laeuft",
    "wartet": "Platz auf Oracle",
-   "zuletzt": "01:25"
+   "zuletzt": "07:25"
   },
   {
    "id": "c-bib",
@@ -3523,7 +3533,7 @@
    "tut": "PC früher frei: Image 0.1.5 wird gebaut, sobald Prüfungen grün und Stand auf main; bis dahin Probebau für ältere Linux-Systeme (nur Vergleich, nichts veröffentlicht)",
    "lage": "laeuft",
    "wartet": "Kinder",
-   "zuletzt": "07:18"
+   "zuletzt": "07:28"
   },
   {
    "id": "k-text",
@@ -3578,7 +3588,7 @@
    "tut": "Acht Messläufe warten auf Oracle (Absturz, Speichern, große Karte)",
    "lage": "laeuft",
    "wartet": "",
-   "zuletzt": "07:16"
+   "zuletzt": "07:35"
   },
   {
    "id": "c-projects",
@@ -3599,7 +3609,7 @@
    "tut": "Verteiler hält den PC für besetzt wegen zwei zurückgehaltener Aufgaben in der Schlange; sucht, wo er das zählt",
    "lage": "laeuft",
    "wartet": "",
-   "zuletzt": "07:15"
+   "zuletzt": "07:31"
   },
   {
    "id": "k-winpruefer",
@@ -3638,7 +3648,7 @@
    "tid": "313a3217-f907-4476-9c05-dda4ab4d3074",
    "tut": "Baut Player und Klänge selbst in den Builder ein (eigene Arbeitskopie)",
    "lage": "laeuft",
-   "zuletzt": "07:11"
+   "zuletzt": "07:34"
   },
   {
    "id": "c-bsphoto",
@@ -3706,7 +3716,7 @@
    "tid": "thread:delegated-task:command%3Amcp%3A4e317c1f-a505-4b95-a5b7-e9d0c6eff09f%3Adelegate-task%3A78b344c9-c1e6-4f21-a4a9-f226ac3ffb18",
    "tut": "bergwork.app neu nach W2 umziehen",
    "lage": "laeuft",
-   "zuletzt": "07:19"
+   "zuletzt": "07:23"
   },
   {
    "id": "k-pdfmobil",
@@ -3726,7 +3736,7 @@
    "tid": "thread:delegated-task:command%3Amcp%3Af6e2a8ee-55a8-41c4-9fce-9caef23d194d%3Adelegate-task%3A82f82c74-4fb5-4ead-a9f0-81ce4f4e9cf6",
    "tut": "Release-Pipeline für PDF, Image und Android",
    "lage": "laeuft",
-   "zuletzt": "07:13"
+   "zuletzt": "07:25"
   },
   {
    "id": "c-bauteilplan",
@@ -3785,7 +3795,7 @@
    "tid": "thread:delegated-task:command%3Amcp%3A66bba472-4409-4e5a-b22f-58183f3dd2b6%3Adelegate-task%3Aa6cbdb6f-fe3a-427e-952e-e8390af073a7",
    "tut": "Vereinheitlicht Eingabefelder mit Vorschlag und Suche",
    "lage": "laeuft",
-   "zuletzt": "07:18"
+   "zuletzt": "07:21"
   },
   {
    "id": "c-astra",
@@ -3794,7 +3804,7 @@
    "tid": "75c5da7f-8c86-46a4-9d56-9b12285d88e0",
    "tut": "Astra bei 97 % (27.12. 21:11), Kinder sichern Stand und hören auf; Rest von PDF 0.1.3 macht Opus (Claude-Konto bei 31 %); wartet auf Codex-Reset bis 28.12. 01:00",
    "lage": "laeuft",
-   "zuletzt": "07:18"
+   "zuletzt": "07:30"
   },
   {
    "id": "k-hcscan",
@@ -3824,7 +3834,7 @@
    "tid": "thread:delegated-task:command%3Amcp%3Aeec7e6f7-3976-4d19-bda7-ad5d55c944fd%3Adelegate-task%3A4d889d8d-7477-4df8-8d6e-da888d37a8b7",
    "tut": "Klickt den PDF-Editor für Version 0.1.3 wie ein Mensch durch",
    "lage": "laeuft",
-   "zuletzt": "07:20"
+   "zuletzt": "07:27"
   },
   {
    "id": "c-layoutfenster",
@@ -4184,7 +4194,7 @@
    "tut": "Denkt mit dir die Punktwolken-Funktionen neu durch (Trennen und Ableiten), gebaut wird noch nichts",
    "lage": "laeuft",
    "wartet": "Deine 3 Antworten",
-   "zuletzt": "07:15"
+   "zuletzt": "07:33"
   },
   {
    "id": "k-e18-bibliothek",
@@ -4332,7 +4342,7 @@
    "titel": "Astra: PDF 0.1.4 fertig und landereif",
    "tid": "thread:delegated-task:command%3Amcp%3Addefd023-2242-4cc5-968d-4c84b0b91e95%3Adelegate-task%3A77e56eeb-f824-44c3-9db2-470a995aca47",
    "tut": "Macht PDF 0.1.4 fertig und landereif",
-   "lage": "laeuft",
+   "lage": "still",
    "zuletzt": "06:21"
   },
   {
@@ -4386,7 +4396,7 @@
   }
  ],
  "rechner": {
-  "stand": "2026-12-28T07:20:28+01:00",
+  "stand": "2026-12-28T07:35:31+01:00",
   "maschinen": [
    {
     "id": "laptop",
@@ -4401,32 +4411,31 @@
     "rolle": "Dein Arbeitsrechner. Entwicklung, alles mit Grafikkarte oder Browser, UI-Tests im unsichtbaren Fenster, Tempo-Messungen.",
     "laeuft": [
      {
-      "label": "astra-pdf014-critical",
+      "label": "astra-pdf014-rep-cross",
       "art": "Lauf",
       "bereich": "",
-      "name": "astra pdf014 critical",
+      "name": "astra pdf014 rep cross",
       "prio": "nachrang",
-      "seit": "07:18",
-      "min": 2
-     }
-    ],
-    "wartet": [
-     {
-      "label": "webseite-pruefung",
-      "art": "Lauf",
-      "bereich": "",
-      "name": "webseite pruefung",
-      "seit": "07:19",
+      "seit": "07:34",
       "min": 1
      }
     ],
+    "wartet": [],
     "plan": [
      {
       "unit": "himmelcad-sccache-waechter",
       "service": "himmelcad-sccache-waechter.service",
-      "wann": "2026-12-28T07:21+01:00",
+      "wann": "2026-12-28T07:36+01:00",
       "wo": "laptop",
       "text": "Geplanter Lauf: himmelcad sccache waechter",
+      "gestartet_von": "laptop"
+     },
+     {
+      "unit": "frage-erinnerung-leitstand--1ef2f356",
+      "service": "frage-erinnerung-leitstand--1ef2f356.service",
+      "wann": "2026-12-28T07:41+01:00",
+      "wo": "laptop",
+      "text": "Geplanter Lauf: frage erinnerung leitstand  1ef2f356",
       "gestartet_von": "laptop"
      },
      {
@@ -4479,36 +4488,12 @@
       "dauer": 60
      }
     ],
-    "load5": 18.36,
-    "ram_frei": 12.7,
+    "load5": 11.64,
+    "ram_frei": 14.4,
     "platte_frei": 26,
-    "auslastung": 2.29,
+    "auslastung": 1.46,
     "zustand": "überlastet",
     "kalender": [
-     {
-      "art": "Lauf",
-      "bereich": "",
-      "name": "webseite clips",
-      "s": "2026-12-27T13:20+01:00",
-      "e": "2026-12-27T13:26+01:00",
-      "typ": "fertig"
-     },
-     {
-      "art": "Lauf",
-      "bereich": "",
-      "name": "webseite landung",
-      "s": "2026-12-27T13:22+01:00",
-      "e": "2026-12-27T13:26+01:00",
-      "typ": "fertig"
-     },
-     {
-      "art": "Lauf",
-      "bereich": "",
-      "name": "webseite image en",
-      "s": "2026-12-27T13:26+01:00",
-      "e": "2026-12-27T13:31+01:00",
-      "typ": "fertig"
-     },
      {
       "art": "Lauf",
       "bereich": "",
@@ -5126,27 +5111,32 @@
       "rot": true
      },
      {
-      "label": "astra-pdf014-critical",
       "art": "Lauf",
       "bereich": "",
       "name": "astra pdf014 critical",
-      "prio": "nachrang",
-      "seit": "07:18",
-      "min": 2,
       "s": "2026-12-28T07:18+01:00",
-      "e": "2026-12-28T07:23+01:00",
-      "typ": "laeuft"
+      "e": "2026-12-28T07:34+01:00",
+      "typ": "fertig"
      },
      {
-      "label": "webseite-pruefung",
       "art": "Lauf",
       "bereich": "",
-      "name": "webseite pruefung",
-      "seit": "07:19",
+      "name": "astra image016 ki",
+      "s": "2026-12-28T07:22+01:00",
+      "e": "2026-12-28T07:27+01:00",
+      "typ": "fertig"
+     },
+     {
+      "label": "astra-pdf014-rep-cross",
+      "art": "Lauf",
+      "bereich": "",
+      "name": "astra pdf014 rep cross",
+      "prio": "nachrang",
+      "seit": "07:34",
       "min": 1,
-      "s": "2026-12-28T07:20+01:00",
-      "e": "2026-12-28T07:25+01:00",
-      "typ": "geschaetzt"
+      "s": "2026-12-28T07:34+01:00",
+      "e": "2026-12-28T07:39+01:00",
+      "typ": "laeuft"
      },
      {
       "art": "",
@@ -5154,8 +5144,18 @@
       "bereich": "",
       "label": "himmelcad-sccache-waechter",
       "typ": "geplant",
-      "s": "2026-12-28T07:21+01:00",
-      "e": "2026-12-28T07:51+01:00",
+      "s": "2026-12-28T07:36+01:00",
+      "e": "2026-12-28T08:06+01:00",
+      "dauer_bekannt": false
+     },
+     {
+      "art": "",
+      "name": "Geplanter Lauf: frage erinnerung leitstand  1ef2f356",
+      "bereich": "",
+      "label": "frage-erinnerung-leitstand--1ef2f356",
+      "typ": "geplant",
+      "s": "2026-12-28T07:41+01:00",
+      "e": "2026-12-28T08:11+01:00",
       "dauer_bekannt": false
      },
      {
@@ -5233,40 +5233,20 @@
     "rolle": "Läuft immer. Nachtläufe, Rust-Builds, Landungen über die Flotte, Brücke zu den Oracle-Maschinen, Autodeploy der Websites.",
     "laeuft": [
      {
-      "label": "flotte-kritik-ausschnitt-typ",
-      "art": "Lauf",
+      "label": "flotte-astra-pdf014-typen-web-unit-fertig",
+      "art": "Prüfung",
       "bereich": "",
-      "name": "flotte kritik ausschnitt typ",
-      "prio": "vorrang",
-      "seit": "07:16",
-      "min": 4
-     },
-     {
-      "label": "pdf-android",
-      "art": "Lauf",
-      "bereich": "PDF-Editor",
-      "name": "pdf android",
-      "prio": "vorrang",
-      "seit": "07:02",
-      "min": 18
+      "name": "flotte astra pdf014 typen web unit fertig",
+      "seit": "07:29",
+      "min": 6
      }
     ],
-    "wartet": [
-     {
-      "label": "umbau-runde",
-      "art": "Lauf",
-      "bereich": "Builder-Umbau",
-      "name": "umbau runde",
-      "prio": "vorrang",
-      "seit": "07:09",
-      "min": 11
-     }
-    ],
+    "wartet": [],
     "plan": [
      {
       "unit": "himmelcad-sccache-waechter",
       "service": "himmelcad-sccache-waechter.service",
-      "wann": "2026-12-28T07:21+01:00",
+      "wann": "2026-12-28T07:36+01:00",
       "wo": "pc",
       "text": "Geplanter Lauf: himmelcad sccache waechter",
       "gestartet_von": "pc"
@@ -5274,7 +5254,7 @@
      {
       "unit": "fernwork-betroffen",
       "service": "fernwork-betroffen.service",
-      "wann": "2026-12-28T07:21+01:00",
+      "wann": "2026-12-28T07:36+01:00",
       "wo": "pc",
       "text": "Geplanter Lauf: fernwork betroffen",
       "gestartet_von": "pc"
@@ -5347,36 +5327,12 @@
       "gestartet_von": "pc"
      }
     ],
-    "load5": 12.73,
-    "ram_frei": 5.5,
-    "platte_frei": 58,
-    "auslastung": 3.18,
+    "load5": 9.97,
+    "ram_frei": 6.7,
+    "platte_frei": 59,
+    "auslastung": 2.49,
     "zustand": "überlastet",
     "kalender": [
-     {
-      "art": "Lauf",
-      "bereich": "",
-      "name": "astra huelle schutz",
-      "s": "2026-12-27T13:14+01:00",
-      "e": "2026-12-27T13:23+01:00",
-      "typ": "fertig"
-     },
-     {
-      "art": "Lauf",
-      "bereich": "",
-      "name": "proj msvc",
-      "s": "2026-12-27T13:18+01:00",
-      "e": "2026-12-27T13:24+01:00",
-      "typ": "fertig"
-     },
-     {
-      "art": "Lauf",
-      "bereich": "Projects",
-      "name": "projects 0106 echt rust",
-      "s": "2026-12-27T13:23+01:00",
-      "e": "2026-12-27T13:30+01:00",
-      "typ": "fertig"
-     },
      {
       "art": "Lauf",
       "bereich": "Fernwork",
@@ -6372,27 +6328,30 @@
       "rot": true
      },
      {
-      "label": "pdf-android",
       "art": "Lauf",
       "bereich": "PDF-Editor",
       "name": "pdf android",
-      "prio": "vorrang",
-      "seit": "07:02",
-      "min": 18,
       "s": "2026-12-28T07:02+01:00",
       "e": "2026-12-28T07:23+01:00",
-      "typ": "laeuft"
+      "typ": "fertig"
      },
      {
-      "label": "flotte-kritik-ausschnitt-typ",
       "art": "Lauf",
       "bereich": "",
       "name": "flotte kritik ausschnitt typ",
-      "prio": "vorrang",
-      "seit": "07:16",
-      "min": 4,
       "s": "2026-12-28T07:16+01:00",
-      "e": "2026-12-28T07:23+01:00",
+      "e": "2026-12-28T07:20+01:00",
+      "typ": "fertig"
+     },
+     {
+      "label": "flotte-astra-pdf014-typen-web-unit-fertig",
+      "art": "Prüfung",
+      "bereich": "",
+      "name": "flotte astra pdf014 typen web unit fertig",
+      "seit": "07:29",
+      "min": 6,
+      "s": "2026-12-28T07:29+01:00",
+      "e": "2026-12-28T07:38+01:00",
       "typ": "laeuft"
      },
      {
@@ -6401,8 +6360,8 @@
       "bereich": "",
       "label": "himmelcad-sccache-waechter",
       "typ": "geplant",
-      "s": "2026-12-28T07:21+01:00",
-      "e": "2026-12-28T07:51+01:00",
+      "s": "2026-12-28T07:36+01:00",
+      "e": "2026-12-28T08:06+01:00",
       "dauer_bekannt": false
      },
      {
@@ -6411,21 +6370,9 @@
       "bereich": "",
       "label": "fernwork-betroffen",
       "typ": "geplant",
-      "s": "2026-12-28T07:21+01:00",
-      "e": "2026-12-28T07:51+01:00",
+      "s": "2026-12-28T07:36+01:00",
+      "e": "2026-12-28T08:06+01:00",
       "dauer_bekannt": false
-     },
-     {
-      "label": "umbau-runde",
-      "art": "Lauf",
-      "bereich": "Builder-Umbau",
-      "name": "umbau runde",
-      "prio": "vorrang",
-      "seit": "07:09",
-      "min": 11,
-      "s": "2026-12-28T07:23+01:00",
-      "e": "2026-12-28T07:26+01:00",
-      "typ": "geschaetzt"
      },
      {
       "art": "",
@@ -6523,144 +6470,99 @@
     "rolle": "HimmelCAD in der Cloud: Prüfungen vor dem Landen und UI-Tests. Hat einen eigenen Platz nur für Landungen.",
     "laeuft": [
      {
-      "label": "ui-felder",
-      "art": "UI-Test",
+      "label": "land-push-wasm-clippy-wolke-nachtrag-kritik-wolke-text-",
+      "art": "Landung",
       "bereich": "",
-      "name": "felder",
-      "min": 11,
-      "platz": "2"
-     },
-     {
-      "label": "ui-k0230-ladeliste-643d52",
-      "art": "UI-Test",
-      "bereich": "",
-      "name": "k0230 ladeliste",
-      "min": 12,
-      "platz": "4"
-     },
-     {
-      "label": "k0230-ebene-rust",
-      "art": "Lauf",
-      "bereich": "",
-      "name": "k0230 ebene rust",
-      "min": 13,
-      "platz": "5"
-     },
-     {
-      "label": "k0231-fuell-rust-voll",
-      "art": "Lauf",
-      "bereich": "",
-      "name": "k0231 fuell rust voll",
-      "min": 14,
-      "platz": "1"
-     },
-     {
-      "label": "k0231-replace-kern",
-      "art": "Lauf",
-      "bereich": "",
-      "name": "k0231 replace kern",
-      "min": 21,
-      "platz": "3"
+      "name": "wasm clippy wolke nachtrag kritik wolke text",
+      "min": 1,
+      "platz": "8"
      },
      {
       "label": "land-push-wolke-nachtrag-kritik-wolke-text-",
       "art": "Landung",
       "bereich": "",
       "name": "wolke nachtrag kritik wolke text",
-      "min": 5,
+      "min": 1,
       "platz": "land"
-     },
-     {
-      "label": "ui-kritik-ausschnitt-ae4e22",
-      "art": "UI-Test",
-      "bereich": "",
-      "name": "kritik ausschnitt",
-      "min": 7,
-      "platz": "7"
-     }
-    ],
-    "wartet": [
-     {
-      "label": "k0231-uie-felder-typ",
-      "art": "Lauf",
-      "bereich": "",
-      "name": "k0231 uie felder typ"
-     },
-     {
-      "label": "ui-enter-seite-2-dc675f",
-      "art": "UI-Test",
-      "bereich": "",
-      "name": "enter seite 2",
-      "min": 3
-     },
-     {
-      "label": "ui-umbau-rechteck-gelad-8f0e7c",
-      "art": "UI-Test",
-      "bereich": "Builder-Umbau",
-      "name": "umbau rechteck gelad",
-      "min": 3
      },
      {
       "label": "assembler-rpf3",
       "art": "Lauf",
       "bereich": "",
       "name": "assembler rpf3",
-      "min": 6
+      "min": 1,
+      "platz": "3"
      },
      {
-      "label": "kritik-ausschnitt-rust",
-      "art": "Lauf",
+      "label": "ui-kritik-ausschnitt-ae4e22",
+      "art": "UI-Test",
       "bereich": "",
-      "name": "kritik ausschnitt rust",
-      "min": 7
+      "name": "kritik ausschnitt",
+      "min": 22,
+      "platz": "7"
      },
      {
-      "label": "rechteck-typ",
-      "art": "Lauf",
+      "label": "ui-k0230-ladeliste-643d52",
+      "art": "UI-Test",
       "bereich": "",
-      "name": "rechteck typ",
-      "min": 7
+      "name": "k0230 ladeliste",
+      "min": 27,
+      "platz": "4"
      },
      {
       "label": "messungstyp-rust",
       "art": "Messung",
       "bereich": "",
       "name": "messungstyp rust",
-      "min": 9
+      "min": 8,
+      "platz": "1"
+     }
+    ],
+    "wartet": [
+     {
+      "label": "ui-fix-klick-enter-a6e9df",
+      "art": "UI-Test",
+      "bereich": "",
+      "name": "fix klick enter",
+      "min": 15
+     },
+     {
+      "label": "ui-enter-seite-2-dc675f",
+      "art": "UI-Test",
+      "bereich": "",
+      "name": "enter seite 2",
+      "min": 18
+     },
+     {
+      "label": "ui-umbau-rechteck-gelad-8f0e7c",
+      "art": "UI-Test",
+      "bereich": "Builder-Umbau",
+      "name": "umbau rechteck gelad",
+      "min": 18
+     },
+     {
+      "label": "ui-k0231-textfuellung-84b6bb",
+      "art": "UI-Test",
+      "bereich": "",
+      "name": "k0231 textfuellung",
+      "min": 5
+     },
+     {
+      "label": "k0230-ebene-rust",
+      "art": "Lauf",
+      "bereich": "",
+      "name": "k0230 ebene rust",
+      "min": 7
      }
     ],
     "plan": [],
-    "load5": 95.03,
-    "ram_frei": 22.0,
-    "platte_frei": 31,
-    "auslastung": 5.94,
+    "load5": 73.51,
+    "ram_frei": 30.4,
+    "platte_frei": 36,
+    "auslastung": 4.59,
     "zustand": "überlastet",
-    "plaetze": 5,
+    "plaetze": 4,
     "kalender": [
-     {
-      "art": "Lauf",
-      "bereich": "",
-      "name": "hcscan hoehenbild voll",
-      "s": "2026-12-27T13:00+01:00",
-      "e": "2026-12-27T13:21+01:00",
-      "typ": "fertig"
-     },
-     {
-      "art": "UI-Test",
-      "bereich": "",
-      "name": "uie blockteile24",
-      "s": "2026-12-27T13:02+01:00",
-      "e": "2026-12-27T13:25+01:00",
-      "typ": "fertig"
-     },
-     {
-      "art": "Landung",
-      "bereich": "",
-      "name": "merken 3d punkte mess",
-      "s": "2026-12-27T13:12+01:00",
-      "e": "2026-12-27T13:20+01:00",
-      "typ": "fertig"
-     },
      {
       "art": "UI-Test",
       "bereich": "Builder: Fixes aus deiner Kritik",
@@ -6671,61 +6573,11 @@
       "rot": true
      },
      {
-      "art": "UI-Test",
-      "bereich": "",
-      "name": "fang koerperbaum",
-      "s": "2026-12-27T13:15+01:00",
-      "e": "2026-12-27T13:20+01:00",
-      "typ": "fertig"
-     },
-     {
-      "art": "Lauf",
-      "bereich": "",
-      "name": "import ansicht wettlauf",
-      "s": "2026-12-27T13:15+01:00",
-      "e": "2026-12-27T13:23+01:00",
-      "typ": "fertig"
-     },
-     {
-      "art": "UI-Test",
-      "bereich": "Builder: Layoutvorlagen",
-      "name": "layout bild laden",
-      "s": "2026-12-27T13:21+01:00",
-      "e": "2026-12-27T13:31+01:00",
-      "typ": "fertig",
-      "rot": true
-     },
-     {
-      "art": "Lauf",
-      "bereich": "",
-      "name": "plom seam red",
-      "s": "2026-12-27T13:24+01:00",
-      "e": "2026-12-27T13:32+01:00",
-      "typ": "fertig",
-      "rot": true
-     },
-     {
       "art": "Lauf",
       "bereich": "Builder: Fixes aus deiner Kritik",
       "name": "k0229 klick1",
       "s": "2026-12-27T13:24+01:00",
       "e": "2026-12-27T13:45+01:00",
-      "typ": "fertig"
-     },
-     {
-      "art": "Landung",
-      "bereich": "PhotoLab",
-      "name": "photolab hcscan hoehenbild photolab hcscan",
-      "s": "2026-12-27T13:25+01:00",
-      "e": "2026-12-27T13:32+01:00",
-      "typ": "fertig"
-     },
-     {
-      "art": "Lauf",
-      "bereich": "Builder-Umbau",
-      "name": "umbau viewaim suite",
-      "s": "2026-12-27T13:30+01:00",
-      "e": "2026-12-27T13:34+01:00",
       "typ": "fertig"
      },
      {
@@ -10599,21 +10451,19 @@
      {
       "art": "Lauf",
       "bereich": "",
+      "name": "k0231 replace kern",
+      "s": "2026-12-28T06:58+01:00",
+      "e": "2026-12-28T07:24+01:00",
+      "typ": "fertig",
+      "rot": true
+     },
+     {
+      "art": "Lauf",
+      "bereich": "",
       "name": "kritik ausschnitt rust",
       "s": "2026-12-28T06:59+01:00",
       "e": "2026-12-28T07:03+01:00",
       "typ": "fertig"
-     },
-     {
-      "label": "k0231-replace-kern",
-      "art": "Lauf",
-      "bereich": "",
-      "name": "k0231 replace kern",
-      "min": 21,
-      "platz": "3",
-      "s": "2026-12-28T06:59+01:00",
-      "e": "2026-12-28T07:23+01:00",
-      "typ": "laeuft"
      },
      {
       "art": "Lauf",
@@ -10642,36 +10492,40 @@
       "rot": true
      },
      {
-      "label": "k0231-fuell-rust-voll",
-      "art": "Lauf",
-      "bereich": "",
-      "name": "k0231 fuell rust voll",
-      "min": 14,
-      "platz": "1",
-      "s": "2026-12-28T07:06+01:00",
-      "e": "2026-12-28T07:23+01:00",
-      "typ": "laeuft"
-     },
-     {
-      "label": "k0230-ebene-rust",
       "art": "Lauf",
       "bereich": "",
       "name": "k0230 ebene rust",
-      "min": 13,
-      "platz": "5",
-      "s": "2026-12-28T07:07+01:00",
-      "e": "2026-12-28T07:23+01:00",
-      "typ": "laeuft"
+      "s": "2026-12-28T07:06+01:00",
+      "e": "2026-12-28T07:24+01:00",
+      "typ": "fertig",
+      "rot": true
+     },
+     {
+      "art": "Lauf",
+      "bereich": "",
+      "name": "k0231 fuell rust voll",
+      "s": "2026-12-28T07:06+01:00",
+      "e": "2026-12-28T07:25+01:00",
+      "typ": "fertig",
+      "rot": true
+     },
+     {
+      "art": "UI-Test",
+      "bereich": "",
+      "name": "felder",
+      "s": "2026-12-28T07:08+01:00",
+      "e": "2026-12-28T07:34+01:00",
+      "typ": "fertig"
      },
      {
       "label": "ui-k0230-ladeliste-643d52",
       "art": "UI-Test",
       "bereich": "",
       "name": "k0230 ladeliste",
-      "min": 12,
+      "min": 27,
       "platz": "4",
       "s": "2026-12-28T07:08+01:00",
-      "e": "2026-12-28T07:23+01:00",
+      "e": "2026-12-28T07:38+01:00",
       "typ": "laeuft"
      },
      {
@@ -10683,25 +10537,70 @@
       "typ": "fertig"
      },
      {
-      "label": "ui-felder",
-      "art": "UI-Test",
-      "bereich": "",
-      "name": "felder",
-      "min": 11,
-      "platz": "2",
-      "s": "2026-12-28T07:09+01:00",
-      "e": "2026-12-28T07:23+01:00",
-      "typ": "laeuft"
-     },
-     {
       "label": "ui-kritik-ausschnitt-ae4e22",
       "art": "UI-Test",
       "bereich": "",
       "name": "kritik ausschnitt",
-      "min": 7,
+      "min": 22,
       "platz": "7",
       "s": "2026-12-28T07:13+01:00",
-      "e": "2026-12-28T07:35+01:00",
+      "e": "2026-12-28T07:38+01:00",
+      "typ": "laeuft"
+     },
+     {
+      "art": "Landung",
+      "bereich": "",
+      "name": "wolke nachtrag kritik wolke text",
+      "s": "2026-12-28T07:15+01:00",
+      "e": "2026-12-28T07:33+01:00",
+      "typ": "fertig",
+      "rot": true
+     },
+     {
+      "art": "Lauf",
+      "bereich": "",
+      "name": "rechteck typ",
+      "s": "2026-12-28T07:25+01:00",
+      "e": "2026-12-28T07:29+01:00",
+      "typ": "fertig",
+      "rot": true
+     },
+     {
+      "art": "Lauf",
+      "bereich": "",
+      "name": "k0231 uie felder typ",
+      "s": "2026-12-28T07:25+01:00",
+      "e": "2026-12-28T07:30+01:00",
+      "typ": "fertig"
+     },
+     {
+      "art": "Lauf",
+      "bereich": "",
+      "name": "kritik ausschnitt rust",
+      "s": "2026-12-28T07:25+01:00",
+      "e": "2026-12-28T07:33+01:00",
+      "typ": "fertig"
+     },
+     {
+      "label": "messungstyp-rust",
+      "art": "Messung",
+      "bereich": "",
+      "name": "messungstyp rust",
+      "min": 8,
+      "platz": "1",
+      "s": "2026-12-28T07:27+01:00",
+      "e": "2026-12-28T08:04+01:00",
+      "typ": "laeuft"
+     },
+     {
+      "label": "land-push-wasm-clippy-wolke-nachtrag-kritik-wolke-text-",
+      "art": "Landung",
+      "bereich": "",
+      "name": "wasm clippy wolke nachtrag kritik wolke text",
+      "min": 1,
+      "platz": "8",
+      "s": "2026-12-28T07:34+01:00",
+      "e": "2026-12-28T07:41+01:00",
       "typ": "laeuft"
      },
      {
@@ -10709,19 +10608,31 @@
       "art": "Landung",
       "bereich": "",
       "name": "wolke nachtrag kritik wolke text",
-      "min": 5,
+      "min": 1,
       "platz": "land",
-      "s": "2026-12-28T07:15+01:00",
-      "e": "2026-12-28T07:23+01:00",
+      "s": "2026-12-28T07:34+01:00",
+      "e": "2026-12-28T07:52+01:00",
       "typ": "laeuft"
      },
      {
-      "label": "k0231-uie-felder-typ",
+      "label": "assembler-rpf3",
       "art": "Lauf",
       "bereich": "",
-      "name": "k0231 uie felder typ",
-      "s": "2026-12-28T07:23+01:00",
-      "e": "2026-12-28T07:31+01:00",
+      "name": "assembler rpf3",
+      "min": 1,
+      "platz": "3",
+      "s": "2026-12-28T07:34+01:00",
+      "e": "2026-12-28T07:42+01:00",
+      "typ": "laeuft"
+     },
+     {
+      "label": "ui-fix-klick-enter-a6e9df",
+      "art": "UI-Test",
+      "bereich": "",
+      "name": "fix klick enter",
+      "min": 15,
+      "s": "2026-12-28T07:38+01:00",
+      "e": "2026-12-28T07:49+01:00",
       "typ": "geschaetzt"
      },
      {
@@ -10729,9 +10640,9 @@
       "art": "UI-Test",
       "bereich": "",
       "name": "enter seite 2",
-      "min": 3,
-      "s": "2026-12-28T07:23+01:00",
-      "e": "2026-12-28T07:33+01:00",
+      "min": 18,
+      "s": "2026-12-28T07:38+01:00",
+      "e": "2026-12-28T07:49+01:00",
       "typ": "geschaetzt"
      },
      {
@@ -10739,49 +10650,29 @@
       "art": "UI-Test",
       "bereich": "Builder-Umbau",
       "name": "umbau rechteck gelad",
-      "min": 3,
-      "s": "2026-12-28T07:23+01:00",
-      "e": "2026-12-28T07:36+01:00",
+      "min": 18,
+      "s": "2026-12-28T07:41+01:00",
+      "e": "2026-12-28T07:54+01:00",
       "typ": "geschaetzt"
      },
      {
-      "label": "assembler-rpf3",
-      "art": "Lauf",
+      "label": "ui-k0231-textfuellung-84b6bb",
+      "art": "UI-Test",
       "bereich": "",
-      "name": "assembler rpf3",
-      "min": 6,
-      "s": "2026-12-28T07:23+01:00",
-      "e": "2026-12-28T07:31+01:00",
+      "name": "k0231 textfuellung",
+      "min": 5,
+      "s": "2026-12-28T07:42+01:00",
+      "e": "2026-12-28T07:52+01:00",
       "typ": "geschaetzt"
      },
      {
-      "label": "kritik-ausschnitt-rust",
+      "label": "k0230-ebene-rust",
       "art": "Lauf",
       "bereich": "",
-      "name": "kritik ausschnitt rust",
+      "name": "k0230 ebene rust",
       "min": 7,
-      "s": "2026-12-28T07:23+01:00",
-      "e": "2026-12-28T07:30+01:00",
-      "typ": "geschaetzt"
-     },
-     {
-      "label": "rechteck-typ",
-      "art": "Lauf",
-      "bereich": "",
-      "name": "rechteck typ",
-      "min": 7,
-      "s": "2026-12-28T07:23+01:00",
-      "e": "2026-12-28T07:26+01:00",
-      "typ": "geschaetzt"
-     },
-     {
-      "label": "messungstyp-rust",
-      "art": "Messung",
-      "bereich": "",
-      "name": "messungstyp rust",
-      "min": 9,
-      "s": "2026-12-28T07:26+01:00",
-      "e": "2026-12-28T08:03+01:00",
+      "s": "2026-12-28T07:49+01:00",
+      "e": "2026-12-28T08:06+01:00",
       "typ": "geschaetzt"
      }
     ]
@@ -10801,67 +10692,13 @@
     "laeuft": [],
     "wartet": [],
     "plan": [],
-    "load5": 28.56,
-    "ram_frei": 21.5,
-    "platte_frei": 14,
-    "auslastung": 1.78,
-    "zustand": "überlastet",
-    "projects_frei": "2 von 3",
-    "fwschlange": [
-     {
-      "label": "spec pdf-type-to-edit",
-      "art": "Fernwork-Test",
-      "min": 10,
-      "bereich": "PDF-Editor",
-      "name": "pdf type to edit"
-     },
-     {
-      "label": "critical",
-      "art": "Fernwork-Test",
-      "min": 10,
-      "bereich": "Fernwork",
-      "name": "critical"
-     },
-     {
-      "label": "spec pdf-clipboard-em",
-      "art": "Fernwork-Test",
-      "min": 10,
-      "bereich": "PDF-Editor",
-      "name": "pdf clipboard em"
-     }
-    ],
-    "kalender": [
-     {
-      "label": "spec pdf-type-to-edit",
-      "art": "Fernwork-Test",
-      "min": 10,
-      "bereich": "PDF-Editor",
-      "name": "pdf type to edit",
-      "s": "2026-12-28T07:10+01:00",
-      "e": "2026-12-28T07:30+01:00",
-      "typ": "laeuft"
-     },
-     {
-      "label": "critical",
-      "art": "Fernwork-Test",
-      "min": 10,
-      "bereich": "Fernwork",
-      "name": "critical",
-      "s": "2026-12-28T07:10+01:00",
-      "e": "2026-12-28T07:30+01:00",
-      "typ": "laeuft"
-     },
-     {
-      "label": "spec pdf-clipboard-em",
-      "art": "Fernwork-Test",
-      "min": 10,
-      "bereich": "PDF-Editor",
-      "name": "pdf clipboard em",
-      "s": "2026-12-28T07:10+01:00",
-      "e": "2026-12-28T07:30+01:00",
-      "typ": "laeuft"
-     }
-    ]
+    "load5": 12.74,
+    "ram_frei": 26.1,
+    "platte_frei": 17,
+    "auslastung": 0.8,
+    "zustand": "ausgelastet",
+    "projects_frei": "3 von 3",
+    "kalender": []
    },
    {
     "id": "win",
@@ -10879,7 +10716,7 @@
     "laeuft": [],
     "wartet": [],
     "plan": [],
-    "ram_frei": 4.0,
+    "ram_frei": 3.8,
     "platte_frei": 6,
     "zustand": "frei",
     "kalender": []
@@ -10902,9 +10739,9 @@
   ],
   "landezug": {
    "spitze": "wolke-nachtrag",
-   "seit": 6,
+   "seit": 21,
    "pruefung": 1,
-   "wartend": 9,
+   "wartend": 11,
    "prueft": [
     "wolke-nachtrag"
    ]
