@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-28T07:50:51+01:00",
+ "stand": "2026-12-28T07:57:07+01:00",
  "env": "11f2da0d-e3f1-4e3b-9ff9-58f1ba7e359a",
  "repos": [
   {
@@ -1080,7 +1080,7 @@
    "wer": "Szene aus dem Viewport lösen",
    "erklaerung": "Derselbe Fehler wie im Elementbaum (Ziehen und Ablegen kommt nicht an) steckt auch in anderen Listen, zum Beispiel in der Dateiablage und der Firmenbibliothek. Sobald der Baum-Fix gelandet ist, wird dieselbe Lösung dort übernommen.",
    "notiz": "Projektbaum 23.12. 13:23 gelandet; Fix für Firmenbibliothek/Dateiablage 23.12. fast fertig; kein neuerer Stand seit 23.12.",
-   "geprueft": "2026-12-27T12:58+01:00"
+   "geprueft": "2026-12-28T07:57+01:00"
   },
   {
    "id": "b-altplan",
@@ -1090,7 +1090,7 @@
    "wer": "Import bricht ab",
    "notiz": "gefunden 23.12. 12:55–13:05 unter Windows; Fix 23.12. 13:08 geschrieben; kein neuerer Stand seit 23.12.",
    "erklaerung": "Die Windows-Abnahme hat an alten Plänen, deren Import mit 0.2.21 oder früher gedreht oder verschoben wurde, drei Fehler gefunden: Eine Parallele per Mausklick landet über 5.000 km neben dem Plan, eine Maßkette zeigt 771 km Abstand und nimmt die Ecken nicht an, ein Tangentenbogen bekommt einen unsinnigen Radius. Ursache: Diese Werkzeuge messen den Mausabstand gegen die Rohkoordinaten der Datei statt gegen die Lage im Plan. Neue Importe mit 0.2.22 sind richtig, und getippte Abstände stimmen schon. Das Import-Kind behebt es an einer gemeinsamen Stelle für alle Werkzeuge; danach wird 0.2.22 neu gebaut.",
-   "geprueft": "2026-12-27T12:58+01:00"
+   "geprueft": "2026-12-28T07:57+01:00"
   },
   {
    "id": "b-layerklick",
@@ -1112,7 +1112,7 @@
    "tid": "db3da61d-7a4d-457b-8e63-5cdf8b21cd23",
    "notiz": "Fix auf main seit 23.12.; kein neuerer Stand seit 26.12.",
    "erklaerung": "Öffnet der Builder einen PhotoLab-Projektordner (.hcad), überschreibt er dessen Projektdatei ohne Meldung: In einer Probe an der Kopie eines echten Projekts wurde aus 68 Elementen ein leerer Plan. Die Oberfläche prüft vorher nur die Dateiendung, und beide Programme benutzen dieselbe Endung. Bis das behoben ist, solltest du kein echtes PhotoLab-Projekt im Builder öffnen. Vorschlag aus dem Konzept: Der Builder lehnt fremde Projekte ab, und PhotoLab bekommt eine eigene Endung. Wer es behebt, ist noch nicht festgelegt.",
-   "geprueft": "2026-12-27T12:58+01:00"
+   "geprueft": "2026-12-28T07:57+01:00"
   },
   {
    "id": "b-luecken",
@@ -1125,7 +1125,7 @@
    "tid": "e60b8b21-d034-4df5-bf77-a2ddeb357431",
    "notiz": "dein Auftrag 23.12. 13:03; Farben, Auswahl/Hover auf main seit 24.12.; kein neuerer Stand seit 24.12.",
    "erklaerung": "Dein neuer Auftrag: Wo hat der Builder noch Lücken? Konkret: Statusleisten-Schalter wirken auf jedes Element und sollten sich schnell testen lassen; wann Hilfslinien und wann gelbe/orange Linien erscheinen, folgt keiner einheitlichen Regel; Klick- und Hover-Zustände sind uneinheitlich (z. B. beim Zweizeiler nur die Leitlinie blau, der Rest wie Hover); und warum gestern die Hilfslinie beim Zeichnen nicht am Cursor hing, obwohl das schon behoben war. Gesucht sind Vorschläge und Regressionstests, die nicht wieder so schwer werden wie vor dem Umbau. Der Agent liest gerade den Umbau-Plan und lässt die Fragen im Code untersuchen.",
-   "geprueft": "2026-12-27T12:58+01:00"
+   "geprueft": "2026-12-28T07:57+01:00"
   },
   {
    "id": "hc-icons",
@@ -1138,7 +1138,7 @@
    "tid": "db3da61d-7a4d-457b-8e63-5cdf8b21cd23",
    "notiz": "Paket auf main seit 23.12.; kein neuerer Stand seit 23.12.",
    "erklaerung": "Dein Auftrag: Die CAD-Symbole ziehen in ein eigenes Paket für alle drei Programme, und ein Test stellt sicher, dass kein Symbol für zwei Dinge steht. Ein erster Vergleich fand schon Doppelbelegungen zwischen Builder und PhotoLab, z. B. die Kamera für „Ansicht wiederherstellen“ und „Fotos ausrichten“. Zuerst landet nur die Erweiterung der Prüfungen (steht in der Warteschlange). Die Symbole selbst ziehen erst ganz zum Schluss um, weil gerade drei Builder-Agenten neue Symbole in dieselbe Datei schreiben; sonst könnten Symbole verloren gehen. Den Zeitpunkt stimmt das Kind mit dem Builder-Chef ab.",
-   "geprueft": "2026-12-27T12:58+01:00"
+   "geprueft": "2026-12-28T07:57+01:00"
   },
   {
    "id": "hc-startbild",
@@ -1151,7 +1151,7 @@
    "tid": "db3da61d-7a4d-457b-8e63-5cdf8b21cd23",
    "notiz": "Konzept fertig 23.12. 13:06, wartet auf deine 6 Antworten; kein neuerer Stand seit 23.12.",
    "erklaerung": "Dein Auftrag: Startbildschirm und Firmeneinstellungen sollen für alle drei Programme gemeinsam werden. Das Konzept liegt als anklickbare Seite vor (ui-schichten/konzept-startbildschirm.html): Builder und PhotoLab teilen den Startbildschirm, drei Schilder schalten zwischen den Projekten der Programme um; der Assembler behält seine Startseite und bekommt nur die Firmenauswahl. Firmenliste und Hell/Dunkel liegen künftig in einem gemeinsamen Ordner, deine Bibliothek muss den Umzug heil überstehen. Gebaut ist nichts; erst brauchen die 6 Fragen deine Antwort.",
-   "geprueft": "2026-12-27T12:58+01:00"
+   "geprueft": "2026-12-28T07:57+01:00"
   },
   {
    "id": "hc-zusammenspiel",
@@ -1164,7 +1164,7 @@
    "tid": "db3da61d-7a4d-457b-8e63-5cdf8b21cd23",
    "notiz": "Konzept fertig 23.12. 13:07, wartet auf deine 7 Antworten; kein neuerer Stand seit 23.12.",
    "erklaerung": "Dein Auftrag: Die drei Programme sollen besser zusammenarbeiten, z. B. aus einem PhotoLab-Projekt direkt einen Builder-Plan anlegen, Parameterobjekte für den Builder im Assembler entwerfen, und ein Agent soll für einen Auftrag mehrere Programme nutzen. Das Konzept liegt vor (ui-schichten/konzept-zusammenspiel.html): Jedes Programm behält seine Datei, dazwischen wandern Pakete mit Herkunft; Reihenfolge: erst Schutz vor fremden Projekten, dann Knopf PhotoLab → Builder, dann Assembler-Objekte in der Builder-Bibliothek, zuletzt Agentenzugang für alle. Dabei wurde ein Datenverlust-Fehler gefunden (siehe Builder 0.2.23). Gebaut ist nichts; 7 Fragen warten auf dich.",
-   "geprueft": "2026-12-27T12:58+01:00"
+   "geprueft": "2026-12-28T07:57+01:00"
   },
   {
    "id": "fw-dunkel",
@@ -1189,7 +1189,7 @@
    "tid": "d6e9d5cc-226a-499d-97ff-8e4d855af672",
    "notiz": "Kritik 23.12. 17:02; Handy/Tablet-Knöpfe seit 23.12. 20:28 auf assembler.himmelcad.com; Desktop-Stand nicht belegt, kein neuerer Stand seit 23.12.",
    "erklaerung": "Du hast um 17:02 kritisiert, dass Knöpfe und Umschalter im Assembler viel größer sind als ihre Schrift. Der Agent macht sie kleiner, ohne unnötig freie Fläche dazwischen. Ein Entwurf gefiel dir schon besser (17:54); gelandet ist noch nichts, die Prüfung über alle Fenstergrößen läuft noch.",
-   "geprueft": "2026-12-27T12:58+01:00"
+   "geprueft": "2026-12-28T07:57+01:00"
   },
   {
    "id": "b-3dfang",
@@ -2908,9 +2908,9 @@
    "status": "offen",
    "wer": "-BUILDER-CHEF-",
    "tid": "4d140322-f176-47e0-a392-14b97bf2fc55",
-   "notiz": "28.12. 07:45 du: Punktwolken und Bilder sollen sich auch spiegeln lassen („ja passt“), damit Spiegeln überall gleich funktioniert; 28.12. 07:21 Chef: Test gebaut und wird geprüft, geht jede Elementart mit jeder Funktion durch",
+   "notiz": "28.12. 07:45 du: Punktwolken und Bilder sollen sich auch spiegeln lassen. 28.12. 07:56 Chef: Spiegeln für alle Arten gebaut (Punktwolken, Bilder, Höhenraster, Splats, Panoramen), noch ungeprüft, Tests eingereiht; GeoTIFF und Splat gehen nur unverändert hinaus, der Builder sagt das vorher",
    "erklaerung": "Im Telegram-Update stand „Spiegeln von Importiertem“ als eigener offener Punkt. Du findest, Spiegeln darf nicht davon abhängen, woher ein Element kommt, und fragst, ob die Architektur noch nicht stimmt. Der Chef hat noch nicht geantwortet (Stand 28.12. 07:11).",
-   "geprueft": "2026-12-28T07:50+01:00"
+   "geprueft": "2026-12-28T07:57+01:00"
   },
   {
    "id": "b-wolke-compare",
@@ -2921,9 +2921,9 @@
    "status": "geplant",
    "wer": "Punktwolken-Funktionen von Grund auf neu (mit Florian)",
    "tid": "mcp:60add86c-49f5-47df-877b-1e93d2a811f7",
-   "notiz": "28.12. 07:32 du: Compare vielleicht keine Funktion, sondern Volumenkörper erzeugen und in den Properties „nach Höhe“ wählen. 28.12. 07:45 Chef: „nach Dicke“ ist keine eigene Darstellung, sondern bei Height ein Feld „Ab“ (ab wo gezählt wird; beim Volumenkörper die andere Seite) plus „Von/bis“ (z. B. ±2 cm). Viele Bauteile gegen viele Wolken: dieselbe Funktion (Solid between) mit mehreren Elementen je Seite, Richtung in Blickrichtung oder senkrecht zur Referenz, größter Abstand als Eingabe, je Bauteil ein Körper. Gebaut wird noch nichts",
+   "notiz": "28.12. 07:32 du: Compare vielleicht keine Funktion, sondern Volumenkörper plus „nach Höhe“. 28.12. 07:45 Chef: Feld „Ab“ und „Von/bis“, Solid between mit mehreren Elementen je Seite. 28.12. 07:50 du hinterfragst die Bauteil-Zuordnung (pro Referenzebene ein Körper? dann ist es keine Solid-between-Funktion mehr); 28.12. 07:52 du: „ja passt“. Gebaut wird noch nichts",
    "erklaerung": "Es geht darum, wie Punktwolken verglichen werden: mit einem späteren Scan, einem Modell, einer Ebene oder einer lotrechten Wand. Statt drei getrennter Funktionen schlägt der Chef eine einzige vor. Du hast nach dem Vorschlag gefragt, er liegt vor, gebaut wird noch nichts.",
-   "geprueft": "2026-12-28T07:45+01:00"
+   "geprueft": "2026-12-28T07:57+01:00"
   },
   {
    "id": "fw-osm-karten",
@@ -2946,9 +2946,9 @@
    "status": "geplant",
    "wer": "Punktwolken-Funktionen von Grund auf neu (mit Florian)",
    "tid": "mcp:60add86c-49f5-47df-877b-1e93d2a811f7",
-   "notiz": "Deine Anregung 28.12. 07:43; 28.12. 07:45 Chef-Vorschlag: überall dieselben zwei Einstellungen (Farbe, Form), nur was das Element kann; Surfaces, Meshes und Körper mit Kanten und Schattierung einzeln schaltbar; gebaut wird noch nichts",
+   "notiz": "Deine Anregung 28.12. 07:43; 28.12. 07:52 du: „ja passt, dann jetzt die Darstellungsarten“. 28.12. 07:53 Chef-Vorschlag: eine Zeile „Shown as“ in den Eigenschaften statt zwei Einstellungen (Echte Farben, Einfarbig, nach Höhe, Neigung, Intensität/Klasse, Schraffur, Nur Dreiecke; angeboten wird nur, was das Element kann); Art der Darstellung gehört zur Ansicht, Farbe/Material/Schraffur zur Spezifikation (Änderung macht „free“). Gebaut wird noch nichts",
    "erklaerung": "Du wolltest wissen, wie Punktwolken, Surfaces und Meshes einheitlich dargestellt werden. Der Chef schlägt für alle dieselben zwei Einstellungen vor: Farbe (z. B. nach Höhe oder Neigung) und Form (gefüllt, Schraffur, Drahtgitter). Stand 28.12. 07:45: Vorschlag liegt bei dir, gebaut wird noch nichts.",
-   "geprueft": "2026-12-28T07:45+01:00"
+   "geprueft": "2026-12-28T07:57+01:00"
   }
  ],
  "fragen": [
@@ -3398,7 +3398,7 @@
    "tut": "Version 0.2.30 vom großen Klicktest freigegeben; Windows-Ergebnis gegen 12:50 erwartet, Platz am PC ab 12:45, Windows bis 13:10 reserviert. Danach Veröffentlichung und Telegram-Nachricht an dich",
    "lage": "laeuft",
    "wartet": "Landungen, dann 0.2.22",
-   "zuletzt": "07:48"
+   "zuletzt": "07:54"
   },
   {
    "id": "k-import",
@@ -3429,9 +3429,9 @@
    "titel": "DXF-Linien unscharf",
    "tid": "thread:delegated-task:command%3Amcp%3A3a6ab082-428e-4dfa-8795-ef515934c665%3Adelegate-task%3Adbb8174b-9169-4e16-a265-09340be2cfc9",
    "tut": "Deckkraft für DXF-Flächen: Ansicht durchscheinend, Blatt/PDF voll schwarz",
-   "lage": "still",
+   "lage": "laeuft",
    "wartet": "Landung",
-   "zuletzt": "05:56"
+   "zuletzt": "07:55"
   },
   {
    "id": "k-fang",
@@ -3546,7 +3546,7 @@
    "tut": "PC früher frei: Image 0.1.5 wird gebaut, sobald Prüfungen grün und Stand auf main; bis dahin Probebau für ältere Linux-Systeme (nur Vergleich, nichts veröffentlicht)",
    "lage": "laeuft",
    "wartet": "Kinder",
-   "zuletzt": "07:44"
+   "zuletzt": "07:52"
   },
   {
    "id": "k-text",
@@ -3622,7 +3622,7 @@
    "tut": "Verteiler hält den PC für besetzt wegen zwei zurückgehaltener Aufgaben in der Schlange; sucht, wo er das zählt",
    "lage": "laeuft",
    "wartet": "",
-   "zuletzt": "07:46"
+   "zuletzt": "07:51"
   },
   {
    "id": "k-winpruefer",
@@ -3632,7 +3632,7 @@
    "tid": "thread:delegated-task:command%3Amcp%3A3a6ab082-428e-4dfa-8795-ef515934c665%3Adelegate-task%3A93db7b4f-2655-4229-9028-b534c2d0b3f4",
    "tut": "Windows-Abnahme 0.2.22: Altpläne 3× rot, Gelände grün, jetzt Startfenster bei 125 %",
    "lage": "laeuft",
-   "zuletzt": "07:39"
+   "zuletzt": "07:50"
   },
   {
    "id": "k-kritikpruefer",
@@ -3777,8 +3777,8 @@
    "titel": "Punktwolken: Fehler beheben und neu durchdenken",
    "tid": "thread:delegated-task:command%3Amcp%3A66bba472-4409-4e5a-b22f-58183f3dd2b6%3Adelegate-task%3Aa0c93031-eeac-49f5-8701-05a441c4826a",
    "tut": "Behebt Punktwolken-Fehler (gelbe Bodenpunkte u. a.) und denkt die Logik neu durch",
-   "lage": "still",
-   "zuletzt": "05:55"
+   "lage": "laeuft",
+   "zuletzt": "07:54"
   },
   {
    "id": "k-layout-neu",
@@ -3808,7 +3808,7 @@
    "tid": "thread:delegated-task:command%3Amcp%3A66bba472-4409-4e5a-b22f-58183f3dd2b6%3Adelegate-task%3Aa6cbdb6f-fe3a-427e-952e-e8390af073a7",
    "tut": "Vereinheitlicht Eingabefelder mit Vorschlag und Suche",
    "lage": "laeuft",
-   "zuletzt": "07:48"
+   "zuletzt": "07:54"
   },
   {
    "id": "c-astra",
@@ -4207,7 +4207,7 @@
    "tut": "Denkt mit dir die Punktwolken-Funktionen neu durch (Trennen und Ableiten), gebaut wird noch nichts",
    "lage": "laeuft",
    "wartet": "Deine 3 Antworten",
-   "zuletzt": "07:45"
+   "zuletzt": "07:53"
   },
   {
    "id": "k-e18-bibliothek",
@@ -4415,7 +4415,7 @@
    "tid": "thread:delegated-task:command%3Amcp%3A57d02b3e-8ea8-4c63-8cc8-cda47fbfce6d%3Adelegate-task%3A78179ffd-e331-4d21-9b36-d741b1bfcdcd",
    "tut": "Steigt mit den Karten auf fernwork.net von Mapbox auf OpenStreetMap um und sucht eine freie Quelle für Satellitenbilder",
    "lage": "laeuft",
-   "zuletzt": "07:46"
+   "zuletzt": "07:51"
   },
   {
    "id": "k-wolke-layout",
@@ -4425,7 +4425,7 @@
    "tid": "thread:delegated-task:command%3Amcp%3Af5335d99-19b5-40a7-9ca5-ff7228c0b67e%3Adelegate-task%3Aec61c505-77e2-403e-baeb-7e47b1cee0a1",
    "tut": "Ausschnitte im Layoutfenster nehmen die Punktwolke mit, maximal hübsch gerastert, am Blatt und im PDF gleich",
    "lage": "laeuft",
-   "zuletzt": "07:47"
+   "zuletzt": "07:53"
   },
   {
    "id": "k-graue-eintraege",
@@ -4435,11 +4435,11 @@
    "tid": "thread:delegated-task:command%3Amcp%3Af5335d99-19b5-40a7-9ca5-ff7228c0b67e%3Adelegate-task%3Af14b0ee8-29f4-45b4-b65f-380f9610be72",
    "tut": "Zwischenstand sichern, Höhenlinien mit sofortiger Vorschau, Archivieren und Kopieren an die Originalkoordinaten; überflüssige Einträge fallen weg",
    "lage": "laeuft",
-   "zuletzt": "07:47"
+   "zuletzt": "07:53"
   }
  ],
  "rechner": {
-  "stand": "2026-12-28T07:50:14+01:00",
+  "stand": "2026-12-28T07:55:23+01:00",
   "maschinen": [
    {
     "id": "laptop",
@@ -4454,13 +4454,13 @@
     "rolle": "Dein Arbeitsrechner. Entwicklung, alles mit Grafikkarte oder Browser, UI-Tests im unsichtbaren Fenster, Tempo-Messungen.",
     "laeuft": [
      {
-      "label": "astra-pdf014-keys-b",
+      "label": "astra-pdf014-text00",
       "art": "Lauf",
       "bereich": "",
-      "name": "astra pdf014 keys b",
+      "name": "astra pdf014 text00",
       "prio": "nachrang",
-      "seit": "07:41",
-      "min": 9
+      "seit": "07:50",
+      "min": 5
      }
     ],
     "wartet": [],
@@ -4468,7 +4468,7 @@
      {
       "unit": "himmelcad-sccache-waechter",
       "service": "himmelcad-sccache-waechter.service",
-      "wann": "2026-12-28T07:51+01:00",
+      "wann": "2026-12-28T07:56+01:00",
       "wo": "laptop",
       "text": "Geplanter Lauf: himmelcad sccache waechter",
       "gestartet_von": "laptop"
@@ -4531,28 +4531,12 @@
       "dauer": 60
      }
     ],
-    "load5": 9.8,
-    "ram_frei": 15.1,
+    "load5": 11.08,
+    "ram_frei": 13.1,
     "platte_frei": 27,
-    "auslastung": 1.23,
-    "zustand": "ausgelastet",
+    "auslastung": 1.39,
+    "zustand": "überlastet",
     "kalender": [
-     {
-      "art": "Lauf",
-      "bereich": "",
-      "name": "webseite image en home",
-      "s": "2026-12-27T13:44+01:00",
-      "e": "2026-12-27T13:51+01:00",
-      "typ": "fertig"
-     },
-     {
-      "art": "Lauf",
-      "bereich": "Projects",
-      "name": "projects 434",
-      "s": "2026-12-27T13:51+01:00",
-      "e": "2026-12-27T13:54+01:00",
-      "typ": "fertig"
-     },
      {
       "art": "Lauf",
       "bereich": "",
@@ -5170,15 +5154,15 @@
       "typ": "fertig"
      },
      {
-      "label": "astra-pdf014-keys-b",
+      "label": "astra-pdf014-text00",
       "art": "Lauf",
       "bereich": "",
-      "name": "astra pdf014 keys b",
+      "name": "astra pdf014 text00",
       "prio": "nachrang",
-      "seit": "07:41",
-      "min": 9,
-      "s": "2026-12-28T07:41+01:00",
-      "e": "2026-12-28T07:53+01:00",
+      "seit": "07:50",
+      "min": 5,
+      "s": "2026-12-28T07:50+01:00",
+      "e": "2026-12-28T07:58+01:00",
       "typ": "laeuft"
      },
      {
@@ -5187,8 +5171,8 @@
       "bereich": "",
       "label": "himmelcad-sccache-waechter",
       "typ": "geplant",
-      "s": "2026-12-28T07:51+01:00",
-      "e": "2026-12-28T08:21+01:00",
+      "s": "2026-12-28T07:56+01:00",
+      "e": "2026-12-28T08:26+01:00",
       "dauer_bekannt": false
      },
      {
@@ -5276,29 +5260,20 @@
     "rolle": "Läuft immer. Nachtläufe, Rust-Builds, Landungen über die Flotte, Brücke zu den Oracle-Maschinen, Autodeploy der Websites.",
     "laeuft": [
      {
-      "label": "flotte-kette-t1-typ",
+      "label": "flotte-render-karte",
       "art": "Lauf",
       "bereich": "",
-      "name": "flotte kette t1 typ",
-      "prio": "vorrang",
-      "seit": "07:48",
-      "min": 2
+      "name": "flotte render karte",
+      "seit": "07:54",
+      "min": 1
      }
     ],
     "wartet": [],
     "plan": [
      {
-      "unit": "himmelcad-sccache-waechter",
-      "service": "himmelcad-sccache-waechter.service",
-      "wann": "2026-12-28T07:51+01:00",
-      "wo": "pc",
-      "text": "Geplanter Lauf: himmelcad sccache waechter",
-      "gestartet_von": "pc"
-     },
-     {
       "unit": "fernwork-betroffen",
       "service": "fernwork-betroffen.service",
-      "wann": "2026-12-28T07:52+01:00",
+      "wann": "2026-12-28T07:58+01:00",
       "wo": "pc",
       "text": "Geplanter Lauf: fernwork betroffen",
       "gestartet_von": "pc"
@@ -5371,20 +5346,12 @@
       "gestartet_von": "pc"
      }
     ],
-    "load5": 5.93,
-    "ram_frei": 7.3,
+    "load5": 5.94,
+    "ram_frei": 6.3,
     "platte_frei": 59,
-    "auslastung": 1.48,
+    "auslastung": 1.49,
     "zustand": "überlastet",
     "kalender": [
-     {
-      "art": "Lauf",
-      "bereich": "",
-      "name": "img014 schutz",
-      "s": "2026-12-27T13:44+01:00",
-      "e": "2026-12-27T13:51+01:00",
-      "typ": "fertig"
-     },
      {
       "art": "Lauf",
       "bereich": "Projects",
@@ -6381,26 +6348,23 @@
       "rot": true
      },
      {
-      "label": "flotte-kette-t1-typ",
       "art": "Lauf",
       "bereich": "",
       "name": "flotte kette t1 typ",
-      "prio": "vorrang",
-      "seit": "07:48",
-      "min": 2,
       "s": "2026-12-28T07:48+01:00",
-      "e": "2026-12-28T07:55+01:00",
-      "typ": "laeuft"
+      "e": "2026-12-28T07:52+01:00",
+      "typ": "fertig"
      },
      {
-      "art": "",
-      "name": "Geplanter Lauf: himmelcad sccache waechter",
+      "label": "flotte-render-karte",
+      "art": "Lauf",
       "bereich": "",
-      "label": "himmelcad-sccache-waechter",
-      "typ": "geplant",
-      "s": "2026-12-28T07:51+01:00",
-      "e": "2026-12-28T08:21+01:00",
-      "dauer_bekannt": false
+      "name": "flotte render karte",
+      "seit": "07:54",
+      "min": 1,
+      "s": "2026-12-28T07:54+01:00",
+      "e": "2026-12-28T08:03+01:00",
+      "typ": "laeuft"
      },
      {
       "art": "",
@@ -6408,8 +6372,8 @@
       "bereich": "",
       "label": "fernwork-betroffen",
       "typ": "geplant",
-      "s": "2026-12-28T07:52+01:00",
-      "e": "2026-12-28T08:22+01:00",
+      "s": "2026-12-28T07:58+01:00",
+      "e": "2026-12-28T08:28+01:00",
       "dauer_bekannt": false
      },
      {
@@ -6508,11 +6472,11 @@
     "rolle": "HimmelCAD in der Cloud: Prüfungen vor dem Landen und UI-Tests. Hat einen eigenen Platz nur für Landungen.",
     "laeuft": [
      {
-      "label": "assembler-rpf3",
-      "art": "Lauf",
+      "label": "ui-fix-klick-enter-a6e9df",
+      "art": "UI-Test",
       "bereich": "",
-      "name": "assembler rpf3",
-      "min": 16,
+      "name": "fix klick enter",
+      "min": 1,
       "platz": "3"
      },
      {
@@ -6520,31 +6484,15 @@
       "art": "UI-Test",
       "bereich": "Builder-Umbau",
       "name": "umbau rechteck gelad",
-      "min": 5,
+      "min": 10,
       "platz": "2"
-     },
-     {
-      "label": "ui-kritik-ausschnitt-c48863",
-      "art": "UI-Test",
-      "bereich": "",
-      "name": "kritik ausschnitt",
-      "min": 6,
-      "platz": "6"
-     },
-     {
-      "label": "land-push-wolke-nachtrag-kritik-wolke-text-",
-      "art": "Landung",
-      "bereich": "",
-      "name": "wolke nachtrag kritik wolke text",
-      "min": 6,
-      "platz": "land"
      },
      {
       "label": "k0231-uie-tabelle",
       "art": "Lauf",
       "bereich": "",
       "name": "k0231 uie tabelle",
-      "min": 6,
+      "min": 11,
       "platz": "1"
      },
      {
@@ -6552,31 +6500,59 @@
       "art": "Lauf",
       "bereich": "",
       "name": "k0230 ebene rust",
-      "min": 7,
+      "min": 12,
       "platz": "4"
+     },
+     {
+      "label": "grau1228-snap1-typ",
+      "art": "Lauf",
+      "bereich": "",
+      "name": "grau1228 snap1 typ",
+      "min": 4,
+      "platz": "5"
      }
     ],
     "wartet": [
+     {
+      "label": "assembler-rpf4",
+      "art": "Lauf",
+      "bereich": "",
+      "name": "assembler rpf4"
+     },
+     {
+      "label": "kritik-wolke-astra-typ",
+      "art": "Lauf",
+      "bereich": "",
+      "name": "kritik wolke astra typ",
+      "min": 2
+     },
      {
       "label": "ui-k0231-textfuellung-84b6bb",
       "art": "UI-Test",
       "bereich": "",
       "name": "k0231 textfuellung",
-      "min": 20
+      "min": 25
      },
      {
-      "label": "ui-fix-klick-enter-a6e9df",
+      "label": "k0231-uie-tabelle-typ",
+      "art": "Lauf",
+      "bereich": "",
+      "name": "k0231 uie tabelle typ",
+      "min": 3
+     },
+     {
+      "label": "ui-grau1228-snapshot-b36336",
       "art": "UI-Test",
       "bereich": "",
-      "name": "fix klick enter",
-      "min": 29
+      "name": "grau1228 snapshot",
+      "min": 4
      }
     ],
     "plan": [],
-    "load5": 61.18,
-    "ram_frei": 35.5,
-    "platte_frei": 38,
-    "auslastung": 3.82,
+    "load5": 63.38,
+    "ram_frei": 30.7,
+    "platte_frei": 37,
+    "auslastung": 3.96,
     "zustand": "überlastet",
     "plaetze": 4,
     "kalender": [
@@ -6586,40 +6562,6 @@
       "name": "abbr sp41",
       "s": "2026-12-27T13:33+01:00",
       "e": "2026-12-27T13:58+01:00",
-      "typ": "fertig",
-      "rot": true
-     },
-     {
-      "art": "Lauf",
-      "bereich": "PhotoLab",
-      "name": "photolab neon",
-      "s": "2026-12-27T13:46+01:00",
-      "e": "2026-12-27T13:54+01:00",
-      "typ": "fertig",
-      "rot": true
-     },
-     {
-      "art": "Lauf",
-      "bereich": "Builder: Fixes aus deiner Kritik",
-      "name": "k0228 strga1",
-      "s": "2026-12-27T13:47+01:00",
-      "e": "2026-12-27T13:50+01:00",
-      "typ": "fertig"
-     },
-     {
-      "art": "UI-Test",
-      "bereich": "Builder-Umbau",
-      "name": "umbau viewaim 5",
-      "s": "2026-12-27T13:47+01:00",
-      "e": "2026-12-27T13:51+01:00",
-      "typ": "fertig"
-     },
-     {
-      "art": "UI-Test",
-      "bereich": "Builder: Fixes aus deiner Kritik",
-      "name": "k0229 ziehen",
-      "s": "2026-12-27T13:47+01:00",
-      "e": "2026-12-27T13:53+01:00",
       "typ": "fertig",
       "rot": true
      },
@@ -10552,15 +10494,13 @@
       "rot": true
      },
      {
-      "label": "assembler-rpf3",
       "art": "Lauf",
       "bereich": "",
       "name": "assembler rpf3",
-      "min": 16,
-      "platz": "3",
-      "s": "2026-12-28T07:34+01:00",
+      "s": "2026-12-28T07:35+01:00",
       "e": "2026-12-28T07:53+01:00",
-      "typ": "laeuft"
+      "typ": "fertig",
+      "rot": true
      },
      {
       "art": "UI-Test",
@@ -10571,47 +10511,41 @@
       "typ": "fertig"
      },
      {
+      "art": "UI-Test",
+      "bereich": "",
+      "name": "kritik ausschnitt",
+      "s": "2026-12-28T07:43+01:00",
+      "e": "2026-12-28T07:54+01:00",
+      "typ": "fertig"
+     },
+     {
       "label": "k0230-ebene-rust",
       "art": "Lauf",
       "bereich": "",
       "name": "k0230 ebene rust",
-      "min": 7,
+      "min": 12,
       "platz": "4",
       "s": "2026-12-28T07:43+01:00",
       "e": "2026-12-28T08:00+01:00",
       "typ": "laeuft"
      },
      {
-      "label": "ui-kritik-ausschnitt-c48863",
-      "art": "UI-Test",
-      "bereich": "",
-      "name": "kritik ausschnitt",
-      "min": 6,
-      "platz": "6",
-      "s": "2026-12-28T07:44+01:00",
-      "e": "2026-12-28T08:11+01:00",
-      "typ": "laeuft"
-     },
-     {
-      "label": "land-push-wolke-nachtrag-kritik-wolke-text-",
       "art": "Landung",
       "bereich": "",
       "name": "wolke nachtrag kritik wolke text",
-      "min": 6,
-      "platz": "land",
       "s": "2026-12-28T07:44+01:00",
-      "e": "2026-12-28T08:01+01:00",
-      "typ": "laeuft"
+      "e": "2026-12-28T07:53+01:00",
+      "typ": "fertig"
      },
      {
       "label": "k0231-uie-tabelle",
       "art": "Lauf",
       "bereich": "",
       "name": "k0231 uie tabelle",
-      "min": 6,
+      "min": 11,
       "platz": "1",
       "s": "2026-12-28T07:44+01:00",
-      "e": "2026-12-28T07:53+01:00",
+      "e": "2026-12-28T07:58+01:00",
       "typ": "laeuft"
      },
      {
@@ -10619,30 +10553,81 @@
       "art": "UI-Test",
       "bereich": "Builder-Umbau",
       "name": "umbau rechteck gelad",
-      "min": 5,
+      "min": 10,
       "platz": "2",
       "s": "2026-12-28T07:45+01:00",
       "e": "2026-12-28T07:58+01:00",
       "typ": "laeuft"
      },
      {
-      "label": "ui-k0231-textfuellung-84b6bb",
-      "art": "UI-Test",
+      "label": "grau1228-snap1-typ",
+      "art": "Lauf",
       "bereich": "",
-      "name": "k0231 textfuellung",
-      "min": 20,
-      "s": "2026-12-28T07:53+01:00",
-      "e": "2026-12-28T08:03+01:00",
-      "typ": "geschaetzt"
+      "name": "grau1228 snap1 typ",
+      "min": 4,
+      "platz": "5",
+      "s": "2026-12-28T07:51+01:00",
+      "e": "2026-12-28T07:59+01:00",
+      "typ": "laeuft"
      },
      {
       "label": "ui-fix-klick-enter-a6e9df",
       "art": "UI-Test",
       "bereich": "",
       "name": "fix klick enter",
-      "min": 29,
-      "s": "2026-12-28T07:53+01:00",
-      "e": "2026-12-28T08:03+01:00",
+      "min": 1,
+      "platz": "3",
+      "s": "2026-12-28T07:54+01:00",
+      "e": "2026-12-28T08:05+01:00",
+      "typ": "laeuft"
+     },
+     {
+      "label": "assembler-rpf4",
+      "art": "Lauf",
+      "bereich": "",
+      "name": "assembler rpf4",
+      "s": "2026-12-28T07:58+01:00",
+      "e": "2026-12-28T08:06+01:00",
+      "typ": "geschaetzt"
+     },
+     {
+      "label": "kritik-wolke-astra-typ",
+      "art": "Lauf",
+      "bereich": "",
+      "name": "kritik wolke astra typ",
+      "min": 2,
+      "s": "2026-12-28T07:58+01:00",
+      "e": "2026-12-28T08:06+01:00",
+      "typ": "geschaetzt"
+     },
+     {
+      "label": "ui-k0231-textfuellung-84b6bb",
+      "art": "UI-Test",
+      "bereich": "",
+      "name": "k0231 textfuellung",
+      "min": 25,
+      "s": "2026-12-28T07:59+01:00",
+      "e": "2026-12-28T08:09+01:00",
+      "typ": "geschaetzt"
+     },
+     {
+      "label": "k0231-uie-tabelle-typ",
+      "art": "Lauf",
+      "bereich": "",
+      "name": "k0231 uie tabelle typ",
+      "min": 3,
+      "s": "2026-12-28T08:00+01:00",
+      "e": "2026-12-28T08:08+01:00",
+      "typ": "geschaetzt"
+     },
+     {
+      "label": "ui-grau1228-snapshot-b36336",
+      "art": "UI-Test",
+      "bereich": "",
+      "name": "grau1228 snapshot",
+      "min": 4,
+      "s": "2026-12-28T08:05+01:00",
+      "e": "2026-12-28T08:15+01:00",
       "typ": "geschaetzt"
      }
     ]
@@ -10662,47 +10647,30 @@
     "laeuft": [],
     "wartet": [],
     "plan": [],
-    "load5": 5.07,
-    "ram_frei": 25.2,
+    "load5": 6.34,
+    "ram_frei": 27.0,
     "platte_frei": 16,
-    "auslastung": 0.32,
+    "auslastung": 0.4,
     "zustand": "frei",
     "projects_frei": "2 von 3",
     "fwschlange": [
      {
-      "label": "critical",
+      "label": "projects-build termin-einladungen",
       "art": "Fernwork-Test",
-      "min": 13,
+      "min": 1,
       "bereich": "Fernwork",
-      "name": "critical"
-     },
-     {
-      "label": "projects-unit aus-1-442",
-      "art": "Fernwork-Test",
-      "min": 2,
-      "bereich": "Fernwork",
-      "name": "aus 1 442"
+      "name": "termin einladungen"
      }
     ],
     "kalender": [
      {
-      "label": "critical",
+      "label": "projects-build termin-einladungen",
       "art": "Fernwork-Test",
-      "min": 13,
+      "min": 1,
       "bereich": "Fernwork",
-      "name": "critical",
-      "s": "2026-12-28T07:37+01:00",
-      "e": "2026-12-28T08:00+01:00",
-      "typ": "laeuft"
-     },
-     {
-      "label": "projects-unit aus-1-442",
-      "art": "Fernwork-Test",
-      "min": 2,
-      "bereich": "Fernwork",
-      "name": "aus 1 442",
-      "s": "2026-12-28T07:48+01:00",
-      "e": "2026-12-28T08:00+01:00",
+      "name": "termin einladungen",
+      "s": "2026-12-28T07:54+01:00",
+      "e": "2026-12-28T08:05+01:00",
       "typ": "laeuft"
      }
     ]
@@ -10730,7 +10698,7 @@
     ],
     "wartet": [],
     "plan": [],
-    "ram_frei": 2.0,
+    "ram_frei": 2.5,
     "platte_frei": 7,
     "zustand": "belegt",
     "belegt": "ABNAHME Builder Zaun (Claude 93db7b4f, fuer BUILDER-CHEF). Seit 07:40, bis 08:40",
@@ -10753,12 +10721,14 @@
    }
   ],
   "landezug": {
-   "spitze": "wolke-nachtrag",
-   "seit": 36,
-   "pruefung": 1,
-   "wartend": 13,
+   "spitze": "umbau-enter",
+   "seit": 1,
+   "pruefung": 3,
+   "wartend": 9,
    "prueft": [
-    "wolke-nachtrag"
+    "enter-seite-2",
+    "geteilte-zeichenabschnitte",
+    "umbau-enter"
    ]
   }
  },
