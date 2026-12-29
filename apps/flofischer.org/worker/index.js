@@ -61,6 +61,10 @@ function withSiteHeaders(response, pathname, encodeBody = "automatic", immutable
     // Unlisted mockups (worker/mockups.js): reachable only by link, never indexed.
     // The Fernwork QR reader mockup needs the camera.
     headers.set("X-Robots-Tag", "noindex, nofollow");
+    if (mockup === "progress") {
+      headers.set("Cache-Control", "private, no-store");
+      headers.set("Referrer-Policy", "no-referrer");
+    }
     if (mockup === "mueller") {
       headers.set("Cache-Control", "private, no-cache");
       headers.set("Referrer-Policy", "no-referrer");
@@ -122,6 +126,21 @@ async function passwordOk(request, hash) {
   return hex === hash;
 }
 
+export async function progressSnapshot(request, storage) {
+  if (!["GET", "HEAD"].includes(request.method)) {
+    return new Response(null, { status: 405, headers: { Allow: "GET, HEAD" } });
+  }
+  try {
+    const current = await storage?.get("current", "text");
+    if (current) return new Response(request.method === "HEAD" ? null : current, {
+      headers: { "Content-Type": "application/json; charset=utf-8" },
+    });
+  } catch {
+    // Never serve an outdated static copy when the store is unavailable.
+  }
+  return new Response(null, { status: 503, headers: { "Retry-After": "60" } });
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
@@ -156,6 +175,12 @@ export default {
           "Content-Type": "text/plain; charset=utf-8",
         },
       });
+    }
+
+    // Publish only the UI as assets. Read the private snapshot after authentication.
+    if (site === "gehirn" && pathname === "/progress/brett.json") {
+      const response = await progressSnapshot(request, locked && env.PROGRESS);
+      return withSiteHeaders(response, pathname);
     }
 
     // The berg:work Projects web preview moved to bergwork.app (built there from the Fernwork monorepo). The old copy

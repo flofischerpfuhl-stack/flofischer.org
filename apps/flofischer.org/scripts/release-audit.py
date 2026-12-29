@@ -145,6 +145,8 @@ def image_size(path: Path) -> str:
 
 def main() -> int:
     errors: list[str] = []
+    if (SITES / "gehirn/progress/brett.json").exists():
+        errors.append("Progress snapshots are private and must not be part of the asset tree")
     canonical_urls: set[str] = set()
 
     release_contract_path = SITES / "shared/release.json"
