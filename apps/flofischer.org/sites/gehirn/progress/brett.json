@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-29T04:50:22+01:00",
+ "stand": "2026-12-29T05:05:53+01:00",
  "env": "11f2da0d-e3f1-4e3b-9ff9-58f1ba7e359a",
  "repos": [
   {
@@ -3734,7 +3734,7 @@
    "tut": "Version 0.2.30 vom großen Klicktest freigegeben; Windows-Ergebnis gegen 12:50 erwartet, Platz am PC ab 12:45, Windows bis 13:10 reserviert. Danach Veröffentlichung und Telegram-Nachricht an dich",
    "lage": "laeuft",
    "wartet": "Landungen, dann 0.2.22",
-   "zuletzt": "04:46"
+   "zuletzt": "05:03"
   },
   {
    "id": "k-import",
@@ -3880,9 +3880,9 @@
    "titel": "FINISH-FERNWORK",
    "tid": "7c0e15a6-cd31-4221-82af-6f4116f53f16",
    "tut": "PC früher frei: Image 0.1.5 wird gebaut, sobald Prüfungen grün und Stand auf main; bis dahin Probebau für ältere Linux-Systeme (nur Vergleich, nichts veröffentlicht)",
-   "lage": "still",
+   "lage": "laeuft",
    "wartet": "Kinder",
-   "zuletzt": "03:08"
+   "zuletzt": "04:58"
   },
   {
    "id": "k-public",
@@ -3904,7 +3904,7 @@
    "tut": "Acht Messläufe warten auf Oracle (Absturz, Speichern, große Karte)",
    "lage": "laeuft",
    "wartet": "",
-   "zuletzt": "04:04"
+   "zuletzt": "05:05"
   },
   {
    "id": "c-projects",
@@ -3925,7 +3925,7 @@
    "tut": "Verteiler hält den PC für besetzt wegen zwei zurückgehaltener Aufgaben in der Schlange; sucht, wo er das zählt",
    "lage": "laeuft",
    "wartet": "",
-   "zuletzt": "04:41"
+   "zuletzt": "05:01"
   },
   {
    "id": "k-winpruefer",
@@ -4183,16 +4183,6 @@
    "zuletzt": "27.12. 22:25"
   },
   {
-   "id": "k-astra-pdf-text",
-   "projekt": "fw-veroeffentlichung",
-   "chef": "c-fernwork",
-   "titel": "Astra: PDF Text + Seiten, Reste nach dem Release",
-   "tid": "thread:delegated-task:command%3Amcp%3A10c73217-d59b-4b8e-a1d7-6425325832d5%3Adelegate-task%3Aa49da446-4320-48c9-8ce1-7cfc0c7ffdcd",
-   "tut": "Erledigt Reste bei Text und Seiten im PDF-Editor nach dem Release",
-   "lage": "ruht",
-   "zuletzt": "27.12. 16:52"
-  },
-  {
    "id": "k-astra-image-reste",
    "projekt": "fw-veroeffentlichung",
    "chef": "c-fernwork",
@@ -4320,7 +4310,7 @@
    "tut": "Denkt mit dir die Punktwolken-Funktionen neu durch (Trennen und Ableiten), gebaut wird noch nichts",
    "lage": "laeuft",
    "wartet": "Deine 3 Antworten",
-   "zuletzt": "04:22"
+   "zuletzt": "05:02"
   },
   {
    "id": "k-e18-bibliothek",
@@ -4538,7 +4528,7 @@
    "tid": "thread:delegated-task:command%3Amcp%3Af5335d99-19b5-40a7-9ca5-ff7228c0b67e%3Adelegate-task%3Aec61c505-77e2-403e-baeb-7e47b1cee0a1",
    "tut": "Ausschnitte im Layoutfenster nehmen die Punktwolke mit, maximal hübsch gerastert, am Blatt und im PDF gleich",
    "lage": "laeuft",
-   "zuletzt": "04:46"
+   "zuletzt": "05:05"
   },
   {
    "id": "k-graue-eintraege",
@@ -4548,7 +4538,7 @@
    "tid": "thread:delegated-task:command%3Amcp%3Af5335d99-19b5-40a7-9ca5-ff7228c0b67e%3Adelegate-task%3Af14b0ee8-29f4-45b4-b65f-380f9610be72",
    "tut": "Zwischenstand sichern, Höhenlinien mit sofortiger Vorschau, Archivieren und Kopieren an die Originalkoordinaten; überflüssige Einträge fallen weg",
    "lage": "laeuft",
-   "zuletzt": "04:33"
+   "zuletzt": "05:03"
   },
   {
    "id": "k-darstellung-entwurf",
@@ -4578,7 +4568,7 @@
    "tid": "thread:delegated-task:command%3Amcp%3Af5335d99-19b5-40a7-9ca5-ff7228c0b67e%3Adelegate-task%3A451f114d-e5de-4cac-9814-cffd04efc6a7",
    "tut": "Schnitte und gespeicherte Ansichten bekommen im Plan ihre Linie, Pfeile und den Namen; anklickbar, fangbar, ausblendbar wie eine Linie",
    "lage": "laeuft",
-   "zuletzt": "04:32"
+   "zuletzt": "05:03"
   },
   {
    "id": "k-android-knoepfe",
@@ -4762,7 +4752,7 @@
   }
  ],
  "rechner": {
-  "stand": "2026-12-29T04:50:11+01:00",
+  "stand": "2026-12-29T05:05:34+01:00",
   "maschinen": [
    {
     "id": "laptop",
@@ -4775,23 +4765,48 @@
      "Intel HD 630 + Quadro M2200"
     ],
     "rolle": "Dein Arbeitsrechner. Entwicklung, alles mit Grafikkarte oder Browser, UI-Tests im unsichtbaren Fenster, Tempo-Messungen.",
-    "laeuft": [],
+    "laeuft": [
+     {
+      "label": "e18-sinkkasten",
+      "art": "Lauf",
+      "bereich": "Builder",
+      "name": "e18 sinkkasten",
+      "seit": "05:05",
+      "allein": true
+     },
+     {
+      "label": "e18-sinkkasten",
+      "art": "Lauf",
+      "bereich": "Builder",
+      "name": "e18 sinkkasten",
+      "seit": "05:05",
+      "allein": true
+     },
+     {
+      "label": "e18-sinkkasten  (ueberzaehlig)",
+      "art": "Lauf",
+      "bereich": "Builder",
+      "name": "e18 sinkkasten  (ueberzaehlig)",
+      "seit": "05:05",
+      "allein": true
+     },
+     {
+      "label": "e18-sinkkasten  (ueberzaehlig)",
+      "art": "Lauf",
+      "bereich": "Builder",
+      "name": "e18 sinkkasten  (ueberzaehlig)",
+      "seit": "05:05",
+      "allein": true
+     }
+    ],
     "wartet": [],
     "plan": [
      {
       "unit": "himmelcad-sccache-waechter",
       "service": "himmelcad-sccache-waechter.service",
-      "wann": "2026-12-29T04:50+01:00",
+      "wann": "2026-12-29T05:06+01:00",
       "wo": "laptop",
       "text": "Geplanter Lauf: himmelcad sccache waechter",
-      "gestartet_von": "laptop"
-     },
-     {
-      "unit": "e18-fenster0505b",
-      "service": "e18-fenster0505b.service",
-      "wann": "2026-12-29T05:00+01:00",
-      "wo": "laptop",
-      "text": "Geplanter Lauf: e18 fenster0505b",
       "gestartet_von": "laptop"
      },
      {
@@ -4860,10 +4875,10 @@
       "dauer": 208
      }
     ],
-    "load5": 1.42,
-    "ram_frei": 16.3,
+    "load5": 1.76,
+    "ram_frei": 14.9,
     "platte_frei": 23,
-    "auslastung": 0.18,
+    "auslastung": 0.22,
     "zustand": "frei",
     "kalender": [
      {
@@ -4872,14 +4887,6 @@
       "name": "pdf android",
       "s": "2026-12-28T10:44+01:00",
       "e": "2026-12-28T11:12+01:00",
-      "typ": "fertig"
-     },
-     {
-      "art": "Lauf",
-      "bereich": "",
-      "name": "astra pdf014 main end keys",
-      "s": "2026-12-28T10:46+01:00",
-      "e": "2026-12-28T11:01+01:00",
       "typ": "fertig"
      },
      {
@@ -5695,23 +5702,57 @@
       "typ": "fertig"
      },
      {
+      "label": "e18-sinkkasten",
+      "art": "Lauf",
+      "bereich": "Builder",
+      "name": "e18 sinkkasten",
+      "seit": "05:05",
+      "allein": true,
+      "s": "2026-12-29T05:05+01:00",
+      "e": "2026-12-29T05:11+01:00",
+      "typ": "laeuft"
+     },
+     {
+      "label": "e18-sinkkasten",
+      "art": "Lauf",
+      "bereich": "Builder",
+      "name": "e18 sinkkasten",
+      "seit": "05:05",
+      "allein": true,
+      "s": "2026-12-29T05:05+01:00",
+      "e": "2026-12-29T05:11+01:00",
+      "typ": "laeuft"
+     },
+     {
+      "label": "e18-sinkkasten  (ueberzaehlig)",
+      "art": "Lauf",
+      "bereich": "Builder",
+      "name": "e18 sinkkasten  (ueberzaehlig)",
+      "seit": "05:05",
+      "allein": true,
+      "s": "2026-12-29T05:05+01:00",
+      "e": "2026-12-29T05:11+01:00",
+      "typ": "laeuft"
+     },
+     {
+      "label": "e18-sinkkasten  (ueberzaehlig)",
+      "art": "Lauf",
+      "bereich": "Builder",
+      "name": "e18 sinkkasten  (ueberzaehlig)",
+      "seit": "05:05",
+      "allein": true,
+      "s": "2026-12-29T05:05+01:00",
+      "e": "2026-12-29T05:11+01:00",
+      "typ": "laeuft"
+     },
+     {
       "art": "",
       "name": "Geplanter Lauf: himmelcad sccache waechter",
       "bereich": "",
       "label": "himmelcad-sccache-waechter",
       "typ": "geplant",
-      "s": "2026-12-29T04:50+01:00",
-      "e": "2026-12-29T05:20+01:00",
-      "dauer_bekannt": false
-     },
-     {
-      "art": "",
-      "name": "Geplanter Lauf: e18 fenster0505b",
-      "bereich": "",
-      "label": "e18-fenster0505b",
-      "typ": "geplant",
-      "s": "2026-12-29T05:00+01:00",
-      "e": "2026-12-29T05:30+01:00",
+      "s": "2026-12-29T05:06+01:00",
+      "e": "2026-12-29T05:36+01:00",
       "dauer_bekannt": false
      },
      {
@@ -5809,13 +5850,12 @@
     "rolle": "Läuft immer. Nachtläufe, Rust-Builds, Landungen über die Flotte, Brücke zu den Oracle-Maschinen, Autodeploy der Websites.",
     "laeuft": [
      {
-      "label": "himmelcad-nightly",
-      "art": "Lauf",
+      "label": "flotte-zwischen-ui-tests",
+      "art": "UI-Test",
       "bereich": "",
-      "name": "himmelcad nightly",
-      "prio": "nachrang",
-      "seit": "03:00",
-      "min": 110
+      "name": "flotte zwischen ui tests",
+      "seit": "05:02",
+      "min": 3
      }
     ],
     "wartet": [
@@ -5825,7 +5865,7 @@
       "bereich": "Plattenpflege",
       "name": "disk guard balance",
       "seit": "11:36",
-      "min": 1034,
+      "min": 1049,
       "reserviert": true
      }
     ],
@@ -5833,7 +5873,7 @@
      {
       "unit": "himmelcad-sccache-waechter",
       "service": "himmelcad-sccache-waechter.service",
-      "wann": "2026-12-29T04:51+01:00",
+      "wann": "2026-12-29T05:06+01:00",
       "wo": "pc",
       "text": "Geplanter Lauf: himmelcad sccache waechter",
       "gestartet_von": "pc"
@@ -5841,7 +5881,7 @@
      {
       "unit": "fernwork-betroffen",
       "service": "fernwork-betroffen.service",
-      "wann": "2026-12-29T04:52+01:00",
+      "wann": "2026-12-29T05:07+01:00",
       "wo": "pc",
       "text": "Geplanter Lauf: fernwork betroffen",
       "gestartet_von": "pc"
@@ -5849,7 +5889,7 @@
      {
       "unit": "git-sicherung-fernwork",
       "service": "git-sicherung-fernwork.service",
-      "wann": "2026-12-29T05:00+01:00",
+      "wann": "2026-12-29T06:00+01:00",
       "wo": "pc",
       "text": "Fernwork: lokale Zweige sichern",
       "gestartet_von": "pc"
@@ -5863,6 +5903,15 @@
       "gestartet_von": "pc"
      },
      {
+      "unit": "himmelcad-verify-nightly",
+      "service": "himmelcad-verify-nightly.service",
+      "wann": "2026-12-30T03:00+01:00",
+      "wo": "pc",
+      "text": "HimmelCAD: komplette Nachtprüfung des aktuellen main",
+      "gestartet_von": "pc",
+      "dauer": 115
+     },
+     {
       "unit": "fernwork-smoke",
       "service": "fernwork-smoke.service",
       "wann": "2026-12-30T04:30+01:00",
@@ -5872,53 +5921,12 @@
       "dauer": 6
      }
     ],
-    "load5": 14.19,
-    "ram_frei": 5.6,
-    "platte_frei": 17,
-    "auslastung": 3.55,
+    "load5": 7.62,
+    "ram_frei": 5.8,
+    "platte_frei": 25,
+    "auslastung": 1.91,
     "zustand": "überlastet",
     "kalender": [
-     {
-      "art": "Lauf",
-      "bereich": "",
-      "name": "flotte render karte",
-      "s": "2026-12-28T10:38+01:00",
-      "e": "2026-12-28T10:53+01:00",
-      "typ": "fertig"
-     },
-     {
-      "art": "Lauf",
-      "bereich": "",
-      "name": "image linux",
-      "s": "2026-12-28T10:43+01:00",
-      "e": "2026-12-28T10:53+01:00",
-      "typ": "fertig"
-     },
-     {
-      "art": "Lauf",
-      "bereich": "PDF-Editor",
-      "name": "pdf apk test",
-      "s": "2026-12-28T10:45+01:00",
-      "e": "2026-12-28T10:58+01:00",
-      "typ": "fertig"
-     },
-     {
-      "art": "Lauf",
-      "bereich": "",
-      "name": "image win",
-      "s": "2026-12-28T10:53+01:00",
-      "e": "2026-12-28T11:02+01:00",
-      "typ": "fertig"
-     },
-     {
-      "art": "Lauf",
-      "bereich": "",
-      "name": "public export pruefen",
-      "s": "2026-12-28T10:53+01:00",
-      "e": "2026-12-28T11:04+01:00",
-      "typ": "fertig",
-      "rot": true
-     },
      {
       "art": "Lauf",
       "bereich": "",
@@ -6653,16 +6661,13 @@
       "typ": "fertig"
      },
      {
-      "label": "himmelcad-nightly",
       "art": "Lauf",
       "bereich": "",
       "name": "himmelcad nightly",
-      "prio": "nachrang",
-      "seit": "03:00",
-      "min": 110,
       "s": "2026-12-29T03:00+01:00",
-      "e": "2026-12-29T04:53+01:00",
-      "typ": "laeuft"
+      "e": "2026-12-29T04:55+01:00",
+      "typ": "fertig",
+      "rot": true
      },
      {
       "art": "Lauf",
@@ -6722,13 +6727,24 @@
       "rot": true
      },
      {
+      "label": "flotte-zwischen-ui-tests",
+      "art": "UI-Test",
+      "bereich": "",
+      "name": "flotte zwischen ui tests",
+      "seit": "05:02",
+      "min": 3,
+      "s": "2026-12-29T05:02+01:00",
+      "e": "2026-12-29T05:12+01:00",
+      "typ": "laeuft"
+     },
+     {
       "art": "",
       "name": "Geplanter Lauf: himmelcad sccache waechter",
       "bereich": "",
       "label": "himmelcad-sccache-waechter",
       "typ": "geplant",
-      "s": "2026-12-29T04:51+01:00",
-      "e": "2026-12-29T05:21+01:00",
+      "s": "2026-12-29T05:06+01:00",
+      "e": "2026-12-29T05:36+01:00",
       "dauer_bekannt": false
      },
      {
@@ -6737,8 +6753,8 @@
       "bereich": "",
       "label": "fernwork-betroffen",
       "typ": "geplant",
-      "s": "2026-12-29T04:52+01:00",
-      "e": "2026-12-29T05:22+01:00",
+      "s": "2026-12-29T05:07+01:00",
+      "e": "2026-12-29T05:37+01:00",
       "dauer_bekannt": false
      },
      {
@@ -6747,8 +6763,8 @@
       "bereich": "",
       "label": "git-sicherung-fernwork",
       "typ": "geplant",
-      "s": "2026-12-29T05:00+01:00",
-      "e": "2026-12-29T05:30+01:00",
+      "s": "2026-12-29T06:00+01:00",
+      "e": "2026-12-29T06:30+01:00",
       "dauer_bekannt": false
      },
      {
@@ -6760,6 +6776,16 @@
       "s": "2026-12-29T06:45+01:00",
       "e": "2026-12-29T07:15+01:00",
       "dauer_bekannt": false
+     },
+     {
+      "art": "",
+      "name": "HimmelCAD: komplette Nachtprüfung des aktuellen main",
+      "bereich": "",
+      "label": "himmelcad-verify-nightly",
+      "typ": "geplant",
+      "s": "2026-12-30T03:00+01:00",
+      "e": "2026-12-30T04:55+01:00",
+      "dauer_bekannt": true
      },
      {
       "art": "",
@@ -6787,47 +6813,39 @@
     "rolle": "HimmelCAD in der Cloud: Prüfungen vor dem Landen und UI-Tests. Hat einen eigenen Platz nur für Landungen.",
     "laeuft": [
      {
-      "label": "ui-hoehenkote-astra",
+      "label": "ui-ansicht-marken-astra-2848e7",
       "art": "UI-Test",
       "bereich": "",
-      "name": "hoehenkote astra",
+      "name": "ansicht marken astra",
       "min": 1,
-      "platz": "3"
+      "platz": "5"
      },
      {
-      "label": "grau1228-codet1-typ",
+      "label": "ansicht-rund-fmt-typ",
       "art": "Lauf",
       "bereich": "",
-      "name": "grau1228 codet1 typ",
+      "name": "ansicht rund fmt typ",
       "min": 1,
-      "platz": "4"
+      "platz": "7"
      },
      {
-      "label": "ziehen-k1-v2",
+      "label": "pruefer-k1-rot",
       "art": "Lauf",
       "bereich": "",
-      "name": "ziehen k1 v2",
-      "min": 9,
+      "name": "pruefer k1 rot",
+      "min": 2,
       "platz": "1"
      }
     ],
     "wartet": [],
     "plan": [],
-    "load5": 19.89,
-    "ram_frei": 38.0,
-    "platte_frei": 18,
-    "auslastung": 1.24,
+    "load5": 14.16,
+    "ram_frei": 39.9,
+    "platte_frei": 24,
+    "auslastung": 0.89,
     "zustand": "ausgelastet",
     "plaetze": 5,
     "kalender": [
-     {
-      "art": "Lauf",
-      "bereich": "",
-      "name": "abbr astra48",
-      "s": "2026-12-28T10:22+01:00",
-      "e": "2026-12-28T10:54+01:00",
-      "typ": "fertig"
-     },
      {
       "art": "UI-Test",
       "bereich": "",
@@ -6846,54 +6864,12 @@
       "typ": "fertig"
      },
      {
-      "art": "UI-Test",
-      "bereich": "",
-      "name": "kritik zaun loch",
-      "s": "2026-12-28T10:40+01:00",
-      "e": "2026-12-28T10:54+01:00",
-      "typ": "fertig",
-      "rot": true
-     },
-     {
-      "art": "Lauf",
-      "bereich": "",
-      "name": "grau1228 l4",
-      "s": "2026-12-28T10:41+01:00",
-      "e": "2026-12-28T10:52+01:00",
-      "typ": "fertig"
-     },
-     {
       "art": "Lauf",
       "bereich": "",
       "name": "kritik wolke astra blatt",
       "s": "2026-12-28T10:52+01:00",
       "e": "2026-12-28T11:21+01:00",
       "typ": "fertig"
-     },
-     {
-      "art": "Lauf",
-      "bereich": "",
-      "name": "k0231 uie tabelle",
-      "s": "2026-12-28T10:54+01:00",
-      "e": "2026-12-28T10:57+01:00",
-      "typ": "fertig"
-     },
-     {
-      "art": "Lauf",
-      "bereich": "",
-      "name": "grau1228 k4",
-      "s": "2026-12-28T10:55+01:00",
-      "e": "2026-12-28T10:59+01:00",
-      "typ": "fertig"
-     },
-     {
-      "art": "UI-Test",
-      "bereich": "",
-      "name": "kritik zaun loch",
-      "s": "2026-12-28T10:58+01:00",
-      "e": "2026-12-28T11:03+01:00",
-      "typ": "fertig",
-      "rot": true
      },
      {
       "art": "Lauf",
@@ -10013,6 +9989,15 @@
       "typ": "fertig"
      },
      {
+      "art": "Lauf",
+      "bereich": "",
+      "name": "ziehen k1 v2",
+      "s": "2026-12-29T04:40+01:00",
+      "e": "2026-12-29T04:50+01:00",
+      "typ": "fertig",
+      "rot": true
+     },
+     {
       "art": "UI-Test",
       "bereich": "",
       "name": "ansicht marken astra",
@@ -10022,36 +10007,94 @@
       "rot": true
      },
      {
-      "label": "ziehen-k1-v2",
-      "art": "Lauf",
-      "bereich": "",
-      "name": "ziehen k1 v2",
-      "min": 9,
-      "platz": "1",
-      "s": "2026-12-29T04:41+01:00",
-      "e": "2026-12-29T04:53+01:00",
-      "typ": "laeuft"
-     },
-     {
-      "label": "ui-hoehenkote-astra",
-      "art": "UI-Test",
-      "bereich": "",
-      "name": "hoehenkote astra",
-      "min": 1,
-      "platz": "3",
-      "s": "2026-12-29T04:49+01:00",
-      "e": "2026-12-29T04:59+01:00",
-      "typ": "laeuft"
-     },
-     {
-      "label": "grau1228-codet1-typ",
       "art": "Lauf",
       "bereich": "",
       "name": "grau1228 codet1 typ",
+      "s": "2026-12-29T04:48+01:00",
+      "e": "2026-12-29T04:54+01:00",
+      "typ": "fertig",
+      "rot": true
+     },
+     {
+      "art": "UI-Test",
+      "bereich": "",
+      "name": "hoehenkote astra",
+      "s": "2026-12-29T04:48+01:00",
+      "e": "2026-12-29T04:56+01:00",
+      "typ": "fertig"
+     },
+     {
+      "art": "UI-Test",
+      "bereich": "",
+      "name": "ansicht marken astra",
+      "s": "2026-12-29T04:51+01:00",
+      "e": "2026-12-29T04:56+01:00",
+      "typ": "fertig"
+     },
+     {
+      "art": "UI-Test",
+      "bereich": "",
+      "name": "grau1228 ex3",
+      "s": "2026-12-29T04:53+01:00",
+      "e": "2026-12-29T05:02+01:00",
+      "typ": "fertig",
+      "rot": true
+     },
+     {
+      "art": "Lauf",
+      "bereich": "",
+      "name": "grau1228 codet2 typ",
+      "s": "2026-12-29T04:56+01:00",
+      "e": "2026-12-29T05:01+01:00",
+      "typ": "fertig"
+     },
+     {
+      "art": "Lauf",
+      "bereich": "",
+      "name": "kote schluss",
+      "s": "2026-12-29T04:57+01:00",
+      "e": "2026-12-29T05:02+01:00",
+      "typ": "fertig"
+     },
+     {
+      "art": "Lauf",
+      "bereich": "",
+      "name": "ziehen k1 v4",
+      "s": "2026-12-29T04:57+01:00",
+      "e": "2026-12-29T05:02+01:00",
+      "typ": "fertig"
+     },
+     {
+      "label": "pruefer-k1-rot",
+      "art": "Lauf",
+      "bereich": "",
+      "name": "pruefer k1 rot",
+      "min": 2,
+      "platz": "1",
+      "s": "2026-12-29T05:03+01:00",
+      "e": "2026-12-29T05:09+01:00",
+      "typ": "laeuft"
+     },
+     {
+      "label": "ui-ansicht-marken-astra-2848e7",
+      "art": "UI-Test",
+      "bereich": "",
+      "name": "ansicht marken astra",
       "min": 1,
-      "platz": "4",
-      "s": "2026-12-29T04:49+01:00",
-      "e": "2026-12-29T04:55+01:00",
+      "platz": "5",
+      "s": "2026-12-29T05:04+01:00",
+      "e": "2026-12-29T05:10+01:00",
+      "typ": "laeuft"
+     },
+     {
+      "label": "ansicht-rund-fmt-typ",
+      "art": "Lauf",
+      "bereich": "",
+      "name": "ansicht rund fmt typ",
+      "min": 1,
+      "platz": "7",
+      "s": "2026-12-29T05:04+01:00",
+      "e": "2026-12-29T05:10+01:00",
       "typ": "laeuft"
      }
     ]
@@ -10070,17 +10113,10 @@
     "rolle": "Fernwork- und Projects-Tests, dazu einige HimmelCAD-Plätze. Testkonto ohne Kosten, Oracle kann sie jederzeit einziehen.",
     "laeuft": [
      {
-      "label": "kote-schulter-typ",
+      "label": "kritik-wolke-seite-rot",
       "art": "Lauf",
       "bereich": "",
-      "name": "kote schulter typ"
-     },
-     {
-      "label": "ui-grau1228-ex2",
-      "art": "UI-Test",
-      "bereich": "",
-      "name": "grau1228 ex2",
-      "min": 2
+      "name": "kritik wolke seite rot"
      }
     ],
     "wartet": [],
@@ -10094,30 +10130,20 @@
       "gestartet_von": "pc"
      }
     ],
-    "load5": 4.23,
-    "ram_frei": 23.9,
-    "platte_frei": 14,
+    "load5": 4.15,
+    "ram_frei": 27.5,
+    "platte_frei": 12,
     "auslastung": 0.26,
     "zustand": "frei",
     "projects_frei": "3 von 3",
     "kalender": [
      {
-      "label": "ui-grau1228-ex2",
-      "art": "UI-Test",
-      "bereich": "",
-      "name": "grau1228 ex2",
-      "min": 2,
-      "s": "2026-12-29T04:48+01:00",
-      "e": "2026-12-29T04:58+01:00",
-      "typ": "laeuft"
-     },
-     {
-      "label": "kote-schulter-typ",
+      "label": "kritik-wolke-seite-rot",
       "art": "Lauf",
       "bereich": "",
-      "name": "kote schulter typ",
-      "s": "2026-12-29T04:50+01:00",
-      "e": "2026-12-29T05:00+01:00",
+      "name": "kritik wolke seite rot",
+      "s": "2026-12-29T05:05+01:00",
+      "e": "2026-12-29T05:15+01:00",
       "typ": "laeuft"
      },
      {
@@ -10148,7 +10174,7 @@
     "laeuft": [],
     "wartet": [],
     "plan": [],
-    "ram_frei": 3.8,
+    "ram_frei": 3.9,
     "platte_frei": 15,
     "zustand": "frei",
     "kalender": []
