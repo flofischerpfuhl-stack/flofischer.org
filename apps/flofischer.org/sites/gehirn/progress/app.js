@@ -7,6 +7,7 @@
   const norm = value => String(value ?? '').toLowerCase().normalize('NFD')
     .replace(/[\u0300-\u036f]/g, '').replaceAll('ß', 'ss');
   const label = (n, one, many) => `${n} ${n === 1 ? one : many}`;
+  const pct = (n, total) => total ? Math.round(100 * n / total) : 0;
   const count = (arr, pred) => arr.filter(pred).length;
   const when = (ok, html) => ok ? html : '';
   const mobile = matchMedia('(max-width: 900px)');
@@ -25,7 +26,6 @@
     cube: 'm12 2.2 9 5v9.6l-9 5-9-5V7.2Zm0 10 9-5m-9 5-9-5m9 5v9.6',
     assembly: 'm12 2 8.7 5-8.7 5-8.7-5Zm-8.7 9 8.7 5 8.7-5m-17.4 4 8.7 5 8.7-5M3.3 7v4m17.4-4v4M12 12v4',
     aperture: 'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0ZM14 8.54H2.62M16 12 10.32 2.15M14 15.46 19.7 5.61M10 15.46h11.38M8 12l5.68 9.85M10 8.54 4.3 18.39',
-    game: 'M8 6h8c3 0 4 2.8 4.7 6.6l.8 4.3c.4 2.9-2.1 3.5-3.6 1.8L15 15.5H9l-2.9 3.2c-1.5 1.7-4 1.1-3.6-1.8l.8-4.3C4 8.8 5 6 8 6Zm0 3v4m-2-2h4m5 1h.2m2-2h.2',
     audio: 'M2.5 10v4m3.8-7v10M10 3v18m4-13v8m3.7-11v14m3.8-9v4',
     globe: 'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0ZM12 2c5.4 5.2 5.4 14.8 0 20C6.6 16.8 6.6 7.2 12 2ZM2 12h20',
     file: 'M5 4q0-2 2-2h6l6 6v12q0 2-2 2H7q-2 0-2-2ZM13 2v6h6M8.5 12h7m-7 4h5',
@@ -66,10 +66,10 @@
   const icon = (name, size = 18) => `<svg class="icon i-${name}" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${paths[name]}"/></svg>`;
   document.querySelectorAll('[data-icon]').forEach(node => { node.innerHTML = icon(node.dataset.icon); });
 
-  const VIEWS = {timeline: 'Ziele', kanban: 'Kanban', antworten: 'Fragen', agents: 'Agents', rechner: 'Rechner'};
+  const VIEWS = {timeline: 'Timeline', kanban: 'Kanban', antworten: 'Antworten', agents: 'Agents', rechner: 'Rechner'};
   const STATUS = {
-    fertig: ['Erledigt', 'done', 'done'], gelandet: ['Im Hauptzweig', 'done', 'done'],
-    unbekannt: ['Unbekannt','issue','issue'], unklar: ['Unbestätigt','todo','clock'],
+    unklar: ['Stand unbestätigt','todo','clock'], unbekannt: ['Unbekannt','todo','clock'],
+    fertig: ['Erledigt', 'done', 'done'], gelandet: ['Auf main', 'done', 'done'],
     pruefung: ['In Prüfung', 'review', 'review'], eingereiht: ['Eingereiht', 'review', 'clock'],
     arbeit: ['In Arbeit', 'doing', 'activity'], du: ['Bei dir', 'you', 'user'],
     niemand: ['Nicht zugewiesen', 'issue', 'issue'], gesperrt: ['Blockiert', 'issue', 'block'],
@@ -78,9 +78,15 @@
     wartet: ['Wartet', 'todo', 'clock'], still: ['Still', 'you', 'moon'], ruht: ['Ruht', 'todo', 'moon']
   };
   const statusOf = s => STATUS[s] || [s || 'Offen', 'todo', 'clock'];
-  const type = i => statusOf(i.status)[1];
+  const taskStatus = i => i.unsicher && !['fertig','gelandet'].includes(i.status) ? 'unklar' : i.status;
+  const type = i => statusOf(taskStatus(i))[1];
   const done = i => type(i) === 'done';
   const issue = i => type(i) === 'issue';
+  const summaryType = i => ['issue', 'you'].includes(type(i)) ? 'todo' : type(i);
+  // Gleiche Reihenfolge für die Skala, die Projektzeilen und die Details zum nächsten Ziel.
+  const buckets = {done:'Erledigt', doing:'In Arbeit', review:'In Prüfung', todo:'Offen', you:'Bei dir', issue:'Hindernisse'};
+  const distribution = list => Object.keys(buckets).map(k => [k, count(list, i => type(i) === k)]);
+  const bucketKey = k => k === 'todo' ? 'offen' : k;
   const active = a => a.lage === 'laeuft';
   const status = s => {
     const [name, key, glyph] = statusOf(s);
@@ -107,12 +113,29 @@
     } catch { /* Auch in privaten WebViews bedienbar. */ }
   }
 
-  let data, repos, projects, items, goals, children, allLeaves, searchIndex;
+  let data, repos, projects, items, goals, children, searchIndex;
   const childrenOf = i => children.get(i.id) || [];
   const parentOf = i => i.in ? items.get(i.in) : null;
   const projectOf = i => (parentOf(i) || i).projekt;
   const goalOf = i => goals.get((parentOf(i) || i).vor);
-  const hasOpen = i => i.status ? !done(i) : childrenOf(i).some(k => !done(k));
+  const tasksUnder = list => list.flatMap(i => i.status ? [i] : childrenOf(i));
+  const current = i => i.sicht === 'ziel' || i.sicht === 'neben';
+  const ask = q => q.sicht === 'frage';
+  const ageOf = iso => !iso || !Number.isFinite(Date.parse(iso)) ? Infinity : Math.max(0, (Date.now() - Date.parse(iso)) / 60000);
+  const recentOrder = (a,b) => (Date.parse(b.belegt) || 0) - (Date.parse(a.belegt) || 0);
+  const priority = i => i.unsicher ? 3 : issue(i) ? 0 : i.status === 'du' ? 1 : ['arbeit','eingereiht','pruefung'].includes(i.status) ? 2 : 4;
+  const byPriority = (a,b) => priority(a) - priority(b) || (a.ebene || 1) - (b.ebene || 1);
+  // Dieselbe Zielliste speist den Balken, die Vorschau und die Timeline.
+  const partOf = (i,m) => {
+    if (!m || m.abgeloest || goalOf(i)?.id !== m.id) return false;
+    if (Object.hasOwn(i,'zielbezug') && i.zielbezug !== m.id) return false;
+    const owner = parentOf(i) || i;
+    if (i.optional || owner.optional || i.bereich || owner.bereich) return false;
+    return (i.sicht === 'ziel' && !m.erreicht) || i.sicht === 'erledigt';
+  };
+  const asideNames = {neben:'Parallel', spaeter:'Später', klaeren:'Stand unbestätigt', archiv:'Frühere Ergebnisse'};
+  const asideOf = i => partOf(i,goalOf(i)) ? '' : done(i) ? 'archiv' : i.sicht === 'ziel' ? 'klaeren' : i.sicht;
+  const hasOpen = i => i.status ? !done(i) : childrenOf(i).some(k => partOf(k,goalOf(i)) && !done(k));
   const scopeName = () => projects.get(ui.scope)?.name || repos.get(ui.scope)?.name || 'Alle Projekte';
   const projectName = id => projects.get(id)?.name || '';
   const route = (scope, view = ui.view, part = '') =>
@@ -121,15 +144,10 @@
   const localLink = (view, part) => href(ui.scope, view, part);
   const taskLink = i => href(projectOf(i), 'timeline', '@' + i.id);
   const focusLink = (obj, view) => href(obj.projekt, view, '@' + obj.id);
+  const hasTime = a => a.gruppe === 'heute';
   const byTime = (a, b) => (a.frist || '99').localeCompare(b.frist || '99', 'de', {numeric: true});
 
-  // Ziel, parallele Arbeit und Historie haben dieselbe Bedeutung in allen Ansichten.
-  const current = i => i.sicht === 'ziel' || i.sicht === 'neben';
-  const ask = q => q.sicht === 'frage';
-  const ageOf = iso => !iso || !Number.isFinite(Date.parse(iso)) ? Infinity : Math.max(0, (Date.now() - Date.parse(iso)) / 60000);
-  const recentOrder = (a,b) => (Date.parse(b.belegt) || 0) - (Date.parse(a.belegt) || 0);
-  const priority = i => i.unsicher ? 3 : issue(i) ? 0 : i.status === 'du' ? 1 : ['arbeit','eingereiht','pruefung'].includes(i.status) ? 2 : 4;
-  const byPriority = (a,b) => priority(a) - priority(b) || (a.ebene || 1) - (b.ebene || 1);
+  // Unterpunkte sind eigene Aufgaben. Die Gruppe zählt nicht noch einmal zum Fortschritt.
   function index(d) {
     repos = new Map(d.repos.map(r => [r.id, r]));
     projects = new Map();
@@ -141,44 +159,40 @@
       if (!children.has(i.in)) children.set(i.in, []);
       children.get(i.in).push(i);
     }
-    allLeaves = d.items.filter(i => i.status);
     for (const repo of d.repos) for (const p of repo.projekte) {
       const match = o => o.projekt === p.id;
-      const milestones = d.meilensteine.filter(match).sort((a,b) => (a.reihe ?? 9) - (b.reihe ?? 9));
+      const milestones = d.meilensteine.filter(match).sort((a, b) => (a.reihe ?? 9) - (b.reihe ?? 9));
+      const top = d.items.filter(i => !i.in && match(i));
       const next = milestones.find(m => !m.erreicht) || milestones.at(-1);
-      const tasks = allLeaves.filter(i => projectOf(i) === p.id);
-      const target = tasks.filter(i => i.sicht === 'ziel' && goalOf(i)?.id === next?.id).sort(byPriority);
+      const tasks = tasksUnder(top);
+      const target = tasks.filter(i => partOf(i,next));
+      const extra = Object.fromEntries(Object.keys(asideNames).map(key =>
+        [key, tasks.filter(i => asideOf(i) === key).sort(recentOrder)]));
       const agents = d.agents.filter(match), questions = d.fragen.filter(q => match(q) && ask(q));
-      const recent = [...tasks.filter(i=>i.belegt && (current(i)||i.sicht==='erledigt')), ...questions,
-        ...d.fragen.filter(q=>match(q)&&q.sicht==='erledigt'&&q.belegt), ...milestones].sort(recentOrder);
-      const latest = recent[0];
       projects.set(p.id, {
-        ...p, repo, milestones, next, tasks, target, agents, questions, recent, latest,
-        active: agents.filter(active), waiting: agents.filter(a => a.lage === 'wartet'),
-        versions: (d.versionen || []).filter(match), side: tasks.filter(i => i.sicht === 'neben'),
-        problems: target.filter(i => !i.unsicher && issue(i)), glyph: projectGlyph(p.name)
+        ...p, repo, milestones, next, top, tasks, target, extra, agents, questions,
+        finished: count(target, done), problems: target.filter(issue), glyph: projectGlyph(p.name)
       });
     }
     searchIndex = makeIndex();
   }
+
   function scoped() {
     const list = [...projects.values()].filter(p =>
       ui.scope === 'alle' || ui.scope === p.repo.id || ui.scope === p.id);
     const ids = new Set(list.map(p => p.id));
     return {
-      list, ids, tasks: allLeaves.filter(i => ids.has(projectOf(i))),
+      list, ids, tasks: list.flatMap(p => p.target),
       questions: data.fragen.filter(q => ids.has(q.projekt) && ask(q)),
       agents: data.agents.filter(a => ids.has(a.projekt))
     };
   }
-
   // Ein gemeinsamer Zeichensatz reicht auch für künftige Projekte ohne zusätzliche Felder.
   function projectGlyph(name) {
     const text = norm(name);
     if (/builder|cad|3d/.test(text)) return 'cube';
     if (/assembl|baugrupp/.test(text)) return 'assembly';
     if (/photo|foto|bild|image/.test(text)) return 'aperture';
-    if (/spiele|games/.test(text)) return 'game';
     if (/sound|musik|music|audio/.test(text)) return 'audio';
     if (/pdf|dokument/.test(text)) return 'file';
     if (/rechner|server|betrieb/.test(text)) return 'server';
@@ -245,14 +259,6 @@
   }
 
   let loadError = false, loading = false;
-  const dayFmt=new Intl.DateTimeFormat('de-DE',{timeZone:'Europe/Berlin',day:'2-digit',month:'2-digit'});
-  const timeFmt=new Intl.DateTimeFormat('de-DE',{timeZone:'Europe/Berlin',hour:'2-digit',minute:'2-digit'});
-  function stamp(iso) {
-    if (!iso || !Number.isFinite(Date.parse(iso))) return 'unbekannt';
-    const d=new Date(iso), today=new Date();
-    const day=dayFmt.format(d)===dayFmt.format(today) && d.getFullYear()===today.getFullYear()?'heute':dayFmt.format(d);
-    return day+' '+timeFmt.format(d);
-  }
   // A tab can outlive a publication outage. Degrade the displayed snapshot
   // locally as well, even if all later fetches fail or return the same data.
   function staleStates(d) {
@@ -315,159 +321,124 @@
     if (feeds.length) list.push(`Download nicht prüfbar für ${feeds.map(v => v.name+' '+v.kanal).join(', ')}.`);
     return list;
   }
-  function recentUpdates() {
-    const rows=[...projects.values()].flatMap(p=>p.recent)
-      .filter(x=>ageOf(x.belegt)<=24*60).sort(recentOrder).slice(0,8);
-    if (!rows.length) return '';
-    return `<details class="recent" data-report="changes"><summary>Letzte Änderungen</summary>
-      ${rows.map(x=>{
-        const isQ=!!x.text;
-        const pid=projectOf(x);
-        const title=isQ && x.sicht==='erledigt' ? 'Geklärt · '+x.text : x.titel || x.text;
-        const url=href(pid,isQ?'antworten':'timeline','@'+x.id);
-        return `<a href="${url}"><small>${esc(projectName(pid))} · ${proof(x)}</small><span>${esc(title)}</span></a>`;
-      }).join('')}</details>`;
-  }
   function freshness() {
     if (!data) return;
+    const updated = new Date(data.stand);
+    const age = Math.max(0, Math.floor((Date.now() - updated) / 60000));
+    const format = opts => updated.toLocaleString('de-DE', {timeZone: 'Europe/Berlin', ...opts});
+    const time = format({hour:'2-digit', minute:'2-digit'});
+    const day = format({day:'numeric', month:'long', year:'numeric'});
+    const old = age > 15;
+    const notes = warnings();
+    const warning = notes.length > 0;
+    const state = loadError ? 'Abruffehler' : data.pflege ? 'Pflege pausiert' : old ? 'Älterer Stand' : warning ? 'Hinweis' : 'Stand';
+    $('stand').className = 'fresh' + (warning ? ' warning' : '');
+    $('stand').innerHTML = `${warning ? icon(loadError ? 'issue' : data.pflege ? 'pause' : 'clock', 16) : '<span class="pulse"></span>'}
+      <span>${state}</span><span class="time">${warning ? '· ' : ''}${esc(time)}</span>${icon('down', 14)}`;
+    $('stand').title = notes.join(' ') || `${day}, ${time} Uhr`;
     const sync = data.sync || {}, info = sync.inhalt || {};
-    const notes = warnings(), warn = !!notes.length;
-    const button = $('stand');
-    const time = stamp(data.stand).replace('heute ','');
-    button.className = 'fresh' + (warn ? ' warning' : '');
-    button.innerHTML = `${warn ? icon('issue',16) : '<span class="pulse"></span>'}<span>${warn ? 'Hinweis' : 'Abgleich'}</span><span class="time">${esc(time)}</span>${icon('down',14)}`;
-    button.title = warn ? notes.join(' ') : 'Quellen und Datenstand';
-    const row = (name,iso,err) => `<dt>${esc(name)}</dt><dd class="${err ? 'uncertain' : ''}">${err ? 'zuletzt ' : ''}${esc(stamp(iso))}</dd>`;
-    const noProject = (sync.pc?.ohneProjekt || 0)+(sync.laptop?.ohneProjekt || 0);
-    const pop = $('sync-info');
-    const opened = new Set([...pop.querySelectorAll('details[open]')].map(e=>e.dataset.report));
-    pop.innerHTML = `<b>Datenstand</b>
-      ${notes.map(m => `<p class="uncertain">${esc(m)}</p>`).join('')}
-      <dl class="observations">${row('Veröffentlicht',data.stand)}${row('Aufgaben abgeglichen',info.stand,info.fehler)}
-      ${row('Letzte Änderung',data.inhaltStand)}${row('Agents · Laptop',sync.laptop?.stand,sync.laptop?.fehler)}
-      ${row('Agents · PC',sync.pc?.stand,sync.pc?.fehler)}${row('Rechnerlast',data.rechner?.stand,sync.rechner?.fehler)}</dl>
-      ${when(info.offen,`<p>${label(info.offen,'Meldung wartet','Meldungen warten')} noch auf Auswertung.</p>`)}
-      ${when(info.zuPruefen,`<p>${label(info.zuPruefen,'Änderung aus den letzten 48 Stunden ist','Änderungen aus den letzten 48 Stunden sind')} wegen unklarer Belege zurückgestellt.</p>`)}
-      ${when(noProject,`<p>${label(noProject,'aktiver Auftrag','aktive Aufträge')} außerhalb der zugeordneten Projekte.</p>`)}
-      ${recentUpdates()}<details data-report="versions"><summary>Updates und Downloads</summary><dl class="observations">${(data.versionen || []).map(x => row(x.name+' · '+x.kanal,x.abruf,x.fehler) + ((x.seiteAbruf || x.seiteFehler) ? row('Downloadseite · '+(x.seiteVersion||'–'),x.seiteAbruf,x.seiteFehler || x.abweichung) : '')).join('')}</dl></details>
-      <p>Die Quellen werden alle fünf Minuten abgerufen. Die Seite lädt Änderungen selbst nach.</p>
-      <button type="button" class="text-btn" data-action="reload">${icon('refresh',15)}Neu laden</button>`;
-    for (const el of pop.querySelectorAll('details')) el.open=opened.has(el.dataset.report);
-    const bar = $('datenwarnung');
-    bar.hidden = !warn;
-    bar.innerHTML = warn ? `${icon('issue',16)}<span>${esc(notes[0])}</span><button class="text-btn" data-action="sources">Datenstand ${icon('right',13)}</button>` : '';
+    const pending = info.zuPruefen || 0;
+    $('sync-info').innerHTML = `<b>Stand vom ${esc(day)}, ${esc(time)} Uhr</b>
+      ${notes.map(m => `<p>${esc(m)}</p>`).join('')}
+      <p>${[ ['Inhalt', info.stand], ['Laptop', sync.laptop?.stand], ['PC', sync.pc?.stand] ]
+          .filter(([,at]) => at).map(([name,at]) => esc(name + ' · ' + stamp(at))).join('<br>')}</p>
+      ${when(pending, `<p>${label(pending,'Meldung ohne eindeutigen Beleg','Meldungen ohne eindeutigen Beleg')} zurückgestellt.</p>`)}
+      <p>Abgleich alle fünf Minuten. Die Seite lädt alle zwei Minuten nach.</p>
+      <button type="button" class="text-btn" data-action="reload">${icon('refresh', 15)}Jetzt neu laden</button>`;
   }
-  const projectFilters = {
-    '': ['Alle Projekte',() => true],
-    fragen:['Mit Fragen', p => p.questions.length],
-    probleme:['Mit Hindernissen', p => p.problems.length],
-    aktiv:['Mit aktiven Agents', p => p.active.length],
-    ziel:['Nächste Releases', p => p.next?.typ === 'release' && !p.next.erreicht],
-    erreicht:['Ziel erreicht', p => p.next?.erreicht && !p.next.abgeloest],
-    ohne:['Stand prüfen', p => !p.next || p.next.abgeloest || p.next.unsicher || p.target.some(i => i.unsicher)]
-  };
-  const sorts = {
-    name: ['Projekt',p => p.name],
-    goal: ['Ziel',p => p.next?.titel || ''],
-    progress: ['Offene Schritte',p => p.target.length],
-    agents: ['Aktive Agents',p => p.active.length],
-    questions: ['Fragen',p => p.questions.length],
-    latest: ['Letzter Nachweis',p => Date.parse(p.latest?.belegt) || 0]
-  };
-  const feedWarning=v=>v.fehler || v.seiteFehler || v.abweichung;
-  function versionLabel(p) {
-    if (!p.versions.length) return '';
-    const same = p.versions.length > 1 && p.versions.every(v => !feedWarning(v) && v.version === p.versions[0].version);
-    if (same) return `<span title="Desktop und Android laut Update-Feed">${esc(p.versions[0].version)} · Desktop &amp; Android</span>`;
-    return p.versions.map(v => `<span class="${feedWarning(v) ? 'uncertain' : ''}" title="${esc((v.fehler ? 'Letzter erfolgreicher Abruf ' : 'Geprüft ')+stamp(v.abruf))}">${esc(v.kanal)} ${esc(v.version || 'unbekannt')}${feedWarning(v) ? ' ?' : ''}</span>`).join('<i>·</i>');
-  }
-  const goalKind = {start:'Start', release:'Release', arbeit:'Arbeitsziel', betrieb:'Betrieb'};
-  function stepState(m, rows) {
-    let glyph='flag',tone='muted',title='Umfang offen';
-    if (m?.erreicht) {glyph=m.abgeloest?'clock':'done'; tone=m.abgeloest?'uncertain':'good'; title=m.abgeloest?'Plan überholt':m.typ==='start'?'Start erreicht':m.typ==='release'?'Veröffentlicht':'Ziel erreicht';}
-    else if (m?.teilweise) {glyph='clock';tone='uncertain';title='Teilweise online';}
-    else if (!m || m.unsicher && !rows.some(i=>!i.unsicher && issue(i))) {title='Stand prüfen'; glyph='clock';}
-    else if (rows.some(i=>!i.unsicher && issue(i))) {glyph='block';tone='blocked';title='Blockiert';}
-    else if (rows.some(i => i.unsicher)) {glyph='clock'; tone='uncertain';title=`${count(rows,i=>i.unsicher)} zu prüfen`;}
-    else if (rows.length) {glyph=rows.some(i => i.status==='du')?'user':'flag';tone=glyph==='user'?'uncertain':m.typ==='release'?'release':'work';title=`${rows.length} offen`;}
-    else if (!m.umfangOffen) {glyph='clock'; title=m.typ==='release'?'Release offen':'Bestätigung fehlt';}
-    return `<span class="state-pill ${tone}">${icon(glyph,15)}${title}</span>`;
-  }
-  const proof = o => o?.belegt ? esc(stamp(o.belegt)) : 'Kein aktueller Nachweis';
-  const dateFull = iso => new Date(iso).toLocaleString('de-DE',{timeZone:'Europe/Berlin',day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});
-  function agentLink(p) {
-    const n=p.active.length, w=p.waiting.length, unknown=count(p.agents,a => a.lage==='unbekannt');
-    const unknownState=ageOf(data.stand)>15 || unknown && !n;
-    const title=unknownState ? 'Aktivität unbekannt' : `${label(n,'Agent aktiv','Agents aktiv')}, ${label(w,'wartet','warten')}${unknown?', '+unknown+' unbekannt':''}`;
-    return `<a class="actor ${n ? 'on' : ''}" href="${href(p.id,'agents',n?'laeuft':'')}" aria-label="${esc(p.name+' · '+title)}" title="${esc(title)}">${icon('agents',16)}${unknownState?'Unbekannt':n ? n+' aktiv' : w?label(w,'wartet','warten'):'0 aktiv'}</a>`;
-  }
-  function projectRow(p) {
-    const m=p.next, rows=p.target, item=rows[0];
-    const key='roll-'+p.id, open=ui.expanded.has(key);
-    const achieved=!!m?.erreicht;
-    const versions=versionLabel(p);
-    const obstacle=item?.status==='gesperrt' && item.erklaerung?.split(/(?<=[.!?])\s+(?=[A-ZÄÖÜ])/u)[0];
-    const center=achieved ? m.ergebnis || m.erklaerung : item ? (item.unsicher ? 'Zu prüfen · '+item.titel : obstacle || item.titel) : m?.erklaerung || 'Noch kein bestätigtes Ziel';
-    const extra=achieved ? (m.abgeloest?'Abgelöst ':'Erreicht ')+dateFull(m.erreicht)+' Uhr' : versions ? '' : m?.unsicher ? 'Nachweis älter als 48 h' : (goalKind[m?.typ] || 'Projekt');
-    const sub = versions || esc(extra);
-    const hrefProject=href(p.id,'timeline');
-    const badge = p.questions.length ? `<a href="${href(p.id,'antworten')}" class="row-q" title="Offene Fragen" aria-label="${esc(p.name+' · '+label(p.questions.length,'Frage','Fragen'))}">${icon('antworten',14)}${p.questions.length}</a>`:'';
-    const title = m?.titel || 'Kein bestätigtes Ziel';
-    const other=[['neben','parallel'],['spaeter','später'],['klaeren','unbestätigt']].map(([key,title])=>{
-      const n=count(p.tasks,i=>i.sicht===key);
-      return n ? `<a href="${href(p.id,'kanban',key)}">${n} ${title} ${icon('right',13)}</a>` : '';
+
+  // Überblick: Jeder Wert führt zu den Einträgen, aus denen er berechnet wird.
+  function ring(stats, n) {
+    // Ein Strich pro Aufgabe. Bei sehr vielen Aufgaben bleibt die Skala auf kleinen Displays lesbar.
+    const ticks = n ? n < 48 ? n * Math.ceil(48 / n) : Math.min(n, 160) : 60;
+    let pos = 0, end = 0;
+    const point = (angle, r) => `${(80 + r*Math.sin(angle)).toFixed(2)} ${(80 - r*Math.cos(angle)).toFixed(2)}`;
+    const arcs = (n ? stats : [['todo', 1]]).map(([kind, value]) => {
+      end += value;
+      const last = Math.round(ticks * end / (n || 1));
+      let lines = '';
+      for (; pos < last; pos++) {
+        const a = 2 * Math.PI * (pos + .5) / ticks;
+        lines += `M${point(a, 61)}L${point(a, 77)}`;
+      }
+      return lines ? `<path class="ink-${kind}" d="${lines}"/>` : '';
     }).join('');
-    const proofTime=stamp(p.latest?.belegt).replace('heute ','');
-    const countTxt=rows.length?label(rows.length,'Schritt','Schritte'):achieved?'Nachweis':'Einordnung';
-    return `<article class="goal-row${achieved?(m.abgeloest?' superseded':' reached'):''}" data-project="${esc(p.id)}">
-      <div class="goal-main">
-        <a href="${hrefProject}" class="project-name">${tag(p)}<span><strong>${esc(p.name)}</strong><small>${sub}</small></span></a>
-        <a class="goal-copy" href="${hrefProject}"><strong>${esc(title)}</strong>
-         <span>${item && !item.unsicher ? icon(statusOf(item.status)[2],13) : ''}${esc(center)}</span></a>
-        <button type="button" class="step-button" data-preview="${esc(key)}" aria-controls="${esc(key)}" aria-expanded="${open}" aria-label="${esc(p.name+' · '+countTxt+(open?' ausblenden':' anzeigen'))}">
-          <span class="step-info">${stepState(m,rows)}${when(p.latest?.belegt,`<small title="Letzter Nachweis im Projekt">Stand ${esc(proofTime)}</small>`)}</span>${icon('down',14)}</button>
-        <div class="actors">${badge}${agentLink(p)}</div>
-      </div>
-      <div class="quick-view" id="${esc(key)}" ${open?'':'hidden'}>
-        <div class="quick-label">${esc(achieved?(m.abgeloest?'Abgelöst':'Erreicht'):m?.typ==='release'?'Bis zum Release':'Zum Ziel')}<small>${proof(m)}</small></div>
-        <div class="quick-content"><p>${esc(m?.erklaerung)}</p>
-         ${rows.map(i => `<a href="${taskLink(i)}" class="mini-step">${taskState(i)}<span>${esc(i.titel)}</span>${icon('right',14)}</a>`).join('')}
-         ${when(m?.wann,`<p class="quick-when">${icon('flag',14)}${esc(m?.wann)}</p>`)}
-         ${when(other,`<div class="other-work"><span>Außerhalb des Ziels</span>${other}</div>`)}
-         <a class="link" href="${hrefProject}">${esc(p.name)} öffnen ${icon('arrow',15)}</a>
-        </div>
-      </div></article>`;
+    return `<a class="ring" href="${localLink('kanban', 'all')}" aria-label="Alle ${n} Aufgaben ansehen">
+      <svg viewBox="0 0 160 160" aria-hidden="true" fill="none" stroke-width="${Math.min(3.8, 262 / ticks)}" stroke-linecap="round">${arcs}</svg>
+      <strong>${n}</strong><span>${n === 1 ? 'Aufgabe' : 'Aufgaben'}</span>
+    </a>`;
   }
-  function summaryStrip(s) {
-    const runners=s.agents.filter(active), sub=count(runners,a=>a.kind || a.chef);
-    const n=s.questions.length, other=count(s.agents,a=>a.lage==='wartet');
-    const unknown=count(s.agents,a=>a.lage==='unbekannt');
-    const live=unknown && !runners.length ? 'Aktivität unbekannt' : label(runners.length,'Agent aktiv','Agents aktiv');
-    return `<div class="strip">
-        <a href="${localLink('agents',runners.length?'laeuft':unknown?'unbekannt':'')}">${icon('agents',16)}<strong>${live}</strong>${when(runners.length,`<span>davon ${label(sub,'Subagent','Subagents')}</span>`)}</a>
-        ${when(runners.length && unknown,`<a href="${localLink('agents','unbekannt')}" class="uncertain">${unknown} unbekannt</a>`)}
-        ${when(other,`<a href="${localLink('agents','wartet')}">${icon('clock',15)}${label(other,'wartet','warten')}</a>`)}
-        <a href="${localLink('antworten')}" class="${n ? 'ask-link' : ''}">${icon('antworten',16)} ${n ? label(n,'Frage an dich','Fragen an dich') : 'Keine offenen Fragen'}${icon('right',13)}</a>
+  function summary({tasks, agents, questions}) {
+    const stats = distribution(tasks);
+    const today = count(questions, hasTime);
+    const unassigned = count(tasks, i => i.status === 'niemand' && !i.unsicher);
+    const blocked = count(tasks, i => i.status === 'gesperrt' && !i.unsicher);
+    const waiting = count(agents, a => a.lage === 'wartet');
+    const subs = count(agents, a => active(a) && (a.kind || a.chef));
+    const working = count(agents, active);
+    const row = (url, glyph, kind, title, detail, detailUrl) =>
+      `<div class="signal tone-${kind}">
+        <a href="${url}"><span class="signal-glyph">${icon(glyph, 17)}</span>${title}</a>
+        <a class="signal-detail" href="${detailUrl || url}">${esc(detail)} ${icon('right', 15)}</a>
       </div>`;
-  }
-  function overview(s) {
-    const list=s.list.filter(projectFilters[ui.projectFilter][1]);
-    if (ui.sort) {
-      const by=sorts[ui.sort][1];
-      list.sort((a,b)=>(ui.desc?-1:1)*(typeof by(a)==='string' ? by(a).localeCompare(by(b),'de') : by(a)-by(b)));
-    }
-    const sets = ui.sort || ui.scope!=='alle' ? [[ui.sort?'Sortierte Projekte':'Projekte',list]] :
-      data.repos.map(r=>[r.name,list.filter(p=>p.repo.id===r.id)]).filter(row=>row[1].length);
-    return `<div class="overview" data-layout-mode="${ui.layout}">
-      ${heading(ui.scope==='alle'?'Projektübersicht':scopeName(),projectControls())}${summaryStrip(s)}${selections()}
-      ${sets.map(([name,group])=>`<section class="project-group">
-        <div class="group-titles"><h2>${esc(name)}</h2><span>Ziel und nächster Schritt</span><span>Zum Ziel</span><span>Agents</span></div>
-        <div class="goal-list">${group.map(projectRow).join('')}</div>
-      </section>`).join('')}
-      ${when(!list.length,empty('Keine Projekte passen zu diesem Filter.','empty','<button class="text-btn" type="button" data-action="reset-projects">Alle anzeigen</button>'))}
+    return `<div class="summary">
+      <section class="panel totals" aria-label="Aufgaben nach Status">
+        ${ring(stats, tasks.length)}
+        <div class="legend">${stats.map(([kind, n]) => `<a data-slice="${kind}" href="${localLink('kanban', bucketKey(kind))}">
+          <i class="ink-${kind}"></i><span>${buckets[kind]}</span><strong>${n}</strong>
+        </a>`).join('')}</div>
+      </section>
+      <section class="panel signals" aria-label="Fragen, Hindernisse und Agents">
+        ${row(localLink('antworten'), 'antworten', 'you', label(questions.length, 'offene Frage', 'offene Fragen'),
+          today ? `${today} heute` : 'Alle ansehen', today ? localLink('antworten', 'heute') : '')}
+        ${row(localLink('kanban', unassigned ? 'niemand' : 'issue'), 'issue', 'issue',
+          unassigned ? `${unassigned} ohne Zuständigen` : label(blocked, 'Hindernis', 'Hindernisse'),
+          unassigned && blocked ? `${blocked} blockiert` : 'Alle ansehen',
+          localLink('kanban', unassigned && blocked ? 'gesperrt' : 'issue'))}
+        ${row(localLink('agents', 'laeuft'), 'activity', 'doing', !working && agents.some(a => a.lage === 'unbekannt') ? 'Aktivität unbekannt' : label(working,'aktiver Agent','aktive Agents'),
+          [subs && label(subs,'Subagent','Subagents'), waiting && label(waiting,'wartet','warten')].filter(Boolean).join(' · ') || 'Alle ansehen', localLink('agents'))}
+      </section>
     </div>`;
   }
 
+  function progress(list, showCount = true) {
+    const total = list.length;
+    if (!total) return '<span class="muted">Kein festes Ziel</span>';
+    const stats = distribution(list).filter(([,n]) => n);
+    const finished = count(list,done);
+    const value = pct(finished, total);
+    const label = stats.map(([key,n]) => `${buckets[key]} ${n}`).join(' · ');
+    const parts = stats.map(([key,n]) => `<i class="ink-${key}" style="flex:${n}"></i>`).join('');
+    const marks = total <= 36 ? total * Math.ceil(19 / total) : 32;
+    return `<span class="progress" title="${label}">
+        <span class="progress-bar" style="--marks:${marks}" role="img" aria-label="${label}">${parts}</span>
+        <span class="percent">${value} %</span>
+      </span>${when(showCount, `<span class="progress-count">${finished} von ${total} erledigt</span>`)}`;
+  }
+  function nextName(p, goal = p.next) {
+    if (!goal) return 'Ohne Meilenstein';
+    const title = goal.titel || '';
+    const str = title.startsWith(p.name + ' ') || title.startsWith(p.name + ':') ?
+      title.slice(p.name.length).replace(/^:?\s*/, '') : title;
+    if (/^\d+\.\d+/.test(str)) return 'Version ' + str;
+    return str[0]?.toUpperCase() + str.slice(1) || title;
+  }
+
+  const projectFilters = {
+    '': ['Alle Projekte', () => true],
+    fragen: ['Mit offenen Fragen', p => p.questions.length],
+    probleme: ['Mit Hindernissen', p => p.problems.length],
+    aktiv: ['Mit aktiven Agents', p => p.agents.some(active)],
+    ziel: ['Mit Meilenstein', p => p.next],
+    ohne: ['Ohne Meilenstein', p => !p.next]
+  };
+  const sorts = {
+    name: ['Projekt', p => p.name],
+    goal: ['Nächster Meilenstein', p => nextName(p)],
+    progress: ['Fortschritt', p => p.finished / (p.target.length || 1)],
+    agents: ['Agents aktiv', p => count(p.agents, active)],
+    questions: ['Fragen', p => p.questions.length]
+  };
   function projectControls() {
     const choice = (layout, name) => `<button type="button" data-layout="${layout}" aria-label="${name}" title="${name}" aria-pressed="${ui.layout === layout}">${icon(layout, 16)}</button>`;
     return `<div class="control-row">
@@ -495,6 +466,134 @@
     </div>`;
   }
 
+  function goalCaption(m, list) {
+    if (!m) return '';
+    if (m.abgeloest) return 'Plan überholt';
+    if (m.erreicht) return (m.typ === 'start' ? 'Start erreicht' : m.typ === 'release' ? 'Veröffentlicht' : 'Ziel erreicht') + ' · ' + stamp(m.erreicht);
+    const stop = list.find(i => issue(i) && i.status === 'gesperrt');
+    if (stop) {
+      const first = stop.erklaerung?.split(/(?<=[.!?])\s+(?=[A-ZÄÖÜ])/u)[0];
+      return 'Blockiert · ' + (first && first.length <= 78 ? first : stop.titel);
+    }
+    if (m.teilweise) return 'Erst teilweise veröffentlicht';
+    if (list.some(i => i.unsicher)) return 'Stand einzelner Schritte offen';
+    if (list.length && list.every(done)) return m.typ === 'release' ? 'Veröffentlichung offen' : 'Bestätigung offen';
+    const action = list.filter(i => !done(i)).sort(byPriority)[0];
+    return (m.unsicher && !action ? 'Stand unbestätigt' : '') || m.wann || action?.titel || '';
+  }
+
+  function projectRow(p) {
+    const progressTarget = p.next ? `Ziel ${p.next.titel}` : 'Alle Aufgaben';
+    const caption = goalCaption(p.next,p.target);
+    const preview = 'preview-' + p.id;
+    const open = ui.expanded.has(preview);
+    const issues = p.problems.length;
+    const activeCount = count(p.agents, active);
+    const title = `${esc(p.name)} – Timeline öffnen`;
+    return `<section class="project-line" data-project="${esc(p.id)}">
+      <div class="project-row">
+        <button type="button" class="fold" data-fold="${esc(preview)}" aria-expanded="${open}" aria-label="Offene Aufgaben von ${esc(p.name)}" title="Offene Aufgaben ${open ? 'ausblenden' : 'einblenden'}">${icon('right', 16)}</button>
+        <a class="project-name" href="${href(p.id, 'timeline')}" aria-label="${title}">
+          ${tag(p)}<span><b>${esc(p.name)}</b><small>${esc(p.repo.name)}</small></span>
+        </a>
+        <div class="milestone-name${p.next ? '' : ' none'}">
+          <span>${icon('flag', 14)}${esc(nextName(p))}</span>
+          ${when(caption, `<small>${esc(caption)}</small>`)}
+        </div>
+        ${ui.layout === 'list' && p.target.length
+          ? `<button type="button" class="meter" id="meter-${esc(p.id)}" data-preview="${esc(preview)}" aria-expanded="${open}">
+            <span class="sr">${esc(progressTarget)} · Offene Aufgaben </span>${progress(p.target)}</button>`
+          : `<div class="meter"><span class="sr">${esc(progressTarget)} </span>${progress(p.target)}</div>`}
+        <div class="row-agents"><a href="${href(p.id, 'agents')}" title="${activeCount} von ${p.agents.length} Agents aktiv" aria-label="${esc(p.name)}, ${p.agents.length} Agents, ${activeCount} aktiv">
+          <span class="agent-count${activeCount ? ' working' : ''}">${icon('agents',16)}${activeCount || (p.agents.some(a => a.lage === 'unbekannt') ? '–' : 0)}</span><span class="agent-total">/ ${p.agents.length}</span><span class="row-text">aktiv</span>
+        </a></div>
+        <div class="row-questions">
+          <a href="${href(p.id, 'antworten')}" class="${p.questions.length ? 'has-questions' : ''}" aria-label="${esc(p.name)}, ${label(p.questions.length, 'offene Frage', 'offene Fragen')}">
+            ${icon('antworten', 15)}${p.questions.length}<span class="row-text">${p.questions.length === 1 ? 'Frage' : 'Fragen'}</span>
+          </a>
+          ${when(issues, `<a class="row-alert" href="${href(p.id, 'kanban', 'issue')}" title="${label(issues,'Hindernis','Hindernisse')}" aria-label="${esc(p.name)}, ${label(issues,'Hindernis','Hindernisse')}">${icon('issue', 15)}${issues}</a>`)}
+        </div>
+        <span class="row-arrow">${icon('arrow', 16)}</span>
+      </div>
+      ${open ? `<div class="preview">${quickTasks(p)}</div>` : ''}
+    </section>`;
+  }
+
+  // Was wirklich draußen ist: kommt ohne Modell aus den Update-Feeds (versionen.py).
+  function stamp(iso) {
+    if (!iso || !Number.isFinite(Date.parse(iso))) return 'unbekannt';
+    const d = new Date(iso), o = {timeZone:'Europe/Berlin'};
+    const time = d.toLocaleTimeString('de-DE', {...o, hour:'2-digit', minute:'2-digit'});
+    const day = x => x.toLocaleDateString('de-DE', {...o, day:'2-digit', month:'2-digit'});
+    return day(d) === day(new Date()) ? `heute ${time}` : `${day(d)} ${time}`;
+  }
+  function liveVersions(list) {
+    const versions = (data.versionen || []).filter(v => list.some(p => p.id === v.projekt));
+    if (!versions.length) return '';
+    const pills = versions.map(v => {
+      const name = [v.name,v.kanal,v.version || 'unbekannt'].filter(Boolean).join(' ');
+      const detail = v.abweichung ? 'Seite ' + v.seiteVersion : v.fehler || v.seiteFehler ? 'Stand unbestätigt' : 'geprüft ' + stamp(v.abruf);
+      return `<a href="${href(v.projekt,'timeline')}" title="${esc(detail)}"><b>${esc(name)}</b>${when(list.length === 1 || v.abweichung || v.seiteFehler || v.fehler,`<small>${esc(detail)}</small>`)}</a>`;
+    });
+    return `<div class="live-versions"><span class="live-label">Gerade draußen</span>${pills.join('')}</div>`;
+  }
+  function overview(s) {
+    const shown = s.list.filter(projectFilters[ui.projectFilter][1]);
+    shown.sort((a, b) => {
+      if (!ui.sort) return Number(!a.next) - Number(!b.next);
+      const get = sorts[ui.sort][1], x = get(a), y = get(b);
+      return (ui.desc ? -1 : 1) * (typeof x === 'string' ? x.localeCompare(y, 'de') : x - y);
+    });
+    const hdr = Object.entries(sorts).map(([key, [title]]) => {
+      const sorted = ui.sort === key;
+      const direction = sorted ? (ui.desc ? 'absteigend' : 'aufsteigend') + ' sortiert' : '';
+      return `<button type="button" data-sort="${key}" class="${sorted ? 'sorted' : ''}" title="Nach ${title} sortieren">${title}${when(direction, `<span class="sr">, ${direction}</span>`)}${icon(sorted ? 'up' : 'sort', 13)}</button>`;
+    }).join('');
+    const allOpen = shown.every(p => ui.expanded.has('preview-' + p.id));
+    const toggleAll = allOpen ? 'Alle Projektzeilen schließen' : 'Alle Projektzeilen aufklappen';
+    return `<div class="overview" data-layout-mode="${ui.layout}">
+      <div class="heading">
+        <h1 id="titel">${esc(repos.get(ui.scope)?.name || 'Projektübersicht')}</h1>
+        <div class="date">${icon('calendar', 16)}${esc(new Date().toLocaleDateString('de-DE', {weekday:'long',day:'numeric',month:'long', timeZone:'Europe/Berlin'}))}</div>
+      </div>
+      ${summary(s)}
+      ${liveVersions(s.list)}
+      <div class="subhead"><h2>Projekte <span class="num">${shown.length}</span></h2>${projectControls()}</div>
+      ${selections()}
+      ${shown.length ? `<div class="portfolio ${ui.layout}${ui.desc ? ' desc' : ''}"><div class="table-head">
+        <button class="fold-all" type="button" id="fold-all" aria-expanded="${allOpen}" title="${toggleAll}" aria-label="${toggleAll}">${icon('expand',16)}</button>${hdr}</div>
+        ${shown.map(projectRow).join('')}</div>` :
+        empty('Kein Projekt passt zu diesem Filter.', 'empty', '<button type="button" class="text-btn" data-action="reset-projects">Alle Projekte zeigen</button>')}
+    </div>`;
+  }
+
+  // Legende und Projektzeilen zeigen immer denselben Status, auch bei Tastaturbedienung.
+  function compareStatus(view, kind) {
+    view.dataset.highlight = kind;
+    for (const row of view.querySelectorAll('.project-line')) {
+      const {target,finished} = projects.get(row.dataset.project);
+      if (!target.length) continue;
+      const n = kind ? count(target, i => type(i) === kind) : finished;
+      const text = kind === 'issue' ? label(n,'Hindernis','Hindernisse') :
+        kind === 'review' ? `${n} in Prüfung` : kind === 'doing' ? `${n} in Arbeit` :
+        kind === 'you' ? `${n} bei dir` : kind === 'todo' ? `${n} offen` : `${finished} von ${target.length} erledigt`;
+      row.querySelector('.meter .progress-count').textContent = text;
+      row.querySelector('.meter .percent').textContent = pct(n,target.length) + ' %';
+    }
+  }
+  function wireLegend() {
+    const view = $('inhalt').querySelector('.overview');
+    if (!view) return;
+    for (const link of view.querySelectorAll('[data-slice]')) {
+      const focus = () => compareStatus(view,link.dataset.slice);
+      const reset = () => compareStatus(view,'');
+      link.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') focus(); });
+      link.addEventListener('pointerleave', reset);
+      link.addEventListener('focus', focus);
+      link.addEventListener('blur', reset);
+    }
+  }
+
   // Jede Erklärung ist eine native Aufklappfläche. Öffnen ändert weder Fokus noch Scrollposition.
   const expanded = key => `data-state="${esc(key)}"${ui.expanded.has(key) ? ' open' : ''}`;
   function disclosure(o, head, facts, actions = '', style = '') {
@@ -511,6 +610,110 @@
   function context(pid, text = '') {
     return `<span class="context">${projectIcon(pid)}${esc(projectName(pid))}${text ? ` · ${esc(text)}` : ''}</span>`;
   }
+  function card(i, source = 'timeline') {
+    const parent = parentOf(i), goal = goalOf(i), pid = projectOf(i);
+    const person = i.aid && data.agents.find(a => a.id === i.aid && active(a));
+    const owner = person?.titel || i.wer || parent?.wer;
+    const thread = i.tid ? i : parent;
+    const area = asideNames[asideOf(i)];
+    const ctx = source === 'board' ? context(pid, area || (goal ? nextName(projects.get(pid),goal) : '')) : '';
+    const head = `<span class="entry-main">
+      ${ctx}<span class="entry-title">${esc(i.titel)}</span>
+      <span class="entry-meta">${status(taskStatus(i))}
+        ${when(i.optional, '<span class="optional">Optional</span>')}
+        ${when(owner && owner.toLowerCase() !== 'du', `<span class="by">${icon('agents', 14)}${esc(owner)}</span>`)}
+      </span>
+    </span>`;
+    const actions = [
+      person && person.tid !== thread?.tid ? t3(person,'Zum aktiven Auftrag') : '',
+      thread?.tid ? t3(thread, i.tid ? 'In T3 öffnen' : 'Gruppe in T3 öffnen') : '',
+      source === 'timeline' ? '' : `<a class="link" href="${taskLink(i)}">Zur Aufgabe ${icon('arrow', 15)}</a>`,
+      taskStatus(i) === 'du' ? `<a class="link" href="${href(pid, 'antworten', i.frage ? '@'+i.frage : '')}">Fragen ansehen ${icon('arrow', 15)}</a>` : ''
+    ].join('');
+    return disclosure(i, head, [
+      [i.wer ? 'Zuständig' : 'Gruppe', esc(owner)], ['Notiz', esc(i.notiz)],
+      ['Teil von', esc(parent?.titel)], ['Ziel', esc(area || goal?.titel)], ['Quelle', esc(i.quelle)], ['Belegt', i.belegt ? esc(stamp(i.belegt)) : ''],
+      ['Projekt', esc(projectName(pid))]
+    ], actions, 'task');
+  }
+
+  function quickTasks(p) {
+    const open = p.target.filter(i => !done(i)).sort(byPriority);
+    const name = p.next?.titel || p.name;
+    const parallel = p.extra.neben.length ? ` <a class="link" href="${href(p.id,'timeline','~neben-'+p.id)}">${p.extra.neben.length} parallel</a>` : '';
+    return `<div class="preview-head"><h3>${esc(name)} <span class="num">${open.length} offen</span>${parallel}</h3>
+      <a class="link" href="${href(p.id, 'timeline')}">Ganze Timeline ${icon('arrow', 16)}</a></div>
+      ${open.length ? `<div class="quick-list">${open.map(i => card(i, 'preview')).join('')}</div>` :
+        `<p class="muted">${esc(p.next?.ergebnis || p.next?.erklaerung || 'Hier sind noch keine Aufgaben eingetragen.')}</p>`}`;
+  }
+
+  const level = i => (parentOf(i) || i).ebene ?? 1;
+  const phaseKey = (p, m) => m?.id || 'later-' + p.id;
+  const phaseName = (p, m) => m ? m.titel : p.milestones.length ? 'Später, ohne Termin' : 'Ohne Meilenstein';
+  const jump = (p, m) => href(p.id, 'timeline', '~' + phaseKey(p, m));
+  function toggleControl(id, text, checked) {
+    return `<label class="switch"><input type="checkbox" id="${id}"${checked ? ' checked' : ''}><i></i>${text}</label>`;
+  }
+  function group(g) {
+    const kids = childrenOf(g).filter(i => partOf(i,goalOf(g))), closed = kids.filter(done), open = kids.filter(i => !done(i));
+    const head = `<span class="entry-main">
+      <span class="entry-title">${icon('layers', 17)}${esc(g.titel)}</span>
+      ${when(g.wer, `<span class="by">${icon('agents', 14)}${esc(g.wer)}</span>`)}
+      <span class="group-progress">${progress(kids, false)}<span>${closed.length} von ${kids.length} erledigt</span></span>
+    </span>`;
+    return `<div class="group">
+      ${disclosure(g, head, [['Zuständig', esc(g.wer)], ['Notiz', esc(g.notiz)], ['Ziel', esc(goalOf(g)?.titel)]],
+        g.tid ? t3(g, 'Gruppe in T3 öffnen') : '', 'group-info')}
+      ${open.map(i => card(i)).join('')}
+      ${closed.length && (ui.completed || ui.revealDone) ? `<details class="closed-list" ${expanded('done-' + g.id)}>
+        <summary>${icon('done', 16)}${closed.length} erledigt ${icon('down', 14)}</summary>
+        ${closed.map(i => card(i)).join('')}
+      </details>` : ''}
+    </div>`;
+  }
+
+  function milestone(m, list) {
+    const problems = count(list, issue);
+    const caption = m.erreicht || m.abgeloest ? goalCaption(m,list) : m.wann;
+    const head = `<span class="flag">${icon('flag',17)}${esc(m.titel)}</span>
+      <span class="milestone-rule"></span>
+      ${when(caption, `<span class="goal-date">${esc(caption)}</span>`)}`;
+    return `<div class="goal">
+      ${disclosure(m,head,[['Quelle',esc(m.quelle)],['Belegt',esc(stamp(m.belegt))],['Projekt',esc(projectName(m.projekt))]],m.tid ? t3(m,'Zum Nachweis') : '','goal-info')}
+      <div class="goal-stats">${progress(list)}
+        ${when(problems, `<a class="problem-link" href="${href(m.projekt, 'kanban','issue')}">${icon('issue',15)} ${label(problems, 'Hindernis', 'Hindernisse')}</a>`)}
+      </div>
+    </div>`;
+  }
+
+  function phase(p, m, idx) {
+    const top = p.top.filter(i => i.status ? partOf(i,m) : childrenOf(i).some(c => partOf(c,m)));
+    const tasks = tasksUnder(top).filter(i => partOf(i,m));
+    const shown = ui.completed || ui.revealDone ? top : top.filter(hasOpen);
+    const stages = [...new Set(shown.map(level))].sort((a,b) => a - b);
+    const firstPending = Math.min(...top.filter(hasOpen).map(level));
+    const lanes = stages.map(n => {
+      const row = shown.filter(i => level(i) === n).sort((a,b) => Number(!!a.status) - Number(!!b.status));
+      const finished = !row.some(hasOpen);
+      const now = !finished && idx === 0 && n === firstPending;
+      const title = finished ? 'Erledigt' : !m ? (n === firstPending ? 'Ohne feste Reihenfolge' : 'Danach')
+        : now ? 'Jetzt' : n === firstPending ? 'Als Nächstes' : 'Danach';
+      const units = row.reduce((sum,i) => sum + (i.status ? 1 : 2), 0);
+      return `<div class="lane${now ? ' now' : ''}${finished ? ' finished' : ''}">
+        <div class="lane-label"><strong>${title}</strong>${when(row.length > 1, `<span>${row.length} parallel</span>`)}</div>
+        <div class="lanes units-${Math.min(units,5)}">${row.map(i => i.status ? card(i) : group(i)).join('')}</div>
+      </div>`;
+    }).join('');
+    if (!m && !top.length) return '';
+    return `<section class="phase" data-phase="${esc(phaseKey(p,m))}">
+      <div class="phase-title"><h2>${esc(phaseName(p,m))}</h2>
+      <span>${esc(m.erreicht || !tasks.length ? goalCaption(m,tasks) : (tasks.length - count(tasks, done)) + ' offen')}</span></div>
+      <div class="track">${lanes || `<p class="lane-empty">${esc(m.ergebnis || m.erklaerung || 'Noch keine Aufgaben eingetragen.')}</p>`}
+        ${m ? milestone(m, tasks) : ''}
+      </div>
+    </section>`;
+  }
+
   function heading(title, tools = '', subtitle = '') {
     const p = projects.get(ui.scope);
     const crumb = ui.scope === 'alle' ? '' :
@@ -521,132 +724,105 @@
       ${tools}
     </div>`;
   }
+  function sidePhase(p, m) {
+    const list = p.extra[m.extra];
+    if (m.extra === 'neben') return `<section class="phase" data-phase="${esc(m.id)}">
+      <div class="phase-title"><h2>${esc(m.titel)}</h2><span>${list.length}</span></div>
+      <div class="track"><div class="lane"><div class="lanes units-${Math.min(list.length,5)}">${list.map(i => card(i)).join('')}</div></div></div>
+    </section>`;
+    return `<section class="phase" data-phase="${esc(m.id)}">
+      <details class="closed-list panel" ${expanded(m.id)}>
+        <summary>${icon(m.extra === 'archiv' ? 'done' : 'clock',16)}${esc(m.titel)} · ${list.length} ${icon('down',14)}</summary>
+        <div class="cards">${list.map(i => card(i)).join('')}</div>
+      </details>
+    </section>`;
+  }
+
+  function timeline(s) {
+    const p = projects.get(ui.scope);
+    if (!p) return overview(s);
+    const parts = [...p.milestones].sort((a,b) => Number(!!a.erreicht) - Number(!!b.erreicht));
+    for (const [extra, titel] of Object.entries(asideNames)) {
+      if (!p.extra[extra].length || (extra === 'archiv' && !ui.completed && !ui.revealDone)) continue;
+      parts.push({id: extra + '-' + p.id, extra, titel});
+    }
+    const controls = toggleControl('t-erl','Erledigte zeigen',ui.completed || ui.revealDone);
+    const agents = count(p.agents, active);
+    const tools = `<div class="actions">
+      <a href="${localLink('agents')}" aria-label="${p.agents.length} Agents, ${agents} aktiv">${icon('agents',16)}<span>${p.agents.length}<span class="long"> ${p.agents.length === 1 ? 'Agent' : 'Agents'} · ${agents} aktiv</span></span></a>
+      ${when(p.questions.length, `<a href="${localLink('antworten')}" aria-label="${label(p.questions.length,'Frage','Fragen')}">${icon('antworten',16)}<span>${p.questions.length}<span class="long"> ${p.questions.length === 1 ? 'Frage' : 'Fragen'}</span></span></a>`)}
+      ${when(p.problems.length, `<a class="problem-link" href="${localLink('kanban','issue')}" aria-label="${label(p.problems.length,'Hindernis','Hindernisse')}">${icon('issue',15)}<span>${p.problems.length}<span class="long"> ${p.problems.length === 1 ? 'Hindernis' : 'Hindernisse'}</span></span></a>`)}
+    </div>`;
+    const jumps = parts.length > 1 ? `<nav class="jumps" aria-label="Zu einem Meilenstein springen">${parts.map(m =>
+      `<a href="${jump(p,m)}">${icon(m.extra ? 'clock' : 'flag',15)}${esc(phaseName(p,m))}</a>`).join('')}</nav>` : '';
+    const jumpMenu = parts.length > 1 ? `<label class="picker jump-mobile">${icon('flag',15)}Ziel wählen ${icon('down',14)}
+      <select id="jump" aria-label="Zum Ziel springen"><option value="">Ziel wählen</option>
+        ${parts.map(m => `<option value="${jump(p,m)}">${esc(phaseName(p,m))}</option>`).join('')}
+      </select></label>` : '';
+    return `<div class="timeline">
+      ${heading(p.name,tools)}
+      ${liveVersions([p])}
+      <div class="phase-nav">${jumps}${jumpMenu}${controls}</div>
+      ${parts.map((m, n) => m.extra ? sidePhase(p,m) : phase(p,m,n)).join('') || empty('Für dieses Projekt ist noch nichts geplant.', 'flag')}
+    </div>`;
+  }
+
+  // Filter sind als Links adressierbar. Zurück führt wieder zur vorherigen Ansicht.
   function filters(choices, heading, selected = ui.filter) {
     return `<nav class="filters" aria-label="${esc(heading)}">${choices.map(([key, title, size]) =>
       `<a href="${localLink(ui.view, key)}"${selected === key ? ' aria-current="true"' : ''}>
         ${esc(title)}${size == null ? '' : `<span>${size}</span>`}</a>`).join('')}</nav>`;
   }
   const columns = {
-    you:'Bei dir', issue:'Hindernisse', todo:'Offen', doing:'In Arbeit', review:'In Prüfung', unklar:'Stand prüfen', done:'Erledigt'
+    you:'Bei dir', issue:'Hindernisse', todo:'Offen', doing:'In Arbeit', review:'In Prüfung', done:'Erledigt'
   };
-  const areas={ziel:'Zum Ziel', neben:'Parallel', spaeter:'Später', klaeren:'Stand unbestätigt', erledigt:'Erledigt'};
-  const taskState = i => i.unsicher || i.sicht==='klaeren' ? status('unklar') :
-    i.sicht==='spaeter' && !['pausiert','geplant'].includes(i.status) ? status('geplant') : status(i.status);
-  const scopeText = i => i.sicht==='ziel' ? goalOf(i)?.titel || areas.ziel : areas[i.sicht];
-  function card(i, source = 'timeline') {
-    const parent=parentOf(i), goal=goalOf(i), pid=projectOf(i), agent=data.agents.find(a=>a.id===i.aid);
-    const owner=agent?.titel || i.wer || parent?.wer, thread=i.tid ? i : parent;
-    const ctx = source === 'board' ? context(pid,scopeText(i)) : '';
-    const action = data.fragen.find(q=>q.id===i.frage && ask(q));
-    const head=`<span class="entry-main">
-      ${ctx}<span class="entry-title">${esc(i.titel)}</span>
-      <span class="entry-meta">${taskState(i)}
-        ${when(owner && owner.toLowerCase()!=='du' && !i.unsicher && current(i), `<span class="by ${agent && active(agent) ? 'doing-now' : ''}">${icon('agents',14)}${esc(owner)}</span>`)}
-        ${when(i.belegt,`<span class="entry-date">${proof(i)}</span>`)}
-      </span></span>`;
-    const actions=[
-      i.bearbeiter ? t3({tid:i.bearbeiter,env:i.bearbeiterEnv},'Zum Auftrag') : '',
-      thread?.tid && thread.tid!==i.bearbeiter ? t3(thread,'Quelle in T3') : '',
-      source === 'board' ? `<a class="link" href="${taskLink(i)}">Zur Aufgabe ${icon('arrow',15)}</a>` : '',
-      action ? `<a class="link" href="${focusLink(action,'antworten')}">Zur Frage ${icon('arrow',15)}</a>` : ''
-    ].join('');
-    return disclosure(i,head,[
-      ['Einordnung',esc(scopeText(i))],['Teil von',esc(parent?.titel)],['Quelle',esc(i.quelle)],['Belegt',i.belegt?proof(i):''],
-      [i.unsicher?'Damals':'Zuständig',esc(owner)],['Letzter Status',i.unsicher?esc(statusOf(i.status)[0]):''],
-      [i.unsicher?'Frühere Notiz':'Notiz',esc(i.notiz)],['Projekt',esc(projectName(pid))],
-      ['Damals geplant',goal && goal.erreicht ? esc(goal.titel) : '']
-    ],actions,'task');
-  }
-
-  function stack(key,name,rows,render,note='',open=false) {
-    if (!rows.length) return '';
-    const state=open ? `data-shut="${esc(key)}"${ui.expanded.has(key)?'':' open'}` : expanded(key);
-    return `<details class="stack panel" ${state}>
-      <summary>${icon('down',16)}<span>${esc(name)}</span><span class="num">${rows.length}</span>${when(note,`<small>${esc(note)}</small>`)}</summary>
-      <div class="stack-body">${rows.map(x=>render(x)).join('')}</div>
-    </details>`;
-  }
-  function line(m) {
-    const p=projects.get(m.projekt);
-    const closed=!!m.erreicht;
-    const rest=p.tasks.filter(i=>i.sicht==='ziel' && goalOf(i)?.id===m.id).sort(byPriority);
-    const recorded=p.tasks.filter(i=>i.sicht==='erledigt' && goalOf(i)?.id===m.id).sort(recentOrder);
-    const proofText=closed ? esc(m.quelle) : m.quelle ? `${esc(m.quelle)} · ${proof(m)}` : proof(m);
-    const headline=closed ? (m.abgeloest?'Plan überholt':m.typ==='release'?'Veröffentlicht':'Ziel erreicht')+' · '+dateFull(m.erreicht)+' Uhr' :
-      (m.typ==='release'?'Bis zur Veröffentlichung':m.typ==='betrieb'?'Laufende Verbesserung':'Zum Arbeitsziel');
-    const end=m.wann || (m.typ==='release'?'Veröffentlichung noch offen':'Abschluss noch offen');
-    const action=closed ? '' : rest.length ? `<div class="steps">${rest.map(i=>card(i)).join('')}</div>` :
-      `<p class="unassigned">${m.umfangOffen ? 'Derzeit keine verbindliche Liste mit Voraussetzungen.' : 'Keine offenen Schritte belegt. Der Abschluss ist noch nicht bestätigt.'}</p>`;
-    return `<section data-id="${esc(m.id)}" data-phase="${esc(m.id)}" class="goal-detail panel${closed?(m.abgeloest?' superseded':' reached'):''}">
-      <header><div class="kicker">${icon(closed?(m.abgeloest?'clock':'done'):'flag',16)}${esc(headline)}</div>
-       <div class="goal-title"><h2>${esc(m.titel)}</h2>${closed?'':stepState(m,rest)}</div>
-       <p>${esc(m.erklaerung || m.ergebnis)}</p>
-       <div class="evidence">${when(m.unsicher,`<b class="uncertain">Stand prüfen</b>`)}<span>${proofText}</span>${m.tid?t3(m,'Quelle'):''}</div>
-      </header>
-      ${when(m.teilweise && !closed,`<p class="partial-release">${icon('issue',15)} Teilweise veröffentlicht · ${esc(Object.entries(m.teilweise||{}).map(([k,v])=>k+' '+v).join(' · '))}. Der übrige Umfang ist noch offen.</p>`)}
-      ${action}
-      ${when(!closed,`<footer class="cut">${icon('flag',17)}<strong>${esc(end)}</strong>
-        ${when(rest.length,`<span>${label(rest.length,'Schritt offen','Schritte offen')}</span>`)}
-      </footer>`)}
-      ${stack('shipped-'+m.id,closed?'Nachweise zum Ziel':'Schon übernommen',recorded,card)}
-    </section>`;
-  }
-  function team(p) {
-    if (!p.active.length && !p.waiting.length && !p.agents.some(a=>a.lage==='unbekannt'))return '';
-    const rows=p.active.map(a=>`<a class="doing-line" href="${focusLink(a,'agents')}">${icon(a.kind?'sub':'agents',15)}<span>${esc(a.titel)}</span><small>${esc([a.modell,a.ort].filter(Boolean).join(' · '))}</small>${icon('right',13)}</a>`);
-    return `<section class="team panel"><header><h2>${rows.length?'Wer gerade arbeitet':'Agents'}</h2>${agentLink(p)}</header>
-      ${rows.slice(0,4).join('')}
-      <a class="link" href="${href(p.id,'agents')}">${rows.length>4 ? 'Alle '+rows.length+' aktiven Agents' : 'Zu den Agents'}${p.waiting.length && rows.length ? ' · '+label(p.waiting.length,'wartet','warten') : ''} ${icon('arrow',14)}</a></section>`;
-  }
-  function timeline(s) {
-    const p=projects.get(ui.scope);
-    if (!p) return overview(s);
-    const more=p.tasks.filter(i=>i.sicht==='erledigt' && !goalOf(i)).sort(recentOrder);
-    const past=p.milestones.filter(m=>m!==p.next && m.erreicht);
-    const activeGoals=p.milestones.filter(m=>m===p.next || !m.erreicht);
-    const versions=versionLabel(p);
-    const group=items.get(ui.focus.slice(1));
-    const focusGroup=group && !group.status && group.projekt===p.id ? `<div class="panel" data-id="${esc(group.id)}">${disclosure({...group,id:'group-'+group.id},`<b>${esc(group.titel)}</b>`,[],childrenOf(group).map(i=>`<a class="link" href="${taskLink(i)}">${esc(i.titel)}</a>`).join(''))}</div>` : '';
-    const notes=data.fragen.filter(q=>q.projekt===p.id && q.sicht==='hinweis');
-    return `<div class="project-detail">
-     ${heading(p.name,`<a class="link" href="${localLink('kanban')}">${icon('kanban',16)}Kanban ${icon('arrow',14)}</a>`)}
-     ${when(versions,`<div class="feed-line">${p.versions.some(feedWarning)?icon('issue',15):icon('check',15)}<b>${p.versions.some(feedWarning)?'Update-Stand':'Im Download'}</b>${versions}</div>`)}
-     ${focusGroup}
-     <div class="detail-grid"><div class="primary">
-     ${activeGoals.length ? activeGoals.map(line).join('') : empty('Kein bestätigtes Ziel für dieses Projekt.','flag')}
-     ${stack('side-'+p.id,p.next?.erreicht?'Weitere Arbeiten':'Parallel in Arbeit',p.side.sort(recentOrder),card,p.next?.erreicht?'':'Kein Hindernis für dieses Ziel',true)}
-     ${stack('later-'+p.id,'Später',p.tasks.filter(i=>i.sicht==='spaeter').sort(recentOrder),card)}
-     ${stack('old-'+p.id,'Stand unbestätigt',p.tasks.filter(i=>i.sicht==='klaeren').sort(recentOrder),card,'Ältere Punkte ohne aktuellen Nachweis')}
-     ${stack('prev-'+p.id,'Frühere Ziele',past.reverse(),line)}
-     ${stack('done-'+p.id,'Weitere erledigte Aufgaben',more,card)}
-     </div><aside class="project-aside">
-     ${when(p.questions.length,`<section class="need panel"><h2>Bei dir <span class="num">${p.questions.length}</span></h2>
-      ${p.questions.map(q=>`<a href="${focusLink(q,'antworten')}">${esc(q.text)}${icon('right',15)}</a>`).join('')}</section>`)}
-     ${team(p)}
-     ${stack('notes-'+p.id,'Hinweise',notes,question)}
-     ${!p.versions.length?'':`<section class="source-list panel"><h2>Versionen</h2>${p.versions.map(v=>`<div><span>${esc(v.kanal)} ${esc(v.version || '–')}</span><small class="${feedWarning(v)?'uncertain':''}">${v.fehler?'Abruf fehlgeschlagen':v.seiteFehler?'Seite ungeprüft':v.abweichung?'Seite '+esc(v.seiteVersion):esc(stamp(v.abruf))}</small></div>`).join('')}
-     ${when(p.versions.some(v=>v.seiteVersion) && !p.versions.some(feedWarning),'<p>Update und Downloadseite stimmen überein.</p>')}</section>`}
-     </aside></div></div>`;
-  }
-  function kanban({tasks}) {
-    const key=ui.filter;
-    const focus=['spaeter','klaeren','done','neben','ziel'].includes(key);
-    const defaultList=tasks.filter(current);
-    const chosen=focus ? tasks.filter(i=>i.sicht===(key==='done'?'erledigt':key)) : defaultList;
-    const rows=chosen.slice().sort((a,b)=>a.sicht==='ziel' && b.sicht==='neben'?-1:b.sicht==='ziel' && a.sicht==='neben'?1:0);
-    const which=i=>i.unsicher?'unklar':type(i);
-    const byColumn=Object.entries(columns).map(([k,t])=>[k,t,rows.filter(i=>which(i)===k)]).filter(x=>x[2].length);
-    const tabs=[['','Aktuell',defaultList.length],...Object.entries(areas).map(([id,name])=>[id==='erledigt'?'done':id,name,count(tasks,i=>i.sicht===id)])];
-    const head=heading('Kanban','',ui.scope==='alle'?'Alle Projekte':scopeName())+filters(tabs,'Aufgabenbereich',focus?key:'');
-    if (!rows.length)return head+empty('Keine Aufgaben in diesem Bereich.','kanban');
-    const singles=['you','issue','niemand','gesperrt','offen','doing','review','todo','unklar'];
-    if (['spaeter','klaeren','done'].includes(key) || singles.includes(key)) {
-      const shown=focus?rows:rows.filter(i=>key==='offen'?which(i)==='todo':which(i)===key || i.status===key);
-      return head+`<div class="cards">${shown.sort(recentOrder).map(i=>card(i,'board')).join('')}</div>`;
+  function kanban({tasks, list: projectsInView}) {
+    const side = Object.fromEntries(Object.keys(asideNames).map(key =>
+      [key, projectsInView.flatMap(p => p.extra[key])]));
+    const other = side[ui.filter];
+    const board = !ui.filter ? [...tasks,...side.neben] : tasks;
+    const byColumn = Object.keys(columns).map(k => [k, columns[k], tasks.filter(i => type(i) === k)]);
+    const waiting = tasks.filter(i => summaryType(i) === 'todo');
+    const chosen = ui.filter;
+    const predicate = {
+      niemand: i => taskStatus(i) === 'niemand', gesperrt: i => taskStatus(i) === 'gesperrt',
+      todo: i => summaryType(i) === 'todo', offen: i => type(i) === 'todo'
+    };
+    const filtered = !!chosen && chosen !== 'all';
+    const showClosed = ui.boardDone || chosen === 'all';
+    const boardColumns = Object.keys(columns).map(k => [k, columns[k], board.filter(i => type(i) === k)]);
+    const liveColumns = boardColumns.filter(([k,, list]) => list.length && (k !== 'done' || showClosed));
+    const links = [
+      ['', 'Board'],
+      ...byColumn.filter(([k, , l]) => l.length || bucketKey(k) === chosen || (k === 'issue' && ['niemand','gesperrt'].includes(chosen)))
+        .map(([k, name, list]) => [bucketKey(k), name, list.length])
+    ];
+    for (const [key, title] of Object.entries(asideNames)) {
+      if (side[key].length || chosen === key) links.push([key, title, side[key].length]);
     }
-    const board=byColumn.map(([k,name,list])=>`<section class="col tone-${k}" data-col="${k}" aria-label="${esc(name)}">
-      <h2><i></i>${esc(name)}<span>${list.length}</span></h2>${list.map(i=>card(i,'board')).join('')}</section>`).join('');
-    return head+`<div class="board" data-columns="${byColumn.length}" style="--cols:${byColumn.length}" tabindex="0" role="region" aria-label="Kanban-Spalten">${board}</div>`;
+    if (chosen === 'todo') links.splice(1,0,['todo','Ausstehend',waiting.length]);
+    const toggle = filtered ? '' : toggleControl('k-fertig','Erledigte zeigen', showClosed);
+    const head = heading('Kanban',toggle,other ? asideNames[chosen] :
+      `${count(tasks,done)} von ${label(tasks.length,'Aufgabe','Aufgaben')} fürs nächste Ziel erledigt` +
+      (!chosen && side.neben.length ? ` · ${side.neben.length} parallel` : ''));
+    const showIssues = ['issue', 'niemand', 'gesperrt'].includes(chosen);
+    const controls = filters(links, 'Spalten wählen', showIssues ? 'issue' : filtered ? chosen : '');
+    if (filtered) {
+      const shown = other || (chosen === 'ziel' ? tasks : tasks.filter(predicate[chosen] || (i => type(i) === chosen)));
+      const info = chosen === 'todo' ? '<p class="filter-note">Enthält offene, geplante und pausierte Aufgaben sowie Hindernisse und Aufgaben, die auf dich warten.</p>' : '';
+      const issueFilters = showIssues
+        ? filters([['issue','Alle Hindernisse'],['niemand','Nicht zugewiesen',count(tasks,predicate.niemand)],['gesperrt','Blockiert',count(tasks,predicate.gesperrt)]], 'Hindernisse') : '';
+      return head + controls + issueFilters + info + (shown.length ?
+        `<div class="cards">${shown.map(i => card(i,'board')).join('')}</div>` :
+        empty('Keine Aufgaben mit diesem Status.', 'done', `<a class="link" href="${localLink('kanban')}">Zum Board</a>`));
+    }
+    const content = liveColumns.map(([k, name, list]) => `<section class="col tone-${k}" data-col="${k}" aria-label="${name}">
+      <h2><i></i>${name}<span>${list.length}</span></h2>
+      ${list.map(i => card(i,'board')).join('')}
+    </section>`).join('');
+    return head + controls + (content ?
+      `<div class="board" data-columns="${liveColumns.length}" style="--cols:${liveColumns.length}" tabindex="0" role="region" aria-label="Kanban-Spalten">${content}</div>` :
+      empty(tasks.length ? 'Alle Aufgaben sind erledigt.' : 'Hier gibt es noch keine Aufgaben.'));
   }
 
   const groups = {heute:'Für heute', schnell:'Kurz zu klären', entscheiden:'Entscheidungen', testen:'Ausprobieren'};
@@ -654,31 +830,37 @@
   function question(q) {
     const head = `<span class="entry-main">
       <span class="question-meta">${context(q.projekt)}
-        ${when(q.frist, `<span class="deadline">${icon('clock', 14)}bis ${esc(q.frist)}</span>`)}
+        ${when(ask(q) && q.frist, `<span class="deadline">${icon('clock', 14)}bis ${esc(q.frist)}</span>`)}
       </span>
       <span class="entry-title">${esc(q.text)}</span>
     </span>`;
     const actions = [
-      q.tid ? t3(q, ask(q) ? 'Antworten in T3' : 'Quelle in T3') : '',
+      q.tid ? t3(q, ask(q) ? 'Antworten in T3' : 'In T3 öffnen') : '',
       `<a class="link" href="${href(q.projekt, 'timeline')}">Zum Projekt ${icon('arrow', 15)}</a>`
     ].join('');
-    return disclosure(q, head, [['Quelle', esc(q.quelle||q.wo)], ['Belegt', q.belegt?proof(q):''], ['Notiz', esc(q.notiz)]], actions, 'question');
+    return disclosure(q, head, [['Wo', esc(q.wo)], ['Notiz', esc(q.notiz)], ['Belegt',q.belegt ? esc(stamp(q.belegt)) : '']], actions, 'question');
   }
-  function answers({questions,ids}) {
-    const all=data.fragen.filter(q=>ids.has(q.projekt));
-    const groupsFound=Object.entries(groups).map(([k,t])=>[k,t,questions.filter(q=>q.gruppe===k).sort(byTime)]).filter(x=>x[2].length);
-    const sections=groupsFound.filter(x=>!ui.filter||x[0]===ui.filter).map(([key,title,qs])=>
-      `<section class="answer-section"><h2>${icon(qGlyphs[key],18)}${title}<span class="num">${qs.length}</span></h2>
-      <div class="question-list panel">${qs.map(question).join('')}</div></section>`).join('');
-    const extra=[['hinweis','Hinweise'],['spaeter','Ohne Eile'],['alt','Ältere und abgelaufene Fragen'],['erledigt','Geklärt']].map(([key,title])=>
-      stack('questions-'+key,title,all.filter(q=>q.sicht===key).sort(recentOrder),question)).join('');
-    return heading('Fragen an dich','',scopeName())+
-      (groupsFound.length>1 || ui.filter ? filters([['','Alle offenen',questions.length],...groupsFound.map(([k,t,l])=>[k,t,l.length])],'Fragen filtern'):'')+
-      (sections ? `<div class="answers">${sections}</div>`:empty('Hier wartet gerade keine Frage auf dich.'))+
-      (extra ? `<div class="extras">${extra}</div>`:'');
+  function answers({questions, tasks}) {
+    const old = data.fragen.find(q => '@'+q.id === ui.focus && !ask(q));
+    if (old) return heading(old.sicht === 'erledigt' ? 'Beantwortet' : 'Frühere Frage') +
+      `<div class="question-list panel">${question(old)}</div>`;
+    const mine = count(tasks, i => taskStatus(i) === 'du');
+    const action = mine ? `<a href="${localLink('kanban','you')}" class="link">${icon('kanban', 16)} ${label(mine,'Aufgabe','Aufgaben')} bei dir ${icon('right', 14)}</a>` : '';
+    const head = heading('Antworten', action, label(questions.length,'offene Frage','offene Fragen'));
+    const byGroup = Object.entries(groups).map(([key,title]) =>
+      [key, title, questions.filter(q => q.gruppe === key).sort(byTime)]);
+    const links = [['','Alle',questions.length], ...byGroup.filter(([, , qs]) => qs.length).map(([key,t,qs]) => [key,t,qs.length])];
+    const sections = byGroup.filter(([key,,qs]) => (!ui.filter || key === ui.filter) && qs.length).map(([key,t,qs]) =>
+      `<section class="answer-section"><h2>${icon(qGlyphs[key],18)}${t}<span class="num">${qs.length}</span></h2>
+        <div class="question-list panel">${qs.map(question).join('')}</div>
+      </section>`).join('');
+    const note = data.pflege && questions.some(q => q.frist) && (!ui.filter || ui.filter === 'heute')
+      ? `<p class="deadline-note">${icon('clock',15)}Während der Pflegepause können Fristen veraltet sein.</p>` : '';
+    return head + (questions.length ? filters(links,'Fragen filtern') : '') + note +
+      (sections ? `<div class="answers">${sections}</div>` : empty('Hier wartet gerade keine Frage auf dich.'));
   }
 
-  const agentStates={laeuft:'Aktiv',wartet:'Wartet',ruht:'Ruht',fertig:'Beendet',unbekannt:'Unbekannt'};
+  const agentStates={still:'Still',laeuft:'Aktiv',wartet:'Wartet',ruht:'Ruht',fertig:'Beendet',unbekannt:'Unbekannt'};
   function agents({agents: scopedAgents,ids}) {
     const doing=scopedAgents.filter(active), subs=count(doing,a=>a.kind || a.chef);
     const n=doing.length-subs;
@@ -705,7 +887,8 @@
       const short=!visible.has(a.id);
       const detail=[a.modell,a.ort].filter(Boolean).join(' · ');
       const head=`<div class="${depth?'agent-row':'chief-top'}" data-id="${esc(a.id)}">
-        <div class="agent-title">${depth||a.kind?icon('sub',16):''}<div>${t3(a,a.titel)}${context(a.projekt,detail)}</div></div>
+        ${depth ? `<div class="agent-title">${icon('sub',16)}<div>${t3(a,a.titel)}${context(a.projekt,detail)}</div></div>` :
+          `<div class="chief-heading">${context(a.projekt,detail)}<h2>${t3(a,a.titel)}</h2></div>`}
         <div class="agent-task">${short?'Übergeordneter Auftrag':esc(a.unter && !depth?'Unter '+a.unter:a.tut)}${when(!short && a.wartet,`<small>Wartet auf ${esc(a.wartet)}</small>`)}</div>
         ${short?'':`<div class="agent-status">${status(a.lage)}<span title="${a.lage==='laeuft'?'Lauf gestartet':'Letzte Aktivität'}">${esc(a.zuletzt)}</span></div>`}</div>`;
       return head+(kids.length?`<details class="subagents" data-shut="${esc(key)}"${ui.expanded.has(key)?'':' open'}>
@@ -717,7 +900,7 @@
     const extra=ui.scope==='alle'?(data.sync?.pc?.ohneProjekt||0)+(data.sync?.laptop?.ohneProjekt||0):0;
     return heading('Agents',collapse,sub)+filters(choices,'Agents nach Status')+
       (sections?`<div class="agents">${sections}</div>`:empty('Hier gibt es keine passenden Agents.','agents'))+
-      `<p class="agent-note">Aktiv sind laufende Aufträge in T3. Wartende Aufträge zählen getrennt. Beendete Läufe sind bis zu acht Stunden sichtbar.${extra?' '+label(extra,'weiterer aktiver Auftrag ist','weitere aktive Aufträge sind')+' keinem dieser Projekte zugeordnet.':''}</p>`;
+      `<p class="muted">Aktiv sind laufende Aufträge in T3. Wartende Aufträge zählen getrennt. Beendete Läufe sind bis zu acht Stunden sichtbar.${extra?' '+label(extra,'weiterer aktiver Auftrag ist','weitere aktive Aufträge sind')+' keinem dieser Projekte zugeordnet.':''}</p>`;
   }
 
   function agentControl() {
@@ -744,13 +927,13 @@
       const g = parentOf(i);
       add(projectOf(i), i.status ? 'Aufgabe' : 'Gruppe', i.status ? 'kanban' : 'layers',
         i.titel, taskLink(i), [i.id, g?.titel, g?.wer, i.erklaerung, i.wer, i.notiz, goalOf(i)?.titel,
-          i.sicht, scopeText(i), i.status ? statusOf(i.status)[0] : ''], i.unsicher?'unklar':i.sicht==='spaeter'?'geplant':i.status);
+          i.status ? statusOf(taskStatus(i))[0] : '', asideNames[asideOf(i)]], taskStatus(i));
     }
     for (const m of data.meilensteine) {
       add(m.projekt, 'Meilenstein', 'flag', m.titel, focusLink(m,'timeline'), [m.wann, m.erklaerung, m.notiz]);
     }
     for (const f of data.fragen) {
-      add(f.projekt, ({frage:'Frage',alt:'Frühere Frage',hinweis:'Hinweis',spaeter:'Ohne Eile',erledigt:'Geklärt'})[f.sicht] || 'Frage', 'antworten', f.text, focusLink(f,'antworten'), [f.wo, f.erklaerung, f.frist, f.notiz]);
+      add(f.projekt, ask(f) ? 'Frage' : f.sicht === 'erledigt' ? 'Beantwortet' : 'Frühere Frage', 'antworten', f.text, focusLink(f,'antworten'), [f.wo, f.erklaerung, f.frist, f.notiz]);
     }
     for (const a of data.agents) {
       add(a.projekt, 'Agent', 'agents', a.titel, focusLink(a,'agents'), [a.tut, a.wartet, statusOf(a.lage)[0]], a.lage);
@@ -860,11 +1043,16 @@
     ui.scope = projects.has(scope) || repos.has(scope) ? scope : 'alle';
     ui.view = Object.hasOwn(VIEWS, view) ? view : 'timeline';
     ui.focus = /^[@~]/.test(part) ? part : '';
+    if (ui.focus.startsWith('~later-')) ui.focus = '~spaeter-' + ui.scope;
     const alias=ui.view==='timeline' && ui.focus && data.verweise?.[ui.focus.slice(1)];
     if (typeof alias==='string' && (items.has(alias)||goals.has(alias))) ui.focus='@'+alias;
-    const allowed = {kanban: ['all','ziel','neben','spaeter','klaeren',...Object.keys(columns),'niemand','gesperrt','offen'],
+    const allowed = {kanban: ['all','ziel',...Object.keys(asideNames),...Object.keys(columns),'niemand','gesperrt','offen'],
       agents: Object.keys(agentStates), antworten: Object.keys(groups)};
     ui.filter = allowed[ui.view]?.includes(part) ? part : '';
+    if (ui.focus.startsWith('~')) {
+      const key = ui.focus.slice(1);
+      ui.expanded.add(key);
+    }
     if(ui.focus.startsWith('@')) {
       const id=ui.focus.slice(1);
       const record=ui.view==='antworten' ? data.fragen.find(q=>q.id===id) : ui.view==='agents' ? data.agents.find(a=>a.id===id) : items.get(id)||goals.get(id);
@@ -872,10 +1060,16 @@
     }
     const p = projects.get(ui.scope);
     if (p) ui.branches[p.repo.id] = true;
-    ui.revealDone = false;
+    ui.revealDone = ui.focus.startsWith('~archiv-');
     if (ui.focus.startsWith('@')) {
       const id = ui.focus.slice(1);
-      const i = items.get(id);
+      let i = items.get(id);
+      // Earlier links can point to a group moved out of a milestone.
+      if (i && !i.status && !childrenOf(i).some(k => partOf(k,goalOf(i))) && childrenOf(i).length) {
+        i = childrenOf(i)[0];
+        ui.focus = '@' + i.id;
+        ui.expanded.add(i.id);
+      }
       if (i || goals.has(id) || ui.view === 'antworten') ui.expanded.add(id);
       if (i && !i.status) ui.expanded.add('group-'+id);
       if (i && !hasOpen(i)) {
@@ -1043,7 +1237,7 @@
     const ms = f.maschinen;
     const running = ms.reduce((n, r) => n + r.laeuft.length + (r.fwschlange?.length || 0), 0);
     const waiting = ms.reduce((n, r) => n + r.wartet.length, 0);
-    const sub = age>15 || data.sync?.rechner?.fehler ? `Letzte Momentaufnahme · ${stamp(f.stand)}` : `Stand ${at} · ${label(running, 'Lauf aktiv', 'Läufe aktiv')} · ${label(waiting,'wartet','warten')} · für alle Projekte`;
+    const sub = `Stand ${at}${age > 20 ? ` (vor ${minutes(age)})` : ''} · ${label(running, 'Lauf aktiv', 'Läufe aktiv')} · ${waiting} warten · für alle Projekte`;
     const lz = f.landezug;
     const lane = lz ? `<div class="fleet-lane panel">${icon('layers',18)}<div><b>Landezug:</b> ${lz.wartend ? label(lz.wartend, 'Änderung wartet', 'Änderungen warten') + ' darauf, auf main übernommen zu werden.' : 'Keine Änderung wartet aufs Landen.'}
       ${when(lz.spitze, ` Gerade an der Reihe: <span class="mono">${esc(lz.spitze)}</span>${when(lz.seit != null, ` (seit ${minutes(lz.seit)})`)}.`)}
@@ -1070,6 +1264,7 @@
   }
   function renderBody(s = scoped(), position = boardPosition()) {
     $('inhalt').innerHTML = renderers[ui.view](s);
+    wireLegend();
     agentControl();
     const next = $('inhalt').querySelector('.board');
     if (next && position) {
@@ -1105,7 +1300,7 @@
     else $('inhalt').focus({preventScroll:true});
   }
   function redrawControl(control) {
-    const name = ['data-preview','data-fold','data-sort','data-layout','id'].find(k => control.hasAttribute(k));
+    const name = ['data-fold','data-sort','data-layout','id'].find(k => control.hasAttribute(k));
     const key = name && control.getAttribute(name);
     const y = window.scrollY;
     renderBody();
@@ -1125,10 +1320,10 @@
   },true);
   function setSort(key, toggle = false) {
     if (toggle && key === ui.sort) {
-      const initial = ['agents','questions','progress','latest'].includes(key);
+      const initial = ['agents','questions','progress'].includes(key);
       if (ui.desc !== initial) {ui.sort = '';ui.desc = false;return;}
       ui.desc = !ui.desc;
-    } else ui.desc = ['agents','questions','progress','latest'].includes(key);
+    } else ui.desc = ['agents','questions','progress'].includes(key);
     ui.sort = key;
   }
 
@@ -1158,7 +1353,6 @@
     } else if (b.id === 'menue') setSide(true);
     else if (b.id === 'side-close') setSide(false);
     else if (b.id === 'search-btn' || d.action === 'search') openSearch();
-    else if (d.action === 'sources') { $('stand').click(); $('stand').focus({preventScroll:true}); }
     else if (d.action === 'dismiss') dialog.close();
     else if (d.action === 'collapse-agents') {
       const open = !$('inhalt').querySelector('.subagents[open]');
@@ -1264,7 +1458,7 @@
         if (!response.ok) throw new Error('HTTP ' + response.status);
         next = await response.json();
       }
-      if (!next.stand || !['repos','items','fragen','agents','meilensteine'].every(k => Array.isArray(next[k]))) {
+      if (!Number.isFinite(Date.parse(next.stand)) || !['repos','items','fragen','agents','meilensteine'].every(k => Array.isArray(next[k]))) {
         throw new Error('Daten unvollständig');
       }
       // Ignore older snapshots from another KV replica. Never replace a complete board with a partial response.
@@ -1303,7 +1497,7 @@
           }
         } catch (error) {
           data = previous;
-          if (previous) {index(previous);draw();}
+          if (previous) index(previous);
           throw error;
         }
         lastPayload = payload;

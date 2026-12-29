@@ -43,7 +43,7 @@ function view(hash, data=fixture()) {
   const elements = new Map();
   function node(id) {
     if (!elements.has(id)) elements.set(id,{
-      innerHTML:'', dataset:{}, addEventListener:empty, focus:empty, setAttribute:empty, removeAttribute:empty,
+      innerHTML:'', dataset:{}, insertAdjacentHTML:empty, addEventListener:empty, focus:empty, setAttribute:empty, removeAttribute:empty,
       getBoundingClientRect:()=>({ top:0 }), querySelectorAll:()=>[], querySelector:()=>null,
       closest:()=>null, classList:{add:empty,remove:empty,toggle:empty,contains:()=>false},
     });
@@ -58,17 +58,17 @@ function view(hash, data=fixture()) {
     matchMedia:()=>({addEventListener:empty}),requestAnimationFrame:fn=>fn(),
   });
   assert.deepEqual(errors,[]);
-  return {html:node('inhalt').innerHTML,tabs:node('reiter').innerHTML,warning:node('datenwarnung').innerHTML};
+  return {html:node('inhalt').innerHTML,tabs:node('reiter').innerHTML,warning:node('sync-info').innerHTML};
 }
 
 test('overview separates the public launch from the next version and later work', () => {
   const {html,tabs} = view('');
   assert.match(html,/Start erreicht/);
-  assert.match(html,/1 offen/);
+  assert.match(html,/1 von 2 erledigt/);
   assert.match(html,/Prüfung &lt;A&gt;/);
   assert.doesNotMatch(html,/Alter Plan|Erledigte Aufgabe|Späterer Wunsch|2 offen/);
   assert.match(tabs,/id="n-antw">1</);
-  assert.match(html,/1 Agent aktiv/);
+  assert.match(html,/1 aktiver Agent/);
   assert.match(html,/1 wartet/);
 });
 test('a blocked release names its obstacle next to the badge, even when a review is pending', () => {
@@ -78,14 +78,17 @@ test('a blocked release names its obstacle next to the badge, even when a review
     erklaerung:'Die Anzeige flackert beim Ziehen. Der Test läuft.'});
   const {html} = view('',d);
   assert.match(html,/Blockiert/);
-  const app = html.split('data-project="app"')[1].split('class="step-button"')[0];
+  const app = html.split('data-project="app"')[1].split('class="meter"')[0];
   assert.ok(app.includes('Die Anzeige flackert beim Ziehen.'));
   assert.ok(!app.includes('Der Test läuft.'));
 });
 test('a fulfilled milestone does not show obsolete tasks as release conditions', () => {
   const {html} = view('#portal/timeline');
   assert.match(html,/Stand unbestätigt/);
-  assert.doesNotMatch(html,/class="steps"/);
+  const first = html.split('data-phase="klaeren-portal"')[0];
+  assert.match(first,/Start erreicht/);
+  assert.doesNotMatch(first,/Alter Plan|[1-9] offen/);
+  assert.match(html.split('data-phase="klaeren-portal"')[1],/Alter Plan/);
 });
 test('kanban defaults to current work and allows a separate backlog', () => {
   const {html} = view('#alle/kanban');
@@ -102,10 +105,10 @@ test('stale snapshots and missing sources never imply current agent activity', (
   const {html,warning} = view('',d);
   assert.match(warning,/Zuletzt veröffentlicht/);
   assert.match(html,/Aktivität unbekannt/);
-  assert.doesNotMatch(html,/1 Agent aktiv/);
+  assert.doesNotMatch(html,/1 aktiver Agent/);
   const fresh = fixture();
   fresh.sync.laptop.fehler = true;
-  assert.doesNotMatch(view('',fresh).html,/1 Agent aktiv/);
+  assert.doesNotMatch(view('',fresh).html,/1 aktiver Agent/);
 });
 test('a stalled update remains visible even after an unrelated fresh upload', () => {
   const data = fixture();
@@ -131,5 +134,70 @@ test('superseded releases are not shown as a finished project', () => {
   d.items[0].sicht='klaeren';
   const {html}=view('#app/timeline',d);
   assert.match(html,/Plan überholt/);
-  assert.doesNotMatch(html,/class="goal-detail panel reached"/);
+  assert.doesNotMatch(html,/Ziel erreicht|Veröffentlicht|100 %/);
+});
+
+test('the ring, the meter and their kanban links count the same milestone leaves', () => {
+  const d = fixture();
+  d.items.push(
+    {...d.items[0], vor:'next', id:'opt', status:'fertig', sicht:'erledigt', optional:true, titel:'Option'},
+    {...d.items[0], vor:'next', id:'sideDone', status:'fertig', sicht:'erledigt', zielbezug:null, titel:'Nebensache'},
+    {...d.items[0], vor:'next', id:'laterDone', status:'gelandet', sicht:'erledigt', bereich:'spaeter', titel:'Zugabe'},
+    {...d.items[0], vor:'next', id:'later', status:'geplant', sicht:'spaeter', titel:'Idee'},
+    {...d.items[0], vor:'next', id:'former', status:'gesperrt', sicht:'klaeren', titel:'Vorgänger'},
+  );
+  const {html} = view('',d);
+  assert.match(html,/class="ring" href="#alle\/kanban\/all" aria-label="Alle 2 Aufgaben ansehen"/);
+  assert.match(html,/id="meter-app"[\s\S]*?50 %[\s\S]*?1 von 2 erledigt/);
+  const all = view('#alle/kanban/all',d).html;
+  assert.equal((all.match(/class="entry task"/g)||[]).length,2);
+  assert.match(all,/Erledigte Aufgabe/);
+  assert.match(all,/Prüfung &lt;A&gt;/);
+  assert.doesNotMatch(all,/Vorgänger|Idee|Option|Nebenarbeit/);
+  const release = view('#app/timeline',d).html.split('data-phase="neben-app"')[0];
+  assert.match(release,/1 offen/);
+  assert.doesNotMatch(release,/Vorgänger|Idee|Option|Nebenarbeit/);
+});
+
+test('one finished launch can never become an unfinished product because of follow-up tasks', () => {
+  const d = fixture();
+  for(let n=1;n<=5;n++) d.items.push({...d.items[4], id:'launch-'+n, projekt:'portal', vor:'start'});
+  d.items.push({...d.items[1],id:'follow-up',projekt:'portal'});
+  const {html} = view('',d);
+  const row=html.split('data-project="portal"')[1].split('data-project="app"')[0];
+  assert.match(row,/100 %/);
+  assert.match(row,/5 von 5 erledigt/);
+  const launch = view('#portal/timeline',d).html;
+  assert.match(launch,/Start erreicht/);
+  assert.match(launch,/Parallel/);
+  assert.match(launch,/Nebenarbeit/);
+});
+
+test('a later milestone appears on its own and never pads the current release', () => {
+  const d=fixture();
+  d.meilensteine.push({...d.meilensteine[1],id:'subsequent',titel:'Spätere Version',reihe:11});
+  d.items.push({...d.items[0],id:'retest',vor:'subsequent',titel:'Zweiter Test'});
+  const {html} = view('',d);
+  assert.match(html,/1 von 2 erledigt/);
+  assert.doesNotMatch(html,/1 von 3 erledigt/);
+  const phases = view('#app/timeline',d).html.split('data-phase="subsequent"');
+  assert.doesNotMatch(phases[0],/Zweiter Test/);
+  assert.match(phases[1],/Zweiter Test/);
+});
+
+test('an old question opens by direct link but is not a request for a new answer', () => {
+  const {html,tabs}=view('#portal/antworten/%40closed');
+  assert.match(html,/Beantwortet/);
+  assert.match(html,/Erledigt\?/);
+  assert.doesNotMatch(tabs,/id="n-antw"/);
+  assert.doesNotMatch(view('#alle/antworten').html,/Erledigt\?/);
+});
+
+test('deeply nested active agents remain visible across project boundaries', () => {
+  const d=fixture();
+  d.agents.push({...d.agents[1],id:'nested',chef:'child',titel:'Einzelprüfung'});
+  const {html}=view('#app/agents/laeuft',d);
+  assert.match(html,/Leitung[\s\S]*Testen[\s\S]*Einzelprüfung/);
+  assert.match(html,/2 Subagents aktiv/);
+  assert.equal((html.match(/data-id="nested"/g)||[]).length,1);
 });
