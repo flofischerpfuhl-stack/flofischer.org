@@ -29,6 +29,12 @@ const LEVEL_SEEDS = [5831, 5717, 6486, 5848, 5717, 5603, 5341, 5358, 6258, 5506,
 let levelOrdinal = 0;
 
 function level(world, name, rows, o = {}) {
+  return readTable(world, name, rows, o, LEVEL_SEEDS[levelOrdinal++]);
+}
+
+// Return matches use the same physical tiles, without consuming a single
+// seed from the original tournament.
+export function readTable(world, name, rows, o, seed) {
   if (rows.length !== H) throw new Error(`${name}: ${rows.length} rows, not ${H}`);
   const grid = new Uint8Array(W * H), enemies = [], vents = [];
   let player = null, boss = null;
@@ -44,7 +50,7 @@ function level(world, name, rows, o = {}) {
   });
   if (!player) throw new Error(`${name}: no player`);
   const n = enemies.length + (boss ? 1 : 0);
-  return { name, world, grid, enemies, player, boss, vents, hint: o.hint, par: o.par ?? Math.round(12 + n * 7 + (boss ? 28 : 0)), seed: LEVEL_SEEDS[levelOrdinal++] };
+  return { name, world, grid, enemies, player, boss, vents, hint: o.hint, par: o.par ?? Math.round(12 + n * 7 + (boss ? 28 : 0)), seed };
 }
 
 export const LEVELS = [

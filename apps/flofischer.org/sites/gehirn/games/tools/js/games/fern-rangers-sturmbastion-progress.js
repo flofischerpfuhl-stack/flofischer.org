@@ -42,6 +42,10 @@ export function createRangersProgress(Profile, levels) {
             if (key.bonus && !open(index))
                 throw new Error('Sturmbastion level is locked');
             const wasUnlocked = unlocked();
+            if (!key.bonus && result.won && result.stats?.outpostPennants) {
+                const pennants = Profile.game(MAIN_ID).pennants ??= {};
+                pennants[index] = true;
+            }
             const out = Profile.finishLevel(key.gameId, key.id, result);
             out.bonusUnlocked = false;
             if (!wasUnlocked && unlocked() && !Profile.game(BONUS_ID).unlockNotified) {

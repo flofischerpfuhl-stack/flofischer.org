@@ -1,3 +1,4 @@
+import { gameStorage as localStorage } from './preview-storage.js';
 /**
  * Fernwork Games · the player's profile, shared by all games and the hub: coins, stars and best scores per level,
  * play time, workshop upgrades, cosmetics, achievements, the daily challenge. Stored in this browser only
@@ -48,9 +49,11 @@ export function levelOpen(id, world, n) {
 
 /**
  * Record a finished level. Returns { coins, newBest, firstClear, newStars } for the result screen.
- * Coins: 10 per star gained for the first time + score/100, doubled on a first clear of a boss.
+ * A first clear of a boss doubles the score reward. A medal pays once,
+ * independently of stars. Existing saves acquire the collection lazily.
  */
-export function finishLevel(id, lvl, { won, stars = 0, score = 0, seconds = 0, stats = {} }) {
+export const MEDAL_COINS = 15;
+export function finishLevel(id, lvl, { won, stars = 0, score = 0, seconds = 0, stats = {}, medal = false }) {
   const g = game(id);
   g.plays++; g.seconds += seconds; g.last = lvl;
   for (const [k, v] of Object.entries(stats)) profile().stats[k] = (profile().stats[k] || 0) + v;
@@ -63,6 +66,11 @@ export function finishLevel(id, lvl, { won, stars = 0, score = 0, seconds = 0, s
     out.newBest = score > (g.best[lvl] || 0);
     if (out.newBest) g.best[lvl] = score;
     out.coins = out.newStars * 10 + Math.round(score / 100) * (lvl.endsWith('boss') && out.firstClear ? 2 : 1);
+    if (medal && !g.medals?.[lvl]) {
+      (g.medals ??= {})[lvl] = true;
+      out.newMedal = true;
+      out.coins += MEDAL_COINS;
+    }
     profile().coins += out.coins;
   }
   save();

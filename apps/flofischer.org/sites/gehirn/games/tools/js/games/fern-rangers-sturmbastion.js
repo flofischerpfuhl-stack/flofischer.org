@@ -1,9 +1,14 @@
 import { clamp, lerp, label, roundRect } from './core.js';
 import { STURMBASTION_LEVELS } from './fern-rangers-sturmbastion-levels.js';
+import { Beacon, BEACON_HELP } from './fern-rangers-signals.js';
 export const CORRIDOR = 5, STURM_STEP = 1 / 60;
 export const gateX = (gate, t) => gate.x + (gate.move ? Math.sin(t * gate.move.speed) * gate.move.amp : 0);
 export class SturmbastionSession {
-    constructor(index, env = {}) { this.index = index + 44; this.L = env.level || STURMBASTION_LEVELS[index]; this.mode = 'sturmbastion'; this.world = 4; this.themeName = 'meadow'; this.sound = env.sound || { play() { } }; this.preview = !!env.preview; this.t = 0; this.acc = 0; this.px = 0; this.tx = 0; this.keys = { l: false, r: false }; this.drag = null; this.layout = null; this.groups = []; this.free = []; this.sequence = 0; this.emit = 0; this.wave = 0; this.reserve = this.L.reserve; this.base = this.L.base; this.core = this.L.core; this.barrier = this.L.barrier ? { ...this.L.barrier, max: this.L.barrier.hp } : null; this.score = 0; this.kills = 0; this.result = null; this.settlementSeconds = 2.4; this.visualEvents = []; this.hint = this.L.hint; this.reinforcements = 0; this.recalled = 0; this.n = 0; this.enemyMass = 0; this.warning = ''; this.grid = new Map(); this.gateActivations = 0; this.gateLast = new Float64Array(this.L.gates.length); this.peak = 0; this.spawned = 0; this.completedGates = 0; this.timeLimit = 150; }
+    constructor(index, env = {}) { this.index = index + 44; this.L = env.level || STURMBASTION_LEVELS[index]; this.mode = 'sturmbastion'; this.world = 4; this.themeName = 'meadow'; this.sound = env.sound || { play() { } }; this.preview = !!env.preview; this.t = 0; this.acc = 0; this.px = 0; this.tx = 0; this.keys = { l: false, r: false }; this.drag = null; this.layout = null; this.groups = []; this.free = []; this.sequence = 0; this.emit = 0; this.wave = 0; this.reserve = this.L.reserve; this.base = this.L.base; this.core = this.L.core; this.barrier = this.L.barrier ? { ...this.L.barrier, max: this.L.barrier.hp } : null; this.score = 0; this.kills = 0; this.result = null; this.settlementSeconds = 2.4; this.visualEvents = []; this.hint = this.L.hint; this.reinforcements = 0; this.recalled = 0; this.n = 0; this.enemyMass = 0; this.warning = ''; this.grid = new Map(); this.gateActivations = 0; this.gateLast = new Float64Array(this.L.gates.length); this.peak = 0; this.spawned = 0; this.completedGates = 0; this.timeLimit = 150;
+        this.beacon = new Beacon();
+        this.help = BEACON_HELP;
+        this.front = new Map();
+    }
     add(side, x, z, n, mask = 0, heavy = false) { if (!Number.isFinite(n) || n <= 0)
         return null; n = Math.floor(n); if (!Number.isSafeInteger(n))
         throw new Error('Invalid reinforcement strength'); const g = this.free.pop() || {}; Object.assign(g, { id: ++this.sequence, side, x: clamp(x, -4.5, 4.5), z, n, mask, heavy, redirected: false, redirectX: null }); this.groups.push(g); if (side === 1)
@@ -11,7 +16,12 @@ export class SturmbastionSession {
     effect(event) { if (this.visualEvents.length >= 64)
         this.visualEvents.shift(); this.visualEvents.push(event); }
     resultReady() { return this.finishedAt == null || this.t - this.finishedAt >= 2.2; }
-    key(code, down) { if (code === 'ArrowLeft' || code === 'KeyA')
+    key(code, down, event) {
+        if (/^(Digit|Numpad)[1-3]$/.test(code)) {
+            if (down && !event?.repeat) this.beacon.fire(this, Number(code.at(-1)) - 1);
+            return true;
+        }
+        if (code === 'ArrowLeft' || code === 'KeyA')
         this.keys.l = down;
     else if (code === 'ArrowRight' || code === 'KeyD')
         this.keys.r = down;
@@ -26,6 +36,10 @@ export class SturmbastionSession {
         this.drag = { x, tx: this.tx }; if (type === 'move' && this.drag)
         this.tx = clamp(this.drag.tx + (x - this.drag.x) / ppu, -4.1, 4.1); if (type === 'up')
         this.drag = null; }
+    cancelInput() {
+        this.drag = null;
+        this.keys.l = this.keys.r = false;
+    }
     hud() { return { progress: 1 - this.core / this.L.core, score: this.score, label: 'Groschen' }; }
     get coreShielded() { return this.wave < this.L.waves.length || this.enemyMass > 0; }
     update(dt) { if (!(dt >= 0) || !Number.isFinite(dt))
@@ -35,7 +49,9 @@ export class SturmbastionSession {
     } }
     step(dt) {
         this.t += dt;
-        this.visualEvents = this.visualEvents.filter(v => this.t - v.time < 3);
+        let first = 0;
+        while (first < this.visualEvents.length && this.t - this.visualEvents[first].time >= 3) first++;
+        if (first) this.visualEvents.splice(0, first);
         if (this.result || this.preview)
             return;
         this.tx = clamp(this.tx + (Number(this.keys.r) - Number(this.keys.l)) * 6 * dt, -4.1, 4.1);
@@ -62,12 +78,13 @@ export class SturmbastionSession {
         // enemyMass is settled at the end of the step. Include this step's
         // newly spawned defenders before consuming any attackers at the core.
         const shielded = this.coreShielded || this.groups.some(g => g.side === -1 && g.n > 0);
-        this.grid.clear();
+        for (const cell of this.grid.values()) cell.length = 0;
         for (const g of this.groups) {
             if (g.n <= 0)
                 continue;
             const previous = g.z;
             let speed = this.L.speed * (g.side === 1 ? 1 : g.heavy ? .64 : .9);
+            if (g.side === -1 && this.beacon.expires[1] > this.t) speed *= .18;
             const tempo = this.L.tempo;
             if (tempo && g.side === 1 && Math.abs(g.x - tempo.x) < tempo.width / 2 && g.z >= tempo.z && g.z < tempo.z + tempo.length)
                 speed *= tempo.mul;
@@ -89,6 +106,7 @@ export class SturmbastionSession {
                 }
             }
             if (g.side === 1) {
+                this.beacon.pass(this, g, previous);
                 for (let i = 0; i < this.L.gates.length; i++) {
                     const gate = this.L.gates[i], bit = 1 << i;
                     if (g.mask & bit)
@@ -104,6 +122,7 @@ export class SturmbastionSession {
                             this.reinforcements += added;
                             this.spawned += added;
                             this.gateActivations++;
+                            if (added && this.beacon.charge < 60) this.beacon.charge++;
                             this.gateLast[i] = this.t;
                             this.effect({ type: 'landing', time: this.t, x: g.x, z: g.z, count: added });
                         }
@@ -134,9 +153,10 @@ export class SturmbastionSession {
                 g.n = 0;
             }
             if (g.n > 0 && g.side === -1) {
-                const cell = Math.floor(g.z / 1.2), a = this.grid.get(cell) || [];
+                const cell = Math.floor(g.z / 1.2);
+                let a = this.grid.get(cell);
+                if (!a) this.grid.set(cell, a = []);
                 a.push(g);
-                this.grid.set(cell, a);
             }
         }
         // Front cells resolve aggregate strength, never all living people pairwise.
@@ -144,8 +164,10 @@ export class SturmbastionSession {
             if (p.side !== 1 || p.n <= 0)
                 continue;
             const cell = Math.floor(p.z / 1.2);
-            for (let dz = -1; dz <= 1 && p.n > 0; dz++)
-                for (const e of this.grid.get(cell + dz) || []) {
+            for (let dz = -1; dz <= 1 && p.n > 0; dz++) {
+                const list = this.grid.get(cell + dz);
+                if (!list) continue;
+                for (const e of list) {
                     if (e.n <= 0 || Math.abs(p.z - e.z) > 1.15)
                         continue;
                     const difference = Math.abs(p.x - e.x);
@@ -162,9 +184,11 @@ export class SturmbastionSession {
                     if (hit)
                         this.effect({ type: 'recall', time: this.t, x: p.x, z: p.z, count: hit });
                 }
+            }
         }
         // Coalesce same exact gate history and cell; a render pool never limits logic.
-        const merged = new Map();
+        const merged = this.front;
+        merged.clear();
         let write = 0;
         this.n = 0;
         this.enemyMass = 0;
@@ -173,7 +197,13 @@ export class SturmbastionSession {
                 this.free.push(g);
                 continue;
             }
-            const key = `${g.side}:${Math.round(g.x * 4)}:${Math.floor(g.z * 3)}:${g.mask}:${g.redirected ? 1 : 0}:${g.heavy ? 1 : 0}`;
+            // The authored causeway is 52 m long, with at most eleven
+            // gate bits. Keep custom, wider simulations collision-free too.
+            const x = Math.round(g.x * 4), z = Math.floor(g.z * 3);
+            const key = x>=-31 && x<32 && z>=0 && z<256 && g.mask>=0 && g.mask<=0x7fffffff
+                ? ((g.mask * 256 + z) * 64 + x + 32) * 8 + (g.side === 1 ? 4 : 0) +
+                    (g.redirected ? 2 : 0) + (g.heavy ? 1 : 0)
+                : [g.side,x,z,g.mask,+!!g.redirected,+!!g.heavy].join('/');
             const prior = merged.get(key);
             if (prior) {
                 prior.n += g.n;
@@ -231,14 +261,18 @@ export class SturmbastionSession {
             roundRect(g, w / 2 + this.px * ppu - 15, h * .82, 30, 23, 6);
             g.fill();
         }
+        const front=view.gl?.bonus;
+        if(front && projection)for(let i=0;i<front.labelCount;i++){
+            const l=front.labels[i],p=projection(l.x,l.z-.5,l.y);
+            label(g,l.text,p.x,p.y,Math.max(11,Math.min(16,p.s*.48)),l.fill,'rgba(9,24,39,.8)');
+        }
         if(projection)for(const [i,gate] of this.L.gates.entries()){const p=projection(gateX(gate,this.t),gate.z-.258,2.93);label(g,(gate.op==='mul'?'×':'+')+gate.v,p.x,p.y,Math.max(14,Math.min(22,p.s*.5)),this.t-this.gateLast[i]<.3?'#ffe78f':'#fff','rgba(10,25,35,.9)');}
         label(g, `Verstärkung ${this.n}  ·  Vorrat ${this.reserve}`, w / 2, headY, Math.min(22, w * .045), '#fff', 'rgba(10,25,35,.8)');
         label(g, `Sender ${this.base}  ·  Kern ${Math.ceil(this.core)}${this.coreShielded ? ' · geschützt' : ''}`, w / 2, headY+27, Math.min(17, w * .038), '#ffe3a3', 'rgba(10,25,35,.8)');
         if (this.warning)
             label(g, this.warning, w / 2, headY+55, 19, '#ffd180', 'rgba(50,20,10,.9)');
         if (this.barrier?.hp > 0)
-            label(g, `Ladungssperre: ${this.barrier.hp}`, w / 2, h - 62, 18, '#fff');
-        label(g, 'Ziehen oder A / D zum Steuern', w / 2, h - 28, 14, '#dfedf3');
+            label(g, `Ladungssperre · ${this.barrier.hp}`, w / 2, h - (h < 460 ? 64 : 103), 16, '#fff', 'rgba(25,34,41,.82)');
     }
 }
 /** Input-only planning bot used for deterministic balancing and regression checks. */

@@ -16,6 +16,11 @@ import { LEVELS } from './fern-rangers-levels.js';
 import { upgradeLevel } from './profile.js';
 import { STURMBASTION_LEVELS } from './fern-rangers-sturmbastion-levels.js';
 import { SturmbastionSession } from './fern-rangers-sturmbastion.js';
+import { Convoy } from './fern-rangers-convoy.js';
+import { Rally, RALLY, RUNS } from './fern-rangers-rally.js';
+import { convoyRoute } from './fern-rangers-routes.js';
+import { drawConvoy, drawDecisions, mountConvoy } from './fern-rangers-convoy-view.js';
+import { companyBadge, roadCalls, roadCaption, roadWidth } from './fern-rangers-callouts.js';
 import { createRangersProgress } from './fern-rangers-sturmbastion-progress.js';
 
 export const ROAD = 3;
@@ -58,6 +63,10 @@ class Shots {
 }
 // bullets look up their targets in a coarse grid across the road: O(shots + targets) instead of shots × targets
 const CELL = 0.5, GRID_X0 = -ROAD - 1, CELLS = Math.ceil((2 * ROAD + 2) / CELL);
+// Each cell covers 4 m of depth. Bin the start of a swept segment so
+// crossing a boundary needs just one lookup, including a large catch-up step.
+const ROWS = 12;
+const rowOf = z => Math.min(ROWS-1,Math.max(0,Math.floor((z+4)*.25))) * CELLS;
 const SLOT_TARGETS = [];
 const cellOf = (x) => Math.max(0, Math.min(CELLS - 1, Math.floor((x - GRID_X0) / CELL)));
 export const WEAPONS = [
@@ -152,7 +161,7 @@ function build(level, rand) {
   for (const ev of level.events) {
     if (ev.t === 'gate') {
       group++;
-      for (const gate of ev.gates) ents.push({ kind: 'gate', d: ev.d, group, ...gate, bx0: gate.x0, bx1: gate.x1, move: ev.move || null, shot: 0, pulse: 0, alive: true });
+      for (const gate of ev.gates) ents.push({ kind: 'gate', d: ev.d, group, ...gate, bx0: gate.x0, bx1: gate.x1, move: ev.move || null, shot: 0, alive: true });
     } else if (ev.t === 'wave') {
       const cols = ev.cols || Math.min(ev.n, 4);
       const w = wave++;
@@ -202,7 +211,9 @@ export class FernRangersSession {
     this.ents = build(this.L, this.rand);
     this.boss = this.ents.find((e) => e.type === 'boss') || null;
     this.shots = new Shots(MAX_SHOTS); this.parts = []; this.freeParts = []; this.popups = []; this.goo = []; this.warnings = [];
-    this.grid = Array.from({ length: CELLS }, () => []); this.hitCarrier = { dmg: 0, heft: 1 }; this.sparkBudget = HIT_SPARKS;
+    this.grid = Array.from({ length: ROWS*CELLS }, () => []);
+    this.usedCells = [];
+    this.hitCarrier = { dmg: 0, heft: 1 }; this.sparkBudget = HIT_SPARKS;
     this.lanes = 1; this.heft = 1;
     // muzzle flash per lane (1 when it just fired) and the lane's offset from the squad centre, for the 3D view
     this.laneFlash = new Float32Array(LANES_MAX); this.laneX = new Float32Array(LANES_MAX);
@@ -218,6 +229,8 @@ export class FernRangersSession {
     this.onIce = false; this.forkSide = 0;
     this.hurtLog = []; // every loss with its cause, for the level audit
     this.syncSlots(true);
+    if (this.L.stops) this.convoy = new Convoy(this, WEAPONS);
+    if (this.L.rally) { this.rally = new Rally(); this.challenge = RALLY; }
     if (!this.preview) this.popup('GO!', 0, 1.6, '#ffffff', 1.25);
   }
 
@@ -239,6 +252,8 @@ export class FernRangersSession {
     if (this.slots.length > want) this.slots.length = want;
   }
 
+  get intermission() { return !!this.convoy?.workshop.open || this.rally?.phase === 'offer'; }
+
   // ── input ──
   cancelInput() {
     this.keys = { l: false, r: false }; this.keyDir = 0;
@@ -246,7 +261,7 @@ export class FernRangersSession {
   }
   pointer(type, x, y, e = {}) {
     const lay = this.layout;
-    if (!lay || this.result) { if (type === 'up') this.drag = null; return; }
+    if (!lay || this.result || this.intermission) { if (type === 'up') this.drag = null; return; }
     // the grenade button (bottom right) takes taps before steering does
     if (type === 'down' && this.grenadeButton && Math.hypot(x - this.grenadeButton.x, y - this.grenadeButton.y) < this.grenadeButton.r + 8) { this.throwGrenade(); return; }
     const ppu = lay.ppu || lay.k / CAM_C;
@@ -259,7 +274,15 @@ export class FernRangersSession {
     else if (type === 'move' && this.drag) this.tx = clamp(this.drag.tx0 + ((x - this.drag.x0) / ppu) * 1.15, -ROAD, ROAD);
     else if (type === 'up') this.drag = null;
   }
-  key(code, down) {
+  key(code, down, event) {
+    if(this.intermission)return false;
+    if (this.convoy && (code === 'KeyE' || code === 'KeyQ')) {
+      if (down && !event?.repeat) {
+        if (code === 'KeyE') this.convoy.ignite(this);
+        else this.convoy.focused = !this.convoy.focused;
+      }
+      return true;
+    }
     if (code === 'Space' || code === 'KeyG') { if (down) this.throwGrenade(); return true; }
     const left = code === 'ArrowLeft' || code === 'KeyA', right = code === 'ArrowRight' || code === 'KeyD';
     if (!left && !right) return false;
@@ -268,12 +291,22 @@ export class FernRangersSession {
     this.keyDir = (this.keys.r ? 1 : 0) - (this.keys.l ? 1 : 0);
     return true;
   }
-  hud() { return { progress: Math.min(1, this.pos / this.goal), score: this.score, label: 'Groschen' }; }
+  hud() {
+    if (this.rally && this.rally.phase !== 'run') return {
+      progress: this.rally.opened/8, score: this.result ? this.score : this.rally.preview, label:'Vaults · '+this.rally.opened+'/8',
+    };
+    return { progress: Math.min(1, this.pos / this.goal), score: this.score, label: 'Groschen' };
+  }
 
   // ── simulation ──
   update(dt) {
+    if(this.intermission)return;
     this.t += dt;
-    this.visualEvents = this.visualEvents.filter(event => this.t - event.time < 8);
+    // Emission order is chronological. Retain the same replay window without
+    // copying the entire history during a dense wave.
+    let expired = 0;
+    while (expired < this.visualEvents.length && this.t - this.visualEvents[expired].time >= 8) expired++;
+    if (expired) this.visualEvents.splice(0, expired);
     this.shake = Math.max(0, this.shake - dt * 3); this.flash = Math.max(0, this.flash - dt * 2.5);
     this.goodFlash = Math.max(0, this.goodFlash - dt * 2.5); this.countPop = Math.max(0, this.countPop - dt * 4);
     this.muzzle = Math.max(0, this.muzzle - dt * 10);
@@ -284,6 +317,7 @@ export class FernRangersSession {
     this.sparkBudget = HIT_SPARKS;
     if (this.result) return;
 
+    this.convoy?.advance(this);
     if (this.keyDir) this.tx = clamp(this.tx + this.keyDir * 8 * dt, -ROAD, ROAD);
     const lim = ROAD - Math.min(this.radius, ROAD) * 0.6;
     let lo = -lim, hi = lim;
@@ -306,11 +340,12 @@ export class FernRangersSession {
 
     // Boss fights hold the squad in place.
     const bossNear = this.boss && this.boss.alive && this.boss.d - this.pos < 24;
-    this.speed = lerp(this.speed, bossNear || (this.result && this.pos > this.goal + 12) ? 0 : this.L.speed, 1 - Math.exp(-dt * 3));
+    const atVault = this.rally && this.rally.phase !== 'run';
+    this.speed = lerp(this.speed, atVault || bossNear || (this.result && this.pos > this.goal + 12) ? 0 : this.L.speed, 1 - Math.exp(-dt * 3));
     this.pos += this.speed * dt;
 
     // bunch up while a hazard, a goo blob or a boss strike is close; spread out again after
-    let tight = this.goo.length > 0;
+    let tight = this.goo.length > 0 || !!(bossNear && this.convoy?.seals);
     if (!tight) for (const w of this.warnings) if (!w.done) { tight = true; break; }
     if (!tight) {
       for (const e of this.ents) {
@@ -332,13 +367,18 @@ export class FernRangersSession {
     this.updateGates(dt);
     this.updateEnemies(dt);
     this.updateHazards(dt);
+    this.convoy?.update(this, dt);
     this.fire(dt);
     this.updateBullets(dt);
     this.updateThrows(dt);
     this.checkContacts();
     // drop the dead in place (no new array every step)
     let j = 0;
-    for (let i = 0; i < this.ents.length; i++) { const e = this.ents[i]; if (e.alive || e.fade > 0) this.ents[j++] = e; }
+    for (let i = 0; i < this.ents.length; i++) {
+      const e = this.ents[i];
+      if (this.convoy && (e.kind === 'block' || e.kind === 'laser') && e.d < this.pos - 10) continue;
+      if (e.alive || e.fade > 0) this.ents[j++] = e;
+    }
     this.ents.length = j;
     this.peak = Math.max(this.peak, this.n);
 
@@ -347,6 +387,7 @@ export class FernRangersSession {
       this.popup('REVIVED!', 0, 2, '#86efac', 1.3); this.sound.play('upgrade'); this.goodFlash = 1;
     }
     if (this.n <= 0) this.lose(this.loseReason || 'The Commune automatons forced an emergency recall');
+    else if (this.rally) this.rally.update(this,dt);
     else if (this.pos >= this.goal && !(this.boss && this.boss.alive) && !this.foesAtHand()) this.win();
   }
   /** Aliens still fighting right in front of the squad: the level is not over until they are down or through. */
@@ -513,7 +554,7 @@ export class FernRangersSession {
   fire(dt) {
     const w = WEAPONS[this.weapon];
     if (this.n <= 0) return;
-    const dmgMul = this.buffs.double > 0 ? 2 : 1;
+    const dmgMul = (this.buffs.double > 0 ? 2 : 1) * (this.convoy?.boost > 0 ? 2 : 1);
     const rate = w.rate * this.rateMul;
     const volleys = Math.min(rate, VOLLEY_MAX);
     // lanes: one tracer per soldier up to LANES_MAX; `heft` = damage a tracer carries relative to one soldier's shot
@@ -526,7 +567,7 @@ export class FernRangersSession {
     const range = this.L.range || 34;
     const per = (w.dmg * this.n * dmgMul * (rate / volleys)) / lanes;
     // spread the lanes across the squad's width (the outermost soldiers fire too), a little jitter so it is no grid
-    const half = Math.min(this.radius * 0.85, ROAD), gap = lanes > 1 ? (2 * half) / (lanes - 1) : 0;
+    const half = Math.min(this.radius * 0.85, ROAD) * (1 - (this.convoy?.focus || 0) * .79), gap = lanes > 1 ? (2 * half) / (lanes - 1) : 0;
     const acc = this.laneAcc || (this.laneAcc = Float32Array.from({ length: LANES_MAX }, (_, i) => (i * 0.618034) % 1));
     for (let i = 0; i < lanes; i++) {
       acc[i] += dt * volleys;
@@ -553,19 +594,36 @@ export class FernRangersSession {
   updateBullets(dt) {
     const step = BULLET_SPEED * dt;
     const S = this.shots, grid = this.grid;
-    for (const c of grid) c.length = 0;
+    const used=this.usedCells;
+    for(const c of used)c.length=0;
+    used.length=0;
+    if(!S.n)return;
+    const deep=S.n>12;
     // Targets go into every grid cell their hit width touches. Waiting aliens can be shot too. Gates are not
     // targets: bullets fly through them and charge the ones that can be shot up on the way.
     const gates = this.gateList || (this.gateList = []);
     gates.length = 0;
     for (const e of this.ents) {
       if (!e.alive) continue;
-      if (e.kind === 'gate') { if (e.op === 'add' || e.op === 'rate') gates.push(e); continue; }
-      if (e.kind !== 'enemy' && e.kind !== 'barrel' && e.kind !== 'crate' && e.kind !== 'cage') continue;
+      if (e.kind === 'gate') {
+        if ((e.module || e.op === 'add' || e.op === 'rate') && e.d - this.pos < Math.max(this.L.range || 34, 34) + 3) gates.push(e);
+        continue;
+      }
+      if (e.kind !== 'enemy' && e.kind !== 'barrel' && e.kind !== 'crate' && e.kind !== 'cage' && !(e.kind === 'freight' && e.cost)) continue;
       const z = e.d - this.pos;
       if (z > 40 || z < -3) continue;
-      const r = (e.kind === 'enemy' ? e.r : 0.5) + 0.06;
-      for (let c = cellOf(e.x - r), c1 = cellOf(e.x + r); c <= c1; c++) grid[c].push(e);
+      const radius=e.r??.5, r=radius+.06;
+      // Surviving hits can push a machine back during this very volley.
+      // Its remaining health bounds that motion; a shield cannot push.
+      const recoil=e.kind==='enemy'&&e.type!=='boss'?(e.hp||0)*(e.type==='blorb'?.015:.06):0;
+      const lo=deep?rowOf(z-radius*.6-step-.00001):0;
+      const hi=deep?rowOf(z+radius*.6+recoil+.00001):0;
+      const left=cellOf(e.x-r),right=cellOf(e.x+r);
+      for(let row=lo;row<=hi;row+=CELLS)for(let k=row+left;k<=row+right;k++){
+        const cell=grid[k];
+        if(!cell.length)used.push(cell);
+        cell.push(e);
+      }
     }
     const hb = this.hitCarrier;
     for (let i = S.n - 1; i >= 0; i--) {
@@ -573,11 +631,14 @@ export class FernRangersSession {
       const d = prev + step;
       S.prev[i] = prev; S.d[i] = d; S.life[i] -= step;
       hb.dmg = S.dmg[i]; hb.heft = S.heft[i];
+      if (this.convoy?.active?.type === 'split') this.convoy.throughPrism(this, S, i, prev, d);
       for (const g of gates) if (g.alive && x >= g.x0 && x <= g.x1 && g.d >= prev && g.d <= d) this.hit(g, hb);
       let best = null, bestD = Infinity;
-      for (const e of grid[cellOf(x)]) {
+      const entries=grid[cellOf(x)+(deep?rowOf(prev-this.pos):0)];
+      for (let j=0;j<entries.length;j++) {
+        const e=entries[j];
         if (!e.alive) continue;
-        const r = e.kind === 'enemy' ? e.r : 0.5;
+        const r = e.r ?? .5;
         if (Math.abs(x - e.x) > r + 0.06) continue;
         if (e.d + r * 0.6 < prev || e.d - r * 0.6 > d) continue;
         if (e.d < bestD) { bestD = e.d; best = e; }
@@ -595,8 +656,15 @@ export class FernRangersSession {
 
   hit(e, b) {
     if (!e.alive) return;
+    if (e.kind === 'freight') { this.convoy.hit(this, e, b.dmg); return; }
     if (e.kind === 'gate') {
-      e.pulse = 1;
+      e.hitAt = this.t;
+      if (e.module && !e.forged) {
+        const w = WEAPONS[this.weapon];
+        const perRank = Math.max(2, this.n * w.rate * w.dmg * this.rateMul * 2.45);
+        e.forge = Math.min(1, (e.forge || 0) + b.dmg / perRank);
+        if (e.forge >= 1) { e.forged = true; this.sound.play('coin', 150); }
+      }
       if (e.op !== 'add' && e.op !== 'rate') return;
       e.shot += b.dmg;
       // Damage per +1 grows with the squad, so a gate climbs at about the same pace whatever its size (a ×2 gate
@@ -611,7 +679,15 @@ export class FernRangersSession {
     let dmg = b.dmg;
     if (e.kind === 'enemy') {
       if (e.frozen > 0) dmg *= 1.5;
+      if (e.type === 'boss' && this.convoy && e.coreOpen <= 0) {
+        for (const coil of this.convoy.shields) if (coil.alive) dmg *= .68;
+      }
       if (e.type === 'boss' && BOSSES[e.boss].core && !(e.coreOpen > 0)) dmg *= 0.3;
+      if (e.type === 'boss' && this.convoy?.seals) {
+        const floor = e.maxHp * this.convoy.seals / 3;
+        dmg = Math.min(dmg, e.hp - floor);
+        if (dmg <= 0) return;
+      }
       if (e.shield > 0) {
         // the shield plate soaks up bullets first
         e.shield -= dmg; e.flash = 0.06;
@@ -633,6 +709,7 @@ export class FernRangersSession {
     }
     if (e.hp > 0) return;
     e.alive = false; e.fade = 1; e.disabledAt = this.t;
+    this.convoy?.defeated(this, e);
     this.visual(e.type === 'boss' ? 'boss-escape' : e.type === 'blorb' ? 'hulk-disassembly' : e.kind === 'cage' ? 'cage-rescue' : e.kind === 'crate' ? 'case-open' : 'machine-disabled', { entity: e, x: e.x, d: e.d });
     if (e.kind === 'enemy') {
       const def = ENEMY[e.type];
@@ -698,6 +775,7 @@ export class FernRangersSession {
     }
     const tx = best ? best.x : this.px, td = best ? best.d : this.pos + 12;
     this.grenades--; this.grenadeCd = 1.2;
+    this.convoy?.outpost?.volley(this, tx, td);
     this.throws.push({ x0: this.px, d0: this.pos + 0.5, tx, td, t: 0, dur: 0.65 });
     this.sound.play('shot', 0);
     return true;
@@ -712,6 +790,7 @@ export class FernRangersSession {
 
   /** Lose soldiers unless the shield bubble is up; returns whether it hurt. */
   hurt(k, reason) {
+    if (this.convoy?.absorb(this)) return false;
     if (this.buffs.bubble > 0) { this.popup('BLOCKED', 0, 1.6, '#c4b5fd', 0.9); this.sound.play('good', 150); return false; }
     this.hurtLog.push({ reason, k: Math.min(k, this.n), d: Math.round(this.pos), t: +this.t.toFixed(2) });
     this.loseSoldiers(Math.min(k, this.n), reason);
@@ -729,7 +808,7 @@ export class FernRangersSession {
         const pair = this.ents.filter((o) => o.kind === 'gate' && o.group === e.group && o.alive);
         const taken = pair.find((o) => this.px >= o.x0 && this.px <= o.x1);
         for (const o of pair) { o.alive = false; o.fade = 1; }
-        if (taken) this.passGate(taken);
+        if (taken) { this.passGate(taken); this.convoy?.gate(this, taken); }
       } else if (e.kind === 'block') {
         if (e.hit || z > 0.3 || z < -0.6) continue;
         const overlap = Math.min(this.px + R * 0.8, e.x1) - Math.max(this.px - R * 0.8, e.x0);
@@ -846,6 +925,7 @@ export class FernRangersSession {
     const stars = this.n >= three ? 3 : this.n >= two ? 2 : 1;
     this.score += this.n * 20;
     this.result = { won: true, stars, score: this.score, soldiers: this.n, reason: `${this.n} Ranger${this.n === 1 ? '' : 's'} made it home (${two} for ★★, ${three} for ★★★).`, stats: { kills: this.kills, rangers: this.n } };
+    this.convoy?.summary(this);
     this.popup('VICTORY!', 0, 2.4, '#fde047', 1.4);
     const colors = ['#f43f5e', '#facc15', '#22c55e', '#3b82f6', '#a855f7'];
     for (let i = 0; i < 60; i++) {
@@ -917,7 +997,6 @@ export class FernRangersSession {
       this.projFn = view.gl.projectFn();
       this.layout = view.gl.layoutFor();
       g.save();
-      this.drawLabels(g);
       this.drawOverlay(g, view);
       return;
     }
@@ -1055,43 +1134,40 @@ export class FernRangersSession {
     } else quad(wv.x0, -2, wv.x1, 22, wv.kind === 'breath' ? `rgba(125,211,252,${a * 0.7})` : `rgba(239,68,68,${a * 0.6})`);
   }
 
-  /** Health numbers and crate labels (the 2D world draws them with the sprites). */
-  drawLabels(g) {
-    for (const e of this.ents) {
-      if (!e.alive) continue;
-      const z = e.d - this.pos;
-      if (z > VIEW_Z || z < -1) continue;
-      if (e.kind === 'enemy' && e.type !== 'boss' && z > 22) continue;
-      if (this.projFn && e.kind === 'gate') {
-        // Decision text belongs in the screen overlay: stable contrast and a
-        // minimum readable size, independent of tiny authored number plates.
-        const p = this.proj((e.x0 + e.x1) / 2, z - .18, 1.42);
-        const size = Math.round(Math.max(22, Math.min(56, p.s * .74)) * (1 + (e.pulse || 0) * .08));
-        const text = gateText(e);
-        g.font = `900 ${size}px Geist, Inter, system-ui, sans-serif`;
-        const width = g.measureText(text).width + size * .6;
-        g.fillStyle = gateGood(e) ? '#1f6fd6' : '#d23447';
-        roundRect(g, p.x - width / 2, p.y - size * .7, width, size * 1.4, size * .18); g.fill();
-        g.strokeStyle = '#fff'; g.lineWidth = Math.max(2, size * .09); g.stroke();
-        label(g, text, p.x, p.y, size, '#fff', 'rgba(0,0,0,.7)', 900);
-      } else if (e.kind === 'enemy' && (e.type === 'blorb' || e.type === 'boss' || e.shield > 0)) {
-        const top = this.proj(e.x, z, e.type === 'boss' ? BOSSES[e.boss].h + 0.9 : e.type === 'blorb' ? 2.25 : 1.75);
-        const txt = e.shield > 0 ? `${Math.ceil(e.shield)}⛨` : String(Math.ceil(e.hp));
-        label(g, txt, top.x, top.y, Math.round(Math.max(11, Math.min(26, top.s * (e.type === 'boss' ? 0.5 : 0.36)))), e.shield > 0 ? '#e2e8f0' : '#fff', 'rgba(0,0,0,.65)');
-      } else if (e.kind === 'barrel' || e.kind === 'crate' || e.kind === 'cage') {
-        const top = this.proj(e.x, z, e.kind === 'barrel' ? 1.25 : 1.4);
-        label(g, String(Math.ceil(e.hp)), top.x, top.y, Math.round(Math.max(11, Math.min(24, top.s * 0.34))), '#fff', 'rgba(0,0,0,.65)');
-        const sub = e.kind === 'crate' ? WEAPONS[e.weapon != null ? e.weapon : Math.min(this.weapon + 1, WEAPONS.length - 1)].name.toUpperCase() : e.kind === 'cage' ? `+${e.v} RANGERS` : null;
-        if (sub) label(g, sub, top.x, top.y - Math.max(14, top.s * 0.36), Math.round(Math.max(10, Math.min(18, top.s * 0.22))), e.kind === 'cage' ? '#86efac' : '#fde047', 'rgba(0,0,0,.7)');
-      } else if (e.kind === 'pickup' && z < 40) {
-        const top = this.proj(e.x, z, 1.3);
-        label(g, e.type === 'medkit' ? `+${e.v}` : PICKUPS[e.type].name, top.x, top.y, Math.round(Math.max(10, Math.min(18, top.s * 0.24))), PICKUPS[e.type].color, 'rgba(0,0,0,.7)');
+  /** Gate values and freight first, then health and optional rewards. */
+  drawLabels(g,view={w:g.canvas.width,h:g.canvas.height,gl:!!this.projFn}) {
+    const blocked=drawDecisions(g,this,view,gateText,gateGood);
+    if(this.convoy)drawConvoy(g,this,view,blocked);
+    if(!view.gl)return blocked; // canvas fallback drew its health with each sprite
+    const front=this.decisions?.[0]?.d??Infinity;
+    for(const e of this.ents){
+      if(!e.alive)continue;
+      const z=e.d-this.pos;
+      if(z>VIEW_Z || z< -1 || e.d>front+1.5)continue;
+      if(e.kind==='enemy' && e.type!=='boss' && z>22)continue;
+      if(e.kind==='enemy' && (e.type==='blorb'||e.type==='boss'||e.shield>0)){
+        const top=this.proj(e.x,z,e.type==='boss'?BOSSES[e.boss].h+.9:e.type==='blorb'?2.25:1.75);
+        const txt=e.shield>0?Math.ceil(e.shield)+'⛨':String(Math.ceil(e.hp));
+        roadCaption(g,blocked,view,top,txt,Math.round(clamp(top.s*(e.type==='boss'?.5:.36),11,26)),e.shield>0?'#e2e8f0':'#fff');
+      }else if(e.kind==='barrel'||e.kind==='crate'||e.kind==='cage'){
+        const top=this.proj(e.x,z,e.kind==='barrel'?1.25:1.4);
+        const sub=e.kind==='crate'?WEAPONS[e.weapon??Math.min(this.weapon+1,WEAPONS.length-1)].name.toUpperCase():
+          e.kind==='cage'?'+'+e.v+' RANGERS':null;
+        roadCaption(g,blocked,view,top,String(Math.ceil(e.hp)),Math.round(clamp(top.s*.34,11,24)),'#fff',
+          sub,Math.round(clamp(top.s*.22,10,18)),e.kind==='cage'?'#86efac':'#fde047');
+      }else if(e.kind==='pickup'&&z<40){
+        const top=this.proj(e.x,z,1.3);
+        roadCaption(g,blocked,view,top,e.type==='medkit'?'+'+e.v:PICKUPS[e.type].name,
+          Math.round(clamp(top.s*.24,10,18)),PICKUPS[e.type].color);
       }
     }
+    return blocked;
   }
 
   drawOverlay(g, view) {
     const { w, h } = view;
+    const obstacles=this.drawLabels(g,view);
+    let company;
     // squad count bubble
     if (this.n > 0 && !(this.result && !this.result.won)) {
       const height=this.projFn?LIVE_TROOP_HEIGHT.CAPTAIN_HAZEL+.22:1.2+this.radius*.5;
@@ -1099,31 +1175,24 @@ export class FernRangersSession {
       const sc = 1 + this.countPop * 0.35;
       const txt = String(this.n);
       const size = Math.round(Math.max(18, Math.min(30, top.s * 0.42)) * sc);
-      g.font = `800 ${size}px Geist, Inter, system-ui, sans-serif`;
-      const tw = g.measureText(txt).width + size * 0.9;
+      const tw = roadWidth(g,txt,size) + size * 0.9;
       if(anchor){
-        const obstacles=[];for(const e of this.ents){if(e.kind!=='gate'||!e.alive)continue;const z=e.d-this.pos;if(z< -1||z>64)continue;const p=this.proj((e.x0+e.x1)/2,z-.18,1.42),gs=Math.round(Math.max(18,Math.min(44,p.s*.62))*(1+(e.pulse||0)*.08));g.font=`900 ${gs}px Geist, Inter, system-ui, sans-serif`;const gw=g.measureText(gateText(e)).width+gs*.6;obstacles.push({left:p.x-gw/2,right:p.x+gw/2,top:p.y-gs*.7,bottom:p.y+gs*.7});
-          // Conservative projection of the delivered native gate bounds after
-          // RangerProps' .78 height scale. Keep the badge off its frame too.
-          const post=Math.min(.42,(e.x1-e.x0)*.14);for(const [x0,x1,y0,y1]of[[e.x0-.05,e.x0+post,0,2.73],[e.x1-post,e.x1+.05,0,2.73],[e.x0,e.x1,2.3,2.73]]){const frame=[];for(const x of[x0,x1])for(const d of[z-.67,z+.67])for(const h of[y0,y1])frame.push(this.proj(x,d,h));obstacles.push({left:Math.min(...frame.map(p=>p.x)),right:Math.max(...frame.map(p=>p.x)),top:Math.min(...frame.map(p=>p.y)),bottom:Math.max(...frame.map(p=>p.y))});}}
+        if (this.convoy) {
+          const compact = w < 620 || h < 470;
+          const mobile = w < 620 && h >= 395;
+          obstacles.push({ left: 0, right: mobile ? Math.min(364, w - 84) : compact ? 220 : 264,
+            top: h - (mobile ? 104 : 158), bottom: h - 40 });
+        }
         if(this.grenades>0&&!this.result)obstacles.push({left:w-86,right:w,top:h-98,bottom:h});
         if(this.revives>0||Object.values(this.buffs).some(t=>t>0))obstacles.push({left:0,right:w*.7,top:h-48,bottom:h});
         const badge=placeSquadBadge({x:top.x,bodyTop:anchor.bodyTop,bodyBounds:anchor.bodyBounds,width:tw,height:size*1.5,viewWidth:w,viewHeight:h,previous:this.strengthBadge,now:this.t,hudBottom:this.boss?.alive?138:72,obstacles});top.x=badge.x;top.y=badge.y;this.strengthBadge={...badge,width:tw,height:size*1.5,obstacles};
         if(badge.connector){g.save();g.lineCap='round';g.beginPath();g.moveTo(badge.connector.from.x,badge.connector.from.y);g.lineTo(badge.connector.to.x,badge.connector.to.y);g.strokeStyle='rgba(9,30,18,.75)';g.lineWidth=4;g.stroke();g.strokeStyle='#ecfff0';g.lineWidth=2;g.stroke();g.restore();}
       }
-      g.fillStyle = this.buffs.bubble > 0 ? '#7c3aed' : '#16a34a'; roundRect(g, top.x - tw / 2, top.y - size * 0.75, tw, size * 1.5, size * 0.75); g.fill();
-      g.strokeStyle = '#fff'; g.lineWidth = 2; g.stroke();
-      label(g, txt, top.x, top.y + 1, size, '#fff', 'rgba(0,0,0,.25)');
+      companyBadge(g,top.x,top.y,tw,size,this.buffs.bubble>0,txt);
+      company={x:top.x,y:top.y,left:top.x-tw/2,right:top.x+tw/2,
+        top:top.y-size*.75,bottom:top.y+size*.75+3,body:anchor?.bodyBounds};
     }
-    for (const p of this.popups) {
-      const z = p.squad ? p.z : p.d - this.pos;
-      const pp = this.proj(p.squad ? this.px : p.x, z, p.h);
-      const age = 1 - p.life / p.max;
-      const sc = age < 0.15 ? 0.6 + age / 0.15 * 0.5 : 1.1 - Math.min(0.1, (age - 0.15));
-      g.globalAlpha = Math.min(1, p.life * 3);
-      label(g, p.text, pp.x, pp.y, Math.round(26 * p.size * sc), p.color, 'rgba(0,0,0,.6)', 900);
-    }
-    g.globalAlpha = 1;
+    roadCalls(g,this,view,obstacles,company);
     g.restore();
 
     // boss bar
@@ -1132,7 +1201,15 @@ export class FernRangersSession {
       const bw = Math.min(w - 48, 320), bx = (w - bw) / 2, by = 112;
       g.fillStyle = 'rgba(0,0,0,.55)'; roundRect(g, bx - 3, by - 3, bw + 6, 20, 8); g.fill();
       g.fillStyle = B.core && this.boss.coreOpen > 0 ? '#f472b6' : '#ef4444'; roundRect(g, bx, by, Math.max(0, bw * this.boss.hp / this.boss.maxHp), 14, 6); g.fill();
-      label(g, B.core && this.boss.coreOpen > 0 ? `${B.name} · CORE OPEN!` : B.name, w / 2, by + 7, 12, '#fff', 'rgba(0,0,0,.7)');
+      const locks=this.convoy?.seals;
+      if(locks){
+        g.fillStyle='#147999'; roundRect(g,bx,by,bw*locks/3,14,6);g.fill();
+        g.fillStyle='#b8fcff';
+        for(let i=1;i<=locks;i++)g.fillRect(bx+i*bw/3-1,by-2,2,18);
+      }
+      const state=locks ? (locks===2?' · 2 SHIELDS':' · 1 SHIELD') :
+        this.boss.coreOpen>0&&(B.core||this.convoy)?' · CORE OPEN!':'';
+      label(g, B.name+state, w / 2, by + 7, 12, '#fff', 'rgba(0,0,0,.7)');
     }
     // active items (bottom left) and the grenade button (bottom right)
     let bx = 14;
@@ -1140,8 +1217,7 @@ export class FernRangersSession {
     for (const [k, name] of chips) {
       if (!(this.buffs[k] > 0)) continue;
       const txt = `${name} ${Math.ceil(this.buffs[k])}s`;
-      g.font = '700 12px Geist, Inter, system-ui, sans-serif';
-      const tw = g.measureText(txt).width + 16;
+      const tw = roadWidth(g,txt,12,700) + 16;
       g.fillStyle = 'rgba(9,9,11,.6)'; roundRect(g, bx, h - 40, tw, 24, 12); g.fill();
       label(g, txt, bx + tw / 2, h - 28, 12, PICKUPS[k === 'freeze' ? 'freeze' : k].color, 'rgba(0,0,0,0)');
       bx += tw + 6;
@@ -1208,7 +1284,9 @@ export class FernRangersSession {
     const fade = e.alive ? 1 : Math.max(0, e.fade);
     if (fade <= 0) return;
     g.globalAlpha = fade;
-    if (e.kind === 'gate') this.drawGate(g, e, z);
+    if (e.kind === 'gate') {
+      this.drawGate(g, e, z);
+    }
     else if (e.kind === 'enemy') this.drawEnemy(g, e, z);
     else if (e.kind === 'barrel') this.drawBarrel(g, e, z);
     else if (e.kind === 'crate' || e.kind === 'cage') this.drawCrate(g, e, z);
@@ -1222,7 +1300,7 @@ export class FernRangersSession {
     const p0 = this.proj(e.x0 + 0.08, z), p1 = this.proj(e.x1 - 0.08, z);
     const t0 = this.proj(e.x0 + 0.08, z, H), t1 = this.proj(e.x1 - 0.08, z, H);
     const good = gateGood(e);
-    const pulse = e.pulse > 0 ? (e.pulse -= 0.08, e.pulse) : 0;
+    const pulse = Math.max(0, 1 - (this.t - (e.hitAt ?? -1)) * 6);
     const base = good ? (e.op === 'rate' ? '34, 211, 238' : '59, 130, 246') : '239, 68, 68';
     g.fillStyle = `rgba(${base}, ${0.42 + pulse * 0.25})`;
     g.fillRect(t0.x, t0.y, p1.x - p0.x, p0.y - t0.y);
@@ -1231,10 +1309,6 @@ export class FernRangersSession {
     g.fillStyle = good ? '#1d4ed8' : '#b91c1c';
     const pw = Math.max(3, p0.s * 0.12);
     g.fillRect(p0.x - pw / 2, t0.y, pw, p0.y - t0.y); g.fillRect(p1.x - pw / 2, t1.y, pw, p1.y - t1.y);
-    const mid = this.proj((e.x0 + e.x1) / 2, z, H * 0.55);
-    const size = Math.max(10, mid.s * (e.op === 'rate' ? 0.48 : 0.62)) * (1 + pulse * 0.25);
-    label(g, gateText(e), mid.x, mid.y, Math.round(size), '#fff', 'rgba(0,0,0,.45)', 900);
-    if (e.op === 'rate') label(g, 'FIRE RATE', mid.x, mid.y - size * 0.85, Math.round(size * 0.4), '#fff', 'rgba(0,0,0,.45)');
   }
 
   drawEnemy(g, e, z) {
@@ -1310,15 +1384,29 @@ export class FernRangersSession {
   }
 }
 
+// Keep the generator and its physics replays independent of the convoy legs.
+export const PATROLS = LEVELS.map(convoyRoute);
+
 export const fernRangers = {
   id: 'fern-rangers',
   title: 'Fern Rangers',
   tagline: 'Lead the Legion. Protect the mines. Bring everyone home.',
-  howTo: 'Drag (touch), move the mouse or hold ← → / A D to steer. Shoot red gates to raise their number. Space throws a grenade. Esc pauses, R restarts.',
-  levels: [...LEVELS, ...STURMBASTION_LEVELS],
+  howTo: 'Drag (touch), move the mouse or hold ← → / A D to steer. Shoot red gates to raise their number. Q focuses fire, E triggers Boost and Space throws a grenade. C opens the workshop, T enters the outpost. Esc pauses, R restarts.',
+  levels: [...PATROLS, ...STURMBASTION_LEVELS],
+  mountTools: mountConvoy,
   createProgress: createRangersProgress,
+  challenge: RALLY,
+  keepsake(i,record) {
+    if (i>=PATROLS.length) return;
+    const earned = !!record?.pennants?.[i];
+    return {earned, unit:'pennants', text:earned?'Gold pennant':'Outpost · T'};
+  },
   hero: 'CAPTAIN_HAZEL',
   art: new URL('../../games-assets/covers/cover-fern-rangers.webp', import.meta.url).href,
-  create: (i, env) => i < LEVELS.length ? new FernRangersSession(i, env) : new SturmbastionSession(i - LEVELS.length, env),
+  create: (i, env) => i < LEVELS.length
+    ? new FernRangersSession(i, { ...env, level: env?.challenge ? RUNS[Math.floor(i/11)] : env?.level ?? PATROLS[i] })
+    : new SturmbastionSession(i - LEVELS.length, env),
+  warmStart: true,
+  renderOnStep: true,
   view3d: () => import('./fern-rangers-3d.js'),
 };

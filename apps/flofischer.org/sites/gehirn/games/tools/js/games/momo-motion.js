@@ -14,3 +14,40 @@ export function castClip(slot){return slot==='wrench'?'Attack_Sweep':slot==='min
 // Upper-body casts keep planted and travelling paws on their base contact cycle.
 export const castTrack=name=>! /^(?:root|pelvis|hips|fore_|hind_|leg_|upperleg|lowerleg|foot|toes)/i.test(name.split('.')[0]);
 export const FREED_RECOIL=.28,FREED_BREAK=.65,FREED_ESCAPE=1.6;
+
+/** A dash, ward or safe interval after a guardian also grants iframes.
+ * Only real damage carries recoil, regardless of how long protection lasts. */
+export function impactPose(s) {
+  return Math.min(1,Math.max(0,((s.hurtFlash || 0)-.25)/.75));
+}
+export function guardRadius(seconds) {
+  return .8+.35*(1-Math.min(1,Math.max(seconds,0)/.45));
+}
+
+/** The player may share screen space with a taller enemy. Bring the
+ * visible body and its ink forward by one shoulder, only in depth. This
+ * preserves the perspective scale and the character's internal depth.
+ * The separate shadow draw and all world-space positions are unchanged. */
+export function heroDepth(root, marker=false) {
+  const materials=new Set();
+  root.traverse(o=>{
+    if(o.isMesh)for(const m of Array.isArray(o.material)?o.material:[o.material])materials.add(m);
+  });
+  for(const m of materials) {
+    if(m.userData.heroDepth)continue;
+    const compile=m.onBeforeCompile,key=m.customProgramCacheKey();
+    m.userData.heroDepth=true;
+    const mark=marker&&!m.transparent;
+    m.onBeforeCompile=function(shader,renderer) {
+      compile.call(this,shader,renderer);
+      shader.vertexShader=shader.vertexShader.replace('#include <project_vertex>',`
+        #include <project_vertex>
+        gl_Position.z+=projectionMatrix[3][2]*.74/max(1.,gl_Position.w-.74);
+      `);
+      if(mark)shader.fragmentShader=shader.fragmentShader.replace('#include <dithering_fragment>',
+        '#include <dithering_fragment>\n gl_FragColor.a=0.;');
+    };
+    m.customProgramCacheKey=()=>key+(mark?'-front-marked':'-front');
+    m.needsUpdate=true;
+  }
+}

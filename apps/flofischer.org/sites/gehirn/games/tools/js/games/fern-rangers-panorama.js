@@ -9,6 +9,7 @@
  */
 import { THREE } from './three-kit.js';
 import { skyMaterial } from './world/sky.js';
+import { landmarks } from './fern-rangers-landmarks.js';
 import { loadModel } from './models.js';
 const WORLD = [
   { // Fernhaven Meadows: sunny morning, rolling green hills, cottages, a windmill, ivy and flowers
@@ -53,13 +54,11 @@ const PAN_FS = `
 varying vec2 vUv; uniform sampler2D tPan;
 void main(){
   gl_FragColor = vec4(texture2D(tPan, vUv).rgb, 1.);
-  #include <tonemapping_fragment>
-  #include <colorspace_fragment>
 }`;
 
 export class RangerPanorama {
   constructor() {
-    this.mat = new THREE.ShaderMaterial({ vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }', fragmentShader: PAN_FS, uniforms: { tPan: { value: null } }, depthWrite: false, fog: false });
+    this.mat = new THREE.ShaderMaterial({ vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }', fragmentShader: PAN_FS, toneMapped: false, uniforms: { tPan: { value: null } }, depthWrite: false, fog: false });
     this.mesh = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), this.mat);
     this.mesh.frustumCulled = false; this.mesh.renderOrder = 50; this.mesh.visible = false;
     this.margin = 1.3; this.dist = 420;
@@ -72,12 +71,14 @@ export class RangerPanorama {
     const PROPS = Object.fromEntries(await Promise.all([...new Set([...W.trees,...W.small,...W.houses,W.landmark])].map(async id=>[id,await (id.startsWith('old:')?loadModel(id.slice(4),'lo'):library.model(id,'lo'))])));
     const nativeHeight = name => Math.max(.1, ...PROPS[name].map(part=>{part.geometry.computeBoundingBox();return part.geometry.boundingBox.max.y;}));
     const scene = (this.scene = new THREE.Scene());
+    scene.background = new THREE.Color(W.sky.horizon).multiplyScalar(dark ? .5 : 1);
     scene.fog = new THREE.Fog(new THREE.Color(fog).multiplyScalar(dark ? 0.55 : 1), 120, 760);
     const L = light || { sun: 0xfff1d6, sky: 0xd6ecff, ground: 0x4f6e2c, intensity: 2.6, ambient: 1.2 };
     const hemi = new THREE.HemisphereLight(L.sky, L.ground, L.ambient * (dark ? 0.6 : 1));
     const sun = new THREE.DirectionalLight(L.sun, L.intensity * (dark ? 0.5 : 1)); sun.position.set(-300, 400, 200);
     scene.add(hemi, sun);
     this.sky = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), skyMaterial(W.sky, world, dark ? 1 : 0));
+    this.sky.material.defines.DISPLAY_SKY = 1;
     this.sky.renderOrder = -10; scene.add(this.sky);
     // terrain: flat near the road's end, hills rising behind
     const hAt = (x, z) => {
@@ -124,6 +125,7 @@ export class RangerPanorama {
       }
       for (const [name, list] of Object.entries(out)) scene.add(modelInstances(PROPS[name], list, { tints: tints[name] }));
     };
+    landmarks(scene,world,hAt);
     put(W.trees, low ? 40 : 220, -620, -150, 700, [4, 9], 30);
     put(W.small, low ? 10 : 60, -320, -120, 300, [1.2, 2.4], 25);
     if (W.houses.length) put(W.houses, low ? 3 : 10, -520, -170, 520, [5, 8], 40);
@@ -134,7 +136,7 @@ export class RangerPanorama {
     if (world === 3 && PROPS.UFO) scene.add(modelInstances(PROPS.UFO, [mtx([90, 150, -560], [0.15, 0.4, -0.05], 60)], { fog: false }));
     if (world !== 3 && !low) {
       const cb = new Batch();
-      for (let k = 0; k < 10; k++) { const s = 18 + rand() * 26; cb.add(cloud(rand, 6, new THREE.Color(W.sky.shade).toArray()), mtx([(rand() * 2 - 1) * 700, 70 + rand() * 120, -500 - rand() * 200], [0, 0, 0], [s * 1.7, s * 0.7, s])); }
+      for (let k = 0; k < 10; k++) { const s = 6 + rand() * 15; cb.add(cloud(rand, 6, new THREE.Color(W.sky.shade).toArray()), mtx([(rand() * 2 - 1) * 700, 40 + rand() * 53, -500 - rand() * 200], [0, 0, 0], [s * 1.7, s * 0.7, s])); }
       const m = cb.mesh({ roughness: 1 }); m.material.emissive = new THREE.Color(W.sky.cloud).multiplyScalar(0.35);
       scene.add(m);
     }
@@ -146,7 +148,13 @@ export class RangerPanorama {
     const w = Math.min(4096, Math.round(size.x * this.margin)), h = Math.min(4096, size.y);
     if (!this.target || this.target.width !== w || this.target.height !== h) {
       this.target?.dispose();
-      this.target = new THREE.WebGLRenderTarget(w, h, { type: THREE.HalfFloatType, generateMipmaps: false });
+      // Project the sky, mountains and clouds into display RGB once.
+      // r170's XR flag keeps the renderer's display transform when drawing
+      // offscreen. The route itself only samples four bytes per texel.
+      this.target = new THREE.WebGLRenderTarget(w, h, {
+        colorSpace: THREE.SRGBColorSpace, internalFormat: 'RGBA8', generateMipmaps: false,
+      });
+      this.target.isXRRenderTarget = true;
     }
     return this.target;
   }
@@ -155,15 +163,26 @@ export class RangerPanorama {
   bake(renderer, camera) {
     this.targetFor(renderer);
     const h = this.target.height;
-    const cam = camera.clone(); cam.aspect = camera.aspect * this.margin; cam.far = 2000; cam.updateProjectionMatrix();
-    const tanH = Math.tan((cam.fov * Math.PI) / 360), D = 700, vh = 2 * D * tanH, vw = vh * cam.aspect;
-    this.sky.position.copy(cam.position).add(new THREE.Vector3(0, 0, -D).applyQuaternion(cam.quaternion));
-    this.sky.quaternion.copy(cam.quaternion); this.sky.scale.set(vw * 1.02, vh * 1.02, 1);
-    this.sky.material.uniforms.aspect.value = vw / vh; this.sky.material.uniforms.res.value = h;
+    const cam = camera.clone();
+    const guard=1.065;
+    cam.aspect = camera.aspect * this.margin / guard;
+    cam.fov = 360/Math.PI*Math.atan(Math.tan(camera.fov*Math.PI/360)*guard);
+    cam.far = 2000; cam.updateProjectionMatrix();
+    const tanH = Math.tan((cam.fov * Math.PI) / 360), D = 970, vh = 2 * D * tanH, vw = vh * cam.aspect;
+    // The squad occupies the lower part of the frame. Put the painted sky
+    // above the actual horizon so that the sun and clouds clear the hills.
+    const bottom=Math.max(.31,.5+Math.tan(-cam.rotation.x)/(2*tanH)-.155);
+    const skyHeight=1.015-bottom;
+    this.sky.position.copy(cam.position).add(new THREE.Vector3(0,(bottom+skyHeight*.5-.5)*vh,-D).applyQuaternion(cam.quaternion));
+    this.sky.quaternion.copy(cam.quaternion); this.sky.scale.set(vw * 1.02, vh * skyHeight, 1);
+    this.sky.material.uniforms.aspect.value = vw / (vh*skyHeight);
+    this.sky.material.uniforms.res.value = h*skyHeight;
     const prev = renderer.getRenderTarget();
-    renderer.setRenderTarget(this.target); renderer.clear(true, true, true);
-    renderer.render(this.scene, cam);
-    renderer.setRenderTarget(prev);
+    try {
+      renderer.setRenderTarget(this.target);
+      renderer.clear(true, true, true);
+      renderer.render(this.scene, cam);
+    } finally { renderer.setRenderTarget(prev); }
     // the plane: same view, at `dist` in front of the camera
     const dv = 2 * this.dist * tanH;
     this.mesh.position.copy(cam.position).add(new THREE.Vector3(0, 0, -this.dist).applyQuaternion(cam.quaternion));

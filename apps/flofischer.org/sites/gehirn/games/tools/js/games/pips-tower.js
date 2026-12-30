@@ -21,7 +21,14 @@
  */
 import { clamp, label, roundRect } from './core.js';
 import { LEVELS } from './pips-tower-levels.js';
-import { upgradeLevel } from './profile.js';
+import { game, save, upgradeLevel } from './profile.js';
+import { KEYWAYS } from './pips-keyways.js';
+import { Keyway } from './pips-keyway.js';
+import { drawLock, mountKeyway } from './pips-keyway-view.js';
+import { CLOCKWORK } from './pips-clockwork-levels.js';
+import { cardFraming, Winding, CARD_PAR } from './pips-winding.js';
+import { ClockDrive } from './pips-clockwork-drive.js';
+import { drawClockwork, mountClockwork, CLOCK_HELP } from './pips-clockwork-view.js';
 
 export const BOARD_W = 360, BOARD_H = 640;
 const PR = 5;            // particle radius
@@ -47,9 +54,9 @@ const FRICTION = { water: 0.02, lava: 0.08, gem: 0.1, stone: 0.4, sand: 0.55, go
 const MASS = { water: 1.6, lava: 1, gem: 3, stone: 2.2, sand: 2.6, goo: 1.3, gas: 0.25 };
 // Fluid pressure (double density relaxation, Clavet et al. 2005) makes water, lava, goo and gas level out instead of piling.
 export const FLUID = { h: 16, rho0: 0.9, k: 40, kNear: 80 };
-const FLUIDS = new Set(['water', 'lava', 'goo', 'gas']);
+const isFluid = t => t === 'water' || t === 'lava' || t === 'goo' || t === 'gas';
 const DEADLY = { lava: 'lava', goo: 'goo', gas: 'gas' };
-const NEIGHBOURS = new Array(48).fill(null), NEIGHBOUR_Q = new Float64Array(48), NEIGHBOUR_X = new Float64Array(48), NEIGHBOUR_Y = new Float64Array(48);
+const NEIGHBOURS = new Int32Array(48), NEIGHBOUR_Q = new Float64Array(48), NEIGHBOUR_D = new Float64Array(48);
 // material pairs that react (looked up without building strings in the hot loop)
 const PAIRS = {};
 for (const a of ['water', 'lava', 'stone', 'sand', 'goo', 'gas', 'gem']) {
@@ -88,7 +95,7 @@ const ease = (q) => q * q * (3 - 2 * q);
 export class PipsTowerSession {
   constructor(levelIndex, env = {}) {
     this.index = levelIndex;
-    const L = (this.L = LEVELS[levelIndex]);
+    const L = (this.L = env.vault ?? LEVELS[levelIndex]);
     this.world = L.world ?? 0;
     this.settlementSeconds = L.boss ? 3.2 : 1.2;
     this.sound = env.sound || { play() {} };
@@ -276,7 +283,7 @@ export class PipsTowerSession {
     if (this.plates.length) this.weighPlates(dt);
     if (this.walking) this.planWalk();
     const h = dt / SUB;
-    for (let s = 0; s < SUB; s++) this.substep(h);
+    for (let s = 0; s < SUB; s++) this.substep(h, s === 0 || this.grid?.changed);
     for (const ic of this.ice) if (ic.alive && ic.melt) this.meltIce(ic);
     if (this.smothering) this.spreadSmother();
     this.updateFx(dt);
@@ -319,8 +326,10 @@ export class PipsTowerSession {
     return hit;
   }
 
-  substep(h) {
-    const segs = (this.segs = this.segments());
+  substep(h, refresh = true) {
+    // All three passes share geometry, except when a blast or key opens a passage.
+    if (refresh) this.segs = this.segments();
+    const segs = this.segs;
     const parts = this.parts;
     // Position-based: predict, resolve contacts as position corrections, then derive velocities from the motion.
     // That keeps resting piles still (no jitter) and stable at three substeps.
@@ -336,11 +345,18 @@ export class PipsTowerSession {
       p.x += p.vx * h; p.y += p.vy * h;
     }
     const grid = this.buildGrid(parts);
+    if (refresh || !grid.contact) this.indexSegments(segs, grid);
     for (let iter = 0; iter < 2; iter++) this.solvePairs(parts, grid);
     this.relax(parts, grid, h);
-    for (const p of parts) {
-      if (p.fixed || p.dead) continue;
-      this.pushOut(p, PR, segs);
+    // Keep corrected coordinates in spatial order through both contact
+    // sweeps and the pressure sweep. Commit once before hitting the walls.
+    const { slot, xs, ys } = grid;
+    for (let i=0;i<parts.length;i++) {
+      const p=parts[i];
+      if (p.dead) continue;
+      p.x = xs[slot[i]]; p.y = ys[slot[i]];
+      if (p.fixed) continue;
+      this.pushOut(p, segs, grid.contact);
       if (p.y > BOARD_H + 40 || p.y < -60 || p.x < -40 || p.x > BOARD_W + 40) p.dead = true;
     }
     if (this.portals.length) this.teleportParts();
@@ -355,8 +371,10 @@ export class PipsTowerSession {
         const tx = -p.cny, ty = p.cnx, vt = p.vx * tx + p.vy * ty, f = FRICTION[p.t];
         p.vx -= vt * tx * f; p.vy -= vt * ty * f;
       }
-      const sp = Math.hypot(p.vx, p.vy);
-      if (sp > 900) { p.vx *= 900 / sp; p.vy *= 900 / sp; }
+      if (p.vx * p.vx + p.vy * p.vy > 900 * 900 - 1e-8) {
+        const sp = Math.hypot(p.vx, p.vy);
+        if (sp > 900) { p.vx *= 900 / sp; p.vy *= 900 / sp; }
+      }
     }
     // bodies
     const hero = this.hero;
@@ -400,20 +418,33 @@ export class PipsTowerSession {
   buildGrid(parts) {
     const n = parts.length;
     if (!this.grid || this.grid.cellOf.length < n) {
-      this.grid = { start: new Int32Array(GW * GH + 1), items: new Int32Array(n + 64), cellOf: new Int32Array(n + 64) };
+      this.grid = {
+        start: new Int32Array(GW * GH + 1), items: new Int32Array(n + 64), cellOf: new Int32Array(n + 64),
+        // The inverse index and doubles follow spatial order. The contact
+        // and pressure loops can reject a candidate without chasing its JS
+        // object. Every correction moves its entry in place.
+        mobility: new Uint8Array(n + 64),
+        slot: new Int32Array(n + 64), xs: new Float64Array(n + 64), ys: new Float64Array(n + 64),
+      };
     }
-    const { start, items, cellOf } = this.grid;
+    const { start, items, cellOf, slot, xs, ys } = this.grid;
     start.fill(0);
     for (let i = 0; i < n; i++) {
       const p = parts[i];
-      if (p.dead) { cellOf[i] = -1; continue; }
+      if (p.dead) { cellOf[i] = slot[i] = -1; continue; }
       const c = cellY(p.y) * GW + cellX(p.x);
       cellOf[i] = c; start[c + 1]++;
     }
     for (let c = 0; c < GW * GH; c++) start[c + 1] += start[c];
-    const fill = this.gridFill || (this.gridFill = new Int32Array(GW * GH));
-    fill.set(start.subarray(0, GW * GH));
-    for (let i = 0; i < n; i++) { const c = cellOf[i]; if (c >= 0) items[fill[c]++] = i; }
+    const fill = this.gridFill || (this.gridFill = new Int32Array(start.length));
+    fill.set(start);
+    for (let i = 0; i < n; i++) {
+      const c = cellOf[i];
+      if (c < 0) continue;
+      const k = fill[c]++;
+      items[k] = i; slot[i] = k;
+      xs[k] = parts[i].x; ys[k] = parts[i].y;
+    }
     this.gridN = n;
     return this.grid;
   }
@@ -434,56 +465,123 @@ export class PipsTowerSession {
 
   solvePairs(parts, grid) {
     const min = PR * 2, min2 = min * min;
-    const { start, items } = grid;
+    const { start, items, slot, xs, ys } = grid;
     const n = this.gridN;
     for (let i = 0; i < n; i++) {
       const a = parts[i];
       if (a.dead) continue;
-      const cx = cellX(a.x), cy = cellY(a.y);
-      for (let gy = Math.max(0, cy - 1); gy <= Math.min(GH - 1, cy + 1); gy++) {
-        const row = gy * GW;
-        for (let k = start[row + Math.max(0, cx - 1)], end = start[row + Math.min(GW - 1, cx + 1) + 1]; k < end; k++) {
+      const here = slot[i];
+      let ax = xs[here], ay = ys[here];
+      const cx = cellX(ax), cy = cellY(ay);
+      const left = Math.max(0, cx-1), right = Math.min(GW, cx+2);
+      const last = Math.min(GH-1,cy+1) * GW;
+      rows: for (let row = Math.max(0,cy-1)*GW; row <= last; row += GW) {
+        for (let k = start[row+left], end = start[row+right]; k < end; k++) {
           const j = items[k];
           if (j <= i) continue;
-          const b = parts[j];
-          if (b.dead || a.dead) continue;
-          const dx = b.x - a.x, dy = b.y - a.y, d2 = dx * dx + dy * dy;
+          const dx = xs[k] - ax, dy = ys[k] - ay, d2 = dx * dx + dy * dy;
           if (d2 >= min2) continue;
-          if ((a.t !== b.t || a.t === 'stone') && this.react(a, b)) continue;
+          const b = parts[j];
+          if (b.dead) continue;
+          const same = a.t === b.t;
+          if (same && a.t === 'stone') {
+            // Wetness propagates even across two fixed grains. No reaction
+            // needs a world position (or spawns an effect) in this case.
+            if (a.wetBy || b.wetBy) this.soak(a,b);
+          } else if (!same && PAIRS[a.t][b.t]) {
+            // Reaction effects and consumed particles need their exact
+            // contact point, including corrections made earlier this pass.
+            a.x=ax; a.y=ay; b.x=xs[k]; b.y=ys[k];
+            if (this.react(a, b)) {
+              if (a.dead) break rows;
+              continue;
+            }
+          }
           if (a.fixed && b.fixed) continue;
-          // Fresh stone is porous: water and lava seep through it, so a crust cannot seal lava away from water.
-          const porous = (a.t === 'stone' && FLUIDS.has(b.t)) || (b.t === 'stone' && FLUIDS.has(a.t));
+          // Same-material contacts are by far the most common in a pool.
+          // Their mass ratio is exactly 1:1, including between crust grains.
+          const porous = !same && ((a.t === 'stone' && isFluid(b.t)) || (b.t === 'stone' && isFluid(a.t)));
           const reach = porous ? PR : min;
           if (porous && d2 >= reach * reach) continue;
-          // fresh crust grains packed as tightly as the fluid was ease apart instead of popping out
-          const d = Math.sqrt(d2) || 0.01, nx = dx / d, ny = dy / d, over = a.t === 'stone' && b.t === 'stone' ? Math.min(reach - d, 0.8) : reach - d;
-          const wa = a.fixed ? 0 : b.fixed ? 1 : MASS[b.t] / (MASS[a.t] + MASS[b.t]), wb = 1 - wa;
-          a.x -= nx * over * wa; a.y -= ny * over * wa; b.x += nx * over * wb; b.y += ny * over * wb;
+          const d = Math.sqrt(d2) || 0.01;
+          const over = same && a.t === 'stone' ? Math.min(reach - d, .8) : reach - d;
+          const nx = dx / d, ny = dy / d;
+          if (same && !a.fixed && !b.fixed && a.t !== 'sand') {
+            const u=nx*over*.5, v=ny*over*.5;
+            ax-=u;ay-=v;xs[k]+=u;ys[k]+=v;
+            continue;
+          }
+          const wa = a.fixed ? 0 : b.fixed ? 1 : same ? 0.5 : MASS[b.t] / (MASS[a.t] + MASS[b.t]), wb = 1 - wa;
+          ax -= nx * over * wa; ay -= ny * over * wa;
+          let bx = xs[k] + nx * over * wb, by = ys[k] + ny * over * wb;
           if (a.t === 'sand' && b.t === 'sand') {
             // grain friction: damp the sideways slip of touching grains so sand piles up in slopes
-            const rx = (a.x - a.px) - (b.x - b.px), ry = (a.y - a.py) - (b.y - b.py);
+            const rx = (ax - a.px) - (bx - b.px), ry = (ay - a.py) - (by - b.py);
             const slip = (rx * -ny + ry * nx) * 0.22;
-            a.x -= -ny * slip; a.y -= nx * slip; b.x += -ny * slip; b.y += nx * slip;
+            ax -= -ny * slip; ay -= nx * slip; bx += -ny * slip; by += nx * slip;
           }
+          xs[k] = bx; ys[k] = by;
         }
+      }
+      xs[here] = ax; ys[here] = ay;
+    }
+  }
+
+  /** One bit per board segment. Only the cells touched by its capsule can hit
+   * a grain. A second 32-bit page is possible for larger custom vaults. */
+  indexSegments(segs, grid) {
+    const words = Math.max(1, Math.ceil(segs.length / 32));
+    let cache = grid.contact;
+    if (cache?.words !== words) cache = grid.contact = {
+      words, mask: new Uint32Array(GW * GH * words), bounds: new Int32Array(words * 32 * 4), count: -1,
+    };
+    const { bounds, mask } = cache;
+    let dirty = cache.count !== segs.length;
+    grid.changed = false;
+    cache.count = segs.length;
+    for (let i = 0; i < segs.length; i++) {
+      const sg = segs[i], k = i * 4, reach = sg.r + PR;
+      const x0 = cellX(Math.min(sg.ax, sg.bx) - reach), x1 = cellX(Math.max(sg.ax, sg.bx) + reach);
+      const y0 = cellY(Math.min(sg.ay, sg.by) - reach), y1 = cellY(Math.max(sg.ay, sg.by) + reach);
+      if (bounds[k] === x0 && bounds[k + 1] === y0 && bounds[k + 2] === x1 && bounds[k + 3] === y1) continue;
+      dirty = true;
+      bounds[k] = x0; bounds[k + 1] = y0; bounds[k + 2] = x1; bounds[k + 3] = y1;
+    }
+    if (!dirty) return;
+    mask.fill(0);
+    for (let i = 0; i < segs.length; i++) {
+      const k = i * 4, bit = 1 << (i & 31), offset = (i >>> 5) * GW * GH;
+      for (let y = bounds[k + 1]; y <= bounds[k + 3]; y++) {
+        const row = offset + y * GW;
+        for (let x = bounds[k]; x <= bounds[k + 2]; x++) mask[row + x] |= bit;
       }
     }
   }
 
-  /** Particle vs walls and pins, as a position correction; remembers the contact normal for friction. */
-  pushOut(o, rad, segs) {
-    for (const sg of segs) {
-      const minx = Math.min(sg.ax, sg.bx) - sg.r - rad, maxx = Math.max(sg.ax, sg.bx) + sg.r + rad;
-      if (o.x < minx || o.x > maxx) continue;
-      const miny = Math.min(sg.ay, sg.by) - sg.r - rad, maxy = Math.max(sg.ay, sg.by) + sg.r + rad;
-      if (o.y < miny || o.y > maxy) continue;
-      const [dx, dy] = segDist(o.x, o.y, sg.ax, sg.ay, sg.bx, sg.by);
-      const d = Math.hypot(dx, dy), min = sg.r + rad;
-      if (d >= min) continue;
-      if (sg.kind === 'ice' && o.t === 'lava') { if (++sg.heat >= 3) sg.melt = true; o.t = 'stone'; o.vx *= 0.2; o.vy *= 0.2; this.steam(o.x, o.y); }
-      const nx = d > 1e-6 ? dx / d : 0, ny = d > 1e-6 ? dy / d : -1;
-      o.x += nx * (min - d); o.y += ny * (min - d);
-      o.cn = 1; o.cnx = nx; o.cny = ny;
+  /** Traverse in authored order. Re-query after a correction, as the new
+   * position can touch a later segment that was outside the original cell. */
+  pushOut(o, segs, { mask, words }) {
+    let cell = cellY(o.y) * GW + cellX(o.x);
+    for (let page = 0; page < words; page++) {
+      const offset = page * GW * GH;
+      let hits = mask[cell + offset];
+      while (hits) {
+        const bit = hits & -hits;
+        hits &= hits - 1;
+        const sg = segs[page * 32 + 31 - Math.clz32(bit)];
+        const sx = sg.bx - sg.ax, sy = sg.by - sg.ay, min = sg.r + PR;
+        const t = clamp(((o.x - sg.ax) * sx + (o.y - sg.ay) * sy) / (sx * sx + sy * sy || 1), 0, 1);
+        const dx = o.x - (sg.ax + sx * t), dy = o.y - (sg.ay + sy * t);
+        if (dx * dx + dy * dy > min * min + 1e-9) continue;
+        const d = Math.hypot(dx, dy);
+        if (d >= min) continue;
+        if (sg.kind === 'ice' && o.t === 'lava') { if (++sg.heat >= 3) sg.melt = true; o.t = 'stone'; o.vx *= 0.2; o.vy *= 0.2; this.steam(o.x, o.y); }
+        const nx = d > 1e-6 ? dx / d : 0, ny = d > 1e-6 ? dy / d : -1;
+        o.x += nx * (min - d); o.y += ny * (min - d);
+        o.cn = 1; o.cnx = nx; o.cny = ny;
+        const next = cellY(o.y) * GW + cellX(o.x);
+        if (cell !== next) { cell = next; hits = mask[cell + offset] & -(bit + bit); }
+      }
     }
   }
 
@@ -491,39 +589,64 @@ export class PipsTowerSession {
   relax(parts, grid, h) {
     const { h: H, rho0, k, kNear } = FLUID;
     const scale = h * h * 3600 * 0.25; // 1 at 60 Hz with one substep; each side of a pair moves half
-    const nb = NEIGHBOURS, nq = NEIGHBOUR_Q, nx = NEIGHBOUR_X, ny = NEIGHBOUR_Y;
-    const { start, items } = grid;
+    const nb = NEIGHBOURS, nq = NEIGHBOUR_Q, nd = NEIGHBOUR_D;
+    const { start, items, slot, xs, ys, mobility } = grid;
+    // Mixed contacts can change even a third particle (a soaked crust).
+    // Only classify once they finish. Pressure never changes a material,
+    // so the entire neighbourhood search can stay in packed arrays.
+    const liveCount=start[start.length-1];
+    let wet=false;
+    for(let k=0;k<liveCount;k++) {
+      const p=parts[items[k]];
+      const type=p.dead ? 0 : !isFluid(p.t) ? 1 : p.fixed ? 2 : 3;
+      mobility[k]=type;
+      if(type>1)wet=true;
+    }
+    if(!wet)return;
+    const h2 = H*H;
     for (let i = 0; i < this.gridN; i++) {
-      const a = parts[i];
-      if (a.dead || !FLUIDS.has(a.t)) continue;
-      const cx = cellX(a.x), cy = cellY(a.y);
+      const here=slot[i];
+      if (here<0 || mobility[here]<2) continue;
+      const x=xs[here], y=ys[here], cx=cellX(x), cy=cellY(y);
+      const left = Math.max(0,cx-1), right = Math.min(GW,cx+2);
+      const last = Math.min(GH-1,cy+1)*GW;
       let count = 0, rho = 0, rhoN = 0;
-      for (let gy = Math.max(0, cy - 1); gy <= Math.min(GH - 1, cy + 1); gy++) {
-        const row = gy * GW;
-        for (let kk = start[row + Math.max(0, cx - 1)], end = start[row + Math.min(GW - 1, cx + 1) + 1]; kk < end; kk++) {
-          const j = items[kk];
-          if (j === i || count >= nb.length) continue;
-          const b = parts[j];
-          if (b.dead) continue;
-          const dx = b.x - a.x, dy = b.y - a.y, d2 = dx * dx + dy * dy;
-          if (d2 >= H * H || d2 < 1e-6) continue;
+      rows: for (let row = Math.max(0,cy-1)*GW; row <= last; row += GW) {
+        for (let kk = start[row+left], end = start[row+right]; kk < end; kk++) {
+          const dx = xs[kk] - x, dy = ys[kk] - y, d2 = dx * dx + dy * dy;
+          // The particle itself also lies below this lower bound.
+          if (d2 >= h2 || d2 < 1e-6 || !mobility[kk]) continue;
           const d = Math.sqrt(d2), q = 1 - d / H;
           rho += q * q; rhoN += q * q * q;
-          nb[count] = b; nq[count] = q; nx[count] = dx / d; ny[count] = dy / d; count++;
+          nb[count] = kk; nq[count] = q; nd[count] = d;
+          if (++count === nb.length) break rows;
         }
       }
       const P = k * (rho - rho0), PN = kNear * rhoN;
+      if (P + PN <= 0) continue;
       let ax = 0, ay = 0;
       for (let n = 0; n < count; n++) {
         const q = nq[n], D = (P * q + PN * q * q) * scale;
         if (D <= 0) continue;
-        const b = nb[n];
-        if (FLUIDS.has(b.t) && !b.fixed) { b.x += nx[n] * D; b.y += ny[n] * D; }
-        ax -= nx[n] * D; ay -= ny[n] * D;
+        // Each neighbour occurs once. Normalize only the contacts
+        // carrying positive pressure, immediately before moving them.
+        const kk = nb[n];
+        const dx = (xs[kk]-x) / nd[n] * D, dy = (ys[kk]-y) / nd[n] * D;
+        if (mobility[kk] === 3) {
+          xs[kk] += dx; ys[kk] += dy;
+        }
+        ax -= dx; ay -= dy;
       }
-      a.x += ax; a.y += ay;
-      nb.fill(null, 0, count);
+      xs[here] = x + ax;
+      ys[here] = y + ay;
     }
+  }
+
+  soak(a,b) {
+    const wa = a.wetBy && !a.wetBy.dead && a.wetBy.t === 'water';
+    const wb = b.wetBy && !b.wetBy.dead && b.wetBy.t === 'water';
+    if (wa && !wb) b.wetBy = a.wetBy;
+    else if (wb && !wa) a.wetBy = b.wetBy;
   }
 
   /** Material reactions; returns true when the pair no longer needs separating. */
@@ -587,12 +710,7 @@ export class PipsTowerSession {
         this.sound.play('sizzle', 200);
         return true;
       }
-      case 'stonestone': {
-        // wetness soaks through a thick crust
-        const wa = a.wetBy && !a.wetBy.dead && a.wetBy.t === 'water', wb = b.wetBy && !b.wetBy.dead && b.wetBy.t === 'water';
-        if (wa && !wb) b.wetBy = a.wetBy; else if (wb && !wa) a.wetBy = b.wetBy;
-        return false;
-      }
+      case 'stonestone': this.soak(a,b); return false;
       default: return false;
     }
   }
@@ -744,6 +862,7 @@ export class PipsTowerSession {
       const [dx, dy] = segDist(k.x, k.y, g.ax, g.ay, g.bx, g.by);
       if (Math.hypot(dx, dy) > g.r + k.r + 3) continue;
       g.alive = false; k.alive = false;
+      if (this.grid) this.grid.changed = true;
       this.sound.play('upgrade');
       this.popups.push({ text: 'CLICK!', x: (g.ax + g.bx) / 2, y: Math.min(g.ay, g.by) - 14, life: 0.9, max: 0.9, color: '#fde047' });
       this.burst((g.ax + g.bx) / 2, (g.ay + g.by) / 2, ['#facc15', '#fef08a'], 16, 160);
@@ -794,6 +913,7 @@ export class PipsTowerSession {
       const [dx, dy] = segDist(bomb.x, bomb.y, w.ax, w.ay, w.bx, w.by);
       if (Math.hypot(dx, dy) >= R) continue;
       if (w.kind === 'ice') { this.meltIce(w); continue; }
+      if (this.grid) this.grid.changed = true;
       w.alive = false; this.burst((w.ax + w.bx) / 2, (w.ay + w.by) / 2, ['#92400e', '#b45309'], 18, 240);
     }
     for (const p of this.parts) {
@@ -1017,12 +1137,13 @@ export class PipsTowerSession {
   drawOverlay(g, view, labels) {
     if ((view.keyboard || this.hintControl >= 0) && labels) {
       for (const pin of this.pins) {
-        if (pin.state !== 'in') continue;
+        if (pin.state !== 'in' || (this.lock && this.lock.plan.pin === pin.i && !this.lock.open)) continue;
         const [, , bx, by] = this.pinSeg(pin);
         label(g, String(pin.i + 1), bx + pin.dx * 12, by + pin.dy * 12 + 0.5, 10, '#422006', 'rgba(255,255,255,.75)', 800);
       }
       for (const lv of this.levers) if (lv.state === 'in') label(g, String(lv.i + 1), lv.at[0], lv.at[1] - (lv.kind === 'flap' ? 16 : 22), 10, '#422006', 'rgba(255,255,255,.75)', 800);
     }
+    if (this.lock) drawLock(g, this, view);
     // plates: how much of the weight they need already rests on them
     for (const pl of this.plates) {
       const w = pl.x1 - pl.x0, q = Math.min(1, pl.load / pl.need), y = pl.y - 2.5; // a gauge in the floor under the plate
@@ -1051,10 +1172,13 @@ export class PipsTowerSession {
       return;
     }
     const { w, h } = view;
-    // The top 56 px belong to the HUD; the board (roof included) fits below it.
-    const top = 56, avail = h - top - 4;
-    const s = Math.min(w / BOARD_W, avail / (BOARD_H - 6));
-    const ox = (w - BOARD_W * s) / 2, oy = top + Math.max(0, (avail - BOARD_H * s) / 2) - 6 * s;
+    const short=w>=510 && h<=515 && w/h>=1.43;
+    const top=short?0:56, avail=h-top-4;
+    const focus=short&&this.clock;
+    const card=this.clock&&cardFraming(w,h);
+    const s = card?card.scale:Math.min(w/BOARD_W,avail/(focus?522:BOARD_H-6));
+    const ox = (w-BOARD_W*s)/2;
+    const oy = card?h/2+card.offset-280*s:focus?h/2-277*s:top+Math.max(0,(avail-BOARD_H*s)/2)-6*s;
     this.layout = { s, ox, oy };
     const pal = PALETTE2D[this.world] || PALETTE2D[0];
     const sky = g.createLinearGradient(0, 0, 0, h);
@@ -1250,6 +1374,166 @@ const PALETTE2D = [
   { sky: ['#4c1d95', '#fb923c'], ground: '#292524', inside: '#4a3d3c', wall: ['#1c1917', '#57534e'], roof: '#7f1d1d' },
 ];
 
+/** The campaign adds Biscuit's locks and reversible attempts to the pin
+ * simulation. Keep the rewind stack out of the fluid grid and the save code. */
+export class TowerAdventure extends PipsTowerSession {
+  constructor(index, env = {}) {
+    super(index, env);
+    this.past = [];
+    this.rewinds = 0;
+    this.lock = new Keyway(KEYWAYS[index], game('pips-tower').keyways?.[index]);
+    if (index === 2 && !this.lock.open) this.hint = 'Tap the brass lock to send Biscuit inside. Cool the lava before dropping the gold.';
+  }
+  get intermission() { return this.lock.active; }
+  get boneCount() {return Object.values(game('pips-tower').keyways || {}).filter(v=>v?.full).length;}
+  enterLock() {
+    if (this.preview || this.pending || this.hero.dead || this.result) return false;
+    this.hover = -1;
+    this.lock.enter();
+    this.sound.play('click');
+    return true;
+  }
+  slide(dir) {
+    if (!this.intermission || !this.lock.move(dir)) return false;
+    if (this.lock.won) {
+      const vaults = game('pips-tower').keyways ||= {};
+      vaults[this.index] = this.lock.record;
+      save();
+      this.sound.play('upgrade');
+    } else this.sound.play(this.lock.state.mask !== this.lock.history.at(-1).mask ? 'coin' : 'pin');
+    return true;
+  }
+  update(dt) { if (!this.intermission) super.update(dt); }
+  pull(i) {
+    if (this.intermission || this.result || this.pending?.lose || this.controls[i]?.state !== 'in') return false;
+    if (i === this.lock.plan.pin && !this.lock.open) {
+      this.enterLock();
+      return false;
+    }
+    const { sound, layout, L, lock, past, grid, gridFill, rewinds, puzzleHintUsed, ...snapshot } = this;
+    // Clone the graph once so pins, controls and segment references stay shared.
+    past.push(structuredClone(snapshot));
+    if (past.length > 16) past.shift();
+    return super.pull(i);
+  }
+  rewind() {
+    if (!this.past.length || this.intermission || this.result?.won) return false;
+    this.smothering = false;
+    Object.assign(this, this.past.pop());
+    // Plate weights must query the restored grains before their next substep.
+    this.grid = null;
+    this.hover = this.hintControl = -1;
+    this.rewinds++;
+    this.sound.play('click');
+    return true;
+  }
+  win() {
+    super.win();
+    const record = this.lock.record;
+    if (record) this.result.reason += ' Biscuit’s best route took ' + record.best + ' moves.' +
+      (record.full ? ' Bone recovered in ' + record.full + '.' : '');
+  }
+}
+
+/** A second course uses the same vault, puppets and rewind controls. The
+ * transport is clocked, so thinking time never changes the solution. */
+export class ClockworkSession extends PipsTowerSession {
+  constructor(index,env={}) {
+    super(index,{...env,vault:CLOCKWORK[index]});
+    this.clock=new ClockDrive(this.L.clockwork);
+    this.roll=new Winding(this.clock,index,game('pips-clockwork').cards?.[index]);
+    this.past=[];this.rewinds=0;
+    this.totalGems=this.need=this.clock.stones.length;
+    this.settlementSeconds=1;
+  }
+  get sleeping() {return !this.pending&&!this.result&&!this.clock.film&&this.clock.idle>1.3;}
+  get score() {return 100*this.collected+(this.collected===this.need?500+Math.max(0,500-40*(this.pulled-this.clock.par)):0);}
+  hud() {return {progress:this.collected/this.need,score:this.pulled,label:'Moves · par '+this.clock.par};}
+  get puzzleHintAvailable() {return super.puzzleHintAvailable&&!this.pending;}
+  takePuzzleHint() {
+    if(!this.puzzleHintAvailable)return null;
+    if(!this.clock.film)this.puzzleHintUsed=true;
+    return this.clock.hint();
+  }
+  pull(key) {
+    if(this.roll.writing)return this.roll.press(this,String(key+1));
+    if(this.roll.active)return false;
+    return this.clock.turn(this,key);
+  }
+  key(code,down,e) {
+    if(!/^(?:Digit|Numpad)[1-4]$/.test(code))return false;
+    if(down&&!e?.repeat)this.pull(Number(code.at(-1))-1);
+    return true;
+  }
+  pointer(type,x,y) {
+    if(this.result||this.pending)return;
+    const key=this.clock.keyAt(...this.toBoard(x,y));
+    if(type==='down')this.pull(key);
+    if(type==='move')this.highlight(key);
+  }
+  highlight(key) {
+    if(this.clock.hot===key)return;
+    this.clock.hot=key;
+    this.clock.idle=Math.min(.99,this.clock.idle);
+  }
+  rewind() {
+    if(this.roll.writing)return this.roll.press(this,'undo');
+    if(this.roll.active)return this.roll.recall(this);
+    if(!this.past.length||this.result?.won)return false;
+    this.clock.reset(this.past.pop());
+    this.pulled--;
+    this.afterRewind();
+    return true;
+  }
+  afterRewind() {
+    this.result=this.pending=null;
+    this.shake=this.flash=0;
+    this.fx.length=0;
+    this.rewinds++;
+    this.collected=this.clock.count;
+    this.sound.play('click');
+  }
+  update(dt) {
+    this.t+=dt;
+    this.shake=Math.max(0,this.shake-dt*3);
+    if(this.fx.length)this.updateFx(dt);
+    if(this.result)return;
+    if(this.pending) {
+      this.pending.t-=dt;
+      if(this.pending.t<=0)this.result={won:false,stars:0,score:this.score,reason:this.pending.reason+' Undo to try that turn again.'};
+      return;
+    }
+    this.clock.update(this,dt);
+  }
+  win() {
+    this.hero.mood='happy';
+    const extra=this.pulled-this.clock.par;
+    const gold=this.roll.gold;
+    let message=extra<=0?'A shortest route!':'Try '+this.clock.par+' for all three stars.';
+    if(gold) {
+      if(!this.preview) {
+        const cards=game('pips-clockwork').cards??={};
+        cards[this.index]=this.roll.code;
+        save();
+        message='Brass winding key earned! '+this.roll.target+' notches · '+Object.keys(cards).length+'/44 keys.';
+      }
+    }
+    this.result={won:true,stars:extra<=0||gold?3:extra<=3?2:1,score:this.score,
+      reason:this.need+' sockets filled in '+this.pulled+' turns. '+message};
+    this.sound.play('good');
+    this.burst(this.hero.x,this.hero.y-50,['#ff9673','#7fffd7','#ffcf4b'],46,175);
+  }
+  drawOverlay(g,view) {drawClockwork(g,this,view);}
+}
+
+function mountTowerTools(stage,api) {
+  const vault=mountKeyway(stage,api), drive=mountClockwork(stage,api);
+  return {
+    sync(s) {vault.sync(s?.clock?null:s);drive.sync(s?.clock?s:null);},
+    key(e) {return api.session()?.clock?drive.key(e):vault.key(e);},
+  };
+}
+
 export const pipsTower = {
   id: 'pips-tower',
   title: 'Pip’s Tower',
@@ -1259,6 +1543,18 @@ export const pipsTower = {
   companion: 'BISCUIT_GLEAMPUP',
   levels: LEVELS,
   art: new URL('../../games-assets/covers/cover-pips-tower.webp', import.meta.url).href,
-  create: (i, env) => new PipsTowerSession(i, env),
+  cups: [
+    {id:'pips-tower',name:'Vaults',levels:LEVELS},
+    {id:'pips-clockwork',name:'Clockwork',levels:CLOCKWORK,help:CLOCK_HELP,nextLabel:'Enter Clockwork',
+      keepsake(i,record) {
+        const earned=!!record?.cards?.[i];
+        return {earned,text:earned?'Brass key':'Key · '+CARD_PAR[i]+' notches'};
+      },
+    },
+  ],
+  mountTools: mountTowerTools,
+  create: (i, env) => env?.cup==='pips-clockwork' ? new ClockworkSession(i,env) : new TowerAdventure(i, env),
+  warmStart: true,
+  renderOnStep: true,
   view3d: () => import('./pips-tower-3d.js'),
 };

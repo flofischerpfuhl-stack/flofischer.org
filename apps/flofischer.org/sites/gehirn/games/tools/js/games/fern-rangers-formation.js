@@ -36,7 +36,7 @@ function baseFormation(s) {
  const count=Math.min(90,s.n),key=count;if(formationCache.has(key))return formationCache.get(key);
  const ids=representativeIndices(count),half=Math.min(1.15,s.fullRadius),k=Math.min(1.15,s.fullRadius)/s.fullRadius,kz=.6+.4*k;
  const backLimit=Math.max(s.fullRadius,...Array.from({length:Math.min(count,90)},(_,i)=>-s.slotTarget(i).z*kz))+.4;
- const out=[],marginX=.022,marginD=.035,step=.025;
+ const out=[],row=[],marginX=.022,marginD=.035,step=.025;
  const make=(i,cx,front)=>{
   const id=troopId(i),p=TROOP_PROFILES[id],size=troopScale(id);
   const width=(p.max[0]-p.min[0])*size+2*marginX,depth=(p.max[2]-p.min[2])*size+2*marginD;
@@ -51,9 +51,32 @@ function baseFormation(s) {
  for(const i of ids) {
   if(i===17)continue;
   const shape=make(i,0,.5),preferred=count>1&&count<=4&&i===0?-half+shape.width/2:Math.max(-half+.25,Math.min(half-.25,s.slotTarget(i).x*.55));
-  const xs=[];for(let x=-half+(shape.core.right-shape.core.left)/2;x<=half-(shape.core.right-shape.core.left)/2+.00001;x+=step)xs.push(x);xs.sort((a,b)=>Math.abs(a-preferred)-Math.abs(b-preferred));
-  let found=null;
-  for(let front=.5;front-shape.depth>=-backLimit-.00001&&!found;front-=step)for(const cx of xs){const a=make(i,cx,front);if(out.every(b=>a.core.right<=b.core.left+.000001||b.core.right<=a.core.left+.000001||a.core.front<=b.core.back+.000001||b.core.front<=a.core.back+.000001)){found=a;break;}}
+  const width=shape.core.right,depth=shape.depth;
+  const frontPad=(depth-depth*.50)/2;
+  const xs=[];
+  for(let x=-half+width;x<=half-width+.00001;x+=step)xs.push(x);
+  xs.sort((a,b)=>Math.abs(a-preferred)-Math.abs(b-preferred));
+  // Once a row is full, adding another overlapping body cannot free a
+  // column. Try again only when a blocking body has dropped out of the
+  // row. Preserve the exact grid rounding and stable preference order.
+  let found=null,next=Infinity;
+  for(let front=.5;front-depth>=-backLimit-.00001;front-=step){
+    const top=front-frontPad,bottom=front-(depth-frontPad);
+    if(top>next)continue;
+    row.length=0;next=-Infinity;
+    for(const b of out){
+      if(top<=b.core.back+.000001||b.core.front<=bottom+.000001)continue;
+      row.push(b.core);
+      next=Math.max(next,b.core.back+.000001);
+    }
+    column:for(const x of xs){
+      const left=x-width,right=x+width;
+      for(const b of row)if(right>b.left+.000001&&b.right>left+.000001)continue column;
+      found=make(i,x,front);
+      break;
+    }
+    if(found)break;
+  }
   if(!found)throw new Error('Rangers representative footprint cannot fit '+count+'/'+i);
   out.push(found);
  }
@@ -67,13 +90,24 @@ export async function warmCampaignFormations(s,{pause=null,budget=6}={}){
   if(pause&&performance.now()-sliceStart>budget){await pause();sliceStart=performance.now();}
  }
 }
-export function campaignFormation(s) {
+export function campaignFormation(s,reuse=[]) {
  const squeeze=Math.max(s.squeeze||0,s.formationSqueeze||0),radius=s.fullRadius+(Math.min(s.fullRadius,1.15)-s.fullRadius)*squeeze;
- const base=baseFormation(s),frontLimit=Math.max(.5,Math.min(radius*.75-.12,Math.max(...s.slots.map(p=>p.z)))),shift=frontLimit-.5,half=Math.min(radius,3-Math.abs(s.px)),spread=Math.max(0,half-base.half);
- return base.places.map(a=>{
+ let front=-Infinity;
+ for (const p of s.slots) if(p.z>front)front=p.z;
+ const base=baseFormation(s),frontLimit=Math.max(.5,Math.min(radius*.75-.12,front)),shift=frontLimit-.5,half=Math.min(radius,3-Math.abs(s.px)),spread=Math.max(0,half-base.half);
+ let n=0;
+ for(const a of base.places) {
   const x=a.cx+a.cx/base.half*spread,offset=x-a.cx;
-  return {i:a.i,id:a.id,x:x+(a.p.min[0]+a.p.max[0])/2*a.size,z:-a.d-shift,size:a.size,left:a.left+offset,right:a.right+offset,front:a.front+shift,back:a.back+shift,core:{left:a.core.left+offset,right:a.core.right+offset,front:a.core.front+shift,back:a.core.back+shift}};
- });
+  const p=reuse[n]??={core:{}};
+  p.i=a.i;p.id=a.id;p.x=x+(a.p.min[0]+a.p.max[0])/2*a.size;p.z=-a.d-shift;p.size=a.size;
+  p.left=a.left+offset;p.right=a.right+offset;p.front=a.front+shift;p.back=a.back+shift;
+  p.core.left=a.core.left+offset;p.core.right=a.core.right+offset;
+  p.core.front=a.core.front+shift;p.core.back=a.core.back+shift;
+  p.mx=p.my=p.mz=undefined;
+  n++;
+ }
+ reuse.length=n;
+ return reuse;
 }
 export function nearestMuzzle(places,x) {
  let best=null,score=Infinity;
@@ -82,11 +116,14 @@ export function nearestMuzzle(places,x) {
 }
 /** The head stays exactly on the simulated trajectory. Only the first short
  * beam tail connects it to its real posed muzzle. No range/timing translation. */
-export function shotSegment(x,d,muzzle,heft=1,turret=false) {
- const head={x,y:turret?.78:.42,z:-d},tail={x,y:head.y,z:-d+.8*Math.min(2.4,1+Math.log2(Math.max(1,heft))*.3)};
- if(muzzle&&!turret&&d<-muzzle.mz-.025)return {head,tail,visible:false};
+export function shotSegment(x,d,muzzle,heft=1,turret=false,out={head:{},tail:{}}) {
+ const {head,tail}=out;
+ head.x=tail.x=x;head.y=tail.y=turret?.78:.42;head.z=-d;
+ tail.z=-d+.8*Math.min(2.4,1+Math.log2(Math.max(1,heft))*.3);
+ out.visible=!(muzzle&&!turret&&d<-muzzle.mz-.025);
+ if(!out.visible)return out;
  if(muzzle&&!turret&&Math.abs(x-muzzle.mx)<.28&&d<Math.max(2.5,-muzzle.mz+1.2)){tail.x=muzzle.mx;tail.y=muzzle.my;tail.z=muzzle.mz;const length=Math.hypot(head.x-tail.x,head.y-tail.y,head.z-tail.z);if(length>1.4){const k=1.4/length;tail.x=head.x+(tail.x-head.x)*k;tail.y=head.y+(tail.y-head.y)*k;tail.z=head.z+(tail.z-head.z)*k;}}
- return {head,tail,visible:true};
+ return out;
 }
 /** Keep strength attached to its company. Bodies, native gates and HUD are
  * exclusion rectangles in CSS pixels; nearby sides/below precede distant escape. */

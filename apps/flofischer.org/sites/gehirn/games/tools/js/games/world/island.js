@@ -1,5 +1,5 @@
 /**
- * Floating islands for the overworld, built like the flofischer.org diorama: one dense top surface with noise hills,
+ * Floating islands for the overworld, built like the example.invalid diorama: one dense top surface with noise hills,
  * colours and ambient occlusion painted into vertex colours, a layered rock underside that tapers into lobes and a
  * tip with roots or icicles hanging from it, a pond whose stream runs over the rim as a waterfall (lava on the Ember
  * Isles, ice on Frostpeak), wind-blown grass and flowers, the world's sculpted props and landmark, and a few small

@@ -1,7 +1,15 @@
 /** Bounce Brigade: authored remote-controlled toys on a Concordia tournament tabletop. */
 import { THREE, studioEnvironment, applyIbl, createRenderer, texture, mat, addLights, Particles, LOW_GPU, compileReady } from './three-kit.js';
+import { screw, pad, pitPaint, ventPaint, haloPaint } from './tanks-foundry.js';
+import { printCourt, printRailShadow, blockTrim } from './tanks-marquetry.js';
+import { copySurface, surfaceQuad, surfaceTarget } from './still-surface.js';
+import { EdgePass, contourValue } from './edge-pass.js';
+import { CrowdInk } from './crowd-ink.js';
+import { FieldKit } from './field-kit.js';
+import { paintTricks } from './tanks-trickshot-3d.js';
 import { RoundedBoxGeometry } from '../../vendor/three-0.170.0/RoundedBoxGeometry.js';
 import { BounceArt, ToyInstances, requiredToys } from './tanks-art.js';
+import { paintToy } from './tanks-paint.js';
 import { TabletopWorld, TABLETOP_FOLIAGE } from './tanks-tabletop.js';
 import { createShading, shadeFromUrl } from './cel-shading.js';
 import { SMAAPass } from '../../vendor/three-0.170.0/postprocessing/SMAAPass.js';
@@ -74,66 +82,127 @@ class Decals {
     this.mesh.setMatrixAt(this.n, this._m); this.mesh.setColorAt(this.n, this._c.set(color));
     this.alpha.array[this.n] = alpha; this.n++;
   }
-  end() { const m = this.mesh; m.count = this.n; m.instanceMatrix.needsUpdate = true; m.instanceColor.needsUpdate = true; this.alpha.needsUpdate = true; }
+  end() {
+    const m = this.mesh;
+    m.count = this.n;
+    m.visible = this.n > 0;
+    if (this.n) for (const attr of [m.instanceMatrix,m.instanceColor,this.alpha]) {
+      attr.clearUpdateRanges(); attr.addUpdateRange(0,this.n*attr.itemSize); attr.needsUpdate = true;
+    }
+  }
 }
 
-/** Full-resolution SMAA replaces the old low-DPR hardware MSAA path.
- * This display-colour target uses r170's XR-target output contract: the scene
- * receives the same per-material ACES/sRGB output as the default framebuffer.
- * In particular, toneMapped:false toy effects and custom shaders stay intact.
- * r170 stores this XR-style target in RGBA8: display-encoded samples go
- * straight through SMAA, with no second tone map or sRGB encoding.
- * No XR session, renderer size, pixel ratio, geometry or shadow policy changes.
+class TableScenery extends THREE.Group {
+  updateMatrixWorld(force) {
+    if (this.visible) super.updateMatrixWorld(force);
+  }
+}
+
+/**
+ * The rails, grandstand, wall tops, table and floor do not move. Keep their
+ * exact per-pixel camera depth so a rocket still vanishes behind a block.
+ * SMAA runs once on this material-rich layer, including the little pennants.
+ * Only live geometry needs another edge pass. The table marks alpha zero.
  */
-class BouncePostAA {
-  constructor(){
-    this.mode='SMAA 1x Medium / Three 0.170.0 / display-colour';
-    this.meta={passes:['per-material ACES + sRGB scene','SMAA edges','SMAA weights','SMAA display-colour blend'],toneMapping:'per-material ACESFilmicToneMapping',colorSpace:'SRGBColorSpace',exposure:'renderer.toneMappingExposure',fullResolution:true};
-    this.mainColorTarget=new THREE.WebGLRenderTarget(1,1,{type:THREE.UnsignedByteType,depthBuffer:true,samples:0,colorSpace:THREE.SRGBColorSpace});
-    this.mainColorTarget.isXRRenderTarget=true;
-    this.smaaPass=new SMAAPass(1,1);this.smaaPass.renderToScreen=true;
-    const blend=this.smaaPass.materialBlend;
-    blend.toneMapped=false;blend.depthTest=false;blend.depthWrite=false;
-    this.lookupReady=Promise.all([this.smaaPass.areaTexture,this.smaaPass.searchTexture].map(texture=>new Promise((resolve,reject)=>{
-      const image=texture.image,done=()=>{texture.needsUpdate=true;resolve();};
-      if(image.complete&&image.naturalWidth)done();else{image.addEventListener('load',done,{once:true});image.addEventListener('error',()=>reject(Error('Bounce SMAA lookup image failed')),{once:true});}
-    })));
-    this.size=new THREE.Vector2();
+class TableLayer {
+  constructor(aa) {
+    this.size = new THREE.Vector2();
+    this.back = new TableScenery();
+    this.back.name = 'Tourney scenery';
+    this.dirty = true;
+    this.target = surfaceTarget();
+    if (aa) {
+      this.smaa = new SMAAPass(1,1);
+      this.smaa.renderToScreen = false;
+      const blend = this.smaa.materialBlend;
+      blend.toneMapped = blend.depthTest = blend.depthWrite = false;
+      blend.fragmentShader=blend.fragmentShader.replace(/}\s*$/, 'gl_FragColor.a=0.;\n}');
+      this.resolved = new THREE.WebGLRenderTarget(1,1,{depthBuffer:false});
+      this.ready = Promise.all([this.smaa.areaTexture,this.smaa.searchTexture].map(t=>new Promise((resolve,reject)=>{
+        const image=t.image,done=()=>{t.needsUpdate=true;resolve();};
+        if(image.complete&&image.naturalWidth)done();
+        else {image.addEventListener('load',done,{once:true});image.addEventListener('error',()=>reject(Error('Bounce SMAA lookup image failed')),{once:true});}
+      })));
+    }
+    this.quad = surfaceQuad((this.resolved || this.target).texture,this.target.depthTexture,{layered:aa});
   }
-  resize(renderer){
-    renderer.getDrawingBufferSize(this.size);const {x:w,y:h}=this.size;
-    this.mainColorTarget.setSize(w,h);this.smaaPass.setSize(w,h);
+  capture(renderer,scene,camera) {
+    if (!this.dirty) return;
+    renderer.getDrawingBufferSize(this.size);
+    const {x:w, y:h}=this.size;
+    this.target.setSize(w,h);
+    this.resolved?.setSize(w,h);
+    this.smaa?.setSize(w,h);
+    const hidden = scene.children.filter(o=>o.visible && !o.isLight && o !== this.back);
+    for(const o of hidden)o.visible=false;
+    this.back.visible=true;
+    renderer.shadowMap.needsUpdate=true;
+    const prev = renderer.getRenderTarget();
+    try {
+      renderer.setRenderTarget(this.target);
+      renderer.render(scene,camera);
+      this.smaa?.render(renderer,this.resolved,this.target);
+      this.restore=null;
+      if(this.smaa){
+        // Keep the original table's depth. Its colour receives the
+        // antialiased result once, so both can travel together.
+        renderer.setRenderTarget(this.target);
+        if(copySurface(renderer,this.resolved,this.target,false))this.restore=this.target;
+      }
+      this.dirty=false;
+    } finally {
+      renderer.setRenderTarget(prev);
+      for(const o of hidden)o.visible=true;
+      this.back.visible=false;
+      this.quad.visible=true;
+    }
   }
-  render(renderer,scene,camera){
-    renderer.setRenderTarget(this.mainColorTarget);renderer.render(scene,camera);
-    this.smaaPass.render(renderer,null,this.mainColorTarget);
-    renderer.setRenderTarget(null);
+  dispose() {
+    this.target.dispose();
+    this.resolved?.dispose();
+    this.smaa?.dispose();
   }
-  dispose(){this.mainColorTarget.dispose();this.smaaPass.dispose();}
 }
 
 export class Tanks3D {
   constructor(canvas) {
-    this.renderer = createRenderer(canvas,{antialias:false});
-    this.postAA=!window.__noAA&&(window.devicePixelRatio||1)<1.5?new BouncePostAA():null;
+    const aa = !window.__noAA && (window.devicePixelRatio || 1) < 1.5;
+    this.renderer = createRenderer(canvas,{ antialias: false });
+    const variant=shadeFromUrl();
+    this.postAA = aa && !LOW_GPU ? new EdgePass({layered:true,figures:variant==='c'}) : null;
+    this.layer = new TableLayer(aa);
     this.renderer.info.autoReset=false;
     this.renderer.shadowMap.autoUpdate = false;
     this.renderer.shadowMap.type = THREE.PCFShadowMap;
     this.scene = new THREE.Scene();
+    this.scene.matrixAutoUpdate = false;
+    this.tricks = new FieldKit(this.scene, 304);
     this.env = studioEnvironment(this.renderer);
-    const variant = shadeFromUrl(); this.shading = variant ? createShading(variant, { ambient: .7 }) : null; if (this.shading) this.env.userData.shading = this.shading;
+    this.shading = variant ? createShading(variant, { ambient: .7 }) : null; if (this.shading) this.env.userData.shading = this.shading;
+    this.ink = variant==='c' ? new CrowdInk() : null;
     this.camera = new THREE.PerspectiveCamera(30, 1, 0.5, 200);
     this.w = 1; this.h = 1; this.frame = 0; this.session = null; this.themeKey = null; this.rev = -1; this.portrait = false;
     this.time = 0;
     this.build();
+    this.scene.matrixAutoUpdate=false; // Identity, so posed actors do not update a second time.
+    this.scene.add(this.layer.back, this.layer.quad);
+    this.layer.back.add(this.ground, this.rug, this.floor, this.walls, this.wallCaps, this.studs, this.ice);
     this.prepared=null;this.disposed=false;this.prepareEpoch=0;
     this.art=new BounceArt();this.tabletops=new Map();this.preparing=Promise.resolve();
-    const v = new THREE.Vector3(), out = { x: 0, y: 0, s: 1 };
+    const vp = new THREE.Matrix4(), out = { x: 0, y: 0, s: 1 };
+    this.viewProjection=vp;
     this._proj = (x, y, h = 0) => {
-      v.set(x - W / 2, h, y - H / 2).project(this.camera);
-      const sx = (v.x + 1) / 2 * this.w, sy = (1 - v.y) / 2 * this.h;
-      v.set(x - W / 2 + 1, h, y - H / 2).project(this.camera);
-      out.s = Math.hypot((v.x + 1) / 2 * this.w - sx, (1 - v.y) / 2 * this.h - sy); out.x = sx; out.y = sy;
+      // The board camera only changes on resize. Its x+1 sample uses the
+      // same homogeneous coordinates shifted by the first matrix column.
+      const m = vp.elements;
+      x -= W/2; y -= H/2;
+      const a=m[0]*x + m[4]*h + m[8]*y + m[12];
+      const b=m[1]*x + m[5]*h + m[9]*y + m[13];
+      const c=m[3]*x + m[7]*h + m[11]*y + m[15];
+      out.x=(a/c+1)*this.w*.5; out.y=(1-b/c)*this.h*.5;
+      const dx=((a+m[0])/(c+m[3])+1)*this.w*.5-out.x;
+      const dy=(1-(b+m[1])/(c+m[3]))*this.h*.5-out.y;
+      out.s=Math.sqrt(dx*dx+dy*dy);
       return out;
     };
     const ray = new THREE.Raycaster(), ndc = new THREE.Vector2(), plane = new THREE.Plane(new THREE.Vector3(0, 1, 0), -0.3), hit = new THREE.Vector3(), gp = { x: 0, y: 0 };
@@ -178,9 +247,11 @@ export class Tanks3D {
     const maxBlocks = W * H + 2 * (W + H) + 8;
     this.walls = new THREE.InstancedMesh(this.geo.block, mat(0xffffff, { roughness: 0.6 }), maxBlocks);
     this.walls.castShadow = this.walls.receiveShadow = true; s.add(this.walls);
-    this.wallCaps = new THREE.InstancedMesh(this.geo.block, mat(0xffffff, { roughness: 0.75 }), maxBlocks);
+    this.wallCaps = new THREE.InstancedMesh(this.geo.block,
+      new THREE.MeshPhongMaterial({map:canvasTex(128,128,pad),shininess:24}),maxBlocks);
     this.wallCaps.receiveShadow = true; s.add(this.wallCaps);
-    this.studs = new THREE.InstancedMesh(this.geo.block, mat(0xffffff, { roughness: 0.6 }), maxBlocks);
+    this.studs = new THREE.InstancedMesh(new THREE.CylinderGeometry(.5,.52,1,16),
+      new THREE.MeshPhongMaterial({map:canvasTex(128,128,screw),specular:0x896a41,shininess:44}),maxBlocks);
     this.studs.castShadow = this.studs.receiveShadow = true; s.add(this.studs);
     // ice, pits / lava, vents
     const flat = new THREE.PlaneGeometry(1, 1); flat.rotateX(-Math.PI / 2);
@@ -190,20 +261,7 @@ export class Tanks3D {
     this.pits = new THREE.InstancedMesh(flat, new THREE.ShaderMaterial({
       uniforms: this.lavaU,
       vertexShader: 'attribute vec4 aEdge; varying vec2 vUv; varying vec3 vW; varying vec4 vEdge; void main() { vUv = uv; vEdge = aEdge; vec4 w = modelMatrix * instanceMatrix * vec4(position, 1.0); vW = w.xyz; gl_Position = projectionMatrix * viewMatrix * w; }',
-      fragmentShader: `uniform float uTime, uLava; varying vec2 vUv; varying vec3 vW; varying vec4 vEdge;
-        float n(vec2 p) { return sin(p.x * 2.1 + uTime * 0.7) * sin(p.y * 1.7 - uTime * 0.5) + sin((p.x - p.y) * 3.3 + uTime) * 0.5; }
-        void main() {
-          // only sides that border solid ground get a rim, so neighbouring pit tiles read as one canyon
-          float d = 1.0;
-          if (vEdge.x > 0.5) d = min(d, vUv.x); if (vEdge.y > 0.5) d = min(d, 1.0 - vUv.x);
-          if (vEdge.z > 0.5) d = min(d, 1.0 - vUv.y); if (vEdge.w > 0.5) d = min(d, vUv.y);
-          float edge = smoothstep(0.0, 0.28, d);
-          vec3 col;
-          if (uLava > 0.5) { float f = n(vW.xz * 1.6) * 0.5 + 0.5; col = mix(vec3(1.0, 0.24, 0.02), vec3(1.0, 0.75, 0.2), f) * (1.25 + 0.25 * sin(uTime * 2.0 + vW.x)); col = mix(vec3(0.15, 0.05, 0.03), col, edge * 0.9 + 0.1); }
-          else { col = mix(vec3(0.42, 0.27, 0.15), vec3(0.06, 0.04, 0.03), edge); }
-          gl_FragColor = vec4(col, 1.0);
-          #include <colorspace_fragment>
-        }`,
+      fragmentShader: pitPaint,
     }), W * H);
     this.pits.position.y = 0.006; s.add(this.pits);
     this.pitEdge = new THREE.InstancedBufferAttribute(new Float32Array(W * H * 4), 4);
@@ -211,15 +269,7 @@ export class Tanks3D {
     this.vents = new THREE.InstancedMesh(flat, new THREE.ShaderMaterial({
       uniforms: { uTime: this.lavaU.uTime },
       vertexShader: 'attribute float aK; varying vec2 vUv; varying float vK; void main() { vUv = uv; vK = aK; gl_Position = projectionMatrix * viewMatrix * modelMatrix * instanceMatrix * vec4(position, 1.0); }',
-      fragmentShader: `uniform float uTime; varying vec2 vUv; varying float vK;
-        void main() { vec2 p = vUv - 0.5; float r = length(p) * 2.0; if (r > 1.0) discard;
-          float crack = smoothstep(0.08, 0.0, abs(sin(atan(p.y, p.x) * 5.0) * r - 0.05)) * step(0.2, r);
-          vec3 dark = vec3(0.12, 0.08, 0.08); vec3 hot = mix(vec3(1.0, 0.3, 0.05), vec3(1.0, 0.85, 0.3), vK);
-          float glow = vK * (0.6 + 0.4 * sin(uTime * 14.0)) * (1.0 - r * 0.6);
-          vec3 col = mix(dark, hot, max(crack * (0.35 + vK), glow));
-          gl_FragColor = vec4(col * (1.0 + vK * 1.5), smoothstep(1.0, 0.85, r));
-          #include <colorspace_fragment>
-        }`,
+      fragmentShader: ventPaint,
       transparent: true, depthWrite: false,
     }), 32);
     this.ventK = new THREE.InstancedBufferAttribute(new Float32Array(32), 1); this.ventK.setUsage(THREE.DynamicDrawUsage);
@@ -234,7 +284,9 @@ export class Tanks3D {
     this.sparks = new Particles(s, 200, new THREE.OctahedronGeometry(1, 0), new THREE.MeshBasicMaterial({ color: 0xffffff, toneMapped: false }));
     this.mineLight = new Particles(s, 32, this.geo.ball, new THREE.MeshBasicMaterial({ color: 0xffffff, toneMapped: false }));
     this.shadows = new Decals(s, 40, 'float r = length(vUv - .5) * 2.0; gl_FragColor = vec4(vC, vA * (1.0 - smoothstep(.2, 1.0, r)));');
-    this.teamMarks = new Decals(s, 1, 'float r = length(vUv - .5) * 2.0; gl_FragColor = vec4(vC, vA * smoothstep(.72,.78,r) * (1.0-smoothstep(.9,.97,r)));');
+    this.crateShade = new Decals(s, W*H, 'float r = max(abs(vUv.x-.5),abs(vUv.y-.5))*2.; gl_FragColor=vec4(vC,vA*(1.-smoothstep(.42,1.,r)));');
+    this.wakes = new Decals(s, 100, 'float s = smoothstep(.0,.9,vUv.x); float a = 1.-smoothstep(.0,.5,abs(vUv.y-.5)/max(s,.01)); gl_FragColor=vec4(vC,vA*a*s);');
+    this.teamMarks = new Decals(s,1,haloPaint);
   }
 
   prefetch(session,{signal}={}) {
@@ -250,7 +302,11 @@ export class Tanks3D {
 
   async prepareLevel(session,{onProgress,signal}={},epoch) {
     const check=()=>{signal?.throwIfAborted();if(this.disposed||epoch!==this.prepareEpoch)throw new DOMException('Bounce preparation superseded','AbortError');};
-    check();await this.postAA?.lookupReady;check();
+    check();await this.layer.ready;check();
+    if (this.readyBoard === session.L && this.tabletop) {
+      this.resetTable(session);
+      return;
+    }
     const art=this.art;let tabletop,newTable=false;
     try {
       await art.prepare(session,{onProgress,signal});check();
@@ -263,39 +319,85 @@ export class Tanks3D {
       // Only the current and most recently visited regional table retain GPU scenery.
       this.tabletops.delete(session.L.world);this.tabletops.set(session.L.world,tabletop);
       while(this.tabletops.size>2){const [key,old]=this.tabletops.entries().next().value;this.tabletops.delete(key);old.dispose();}
-      this.tabletop=tabletop;this.scene.add(tabletop.root);
+      this.tabletop=tabletop;
+      this.layer.back.add(tabletop.root);
+      this.layer.back.visible=true;
+      this.layer.quad.visible=false;
+      this.scene.add(tabletop.crowd.root); // Live supporters cheer over the stands.
       this.shellBatch=new ToyInstances(shell,this.scene,96);this.mineBatch=new ToyInstances(mine,this.scene,32);this.crateBatch=new ToyInstances(crate,this.scene,W*H);
-      this.session=this.prepared=session;this.rev=-1;this.themeKey=null;
-      const ringKey=Profile.profile().cosmetics?.equipped?.['tournament-ring']||'fern';
-      this.ringColor=({fern:0x55b582,gold:0xe5bc55,sky:0x6ab9dc,violet:0xae89ce})[ringKey]??0x55b582;
-      session.tournamentRingColor='#'+this.ringColor.toString(16).padStart(6,'0');
-      session.visualMuzzle=(tk,angle)=>{
-        const actor=this.art.actor(tk,this.scene),v=actor.muzzle(tk,angle,session);
-        const x=v.x+W/2,y=v.z+H/2;
-        // Never cosmetically launch through a wall or across another tank. The
-        // unchanged simulation still decides the launch collision and every hit.
-        const d=Math.hypot(x-tk.x,y-tk.y),steps=Math.max(1,Math.ceil(d/.06));
-        for(let i=1;i<=steps;i++){const xx=tk.x+(x-tk.x)*i/steps,yy=tk.y+(y-tk.y)*i/steps,t=session.tile(xx,yy);if(t===T.WALL||t===T.CRATE)return null;}
-        return {x:v.x,y:v.y,z:v.z};
-      };
-      session.visualMine=tk=>{const actor=this.art.actor(tk,this.scene);actor.pose(tk,session);const node=actor.nodes.get('RearMineSocket');if(!node)return null;const v=node.getWorldPosition(new THREE.Vector3());const t=session.tile(v.x+W/2,v.z+H/2);return t===T.WALL||t===T.CRATE?null:{x:v.x,y:v.y,z:v.z};};
+      this.rev=-1;this.themeKey=null;
+      this.bindSession(session);
       for(const tk of session.tanks){const actor=art.actor(tk,this.scene);this.lightActor(actor);actor.pose(tk,session);}
       applyIbl(this.scene,this.env,.65);
       this.setTheme(session,false);this.layout(session);this.rev=session.rev;
       // link every program now, in parallel, so the first frame does not block on them one by one
-      await compileReady(this.renderer,this.scene,this.camera,null,4000,this.postAA?.mainColorTarget);check();
+      await compileReady(this.renderer,this.scene,this.camera,null,4000,this.layer.target);check();
+      this.readyBoard=session.L;
       onProgress?.({phase:'prepare',stage:'Tournament table ready',done:true});
     } catch(error) {if(newTable&&this.tabletop!==tabletop)tabletop?.dispose();throw error;}
   }
 
+  warmBoard(s, view) {
+    if (this.session !== s || this.disposed) return;
+    this.render(s, view);
+  }
+
+  bindSession(session) {
+    if (this.session) {
+      delete this.session.visualMuzzle;
+      delete this.session.visualMine;
+    }
+    this.session=this.prepared=session;
+    const ringKey=Profile.profile().cosmetics?.equipped?.['tournament-ring']||'fern';
+    this.ringColor=({fern:0x55b582,gold:0xe5bc55,sky:0x6ab9dc,violet:0xae89ce})[ringKey]??0x55b582;
+    session.tournamentRingColor='#'+this.ringColor.toString(16).padStart(6,'0');
+    session.visualMuzzle=(tk,angle)=>{
+      const actor=this.art.actor(tk,this.scene),v=actor.muzzle(tk,angle,session);
+      const x=v.x+W/2,y=v.z+H/2;
+      // Never cosmetically launch through a wall or across another tank. The
+      // unchanged simulation still decides the launch collision and every hit.
+      const d=Math.hypot(x-tk.x,y-tk.y),steps=Math.max(1,Math.ceil(d/.06));
+      for(let i=1;i<=steps;i++){const xx=tk.x+(x-tk.x)*i/steps,yy=tk.y+(y-tk.y)*i/steps,t=session.tile(xx,yy);if(t===T.WALL||t===T.CRATE)return null;}
+      return {x:v.x,y:v.y,z:v.z};
+    };
+    session.visualMine=tk=>{const actor=this.art.actor(tk,this.scene);actor.pose(tk,session);const node=actor.nodes.get('RearMineSocket');if(!node)return null;const v=new THREE.Vector3().setFromMatrixPosition(node.matrixWorld);const t=session.tile(v.x+W/2,v.z+H/2);return t===T.WALL||t===T.CRATE?null:{x:v.x,y:v.y,z:v.z};};
+  }
+
+  // Keep the table, its depth, the audience and the original crews across a
+  // retry. Reinforcements can depend on player actions, so their ids cannot
+  // be reused. Restore moving doors and crates from the fresh board.
+  resetTable(session) {
+    this.bindSession(session);
+    const crew = new Set(session.tanks.map(t => t.id));
+    for (const [id, actor] of this.art.actors) {
+      if (crew.has(id)) actor.reset();
+      else {
+        this.shading?.release(actor.root);
+        actor.dispose();
+        this.art.actors.delete(id);
+      }
+    }
+    for (const tk of session.tanks) this.art.actor(tk,this.scene).pose(tk,session);
+    this.obstacles(session);
+  }
+
   lightActor(actor){
-    if(actor.lit)return;actor.lit=true;applyIbl(actor.root,this.env,.7);
-    if(actor.id!=='TOY_GHOST')this.shading?.apply(actor.root,{outline:'skinned',all:true});
+    if(actor.lit)return;
+    actor.lit=true;
+    const mark=this.postAA?.figures && actor.id!=='TOY_GHOST';
+    actor.paint=paintToy(actor,{outline:!mark});
+    const layer=actor.paint?.root ?? actor.root;
+    for(const material of actor.materials)material.userData.toyFinish=true;
+    applyIbl(layer,this.env,.7);
+    if(actor.id!=='TOY_GHOST'&&!(mark&&actor.paint))this.shading?.apply(layer,{outline:'skinned',all:true});
+    if(this.ink)actor.paint?.finish(this.ink,mark?contourValue(actor.id==='TOY_HAZEL'):null);
   }
   releaseActors(){for(const a of this.art.actors.values())this.shading?.release(a.root);}
 
   clearAssets(){
+    this.readyBoard=null;
     if(this.session){delete this.session.visualMuzzle;delete this.session.visualMine;}
+    if(this.tabletop)this.tabletop.root.add(this.tabletop.crowd.root);
     this.tabletop?.root.removeFromParent();this.tabletop=null;
     this.shellBatch?.dispose();this.mineBatch?.dispose();this.crateBatch?.dispose();
     this.shellBatch=this.mineBatch=this.crateBatch=null;
@@ -307,7 +409,10 @@ export class Tanks3D {
     if (key === this.themeKey) return;
     this.themeKey = key; this.shading?.setDark(!!dark);
     const th = THEMES[sess.L.world];
-    this.roomLook(sess.L.world);
+    if (this.roomWorld !== sess.L.world) {
+      this.roomLook(sess.L.world);
+      this.roomWorld = sess.L.world;
+    }
     const fog = new THREE.Color(th.fog); if (dark) fog.multiplyScalar(0.62);
     this.scene.background = fog; this.scene.fog = new THREE.Fog(fog, (this.camDist || 28) * 1.05, (this.camDist || 28) * 2.6);
     const L = this.lights;
@@ -317,8 +422,8 @@ export class Tanks3D {
     this.walls.material.color.set(th.wall);
     this.walls.material.roughness = 0.62; this.walls.material.metalness = 0.02;
     this.walls.material.needsUpdate = true;
-    this.wallCaps.material.color.set(th.wall).offsetHSL(0, -0.04, 0.1);
-    this.studs.material.color.set(th.wall).offsetHSL(0, -0.04, 0.16);
+    this.wallCaps.material.color.set(0xffffff);
+    this.studs.material.color.set(0xffffff);
     this.lavaU.uLava.value = th.lava ? 1 : 0;
     this.rev = -1; // repaint the floor in this world's look
     this.renderer.shadowMap.needsUpdate = true;
@@ -336,10 +441,25 @@ export class Tanks3D {
       for (let i = 0; i < 8; i++) { g.fillStyle = R.board[i % 2]; g.fillRect(0, i * 64, w, 64); g.fillStyle = R.seam; g.fillRect(0, i * 64, w, 3); g.fillRect(((i * 3) % 4) * 128 + 40, i * 64, 3, 64); }
     }, [140 / 20, 140 / 20]);
     const rug = canvasTex(1024, 760, (g, w, h) => {
-      // soft table shadow first, the mat on top of nothing: the mat is under the shadow
-      g.fillStyle = R.rug; g.fillRect(0, 0, w, h);
-      g.fillStyle = R.dot; for (let y = 40; y < h; y += 80) for (let x = (y / 80) % 2 ? 40 : 0; x < w; x += 80) { g.beginPath(); g.arc(x + 20, y, 7, 0, TAU); g.fill(); }
-      g.strokeStyle = R.border; g.lineWidth = 26; g.strokeRect(34, 34, w - 68, h - 68); g.lineWidth = 6; g.strokeRect(70, 70, w - 140, h - 140);
+      // A woven border catches the side light under the cabinet.
+      g.fillStyle=R.rug;g.fillRect(0,0,w,h);
+      const wash=g.createLinearGradient(0,0,w,h);
+      wash.addColorStop(0,'#1c102556');wash.addColorStop(.52,'#fff6df1c');wash.addColorStop(1,'#0e001c72');
+      g.fillStyle=wash;g.fillRect(0,0,w,h);
+      g.strokeStyle=R.dot;g.lineWidth=2;
+      for(let y=37;y<h;y+=54)for(let x=(y%108)*.5;x<w;x+=54){
+        g.beginPath();g.moveTo(x-9,y);g.lineTo(x,y-8);g.lineTo(x+9,y);g.lineTo(x,y+8);g.closePath();g.stroke();
+        g.fillStyle=R.dot;g.fillRect(x-2,y-2,4,4);
+      }
+      g.strokeStyle=R.border;
+      for(const inset of [18,32,63,69]){
+        g.lineWidth=inset===32?12:2;
+        g.strokeRect(inset,inset,w-2*inset,h-2*inset);
+      }
+      g.lineWidth=4;g.setLineDash([6,5]);
+      g.strokeRect(48,48,w-96,h-96);g.setLineDash([]);
+      g.fillStyle='#fffbda10';
+      for(let i=0;i<h;i+=3)g.fillRect(0,i,w,1);
       g.filter = 'blur(22px)'; g.fillStyle = 'rgba(15,10,25,.55)';
       const sx = w / 40, sz = h / 29; g.fillRect(w / 2 - 13.4 * sx, h / 2 - 9.6 * sz + 14, 26.8 * sx, 19.2 * sz); g.filter = 'none';
     });
@@ -349,11 +469,40 @@ export class Tanks3D {
     this.rug.material.map = rug; this.rug.material.needsUpdate = true;
   }
 
-  /** The static map: blocks, crates, ice, pits, vents (again whenever a crate breaks). */
+  /** Only the changing tiles need a fresh batch after a demolition. */
+  obstacles(sess) {
+    const m=new THREE.Matrix4(),q=new THREE.Quaternion(),p=new THREE.Vector3(),sc=new THREE.Vector3();
+    const open=(x,y)=>x<0||y<0||x>=W||y>=H||sess.grid[y*W+x]!==T.PIT?1:0;
+    this.crateShade.begin();
+    this.crateBatch.begin();
+    let np=0;
+    for(let i=0;i<sess.grid.length;i++){
+      const t=sess.grid[i], x=i%W, y=(i/W)|0, cx=x-W/2+.5,cz=y-H/2+.5;
+      if(t===T.CRATE){
+        q.setFromAxisAngle(v3.set(0,1,0),Math.sin(sess.L.seed+i*27)*.053);
+        this.crateBatch.add(m.compose(p.set(cx,0,cz),q,sc.set(.64,.43,3.7)));
+        this.crateShade.add(cx+.07,cz+.07,1.58,1.5,0,0x23152b,.52,.014);
+      }else if(t===T.PIT){
+        m.compose(p.set(cx,0,cz),q.identity(),sc.set(1,1,1));
+        this.pitEdge.setXYZW(np,open(x-1,y),open(x+1,y),open(x,y-1),open(x,y+1));
+        this.pits.setMatrixAt(np++,m);
+      }
+    }
+    this.crateShade.end();
+    this.crateBatch.end();
+    this.pits.count=np;
+    this.pits.visible=np>0;
+    this.pits.frustumCulled=false;
+    this.pits.instanceMatrix.needsUpdate=this.pitEdge.needsUpdate=true;
+    this.rev=sess.rev;
+  }
+
+  /** The court is independent of switches, shutters and breakable crates. */
   layout(sess) {
     const m = new THREE.Matrix4(), q = new THREE.Quaternion(), p = new THREE.Vector3(), sc = new THREE.Vector3(), c = new THREE.Color();
-    let nw = 0, ni = 0, np = 0;
-    this.crateBatch.begin();
+    let nw = 0, ni = 0;
+    const painted = blockTrim(sess.L.world);
+    const fixed = (x,y) => x<0 || y<0 || x>=W || y>=H || (sess.grid[y*W+x]===T.WALL && !sess.cup?.cells[y*W+x]);
     const th = THEMES[sess.L.world];
     const rand = ((seed) => () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; })(sess.L.seed % 2147483646 + 1);
     const wall = (x, y, h = 1.12) => {
@@ -361,38 +510,42 @@ export class Tanks3D {
       m.compose(p.set(x - W / 2 + 0.5, h / 2, y - H / 2 + 0.5), q.setFromAxisAngle(v3.set(0, 1, 0), j), sc.set(0.98, h, 0.98));
       this.walls.setMatrixAt(nw, m); this.walls.setColorAt(nw, c.set(0xffffff).multiplyScalar(0.86 + rand() * 0.2));
       m.compose(p.set(x - W / 2 + 0.5, h + 0.04, y - H / 2 + 0.5), q, sc.set(0.84, 0.09, 0.84));
-      this.wallCaps.setMatrixAt(nw, m); this.wallCaps.setColorAt(nw, c.set(0xffffff));
+      const outside = x<0 || y<0 || x>=W || y>=H;
+      const stripe = ((x < 0 || x >= W ? y : x) + 32) % 4;
+      this.wallCaps.setMatrixAt(nw, m);
+      this.wallCaps.setColorAt(nw,c.set(outside ? stripe===0 ? painted.ribbon : painted.trim : th.wall).offsetHSL(0,0,outside ? .015 : .075));
       m.compose(p.set(x - W / 2 + 0.5, h + 0.12, y - H / 2 + 0.5), q, sc.set(0.46, 0.1, 0.46));
-      this.studs.setMatrixAt(nw, m); this.studs.setColorAt(nw, c.set(0xffffff));
+      this.studs.setMatrixAt(nw, m);
+      this.studs.setColorAt(nw,c.set(outside ? stripe===0 ? 0xffe7a9 : painted.trim : th.wall).offsetHSL(0,-.045,.13));
       nw++;
     };
     for (let x = -1; x <= W; x++) { wall(x, -1, 1.25); wall(x, H, 0.75); }
     for (let y = 0; y < H; y++) { wall(-1, y, 1.05); wall(W, y, 1.05); }
     for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
-      const t = sess.grid[y * W + x], cx = x - W / 2 + 0.5, cz = y - H / 2 + 0.5;
-      if (t === T.WALL) wall(x, y);
-      else if (t === T.CRATE) {
-        m.compose(p.set(cx, 0, cz), q.setFromAxisAngle(v3.set(0, 1, 0), (rand() - 0.5) * 0.12), sc.set(.64,.43,3.7));
-        this.crateBatch.add(m); rand();
-      } else if (t === T.ICE) { m.compose(p.set(cx, 0.004, cz), q.identity(), sc.set(1, 1, 1)); this.ice.setMatrixAt(ni++, m); }
-      else if (t === T.PIT) {
-        m.compose(p.set(cx, 0, cz), q.identity(), sc.set(1, 1, 1));
-        const open = (xx, yy) => (xx < 0 || yy < 0 || xx >= W || yy >= H || sess.grid[yy * W + xx] !== T.PIT ? 1 : 0);
-        this.pitEdge.setXYZW(np, open(x - 1, y), open(x + 1, y), open(x, y - 1), open(x, y + 1));
-        this.pits.setMatrixAt(np++, m);
+      if (fixed(x,y)) wall(x,y);
+      else if (sess.grid[y*W+x]===T.ICE) {
+        m.compose(p.set(x-W/2+.5,.004,y-H/2+.5),q.identity(),sc.set(1,1,1)); this.ice.setMatrixAt(ni++,m);
       }
     }
-    this.walls.count = nw; this.wallCaps.count = nw; this.studs.count = nw; this.ice.count = ni; this.pits.count = np;
-    for (const im of [this.walls, this.wallCaps, this.studs, this.ice, this.pits]) { im.instanceMatrix.needsUpdate = true; if (im.instanceColor) im.instanceColor.needsUpdate = true; }
-    this.crateBatch.end();
-    this.pitEdge.needsUpdate = true;
+    this.walls.count = nw; this.wallCaps.count = nw; this.studs.count = nw; this.ice.count = ni;
+    for (const im of [this.walls, this.wallCaps, this.studs, this.ice]) {
+      im.instanceMatrix.needsUpdate=true;
+      im.frustumCulled=false;
+      im.visible=im.count>0;
+      if(im.instanceColor) im.instanceColor.needsUpdate=true;
+    }
+    this.obstacles(sess);
+    this.vents.visible = sess.vents.length > 0;
+    this.vents.frustumCulled = false;
     this.vents.count = sess.vents.length;
     sess.vents.forEach((v, i) => { m.compose(p.set(v.x - W / 2 + 0.5, 0, v.y - H / 2 + 0.5), q.identity(), sc.set(0.96, 1, 0.96)); this.vents.setMatrixAt(i, m); });
     this.vents.instanceMatrix.needsUpdate = true;
+    this.layer.dirty = true;
     // ambient occlusion along the blocks, painted into the floor's light: a canvas of the arena
     const px = 48, cv = document.createElement('canvas'); cv.width = W * px; cv.height = H * px;
     const g = cv.getContext('2d');
-    const base = new THREE.Color(th.floor), alt = new THREE.Color(th.floorAlt), hex = (c, k = 1) => `rgb(${Math.min(255, c.r * 255 * k) | 0},${Math.min(255, c.g * 255 * k) | 0},${Math.min(255, c.b * 255 * k) | 0})`;
+    const base = new THREE.Color(th.floor).convertLinearToSRGB(), alt = new THREE.Color(th.floorAlt).convertLinearToSRGB();
+    const hex = (c,k=1) => 'rgb('+[c.r,c.g,c.b].map(ch=>Math.min(255,ch*244*k)|0).join(',')+')';
     const world = sess.L.world;
     g.fillStyle = hex(base); g.fillRect(0, 0, cv.width, cv.height);
     // one toy-wood table for every region: planks with long grain, the region only washes it with its colour and props
@@ -422,14 +575,8 @@ export class Tanks3D {
     g.strokeStyle = 'rgba(0,0,0,.05)'; g.lineWidth = 1;
     for (let x = 1; x < W; x++) { g.beginPath(); g.moveTo(x * px, 0); g.lineTo(x * px, cv.height); g.stroke(); }
     for (let y = 1; y < H; y++) { g.beginPath(); g.moveTo(0, y * px); g.lineTo(cv.width, y * px); g.stroke(); }
-    g.filter = 'blur(6px)';
-    const solid = (x, y) => { const t = x < 0 || y < 0 || x >= W || y >= H ? T.WALL : sess.grid[y * W + x]; return t === T.WALL || t === T.CRATE; };
-    for (let y = -1; y <= H; y++) for (let x = -1; x <= W; x++) {
-      if (!solid(x, y)) continue;
-      g.fillStyle = 'rgba(40,20,12,.34)'; g.fillRect(x * px + 14, y * px + 10, px + 12, px + 14);
-      g.fillStyle = 'rgba(40,20,12,.3)'; g.fillRect(x * px - 5, y * px - 5, px + 10, px + 10);
-    }
-    g.filter = 'none';
+    printCourt(g,cv.width,cv.height,sess);
+    printRailShadow(g,W,H,px,fixed);
     if (this.floorTex) this.floorTex.dispose();
     this.floorTex = new THREE.CanvasTexture(cv); this.floorTex.colorSpace = THREE.SRGBColorSpace; this.floorTex.anisotropy = 4;
     this.floor.material.emissiveMap = null;
@@ -443,6 +590,7 @@ export class Tanks3D {
     this.w = w; this.h = h;
     this.renderer.setPixelRatio(LOW_GPU ? Math.min(1, dpr) : dpr); this.renderer.setSize(w, h, false);
     this.postAA?.resize(this.renderer);
+    this.layer.dirty = true;
     this.camera.aspect = w / h;
     this.portrait = h > w * 1.08;
     // Phones (a short side under 560 px) get a longer lens, so the far side of the arena is nearly as big as the near
@@ -484,6 +632,8 @@ export class Tanks3D {
     const tx = ins.l + aw / 2, ty = compact && this.portrait ? ins.t + (box.y1 - box.y0) / 2 : ins.t + ah / 2;
     this.camera.setViewOffset(w, h, (box.x0 + box.x1) / 2 - tx, (box.y0 + box.y1) / 2 - ty, w, h);
     this.camera.updateProjectionMatrix();
+    this.camera.updateMatrixWorld(true);
+    this.viewProjection.multiplyMatrices(this.camera.projectionMatrix,this.camera.matrixWorldInverse);
     // shells are a few pixels on a phone: bigger there (the overlay adds a rim)
     this.shellK = compact ? 1.5 : 1;
     this.camDist = hi;
@@ -495,18 +645,23 @@ export class Tanks3D {
   render(s, view) {
     if (this.prepared !== s) throw new Error('Bounce assets not prepared');
     this.setTheme(s, view.dark);
-    if (this.rev !== s.rev) { this.rev = s.rev; this.layout(s); }
+    if (this.rev < 0) this.layout(s);
+    else if (this.rev !== s.rev) this.obstacles(s);
     this.time = view.time || this.time + 1 / 60;
     this.lavaU.uTime.value = this.time;
     for (let i = 0; i < s.vents.length; i++) this.ventK.array[i] = s.vents[i].state === 2 ? 1 : s.vents[i].k * 0.8;
     this.ventK.needsUpdate = true;
+    this.ink?.light(this.lights,this.scene,this.renderer,view.dark);
+    paintTricks(this.tricks, s, view);
     this.drawTanks(s);
     this.drawShells(s);
     this.drawGround(s);
     this.drawFx(s);
     this.frame++; // Only static board pieces cast shadows; layout/resize/theme invalidate the map.
     this.renderer.info.reset();
-    if(this.postAA)this.postAA.render(this.renderer,this.scene,this.camera);else this.renderer.render(this.scene,this.camera);
+    this.layer.capture(this.renderer,this.scene,this.camera);
+    if(this.postAA)this.postAA.render(this.renderer,this.scene,this.camera,this.layer.restore,this.layer.quad);
+    else this.renderer.render(this.scene,this.camera);
   }
 
   drawTanks(s) {
@@ -514,10 +669,11 @@ export class Tanks3D {
     for (const tk of s.tanks) {
       const actor=this.art.actor(tk,this.scene);this.lightActor(actor);actor.pose(tk,s);
       if(!actor.root.visible)continue;
-      const anchor=actor.shadow?.getWorldPosition(v3)||v3.set(tk.x-W/2,0,tk.y-H/2);
+      actor.paint?.sort?.(this.camera);
+      const anchor=actor.shadow?v3.setFromMatrixPosition(actor.shadow.matrixWorld):v3.set(tk.x-W/2,0,tk.y-H/2);
       const opacity=tk.def?.ghost&&!s.ghostVisible(tk)?.035:.22;
       this.shadows.add(anchor.x,anchor.z,tk.r*3,tk.r*2.6,0,0x203f49,opacity,.012);
-      if(tk.team===0&&tk.alive)this.teamMarks.add(tk.x-W/2,tk.y-H/2,1.12,1.12,0,this.ringColor,.8,.025);
+      if(tk.team===0&&tk.alive)this.teamMarks.add(tk.x-W/2,tk.y-H/2,1.65,1.65,0,s.duel ? tk.seat?0xffbe47:0x55ffe5 : this.ringColor,.94,.025);
     }
     this.shadows.end();this.teamMarks.end();
     this.tabletop.update(s.t,!!s.result?.won);
@@ -525,6 +681,7 @@ export class Tanks3D {
 
   drawShells(s) {
     const m=new THREE.Matrix4(),q=new THREE.Quaternion(),p=new THREE.Vector3(),sc=new THREE.Vector3(),up=new THREE.Vector3(0,1,0);
+    this.wakes.begin();
     this.flames.begin();this.mineLight.begin();this.shellBatch.begin();this.mineBatch.begin();
     for(const sh of s.shells){
       if(!sh.alive)continue;
@@ -538,11 +695,23 @@ export class Tanks3D {
         if(clear)p.lerp(v3.set(from.x,from.y,from.z),join);
       }
       this.shellBatch.add(m.compose(p,q.setFromAxisAngle(up,Math.PI/2-a),sc.setScalar(1.6*k)));
-      this.flames.add(p.x,p.y+.03,p.z,.06*k,sh.team===0?0xb8f1bd:0xffb486);
+      this.flames.add(p.x,p.y+.03,p.z,.072*k,sh.team===0?0xb8f1bd:0xffb486);
+      // Keep wakes on the incoming side at a bank or a portal.
+      const speed = sh.speed || 6, length = Math.min(1.24,sh.age*speed,speed*.145);
+      const ux=Math.cos(a),uz=Math.sin(a);
+      let tail=.04;
+      for(;tail<length;tail+=.125) {
+        const tile=s.tile(sh.x-tail*ux,sh.y-tail*uz);
+        if(tile===T.WALL||tile===T.CRATE)break;
+      }
+      if(tail>.15) {
+        this.wakes.add(p.x-ux*tail*.5,p.z-uz*tail*.5,tail,.33*k,-a,sh.team?0xff4928:0x55ffe5,.84,.42);
+        this.wakes.add(p.x-ux*tail*.4,p.z-uz*tail*.4,tail*.8,.135*k,-a,0xfffcdd,.94,.43);
+      }
     }
     // The existing mortar warning owns the falling projectile; no second shot is spawned.
     for(const w of s.warn)if(w.kind==='shell'&&!w.done){const k=1-w.t/w.max;p.set(w.x-W/2,.18+(1-k)*6,w.y-H/2);this.shellBatch.add(m.compose(p,q.setFromAxisAngle(v3.set(1,0,0),Math.PI/2),sc.setScalar(2)));}
-    this.shellBatch.end();
+    this.shellBatch.end();this.wakes.end();
     for(const mi of s.mines){
       if(!mi.alive)continue;p.set(mi.x-W/2,.02,mi.y-H/2);
       if(mi.renderFrom&&mi.age<.15)p.lerp(v3.set(mi.renderFrom.x,mi.renderFrom.y,mi.renderFrom.z),1-mi.age/.15);
@@ -558,7 +727,12 @@ export class Tanks3D {
   drawGround(s) {
     this.treads.begin();
     for(const mk of s.marks)this.treads.add(mk.x-W/2,mk.y-H/2,.56,.52,mk.ang,0x425c48,Math.min(.13,mk.life*.025));
-    this.treads.end();this.scorch.begin();this.scorch.end();
+    this.treads.end();this.scorch.begin();
+    for(const f of s.fx) if (f.kind==='boom'||f.kind==='blast'||f.kind==='crate') {
+      const k=f.t/f.max, d=(f.r||.83)*(1.3+.68*k);
+      this.scorch.add(f.x-W/2,f.y-H/2,d,d,f.x,0x341e3c,.45*(1-k));
+    }
+    this.scorch.end();
   }
 
   drawFx(s) {
@@ -588,12 +762,12 @@ export class Tanks3D {
     this.smoke.end(); this.sparks.end(); this.flames.end();
   }
   dispose(){
-    if(this.disposed)return;this.disposed=true;this.prepareEpoch++;this.clearAssets();this.art.dispose();for(const table of this.tabletops.values())table.dispose();this.tabletops.clear();
+    if(this.disposed)return;this.disposed=true;this.prepareEpoch++;this.tricks.dispose();this.clearAssets();this.art.dispose();for(const table of this.tabletops.values())table.dispose();this.tabletops.clear();
     const geos=new Set(),mats=new Set(),textures=new Set();
     this.scene.traverse(o=>{if(o.geometry)geos.add(o.geometry);if(o.isInstancedMesh)o.dispose();for(const m of o.material?(Array.isArray(o.material)?o.material:[o.material]):[]){mats.add(m);if(m.map&&m.map!==this.ground.material.map&&m.map!==this.walls.material.map)textures.add(m.map);}});
     for(const g of Object.values(this.geo))if(g?.isBufferGeometry)geos.add(g);
     for(const g of geos)g.dispose();for(const m of mats)m.dispose();for(const t of textures)t.dispose();
-    this.roomTex?.dispose();this.rugTex?.dispose();this.shading?.dispose();this.lights.light.shadow.map?.dispose();this.env.dispose();this.postAA?.dispose();this.renderer.dispose();this.scene.clear();
+    this.roomTex?.dispose();this.rugTex?.dispose();this.shading?.dispose();this.lights.light.shadow.map?.dispose();this.env.dispose();this.layer.dispose();this.postAA?.dispose();this.renderer.dispose();this.scene.clear();
   }
 
 }

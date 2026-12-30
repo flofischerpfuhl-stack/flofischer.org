@@ -1,9 +1,14 @@
 /** Fern Rangers: authored campaign and Sturmbastion assets, bounded motion
  * batches, native sockets and shared WebGL context. Gameplay stays in sessions. */
-import { THREE, studioEnvironment, applyIbl, createRenderer, texture, mat, addLights, Particles, TextPlane, projector, LOW_GPU, compileReady } from './three-kit.js';
-import { LIVE_TROOP_HEIGHT, TROOP_PROFILES, warmCampaignFormations, campaignFormation, nearestMuzzle, shotSegment } from './fern-rangers-formation.js';
+import { THREE, studioEnvironment, applyIbl, createRenderer, mat, addLights, Particles, TextPlane, LOW_GPU, compileReady } from './three-kit.js';
+import { LIVE_TROOP_HEIGHT, TROOP_PROFILES, warmCampaignFormations, campaignFormation, nearestMuzzle } from './fern-rangers-formation.js';
+import { tracers } from './fern-rangers-tracers.js';
 import { RangersArt, ENEMY_ASSET, BOSS_ASSET } from './fern-rangers-art.js';
-import { RangerSettlements, RangerRoute } from './fern-rangers-scenery.js';
+import { pavingTile } from './fern-rangers-paving.js';
+import { Breezes } from './world/breezes.js';
+import { EdgePass } from './edge-pass.js';
+import { FieldKit } from './field-kit.js';
+import { drawMotorcade, motorcadeBounds } from './fern-rangers-convoy-3d.js';
 import { RangerProps } from './fern-rangers-props.js';
 import { Sturmbastion3D } from './fern-rangers-sturmbastion-3d.js';
 import { tuft, windy } from './world/island.js';
@@ -54,53 +59,18 @@ const colorOf = (css) => { let c = COLORS.get(css); if (!c) { c = new THREE.Colo
 const WHITE = new THREE.Color(0xffffff);
 const SHOTS_MAX = 640;
 
-/** Instanced sculpted props that scroll past along the roadside; positions come from a hash of their slot. */
-class Roadside {
-  constructor(scene, models, max) {
-    this.kinds = models.map((m) => ({ model: m, meshes: [], max }));
-    const mats = {
-      matte: () => new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.75, metalness: 0 }),
-      gloss: () => new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.2, metalness: 0.02 }),
-      glow: () => new THREE.MeshBasicMaterial({ vertexColors: true, toneMapped: false }),
-    };
-    for (const k of this.kinds) {
-      if (!k.model) continue;
-      for (const g of k.model) {
-        const m = mats[g.mat]();
-        if (g.mat === 'matte') m.userData.cheapIbl = true;
-        const mesh = new THREE.InstancedMesh(g.geometry, m, max);
-        mesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
-        mesh.frustumCulled = false; mesh.count = 0; mesh.castShadow = g.mat !== 'glow'; mesh.receiveShadow = g.mat !== 'glow';
-        scene.add(mesh); k.meshes.push({ mesh, pivot: g.pivot, spin: g.ch === 'spin' });
-      }
-    }
-    this._m = new THREE.Matrix4(); this._a = new THREE.Matrix4(); this._t = new THREE.Matrix4(); this._q = new THREE.Quaternion(); this._v = new THREE.Vector3(); this._s = new THREE.Vector3(); this._e = new THREE.Euler();
-  }
-  begin() { for (const k of this.kinds) k.n = 0; }
-  add(kind, x, z, rot, scale, time = 0) {
-    const k = this.kinds[kind];
-    if (!k || !k.model || k.n >= k.max) return;
-    this._m.compose(this._v.set(x, 0, z), this._q.setFromEuler(this._e.set(0, rot, 0)), this._s.setScalar(scale));
-    for (const { mesh, pivot, spin } of k.meshes) {
-      if (spin) {
-        // windmill sails turn about the hub
-        this._a.makeTranslation(pivot[0], pivot[1], pivot[2]).multiply(this._t.makeRotationZ(-time * 0.8)).multiply(this._t.makeTranslation(-pivot[0], -pivot[1], -pivot[2]));
-        mesh.setMatrixAt(k.n, this._t.multiplyMatrices(this._m, this._a));
-      } else mesh.setMatrixAt(k.n, this._m);
-    }
-    k.n++;
-  }
-  end() { for (const k of this.kinds) for (const { mesh } of k.meshes) { mesh.count = k.n || 0; mesh.instanceMatrix.needsUpdate = true; } }
-  dispose(scene) { for (const k of this.kinds) for (const { mesh } of k.meshes) { scene.remove(mesh); mesh.material.dispose();mesh.dispose(); } }
-}
-
 export class FernRangers3D {
   constructor(canvas) {
-    this.renderer = createRenderer(canvas);
-    // Shadows are rendered every second frame: figures move a few centimetres per frame, the lag is invisible.
-    this.renderer.shadowMap.autoUpdate = false;
-    this.frame = 0;this.preparing=Promise.resolve();this.prepareEpoch=0;this.disposed=false;
+    // Only the two road edges and the finish posts used the global depth
+    // map. Their edging is painted on the track. Feet use soft contact discs.
+    this.renderer = createRenderer(canvas,{shadows:false,antialias:false});
+    this.postAA = !window.__noAA && (window.devicePixelRatio || 1)<1.5 ? new EdgePass() : null;
+    this.visibleEntities = [];
+    this.entitySet = new Set();
+    this.screenMatrix = new THREE.Matrix4();
+    this.preparing=Promise.resolve();this.prepareEpoch=0;this.disposed=false;
     this.campaignScene = new THREE.Scene();
+    this.campaignScene.matrixAutoUpdate = false;
     // Real reflections only where they show (figures, gates, barrels); ground, road and props get the same soft
     // environment light from a gradient (three-kit cheapIbl) instead of two cube-map lookups per pixel.
     this.env = studioEnvironment(this.renderer);
@@ -118,8 +88,9 @@ export class FernRangers3D {
 
   build() {
     const s = this.scene;
+    this.motorcade = new FieldKit(s, 256);
     this.pano = new RangerPanorama(); s.add(this.pano.mesh);
-    this.far = new THREE.Group(); s.add(this.far);
+    this.breezes = new Breezes(s);
     // Opaque near ground and road (cheap: early depth rejects everything behind them) plus thin transparent strips at
     // the far end that fade into the fog. Texture offsets of strip and main plane are kept continuous.
     const fade = canvasTex(4, 128, (g, w, h) => { const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, '#000'); gr.addColorStop(1, '#fff'); g.fillStyle = gr; g.fillRect(0, 0, w, h); });
@@ -127,19 +98,20 @@ export class FernRangers3D {
     const NEAR_LEN = FAR + 20, STRIP = 50;
     const plane = (w, len, z0, m) => { const me = new THREE.Mesh(new THREE.PlaneGeometry(w, len), m); me.rotation.x = -Math.PI / 2; me.position.set(0, 0, z0 - len / 2); me.receiveShadow = true; s.add(me); return me; };
     const cheap = (m) => { m.userData.cheapIbl = true; return m; };
-    this.ground = plane(400, NEAR_LEN, 20, cheap(mat(0xffffff, { roughness: 0.95 })));
+    const paving = (options={})=>new THREE.MeshBasicMaterial(options);
+    this.ground = plane(400, NEAR_LEN, 20, paving());
     this.ground.position.y = -0.02;
-    this.groundFar = plane(400, STRIP, 20 - NEAR_LEN, cheap(mat(0xffffff, { roughness: 0.95, transparent: true, depthWrite: false })));
+    this.groundFar = plane(400, STRIP, 20 - NEAR_LEN, paving({ transparent: true, depthWrite: false }));
     this.groundFar.material.alphaMap = fade; this.groundFar.position.y = -0.02;
-    const asphalt = this.routeTexture('meadow',NEAR_LEN);
-    this.road = plane(ROAD * 2, NEAR_LEN, 20, cheap(mat(0xffffff, { roughness: 0.85, map: asphalt })));
-    const asphaltFar = asphalt.clone(); asphaltFar.repeat.set(1, STRIP / 6);
-    this.roadFar = plane(ROAD * 2, STRIP, 20 - NEAR_LEN, cheap(mat(0xffffff, { roughness: 0.85, map: asphaltFar, transparent: true, depthWrite: false })));
+    this.road = plane(ROAD * 2, NEAR_LEN, 20, paving());
+    this.roadFar = plane(ROAD * 2, STRIP, 20 - NEAR_LEN, paving({ transparent: true, depthWrite: false }));
+    // Front-to-back on opaque surfaces. A viewer who is looking at a
+    // wheel, wall or roof need not shade the ground or the road beneath.
+    this.road.renderOrder=6;
+    this.ground.renderOrder=10;
     this.roadFar.material.alphaMap = fade;
     this.nearLen = NEAR_LEN; this.strip = STRIP;
-    this.emberBanks=[-1,1].map(side=>{const bank=new THREE.Mesh(new THREE.BoxGeometry(17,.24,NEAR_LEN+STRIP),cheap(mat(0x343942,{map:texture('t-lavarock',{repeat:[1.7,(NEAR_LEN+STRIP)/10]}),roughness:.95})));bank.position.set(side*(ROAD+8.5),-.13,20-(NEAR_LEN+STRIP)/2);bank.visible=false;s.add(bank);return bank;});
     // the road is a slab: a raised verge lip (grass, sand, snow or rock on top, earth or stone on its side) runs along both edges
-    const curbTex = canvasTex(4, 4, () => {}, [1, 1]);
     this.curbs = [-1, 1].map((side) => {
       const geo = new THREE.BoxGeometry(0.62, 0.24, FAR + 40);
       geo.setAttribute('color', new THREE.BufferAttribute(new Float32Array(geo.attributes.position.count * 3).fill(1), 3));
@@ -148,9 +120,6 @@ export class FernRangers3D {
       m.position.set(side * (ROAD + 0.28), 0.12, -(FAR + 40) / 2 + 20); m.receiveShadow = true; m.castShadow = true;
       s.add(m); return m;
     });
-    this.curbTex = curbTex;
-    this.dashes = new THREE.InstancedMesh(new THREE.BoxGeometry(0.14, 0.01, 1.6), cheap(mat(0xffffff, { roughness: 0.6 })), 40);
-    this.dashes.receiveShadow = true; this.dashes.visible=false; s.add(this.dashes);
     // finish line
     const checker=canvasTex(128,32,g=>{g.fillStyle='#9b937d';g.fillRect(0,0,128,32);g.fillStyle='#dbcea5';g.fillRect(0,3,128,3);g.fillRect(0,26,128,3);for(let i=0;i<8;i++){g.beginPath();g.moveTo(i*16+2,16);g.lineTo(i*16+8,9);g.lineTo(i*16+14,16);g.lineTo(i*16+8,23);g.fill();}});
     this.finish = new THREE.Group();
@@ -160,17 +129,17 @@ export class FernRangers3D {
       const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.12, 3.4, 10), mat(0xf5f5f5, { metalness: 0.3 }));
       pole.position.set(side * (ROAD + 0.4), 1.7, 0); pole.castShadow = true; this.finish.add(pole);
     }
-    const banner = new TextPlane(ROAD * 2 + 0.8, 0.9, 512); banner.set('SEKTOR FREI', { fill: '#fde047' });
+    const banner = new TextPlane(ROAD * 2 + 0.8, 0.9, 512); banner.set('FINISH', { fill: '#fde047' });
     const bannerBg = new THREE.Mesh(new THREE.BoxGeometry(ROAD * 2 + 1, 0.9, 0.1), mat(0x345b68));
     bannerBg.position.set(0, 3.2, 0); banner.mesh.position.set(0, 3.2, 0.06);
     this.finish.add(bannerBg, banner.mesh);
+    this.finishLabel=banner.mesh;
+    this.finishBacking=bannerBg;
     s.add(this.finish);
 
-    this.lights = addLights(s, { shadowBox: 13, mapSize: 2048 });
-    // all tracers in one instanced draw; matrices are written straight into the instance buffer (see drawShots)
-    this.bullets = new THREE.InstancedMesh(new THREE.CapsuleGeometry(0.045, 0.8, 2, 6), new THREE.MeshBasicMaterial({ color: 0xffffff, toneMapped: false, transparent: true, opacity: 0.95, blending: THREE.NormalBlending, depthWrite: false }), SHOTS_MAX);
-    this.bullets.frustumCulled = false; this.bullets.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
-    s.add(this.bullets);
+    this.lights = addLights(s);
+    this.lights.light.castShadow=false;
+    this.bullets = tracers(s, SHOTS_MAX);
     const additive = (color, opacity = 0.9) => new THREE.MeshBasicMaterial({ color, toneMapped: false, transparent: true, opacity, blending: THREE.AdditiveBlending, depthWrite: false });
     this.flashes = new Particles(s, LANES_MAX + 4, new THREE.SphereGeometry(1, 8, 6), additive(0xffffff));
     this.sparks = new Particles(s, 800);
@@ -192,68 +161,52 @@ export class FernRangers3D {
     this.grass = null;
   }
 
-  routeTexture(name,len) {
-    const palette={meadow:['#a99677','#b8a585','#7f6f55'],dunes:['#a58b68','#b59e79','#907a5a'],frost:['#87959d','#a7b0b3','#73838b'],ember:['#605961','#766b70','#4c474f']}[name]||['#777b69','#8c8e7c','#626956'];
-    return canvasTex(512,512,(g,w,h)=>{
-      g.fillStyle=palette[2];g.fillRect(0,0,w,h);
-      for(let row=0;row<12;row++)for(let col=-1;col<9;col++){
-        const x=col*64+(row%2)*32,y=row*44,shade=hash(row*31+col*19);
-        g.fillStyle=palette[shade>.5?0:1];g.fillRect(x+2,y+2,60,40);
-        g.fillStyle='rgba(242,229,195,.07)';g.fillRect(x+3,y+3,58,2);
-      }
-      // Worn earthen shoulders blend into the verge, without highway markings.
-      const fade=g.createLinearGradient(0,0,w,0);fade.addColorStop(0,'rgba(91,77,53,.55)');fade.addColorStop(.13,'rgba(91,77,53,0)');fade.addColorStop(.87,'rgba(91,77,53,0)');fade.addColorStop(1,'rgba(91,77,53,.55)');g.fillStyle=fade;g.fillRect(0,0,w,h);
-    },[1,len/8]);
-  }
-  groundTexture(name,len) {
-    const p={meadow:['#6f8753','#7c945e','#647d4a'],dunes:['#c0a279','#cbb18c','#b69970'],frost:['#dce6e9','#e8edef','#cddbe0'],ember:['#49434b','#51494e','#403d46']}[name];
-    return canvasTex(512,512,(g,w,h)=>{g.fillStyle=p[0];g.fillRect(0,0,w,h);for(let i=0;i<2400;i++){g.fillStyle=p[i%2+1];const x=hash(i*1.21)*w,y=hash(i*4.77)*h;g.globalAlpha=.13+hash(i)*.15;g.fillRect(x,y,3+hash(i*7)*9,2+hash(i*3)*5);}g.globalAlpha=1;},[400/this.tile,len/this.tile]);
-  }
-
   async setTheme(name, dark) {
     const key=name;
     if (key === this.themeName) return;
     this.themeName = key; this.renderDark = dark; this.shading?.setDark(!!dark);
     const th = THEMES[name] || THEMES.meadow;
     this.th = th;
-    for(const bank of this.emberBanks)bank.visible=false;
-    this.tile = 10;
-    const lip = { meadow: [0x7ed03a, 0x7a5230], dunes: [0xf0cf8c, 0xb8743c], frost: [0xffffff, 0x7096c4], ember: [0x8a5a52, 0x2e2028] }[name] || [0x7ed03a, 0x7a5230];
+    const lip = { meadow: [0x7aaa55, 0x795b3f], dunes: [0xf0cf8c, 0xb8743c], frost: [0xffffff, 0x7096c4], ember: [0x8a5a52, 0x2e2028] }[name] || [0x7ed03a, 0x7a5230];
     for (const curb of this.curbs) {
       const col = curb.geometry.attributes.color, top = new THREE.Color(lip[0]), side = new THREE.Color(lip[1]);
       for (let i = 0; i < col.count; i++) { const c = Math.floor(i / 4) === 2 ? top : side; col.setXYZ(i, c.r, c.g, c.b); }
       col.needsUpdate = true;
     }
-    for (const [m, len] of [[this.ground, this.nearLen], [this.groundFar, this.strip]]) {
+    for (const m of [this.ground,this.groundFar]) {
       m.material.map?.dispose();
-      if (name === 'meadow') { const t = lawnTexture().clone(); t.repeat.set(400 / this.tile, len / this.tile) /* one tile = this.tile units, as the scroll offset pos / tile assumes */; t.needsUpdate = true; m.material.map = t; }
-      else { const t = paintedGround(name).clone(); t.repeat.set(400 / this.tile, len / this.tile); t.needsUpdate = true; m.material.map = t; }
+      const tile=name==='meadow'?lawnTexture():paintedGround(name);
+      m.material.map=tile.clone();
+      m.material.map.needsUpdate=true;
       m.material.color.set(0xffffff);
-      m.material.needsUpdate = true;
+      m.material.needsUpdate=true;
     }
-    for(const [m,len] of [[this.road,this.nearLen],[this.roadFar,this.strip]]){m.material.map?.dispose();m.material.map=this.routeTexture(name,len);m.material.color.set(0xffffff);m.material.needsUpdate=true;}
+    const paving = pavingTile(name,this.nearLen);
+    for(const [m,len] of [[this.road,this.nearLen],[this.roadFar,this.strip]]) {
+      m.material.map?.dispose();
+      m.material.map=m===this.road?paving:paving.clone();
+      m.material.map.repeat.y=len/8;
+      m.material.needsUpdate=true;
+    }
     const L = this.lights;
     L.light.color.set(th.light.sun); L.light.intensity = th.light.intensity;
     L.hemi.color.set(th.light.sky); L.hemi.groundColor.set(th.light.ground); L.hemi.intensity = th.light.ambient;
     this.renderer.toneMappingExposure = th.exposure * (dark ? 0.92 : 1);
-    this.scene.fog = new THREE.Fog(th.fog, 50, FAR + 70);
-    // roadside props and grass for this world
-    if (this.roadside) this.roadside.dispose(this.scene);
-    if (this.farProps) this.farProps.dispose(this.scene);
-    this.roadside = null; this.farProps = null;
-    const near = await Promise.all(th.near.map(n => this.art.library.model(n,'lo')));
-    const far = await Promise.all(th.far.map(n => this.art.library.model(n,'lo')));
-    if (this.themeName !== key) return;
+    this.scene.fog = new THREE.Fog(th.fog, 46, FAR + 44);
     const world = ['meadow', 'dunes', 'frost', 'ember'].indexOf(name);
+    this.campaignRegion = Math.max(0,world);
     this.scene.background = new THREE.Color(th.fog);
     await this.pano.build({library:this.art.library,world:Math.max(0,world),dark,low:LOW_GPU,fog:th.fog,light:th.light}); this.panoDirty = true;
     if (this.pano.scene) this.shading?.apply(this.pano.scene, { outline: false });
-    if (this.loop) { this.scene.remove(this.loop.group, this.loop.static); this.loop.dispose(); }
-    this.settlements?.dispose();this.settlements=null;this.meadow?.dispose();this.meadow=null;this.loop=null;
+    this.meadow?.dispose();this.meadow=null;
     // one composed route per world (terraced slopes, framing, groups, landmarks) replaces the loose roadside props
     const scenery = await MeadowScenery.create({ library: this.art.library, road: ROAD, low: LOW_GPU, world: name });
     if (this.themeName !== key) { scenery.dispose(); return; }
     this.meadow = scenery; this.scene.add(scenery.group);
+    for(const plane of [this.ground,this.groundFar]){
+      plane.material.toneMapped=name!=='meadow';
+      scenery.light.apply(plane.material);
+    }
     if (this.grass) { this.scene.remove(this.grass);this.grass.geometry.dispose();this.grass.material.dispose();this.grass.dispose(); this.grass = null;this.grassMats=false; }
     if (th.grass && !LOW_GPU) this.grass = this.makeGrass(th.grass);
     applyIbl(this.scene, this.env, 0.55);
@@ -282,6 +235,7 @@ export class FernRangers3D {
   resize(w, h, dpr) {
     const changed=this.w!==w||this.h!==h||this.dpr!==dpr;this.w=w;this.h=h;this.dpr=dpr;
     this.renderer.setPixelRatio(dpr); this.renderer.setSize(w, h, false);
+    this.postAA?.resize(this.renderer);
     const aspect = w / h;
     this.campaignCamera.aspect = aspect;
     // Keep about 7.6 road units visible across the squad row, whatever the screen shape.
@@ -306,10 +260,12 @@ export class FernRangers3D {
     // behind the map every step hands the main thread back first, so panning and tapping stay smooth
     const pause=background?()=>new Promise(resolve=>setTimeout(resolve,0)):null,rest=async()=>{if(pause){await pause();check();}};
     if(this.prepared===s){onProgress?.({phase:'prepare',stage:'Trupp bereit',done:true,cache:'session'});return;}
+    const previous=this.prepared;
     this.prepared=null;
     try {
       if(s.mode==='sturmbastion') {
-        this.campaignScene.visible=false;this.bonus ||= new Sturmbastion3D(this.renderer,this.env);this.bonus.scene.visible=true;
+        this.campaignScene.visible=false;this.bonus ||= new Sturmbastion3D(this.renderer,this.env,this.postAA);this.bonus.scene.visible=true;
+        if(this.w>0 && this.h>0)this.bonus.resize(this.w,this.h);
         await this.bonus.prepare(s,{onProgress,signal});check();this.prepared=s;
         this.prepareMetrics={milliseconds:performance.now()-started,mode:'sturmbastion',reused:!!this.bonus.prepareMetrics?.reused};return;
       }
@@ -317,8 +273,17 @@ export class FernRangers3D {
       const reused=this.regionKey===s.themeName&&!!this.art;
       if(!reused){this.clearCampaign();this.regionKey=s.themeName;this.art=new RangersArt(this.campaignScene,this.env);this.native=new RangerProps(this.campaignScene,this.art,this.env);this.themeName=null;}
       this.art.library.setProgressListener(onProgress,signal);this.resetCampaignVisuals();
+      if(reused && s.L && previous?.L===s.L && previous.preview===s.preview){
+        // All variant, prop and boss pools for this exact route were linked
+        // already. Reset them above and let the game draw its new first frame.
+        this.prepared=s;
+        this.prepareMetrics={...this.prepareMetrics,milliseconds:performance.now()-started,
+          reused:true,restart:true,compiled:0};
+        onProgress?.({phase:'prepare',stage:'Trupp bereit',done:true,cache:'route'});
+        return;
+      }
       const before=this.art.batches.size+this.art.channels.size+this.art.actors.length;
-      const types=new Set(s.ents.filter(e=>e.kind==='enemy'&&e.type!=='boss').map(e=>e.type));if(s.boss)types.add(BOSSES[s.boss.boss].minion);if(types.has('blorb'))types.add('zorbling');
+      const types=new Set((s.roster || s.ents).filter(e=>e.kind==='enemy'&&e.type!=='boss').map(e=>e.type));if(s.boss)types.add(BOSSES[s.boss.boss].minion);if(types.has('blorb'))types.add('zorbling');
       this.prefetchAssets(s,types);
       stage('Legionäre und Bewegungen vorbereiten …');await this.art.prepareTroops();check();await rest();await warmCampaignFormations(s,{pause});check();
       for(const type of types){stage('Automaten vorbereiten …');await this.art.batch(ENEMY_ASSET[type],320,'far');check();await rest();await this.art.batch(ENEMY_ASSET[type],320,'lo');check();await rest();}
@@ -332,7 +297,7 @@ export class FernRangers3D {
       // link the programs in parallel first; the first render() then finds them ready instead of blocking on each one
       let compile=0;if(!this.campaignCompiled||grown){onProgress?.({phase:'compile',done:false});const t=performance.now();await Promise.all([compileReady(this.renderer,this.campaignScene,this.campaignCamera),this.pano?.scene?compileReady(this.renderer,this.pano.scene,this.campaignCamera,null,4000,this.pano.targetFor(this.renderer)):null]);check();compile=performance.now()-t;onProgress?.({phase:'compile',done:true,milliseconds:compile});this.campaignCompiled=true;}
       this.render(s,{dark:!!this.renderDark,reduced:true});check();
-      this.prepareMetrics={milliseconds:performance.now()-started,mode:'campaign',region:this.regionKey,reused,compiled:compile,batches:this.art.batches.size,channels:this.art.channels.size,actors:this.art.actors.length,templates:this.art.templates.size};
+      this.prepareMetrics={milliseconds:performance.now()-started,mode:'campaign',region:this.regionKey,reused,restart:false,compiled:compile,batches:this.art.batches.size,channels:this.art.channels.size,actors:this.art.actors.length,templates:this.art.templates.size};
       onProgress?.({phase:'prepare',stage:'Trupp bereit',done:true,cache:reused?'region':'cold'});
     } catch(error) {
       this.prepared=null;
@@ -357,9 +322,7 @@ export class FernRangers3D {
   }
   clearCampaign() {
     this.native?.dispose();this.art?.dispose();this.native=null;this.art=null;this.bossActor=null;this.bossActorId=null;this.regionKey=null;this.campaignCompiled=false;
-    this.roadside?.dispose(this.campaignScene);this.farProps?.dispose(this.campaignScene);this.roadside=this.farProps=null;
-    if(this.loop){this.campaignScene.remove(this.loop.group,this.loop.static);this.loop.dispose();this.loop=null;}
-    this.settlements?.dispose();this.settlements=null;this.meadow?.dispose();this.meadow=null;
+    this.meadow?.dispose();this.meadow=null;
     if(this.grass){this.grass.removeFromParent();this.grass.geometry.dispose();this.grass.material.dispose();this.grass.dispose();this.grass=null;}
     this.pano?.scene?.traverse(o=>{o.geometry?.dispose();o.material?.dispose?.();});if(this.pano)this.pano.scene=null;this.themeName=null;
   }
@@ -391,23 +354,15 @@ export class FernRangers3D {
     cam.position.set(camX + (Math.random() - 0.5) * shake * 0.25, 4.1 + (Math.random() - 0.5) * shake * 0.2, 6.4);
     cam.lookAt(camX * 0.7, .8, -7);
     if(this.pano.base)this.pano.mesh.position.set(this.pano.base.x+camX*.98,this.pano.base.y,this.pano.base.z);
-    this.loop?.update(s.pos);this.settlements?.update(s.pos);this.meadow?.update(s.pos,s.t);
+    this.meadow?.update(s.pos,s.t,cam.aspect);
+    this.breezes.update(this.campaignRegion,view.reduced,s.px,-s.pos-8,s.t,s.pos);
     const L = this.lights.light;
     L.position.set(-5 + s.px * 0.3, 12, 4); L.target.position.set(s.px * 0.3, 0, -6);
+    this.art.ink?.light(this.lights,this.scene,this.renderer,view.dark);
 
     const pos = s.pos;
-    const gOff = (pos / this.tile) % 1, rOff = (pos / 8) % 1;
-    if (this.ground.material.map) { this.ground.material.map.offset.y = gOff; this.groundFar.material.map.offset.y = (gOff + this.nearLen / this.tile) % 1; }
+    const rOff = (pos / 8) % 1;
     this.road.material.map.offset.y = rOff; this.roadFar.material.map.offset.y = (rOff + this.nearLen / 8) % 1;
-    const m = this._dash || (this._dash = new THREE.Matrix4());
-    let n = 0;
-    for (let i = 0; i < 40; i++) {
-      const d = Math.floor(pos / 4) * 4 + i * 4 - 8;
-      const z = d - pos;
-      if (z > FAR) break;
-      m.makeTranslation(0, 0.006, -z - 0.8); this.dashes.setMatrixAt(n++, m);
-    }
-    this.dashes.count = n; this.dashes.instanceMatrix.needsUpdate = true;
     this.drawRoadside(s);
     const fz = s.goal - pos;
     // boss levels: the finish arch rises out of the road where the boss went down (the level ends right there)
@@ -417,26 +372,30 @@ export class FernRangers3D {
       if (s.boss.alive) rise = 0;
       else { if (this.finishUp == null) this.finishUp = s.t; const k = Math.min(1, (s.t - this.finishUp) / 0.5); rise = 1 - (1 - k) * (1 - k); }
     }
-    this.finish.visible = rise > 0 && fz < FAR && fz > -10;
+    this.finish.visible = !s.rally && rise > 0 && fz < FAR && fz > -10;
     this.finish.position.set(0, 0, -fz - 0.6);
+    // Let the squad's victory call and confetti take the foreground.
+    this.finishLabel.visible=this.finishBacking.visible=!s.result?.won;
     this.finish.scale.set(1, Math.max(0.01, rise), 1);
 
     this.drawEntities(s);
     this.drawSquad(s);
+    drawMotorcade(this.motorcade, s, this.art.shadows);
     this.drawShots(s);
     this.drawWarnings(s);
     this.drawParticles(s);
     this.native.events(s); this.native.end(); this.art.end();
-    if ((this.frame++ & 1) === 0) this.renderer.shadowMap.needsUpdate = true;
-    this.renderer.render(this.scene, cam);
+    if(this.postAA)this.postAA.render(this.renderer,this.scene,cam);
+    else this.renderer.render(this.scene,cam);
+    this.screenMatrix.multiplyMatrices(cam.projectionMatrix,cam.matrixWorldInverse);
   }
 
   drawRoadside(s) {
     const pos = s.pos;
     // Leave clear sightlines around authored forks. World-space exclusions
     // keep the same clusters absent before, during and after the approach.
-    const forks = s.L.events.filter(e => e.t === 'fork');
     if (this.roadside) {
+      const forks = s.L.events.filter(e => e.t === 'fork');
       const R = this.roadside;
       R.begin();
       // Authored little vignettes alternate with open verges. A tree stands
@@ -486,7 +445,7 @@ export class FernRangers3D {
   drawSquad(s) {
     const lost=s.result&&!s.result.won;
     if(!lost) {
-      this.troopPlaces=campaignFormation(s);
+      this.troopPlaces=campaignFormation(s,this.troopPlaces);
       for(const p of this.troopPlaces) {
         const muzzle=this.art.troop(p.i,s.px+p.x,p.z,s.t,{size:p.size,speed:s.speed,firing:s.muzzle,lean:s.onIce?(s.tx-s.px)*.08:0});
         if(muzzle){p.mx=muzzle.x;p.my=muzzle.y;p.mz=muzzle.z;}
@@ -500,9 +459,18 @@ export class FernRangers3D {
     this.native.turret(s);
   }
   drawEntities(s) {
-    const dead=new Set();
-    for(const v of s.visualEvents||[]) if(v.entity&&s.t-v.time<4) dead.add(v.entity);
-    const entities=[...s.ents,...[...dead].filter(e=>!s.ents.includes(e))];
+    // Keep an impact pose around after the simulation has retired it.
+    // Reuse storage and de-duplicate events, including multi-part explosions.
+    let entities=s.ents;
+    if(s.visualEvents?.length) {
+      const seen=this.entitySet;
+      seen.clear();entities=this.visibleEntities;
+      entities.length=0;
+      for(const e of s.ents){seen.add(e);entities.push(e);}
+      for(const v of s.visualEvents) if(v.entity&&s.t-v.time<4&&!seen.has(v.entity)) {
+        seen.add(v.entity);entities.push(v.entity);
+      }
+    }
     for(const e of entities) {
       const z=e.d-s.pos,age=e.disabledAt==null?0:s.t-e.disabledAt;
       if(z>FAR||z< -10-(e.len||0))continue;
@@ -510,8 +478,8 @@ export class FernRangers3D {
         if(!e.alive&&((e.type==='blorb'&&e.split&&age>=1.2)||(age>2&&e.type!=='boss')))continue;
         if(e.type==='boss'){this.drawBoss(e,s,z,age);continue;}
         const birth=e.spawnHull,birthAge=birth?s.t-birth.time:99;if(birthAge<1.2)continue;const k=birth?Math.max(0,1-(birthAge-1.2)/.6):0,socket=birth?this.art.hulkSockets[birth.side<0?0:1]:null;
-        this.art.machine(e.type,e.x*(1-k)+(birth?birth.x+socket.x:0)*k,-z*(1-k)+(birth?-birth.d+s.pos+socket.z:0)*k,s.t,{active:e.active&&!e.frozen,speed:e.speed||1,phase:e.phase||0,disabled:!e.alive,age,near:z<15,split:e.split,hitAge:s.t-(e.hitAt??-99),fireAge:s.t-(e.fireAt??-99),alert:e.alert||0,shield:e.shield>0,frozen:e.frozen>0,wheelPhase:e.phase/(3*Math.max(.1,e.speed||1))});
-      } else this.native.entity(e,s,z,age);
+        this.art.machine(e.type,e.x*(1-k)+(birth?birth.x+socket.x:0)*k,-z*(1-k)+(birth?-birth.d+s.pos+socket.z:0)*k,s.t,{active:e.active&&!e.frozen,speed:e.speed||1,phase:e.phase||0,disabled:!e.alive,age,near:z<(e.type==='blorb'?14:8.5),split:e.split,hitAge:s.t-(e.hitAt??-99),fireAge:s.t-(e.fireAt??-99),alert:e.alert||0,shield:e.shield>0,frozen:e.frozen>0,wheelPhase:e.phase/(3*Math.max(.1,e.speed||1))});
+      } else if (e.kind !== 'freight') this.native.entity(e,s,z,age);
     }
   }
   drawBoss(e,s,z,age) {
@@ -525,7 +493,7 @@ export class FernRangers3D {
     if(!e.alive){clip=age<.55?(hover?'Disabled_Hover':'Disabled'):'EscapeHatch';time=age<.55?age:age-.55;loop=false;}
     else if(warning){clip=warning.t<=impact?fire:charge;time=warning.t<=impact?impact-warning.t:s.t-(e.attackAt||0);loop=false;}
     else if(shotAge<1.2){clip=fire;time=shotAge+impact;loop=false;}
-    else if(e.coreOpen>0){clip='OpenWeakpoint';time=1;loop=false;}
+    else if(hover && e.coreOpen>0){clip='OpenWeakpoint';time=1;loop=false;}
     else if(s.t-(e.hitAt??-99)<.12){clip='Hit';time=s.t-e.hitAt;loop=false;}
     a.pose(clip,time,loop);
     if(!e.alive&&age>=.55)this.native.escape(a,e,s,age-.55);
@@ -536,25 +504,8 @@ export class FernRangers3D {
     // heavier tracers (a big squad, or guns faster than the tracers can show) burn brighter, towards white
     const heft = Math.max(1, s.heft || 1);
     const glow = Math.min(0.55, Math.log2(heft) * 0.12);
-    this.bullets.material.color.copy(colorOf(w.color)).lerp(WHITE, glow);
-    // Matrices go straight into the instance buffer: a tracer is the capsule turned to lie along the road (rotation
-    // about x by 90°), scaled by its heft, at its spot; only the used part of the buffer is uploaded.
-    const S = s.shots, a = this.bullets.instanceMatrix.array;
-    let n = 0;
-    for (let i = 0; i < S.n && n < SHOTS_MAX; i++) {
-      const z = S.d[i] - s.pos;
-      if (z > FAR) continue;
-      const h = S.heft[i], lg = h > 1 ? Math.log2(h) : 0;
-      // heavier tracers: a little thicker, clearly longer (streaks), see also the colour above
-      const wd = .7 * Math.min(1.5, 1 + lg * 0.18), len = Math.min(2.4, 1 + lg * 0.3);
-      const segment=shotSegment(S.x[i],z,nearestMuzzle(this.troopPlaces||[],S.x[i]),h,!!S.turret[i]);if(!segment.visible)continue;
-      const v=this._shotVector||(this._shotVector=new THREE.Vector3()),q=this._shotQ||(this._shotQ=new THREE.Quaternion()),m=this._shotMatrix||(this._shotMatrix=new THREE.Matrix4()),p=this._shotPosition||(this._shotPosition=new THREE.Vector3()),sc=this._shotScale||(this._shotScale=new THREE.Vector3()),axis=this._shotAxis||(this._shotAxis=new THREE.Vector3(0,1,0));
-      const {head,tail}=segment;v.set(head.x-tail.x,head.y-tail.y,head.z-tail.z);const length=Math.max(.02,v.length());v.normalize();q.setFromUnitVectors(axis,v);p.set((head.x+tail.x)/2,(head.y+tail.y)/2,(head.z+tail.z)/2);m.compose(p,q,sc.set(wd,length/.89,wd));m.toArray(a,n*16);
-      n++;
-    }
-    const im = this.bullets.instanceMatrix;
-    this.bullets.count = n;
-    im.clearUpdateRanges(); im.addUpdateRange(0, Math.max(1, n) * 16); im.needsUpdate = true;
+    this.bullets.color.copy(colorOf(w.color)).lerp(WHITE, glow);
+    this.bullets.draw(s,this.troopPlaces);
     const f = this.flashes; f.begin();
     if (!(s.result && !s.result.won)) {
       // a flash on every lane that just fired; heavy fire makes them bigger
@@ -625,16 +576,55 @@ export class FernRangers3D {
   /** Projection for the 2D overlay: distance ahead z and height h → CSS px plus the local scale (px per unit). */
   projectFn() {
     if(this.prepared?.mode==='sturmbastion')return this.bonus.projectFn();
-    const pr = projector(this.camera, this.w, this.h);
-    return (x, z, h = 0) => {
-      const a = pr(x, h, -z), b = pr(x + 1, h, -z);
-      return { x: a.x, y: a.y, s: Math.hypot(b.x - a.x, b.y - a.y) };
+    const m=this.screenMatrix.elements,hw=this.w*.5,hh=this.h*.5;
+    return (x,z,h=0) => {
+      const w=m[3]*x+m[7]*h-m[11]*z+m[15];
+      const u=(m[0]*x+m[4]*h-m[8]*z+m[12])/w;
+      const v=(m[1]*x+m[5]*h-m[9]*z+m[13])/w;
+      const dx=hw*(m[0]-u*m[3]),dy=hh*(m[1]-v*m[3]);
+      return {x:(u+1)*hw,y:(1-v)*hh,s:Math.sqrt(dx*dx+dy*dy)/Math.abs(w+m[3])};
     };
   }
+  // Three conservative boxes around the native posts and lintel. Folding
+  // the corners directly into the bounds avoids points and arrays per tick.
+  gateBounds(gate, depth, out) {
+    const m = this.screenMatrix.elements, hw = this.w * .5, hh = this.h * .5;
+    const post = Math.min(.42, (gate.x1 - gate.x0) * .14);
+    for (let k = 0; k < 3; k++) {
+      const x0 = k === 0 ? gate.x0 - .05 : k === 1 ? gate.x1 - post : gate.x0;
+      const x1 = k === 0 ? gate.x0 + post : k === 1 ? gate.x1 + .05 : gate.x1;
+      let left = Infinity, right = -Infinity, top = Infinity, bottom = -Infinity;
+      for (let j = 0; j < 8; j++) {
+        const x = j & 1 ? x0 : x1, h = j & 2 ? 2.73 : k === 2 ? 2.3 : 0;
+        const d = j & 4 ? depth - .67 : depth + .67;
+        const inv = 1 / (m[3]*x + m[7]*h - m[11]*d + m[15]);
+        const u = (1 + (m[0]*x + m[4]*h - m[8]*d + m[12])*inv)*hw;
+        const v = (1 - (m[1]*x + m[5]*h - m[9]*d + m[13])*inv)*hh;
+        left = Math.min(left,u); right = Math.max(right,u);
+        top = Math.min(top,v); bottom = Math.max(bottom,v);
+      }
+      out.push({left, right, top, bottom});
+    }
+  }
   squadBadgeAnchor() {
-    const project=this.projectFn(),places=this.troopPlaces||[],bounds={left:Infinity,right:-Infinity,top:Infinity,bottom:-Infinity};
-    for(const p of places){const h=TROOP_PROFILES[p.id].max[1]*p.size+.025;for(const x of[p.left,p.right])for(const d of[p.front,p.back])for(const y of[0,h]){const q=project((this.prepared?.px||0)+x,d,y);bounds.left=Math.min(bounds.left,q.x);bounds.right=Math.max(bounds.right,q.x);bounds.top=Math.min(bounds.top,q.y);bounds.bottom=Math.max(bounds.bottom,q.y);}}
-    const base=project(this.prepared?.px||0,0,0);return {x:base.x,s:base.s,bodyTop:Number.isFinite(bounds.top)?bounds.top:base.y,bodyBounds:Number.isFinite(bounds.top)?bounds:undefined};
+    const m=this.screenMatrix.elements,hw=this.w*.5,hh=this.h*.5;
+    const px=this.prepared?.px||0,places=this.troopPlaces||[];
+    const bounds={left:Infinity,right:-Infinity,top:Infinity,bottom:-Infinity};
+    // Project the same eight corners, without computing 8 unused scales.
+    for(const p of places) {
+      const height=TROOP_PROFILES[p.id].max[1]*p.size+.025;
+      for(let j=0;j<8;j++){
+        const x=px+((j&1)?p.left:p.right),h=(j&2)?height:0,d=(j&4)?p.front:p.back;
+        const inv=1/(m[3]*x+m[7]*h-m[11]*d+m[15]);
+        const u=(1+(m[0]*x+m[4]*h-m[8]*d+m[12])*inv)*hw;
+        const v=(1-(m[1]*x+m[5]*h-m[9]*d+m[13])*inv)*hh;
+        bounds.left=Math.min(bounds.left,u);bounds.right=Math.max(bounds.right,u);
+        bounds.top=Math.min(bounds.top,v);bounds.bottom=Math.max(bounds.bottom,v);
+      }
+    }
+    const project=this.projectFn(),base=project(px,0,0);
+    if(places.length)motorcadeBounds(this.prepared,project,bounds);
+    return {x:base.x,s:base.s,bodyTop:places.length?bounds.top:base.y,bodyBounds:places.length?bounds:undefined};
   }
   /** Screen x on the squad's row → road x (for mouse steering). */
   layoutFor() {
@@ -646,9 +636,10 @@ export class FernRangers3D {
   }
   dispose() {
     this.disposed=true;this.prepareEpoch++;this.prepareController?.abort();
+    this.motorcade?.dispose();
     this.pano?.target?.dispose();this.pano?.scene?.traverse(o=>{o.geometry?.dispose();o.material?.dispose?.();});
-    this.shading?.dispose();this.native?.dispose();this.art?.dispose();this.bonus?.dispose();this.loop?.dispose();this.settlements?.dispose();
-    this.roadside?.dispose(this.campaignScene);this.farProps?.dispose(this.campaignScene);
+    this.shading?.dispose();this.native?.dispose();this.art?.dispose();this.bonus?.dispose();
+    this.meadow?.dispose();this.breezes.dispose();this.postAA?.dispose();
     const geo=new Set(),mats=new Set(),tex=new Set();this.campaignScene.traverse(o=>{if(o.geometry)geo.add(o.geometry);for(const m of o.material?(Array.isArray(o.material)?o.material:[o.material]):[]){mats.add(m);for(const v of Object.values(m))if(v?.isTexture)tex.add(v);}});
     for(const x of geo)x.dispose();for(const x of mats)x.dispose();for(const x of tex)x.dispose();this.env.dispose();this.renderer.dispose();
   }

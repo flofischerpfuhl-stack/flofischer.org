@@ -3,7 +3,7 @@
 .hb-stage { touch-action: pan-y; user-select: none; -webkit-user-select: none; }
 .hb-root .gm-hub__canvas { cursor: default; touch-action: pan-y; }
 .hb-root .gm-hub__canvas:active { cursor: default; }
-.hb-root :focus-visible { outline: 3px solid var(--accent-fill); outline-offset: 2px; }
+.hb-root :focus-visible { outline: 3px solid var(--accent-ring); outline-offset: 2px; }
 .hb-root [hidden] { display: none !important; }
 
 /* top bar */
@@ -84,7 +84,7 @@
 .hb-dots i { width: 9px; height: 9px; border-radius: 50%; background: var(--border-strong); transition: transform .2s, background .2s; }
 .hb-dots button[aria-current="true"] i { background: var(--accent-fill); transform: scale(1.35); }
 
-@media (max-width: 520px), (max-height: 480px) {
+@media (max-width: 479px), (max-height: 480px) {
   .hb-btn--play { min-height: 52px; padding: 0 24px 0 20px; }
   .hb-row { flex-wrap: wrap; }
   .hb-row .hb-btn { width: 100%; }

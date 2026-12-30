@@ -8,6 +8,12 @@ import { upgradeLevel } from './profile.js';
 import { choiceLayout } from './momo-choice-layout.js';
 import { STARTERS, starter, makeWeapon, moveName, moveEffect, ownMove, weaponKey, evolveToLevel, fossilOffer, grantFossil, clearAttackPayload, stampAttackPayload, NATURE_COLORS, TRAITS } from './fernling-canon.js';
 
+import { SUNBALL_COURTS } from './sunball-courts.js';
+import { Sunball } from './sunball.js';
+import { SUNBALL_HELP, matchKeys, matchPointer, paintSunball } from './sunball-view.js';
+import { NIGHT, NightWatch } from './momo-night.js';
+import { Trials } from './momo-trials.js';
+import { drawTrials, mountTrials } from './momo-trials-view.js';
 import { FREED_RECOIL, FREED_BREAK, FREED_ESCAPE } from './momo-motion.js';
 
 const TAU = Math.PI * 2;
@@ -78,6 +84,7 @@ class Pool {
 }
 const blankEnemy = () => ({
   kind: 0, def: null, x: 0, y: 0, kx: 0, ky: 0, hp: 0, maxHp: 0, r: 0, speed: 0, dmg: 0, xp: 1, score: 0, mass: 1,
+  aura: -1, beat: 0, rootedUntil: 0, lockedUntil: 0, dashId: -1, discHit: -1, job: -1,
   elite: false, boss: false, fly: false, dead: false, hidden: false, flash: 0, atk: 0, phase: 0, face: 0, shield: 0,
   toGen: false, shootT: 0, charge: 0, slow: 0, droneCd: 0, droneCd0: 0, droneCd1: 0, droneCd2: 0, droneCd3: 0, hitB: 0, hitW: 0, hitZ: 0, hitH: 0, scale: 1, spawnIn: 0, stride: 0, moving: 0, hitAt: -10, castAt: -10, freedAt: -1,
 });
@@ -89,7 +96,8 @@ const fmtTime = (s) => { s = Math.max(0, Math.ceil(s)); const m = Math.floor(s /
 export class MomoSession {
   constructor(levelIndex, env = {}) {
     this.index = levelIndex;
-    const L = (this.L = LEVELS[levelIndex]);
+    const sport = env.cup==='momo-sunball' && !env.challenge;
+    const L = (this.L = (sport?SUNBALL_COURTS:LEVELS)[levelIndex]);
     this.W = WORLDS[L.world];
     this.sound = env.sound || { play() {} };
     this.preview = !!env.preview;
@@ -158,6 +166,12 @@ export class MomoSession {
     this.layout = null; this.projFn = null; this.unproj = null; this.cardRects = null;
     this._p = { x: 0, y: 0, s: 1 };
     this.buildGrid();
+    if(sport){
+      this.match=new Sunball(this);
+      this.weapons.length=0;
+      return;
+    }
+    if (env.trials && !this.preview) this.trials = new Trials(this);
     if (this.preview) this.stagePreview();
     else {
       // The persistent goal line already explains survive/defend/elites.
@@ -168,6 +182,10 @@ export class MomoSession {
       // Permanent workshop benefit is exactly one extra choice before movement.
       // Level/XP and the world's existing supply cards are independent of it.
       if (upgradeLevel('momo-card') > 0) this.openChoice('workshop');
+      if (env.challenge && this.trials) {
+        this.night=new NightWatch(this);
+        this.challenge=NIGHT;
+      }
     }
   }
 
@@ -213,6 +231,7 @@ export class MomoSession {
   }
   openChoice(reason) {
     if (this.choice || this.result) { if (reason === 'level') this.pending++; return; }
+    this.trials?.disc.cancel();
     this.choice = { cards: this.makeCards(), t: 0, sel: 0, reason };
     this.sound.play('upgrade');
     this.stick = null; this.mouse = null;
@@ -223,34 +242,59 @@ export class MomoSession {
     if (!c) return false;
     if (c.type === 'evo') { const w = this.weapon(c.uid || c.id); w.evo = true; this.say(c.name.toUpperCase() + '!', 1.8, c.color); this.levelFlash = 1; }
     else if (c.type === 'weapon') { const w = this.weapon(c.uid || c.id); if (w) w.lv++; else this.addWeapon(c.id); }
+    else if (c.type === 'watch') this.night.take(this, c);
+    else if (c.type === 'relic') this.trials.award(this, c.id);
     else if (c.type === 'fossil') this.grantFossil(c.nature, c.slot);
     else if (c.type === 'passive') this.passives[c.id]++;
     else { this.hp = Math.min(this.maxHp, this.hp + 30); this.score += 250; }
     this.sound.play('good');
     this.choice = null;
+    if (this.result) return true;
     if (this.kitLeft > 0) { this.kitLeft--; this.openChoice('kit'); }
     else if (this.pending > 0) { this.pending--; this.openChoice('level'); }
+    else this.trials?.draftRelic(this);
     return true;
   }
 
   // ── input ──
-  inputHint(mode){return this.index===0&&mode==='touch'?'Drag with one finger to move your Fernling. It attacks on its own.':this.hint;}
+  inputHint(mode){return this.match?'':this.index===0&&mode==='touch'?'Drag with one finger to move your Fernling. It attacks on its own.':this.hint;}
   cancelInput() {
+    this.match?.cancel();
+    this.trials?.disc.cancel();
     this.keys = { u: false, d: false, l: false, r: false };
     this.stick = null; this.mouse = null;
   }
+  get sleeping() { return !!this.match?.waiting; }
+  get intermission() { return !!this.trials?.friends.mapOpen; }
   pointer(type, x, y, e = {}) {
+    if (this.intermission) return;
+    if (this.match && matchPointer(this,type,x,y,e)) return;
     if (this.choice) {
-      if (type === 'down' && this.choice.t > 0.25 && this.cardRects) {
+      const hover = type === 'move' && e.pointerType === 'mouse';
+      if ((type === 'down' || hover) && this.choice.t > 0.25 && this.cardRects) {
         for (let i = 0; i < this.cardRects.length; i++) {
           const r = this.cardRects[i];
-          if (x >= r.x && x <= r.x + r.w && y >= r.y && y <= r.y + r.h) { this.pick(i); return; }
+          if (x >= r.x && x <= r.x + r.w && y >= r.y && y <= r.y + r.h) {
+            if (hover) this.choice.sel = i;
+            else this.pick(i);
+            return;
+          }
         }
       }
       return;
     }
     if (this.result) { this.stick = null; this.mouse = null; return; }
     if (e.pointerType === 'mouse') {
+      const disc = this.trials?.disc;
+      if (disc && (e.button===2 || disc.aim?.source==='mouse')) {
+        if (e.type==='pointercancel') disc.cancel();
+        else {
+          if (type==='down') disc.press(this,'mouse');
+          disc.point(this,'mouse',x,y);
+          if (type==='up') disc.release(this,'mouse');
+        }
+        return;
+      }
       if (type === 'down') this.mouse = { x, y };
       else if (type === 'move' && this.mouse) { this.mouse.x = x; this.mouse.y = y; }
       else if (type === 'up') this.mouse = null;
@@ -264,8 +308,20 @@ export class MomoSession {
       if (d > max) { s.x0 = x - (dx / d) * max; s.y0 = y - (dy / d) * max; }
     } else if (type === 'up') this.stick = null;
   }
-  key(code, down) {
+  key(code, down, event) {
+    if (this.intermission) return false;
+    if (this.match && matchKeys(this,code,down,event)) return true;
+    if (this.trials && !this.choice && code === 'KeyQ') {
+      if (!down) this.trials.disc.release(this,'key');
+      else if (!event?.repeat) this.trials.disc.press(this,'key');
+      return true;
+    }
+    if (this.trials && !this.choice && (code === 'Space' || code === 'ShiftLeft' || code === 'ShiftRight' || code === 'KeyE')) {
+      if (down && !event?.repeat) this.trials.action(this, code === 'KeyE' ? 'gift' : 'dash');
+      return true;
+    }
     if (this.choice && down) {
+      if (event?.repeat && (code === 'Space' || code === 'Enter')) return true;
       const n = /^(Digit|Numpad)([1-3])$/.exec(code);
       if (n) { if (this.choice.t > 0.15) this.pick(+n[2] - 1); return true; }
       if (code === 'ArrowLeft' || code === 'ArrowUp' || code === 'KeyA' || code === 'KeyW') { this.choice.sel = (this.choice.sel + this.choice.cards.length - 1) % this.choice.cards.length; return true; }
@@ -308,15 +364,24 @@ export class MomoSession {
   }
   hud() {
     const L = this.L;
+    if (this.match) {
+      const m=this.match,secs=Math.ceil(m.remaining);
+      const clock=Math.floor(secs/60)+':'+String(secs%60).padStart(2,'0');
+      return {progress:m.home/L.first,score:this.score,scoreText:m.home+' – '+m.away,
+        label:m.sudden?'Golden goal':clock+' · To '+L.first};
+    }
     let progress;
-    if (L.goal === 'elites') progress = this.elitesKilled / L.elites;
+    if (this.night && !this.night.guardian) progress=(this.t-this.night.started)/(this.night.end-this.night.started);
+    else if (L.goal === 'elites') progress = this.elitesKilled / L.elites;
     else if (L.goal === 'boss') progress = this.boss ? 1 - Math.max(0, this.boss.hp) / this.boss.maxHp : 0;
     else progress = this.t / L.time;
-    return { progress, score: this.score, label: 'Score' };
+    return { progress, score: this.score, label: this.night?'Watch '+this.night.round:'Score' };
   }
 
   // ── simulation ──
   update(dt) {
+    if (this.intermission) return;
+    if (this.match) return this.match.update(this,dt);
     this.time += dt;
     this.updateFx(dt);
     if (this.choice) {
@@ -334,6 +399,7 @@ export class MomoSession {
     this.director(dt);
     this.updateEnemies(dt);
     if (this.boss && !this.boss.dead) this.updateBoss(this.boss, dt);
+    this.trials?.update(this, dt);
     this.updateWeapons(dt);
     this.updateShots(dt);
     this.updateMines(dt);
@@ -358,6 +424,8 @@ export class MomoSession {
       this.genRepair = near;
     }
     this.checkGoal();
+    if (this.result) this.choice = null;
+    else this.trials?.draftRelic(this);
   }
 
   moveMomo(dt) {
@@ -368,6 +436,7 @@ export class MomoSession {
     const tvx = this.inX * spd, tvy = this.inY * spd;
     const k = 1 - Math.exp(-dt * (this.onIce ? 2.2 : 18));
     this.vx += (tvx - this.vx) * k; this.vy += (tvy - this.vy) * k;
+    if (this.trials?.dashT > 0 && dt > 0) this.trials.move(this, dt);
     this.px = this.x; this.py = this.y; this.pwalk = this.walk;
     this.x += this.vx * dt; this.y += this.vy * dt;
     const d = Math.hypot(this.x, this.y), lim = this.R - 0.6;
@@ -491,6 +560,7 @@ export class MomoSession {
     e.shootT = 1.5 + this.rand() * 2; e.spawnIn = 0.35;
     // defend levels: every fourth enemy goes for the generator
     e.toGen = !!this.gen && this.spawned % 4 === 0;
+    if (elite) this.trials?.elite(this, e);
     this.spawned++;
     return e;
   }
@@ -513,15 +583,22 @@ export class MomoSession {
 
   updateEnemies(dt) {
     const it = this.en.items, mx = this.x, my = this.y, gen = this.gen;
+    const kick = Math.exp(-dt * 7), separate = Math.min(1, dt * 10);
+    const head = this.gHead, next = this.gNext, cols = this.gDim, ext = this.gExt, cell = this.gcs;
     for (let i = 0; i < this.en.n; i++) {
       const e = it[i];
       if (e.dead) continue;
       if (e.flash > 0) e.flash -= dt;
       if (e.atk > 0) e.atk -= dt;
-      for (const field of DRONE_FIELDS) if (e[field] > 0) e[field] -= dt;
+      if (e.droneCd0 > 0) e.droneCd0 -= dt;
+      if (e.droneCd1 > 0) e.droneCd1 -= dt;
+      if (e.droneCd2 > 0) e.droneCd2 -= dt;
+      if (e.droneCd3 > 0) e.droneCd3 -= dt;
       if (e.slow > 0) e.slow -= dt;
       if (e.spawnIn > 0) { e.spawnIn -= dt; if (!e.boss) continue; }
       if (e.boss) continue;
+      if (e.lockedUntil > this.t || e.rootedUntil > this.t) { e.moving = 0; continue; }
+      if (e.elite && this.trials) this.trials.heartbeat(this, e, dt);
       const def = e.def;
       const toGen = e.toGen && gen && gen.hp > 0;
       const tx = toGen ? gen.x : mx, ty = toGen ? gen.y : my;
@@ -532,7 +609,7 @@ export class MomoSession {
       if (!e.fly && this.storms.length) for (const s of this.storms) if ((e.x - s.x) ** 2 + (e.y - s.y) ** 2 < s.r * s.r) { spd *= 0.75; break; }
       let vx = dx * spd, vy = dy * spd;
       if (def === ENEMY.spitter) {
-        const dm = Math.hypot(mx - e.x, my - e.y);
+        const dm = toGen ? Math.hypot(mx - e.x, my - e.y) : dist;
         if (dm < def.range) {
           vx *= dm < def.range - 2 ? -0.5 : 0; vy *= dm < def.range - 2 ? -0.5 : 0;
           e.shootT -= dt;
@@ -548,22 +625,27 @@ export class MomoSession {
         vx = 0; vy = 0;
         if (e.atk <= 0) { e.atk = 1; gen.hp -= e.dmg * 0.3; gen.flash = 1; this.sound.play('hurt', 220); if (this.t - gen.warned > 6) { gen.warned = this.t; this.say('ARCHIVE UNDER ATTACK', 1.4, '#fca5a5'); } }
       }
-      // separation from neighbours (soft, heavier ones push harder)
-      const n = this.near(e.x, e.y, e.r);
-      let sx = 0, sy = 0;
-      for (let k = 0; k < n; k++) {
-        const j = this.qbuf[k];
-        if (j === i) continue;
-        const o = it[j];
-        const ox = e.x - o.x, oy = e.y - o.y, rr = e.r + o.r, d2 = ox * ox + oy * oy;
-        if (d2 >= rr * rr || d2 < 1e-6) continue;
-        const d = Math.sqrt(d2), push = ((rr - d) / d) * (o.mass / (o.mass + e.mass));
-        sx += ox * push; sy += oy * push;
+      // Resolve soft separation in grid order, without building a temporary
+      // list and calculating the same squared distance a second time.
+      let sx=0, sy=0;
+      const reach=e.r+1.2;
+      const x0=clamp(Math.floor((e.x-reach+ext)/cell),0,cols-1), x1=clamp(Math.floor((e.x+reach+ext)/cell),0,cols-1);
+      const y0=clamp(Math.floor((e.y-reach+ext)/cell),0,cols-1), y1=clamp(Math.floor((e.y+reach+ext)/cell),0,cols-1);
+      for(let y=y0; y<=y1; y++) for(let x=x0; x<=x1; x++) {
+        for(let j=head[y*cols+x]; j!==-1; j=next[j]) {
+          if(j===i)continue;
+          const o=it[j];
+          if(o.dead || o.hidden)continue;
+          const ox=e.x-o.x, oy=e.y-o.y, rr=e.r+o.r, d2=ox*ox+oy*oy;
+          if(d2>=rr*rr || d2<1e-6)continue;
+          const d=Math.sqrt(d2), push=((rr-d)/d)*(o.mass/(o.mass+e.mass));
+          sx+=ox*push; sy+=oy*push;
+        }
       }
-      e.kx *= Math.exp(-dt * 7); e.ky *= Math.exp(-dt * 7);
-      e.x += (vx + e.kx) * dt + sx * Math.min(1, dt * 10);
-      e.y += (vy + e.ky) * dt + sy * Math.min(1, dt * 10);
-      e.stride+=Math.hypot(vx,vy)*dt; e.moving=Math.hypot(vx,vy);
+      e.kx *= kick; e.ky *= kick;
+      e.x += (vx + e.kx) * dt + sx * separate;
+      e.y += (vy + e.ky) * dt + sy * separate;
+      e.moving = Math.hypot(vx,vy); e.stride += e.moving*dt;
       e.face = turn(e.face, Math.atan2(dx, dy), dt * 6);
       e.phase += dt * (1.5 + spd * 3);
       // contact with Momo
@@ -855,6 +937,8 @@ export class MomoSession {
         return true;
       }
     }
+    if (this.trials) dmg = this.trials.modify(this, e, dmg);
+    if (this.night) dmg *= this.night.force;
     e.hp -= dmg; e.flash = 0.1; e.hitAt=this.time;
     if (knock && !e.boss) { const dx = e.x - fx, dy = e.y - fy, d = Math.hypot(dx, dy) || 1; e.kx += (dx / d) * knock / e.mass; e.ky += (dy / d) * knock / e.mass; }
     if (this.pops.n < 14 || ((e.boss || e.elite) && this.pops.n < 24)) this.popup(num(dmg), e.x, e.y, (e.boss ? e.def.h : e.def.h * e.scale) + 0.2, e.boss || e.elite ? '#fde047' : '#ffffff', e.boss ? 0.8 : 0.6);
@@ -866,9 +950,10 @@ export class MomoSession {
     e.dead = true;
     if (e.boss) { this.bossDown(e); return; }
     this.kills++;
+    this.trials?.freed(this, e);
     this.score += e.score;
     const def = e.def;
-    this.releaseFernling(e);
+    if (!this.trials?.friends.offer(this, e)) this.releaseFernling(e);
     this.sound.play('kill', 60);
     if (e.elite) {
       this.elitesKilled++;
@@ -901,7 +986,9 @@ export class MomoSession {
     this.kills++;
     this.score += b.score;
     this.shake = 1.4;
-    b.defeatedAt = this.time; this.effect(this.L.boss === 'tank' ? 'robot_break' : 'hex_break', b.x, b.y, b.face, 2);
+    b.defeatedAt = this.time;
+    this.night?.defeated(this,b);
+    this.effect(this.L.boss === 'tank' ? 'robot_break' : 'hex_break', b.x, b.y, b.face, 2);
     if (this.L.boss === 'tank') for (let k = 0; k < 4; k++) this.boom(b.x + Math.cos(k * 1.7) * 1.2, b.y + Math.sin(k * 1.7) * 1.2, 3.2, k % 2 ? 0xfacc15 : 0xf97316);
     this.popup(this.L.boss === 'tank' ? 'GOLEM FREED' : 'HEX BROKEN', b.x, b.y, 4, '#fde047', 1.4);
     this.sound.play('boom');
@@ -1014,7 +1101,7 @@ export class MomoSession {
   }
 
   hurt(amount, fx, fy) {
-    if (this.iframes > 0 || this.result || this.hp <= 0) return;
+    if (this.result || this.hp <= 0 || this.trials?.block(this) || this.iframes > 0) return;
     const dmg = amount * (1 - 0.08 * this.passives.armour);
     this.hp -= dmg; this.iframes = 0.45; this.hurtFlash = 1;
     this.shake = Math.max(this.shake, 0.35);
@@ -1035,6 +1122,7 @@ export class MomoSession {
     return BOSSES[L.boss].name;
   }
   checkGoal() {
+    if (this.night) {this.night.tick(this);return;}
     const L = this.L;
     if (this.hp <= 0) { this.hp = 0; this.lose('Your Fernling needs a rest'); return; }
     if (this.gen && this.gen.hp <= 0) { this.gen.hp = 0; this.boom(this.gen.x, this.gen.y, 3, 0xf97316); this.lose('The archive was overrun'); return; }
@@ -1061,6 +1149,7 @@ export class MomoSession {
     this.score += 500 + Math.round(this.hp * 5) + (this.gen ? Math.round(this.gen.hp * 3) : 0);
     this.resultAt = this.time; this.settlementSeconds = this.L.boss === 'drill' ? 5.2 : this.L.boss === 'mothership' ? 4.6 : 3.3;
     this.result = { won: true, stars, score: this.score, reason: why, stats: { kills: this.kills } };
+    this.trials?.summary(this);
     // The remaining Fernlings lose their hex and leave alive.
     const it = this.en.items;
     for(let i=0;i<this.en.n;i++){const e=it[i];if(!e.dead&&!e.boss){
@@ -1076,6 +1165,7 @@ export class MomoSession {
   lose(reason) {
     this.resultAt = this.time; this.settlementSeconds = 1.4;
     this.result = { won: false, stars: 0, score: this.score, reason, stats: { kills: this.kills } };
+    this.trials?.summary(this);
     this.shake = 1;
     this.say(reason === 'The archive was overrun' ? 'ARCHIVE LOST' : 'EXHAUSTED', 2.5, '#f87171');
   }
@@ -1170,6 +1260,7 @@ export class MomoSession {
     return o;
   }
   render(g, view) {
+    if(this.match)return paintSunball(g,this,view);
     const { w, h } = view;
     if (view.gl) {
       this.projFn = view.gl.projectFn();
@@ -1230,12 +1321,18 @@ export class MomoSession {
 
   drawOverlay(g, view) {
     const { w, h } = view;
+    if (this.trials && !this.result) drawTrials(g, this, view);
     // world-anchored labels: Momo's health, the generator, damage numbers
     if (!this.preview) {
       const m = this.proj(this.x, this.y, 1.85);
       const mx = m.x, my = m.y;
       const hf = this.hurtFlash;
       this.bar(g, mx, my, 46 + 26 * hf, 6 + 5 * hf, this.hp / this.maxHp, hf > 0.6 ? '#ffffff' : this.hp / this.maxHp > 0.35 ? '#4ade80' : '#f87171');
+      // Keep the player legible when the crowd contains its own species.
+      // The bright, double-edged pip follows the interpolated health bar.
+      g.fillStyle = '#acffea';g.strokeStyle = '#11333f';g.lineWidth = 2;
+      g.beginPath();g.moveTo(mx-7,my+6);g.lineTo(mx+7,my+6);
+      g.lineTo(mx,my+14);g.closePath();g.fill();g.stroke();
       if (this.gen) {
         const q = this.proj(this.gen.x, this.gen.y, 2.9);
         this.bar(g, q.x, q.y, 70, 8, this.gen.hp / this.gen.max, '#38bdf8');
@@ -1275,13 +1372,6 @@ export class MomoSession {
       const dx = s.x - s.x0, dy = s.y - s.y0, d = Math.hypot(dx, dy), k = d > 46 ? 46 / d : 1;
       g.fillStyle = 'rgba(255,255,255,.7)'; g.beginPath(); g.arc(s.x0 + dx * k, s.y0 + dy * k, 20, 0, TAU); g.fill();
     }
-    if (this.banner && this.bannerT > 0) {
-      const b = this.banner, age = b.dur - this.bannerT;
-      g.globalAlpha = Math.min(1, this.bannerT * 2, age * 6);
-      const sc = age < 0.15 ? 0.7 + age * 2 : 1;
-      label(g, b.text, w / 2, Math.max(160, h * 0.3), Math.round(Math.min(40, w / 14) * sc), b.color, 'rgba(0,0,0,.6)', 900);
-      g.globalAlpha = 1;
-    }
     if (this.choice) this.drawCards(g, view);
   }
   bar(g, x, y, bw, bh, v, color) {
@@ -1313,12 +1403,27 @@ export class MomoSession {
     g.strokeStyle = '#a3e635'; g.lineWidth = 2.5; g.stroke();
     label(g, 'LV', 26, y - 3, 8, '#a3e635', 'rgba(0,0,0,0)', 800);
     label(g, String(this.level), 26, y + 7, 13, '#fff', 'rgba(0,0,0,.4)', 900);
-    // readable on any ground: white text on a dark pill, the nature colour only as a dot
-    const sub = this.model.replaceAll('_', ' ') + (this.stage < 2 ? ' · evolves at level ' + (this.stage ? 10 : 5) : ' · final form');
-    g.font = '700 12px Geist, Inter, system-ui, sans-serif'; const subW = g.measureText(sub).width + 30;
-    g.fillStyle = 'rgba(8,12,22,.74)'; roundRect(g, w / 2 - subW / 2, 110, subW, 22, 11); g.fill();
-    g.fillStyle = NATURE_COLORS[this.nature]; g.beginPath(); g.arc(w / 2 - subW / 2 + 12, 121, 4, 0, TAU); g.fill();
-    label(g, sub, w / 2 + 6, 121, 12, '#fff', 'rgba(0,0,0,0)', 700);
+    // Urgent announcements briefly take the place of the evolution tip.
+    // No full-width banner covers approaching attackers or the player's aim.
+    const short = view.h < 450;
+    const alert = this.bannerT>0 && this.banner;
+    const sub = alert ? alert.text : this.model.replaceAll('_', ' ') +
+      (this.stage < 2 ? ' · evolves at level ' + (this.stage ? 10 : 5) : ' · final form');
+    if (!short || alert) {
+      const row = short ? 116 : 121, size = alert && !short ? 14 : 12;
+      g.font = '780 '+size+'px Geist, Inter, system-ui, sans-serif';
+      if (this.subText !== sub || this.subSize !== size || this.subCanvas !== g.canvas?.width) {
+        this.subText=sub;this.subSize=size;this.subCanvas=g.canvas?.width;
+        this.subWidth=Math.min(w-50,g.measureText(sub).width+31);
+      }
+      const subW=this.subWidth;
+      g.fillStyle = alert ? '#182339f2' : '#101a2fce';
+      roundRect(g, w / 2 - subW / 2, row-11, subW, 22, 11); g.fill();
+      g.fillStyle = alert ? alert.color : NATURE_COLORS[this.nature];
+      g.beginPath(); g.arc(w / 2 - subW / 2 + 12, row, 4, 0, TAU); g.fill();
+      g.fillStyle=alert?alert.color:'#fff';g.textAlign='center';g.textBaseline='middle';
+      g.fillText(sub,w/2+6,row+.5,subW-26);
+    }
     // goal line
     const L = this.L;
     if (L.goal === 'boss' && this.boss && !this.boss.dead) {
@@ -1327,7 +1432,7 @@ export class MomoSession {
       g.fillStyle = this.boss.phase2 ? '#f97316' : '#ef4444'; roundRect(g, bx, by, Math.max(0, bw * this.boss.hp / this.boss.maxHp), 14, 6); g.fill();
       label(g, BOSSES[L.boss].name, w / 2, by + 7, 11, '#fff', 'rgba(0,0,0,.7)');
     } else {
-      const text = this.result ? (this.result.won ? 'THE ABBEY IS SAFE' : 'TIME TO REST') : L.goal === 'boss' ? `BOSS IN ${fmtTime(BOSS_AT - this.t)}` : this.goalText();
+      const text = this.result ? (this.result.won ? 'THE ABBEY IS SAFE' : 'TIME TO REST') : this.night ? this.night.title(this) : L.goal === 'boss' ? `BOSS IN ${fmtTime(BOSS_AT - this.t)}` : this.goalText();
       label(g, text, w / 2, 96, 15, '#fff', 'rgba(0,0,0,.65)', 800);
     }
   }
@@ -1344,8 +1449,8 @@ export class MomoSession {
     g.fillStyle = `rgba(4,6,12,${0.55 * a})`; g.fillRect(0, 0, w, h);
     const n = ch.cards.length;
     const {stack:narrow,compact,cw,ch:chh,gap,x:x0,y:y0}=choiceLayout(w,h,n);
-    const heading=ch.reason==='workshop'?'WORKSHOP HELP':ch.reason==='chest'?'FREEING':ch.reason==='kit'?'STARTER KIT':`LEVEL ${this.level}`;
-    const title=`${heading} — PICK A CARD`,titleSize=compact||w<360?15:narrow?18:24;
+    const heading=ch.reason==='watch'?'CHOOSE NEXT WATCH':ch.reason==='relic'?'TRAIL CLEARED':ch.reason==='workshop'?'WORKSHOP HELP':ch.reason==='chest'?'FREEING':ch.reason==='kit'?'STARTER KIT':`LEVEL ${this.level}`;
+    const title=ch.reason==='watch'?heading:`${heading} — PICK A CARD`,titleSize=compact||w<360?15:narrow?18:24;
     label(g,title,w/2,y0-24,fitLabel(g,title,titleSize,w-24,900),'#fde047','rgba(0,0,0,.7)',900);
     const rects = this.cardRects = this.cardRects || [];
     rects.length = n;
@@ -1359,7 +1464,7 @@ export class MomoSession {
       const sel = view.keyboard && ch.sel === i;
       g.fillStyle = c.type === 'evo' ? '#2a1d05' : '#0f172a'; roundRect(g, x, y, cw, chh, 14); g.fill();
       g.lineWidth = sel ? 4 : 2.5; g.strokeStyle = c.type === 'evo' ? '#fde047' : sel ? '#ffffff' : c.color; g.stroke();
-      const tag = c.type === 'fossil' ? 'FOSSIL · THIS LEVEL' : c.type === 'evo' ? 'COMBO' : c.type === 'heal' ? 'SNACK' : c.lv === 1 ? 'NEW' : `LEVEL ${c.lv}`;
+      const tag = c.type === 'watch' ? c.tag : c.type === 'relic' ? c.pact ? 'PACT · ' + c.pact.toUpperCase() : 'RELIC' : c.type === 'fossil' ? 'FOSSIL · THIS LEVEL' : c.type === 'evo' ? 'COMBO' : c.type === 'heal' ? 'SNACK' : c.lv === 1 ? 'NEW' : `LEVEL ${c.lv}`;
       if (compact) {
         g.fillStyle='rgba(255,255,255,.07)';g.beginPath();g.arc(x+cw/2,y+27,21,0,TAU);g.fill();
         drawIcon(g,cardIcon(c),x+cw/2,y+27,15,c.color);
@@ -1393,7 +1498,7 @@ export class MomoSession {
 }
 
 /** Card glyph: the move or passive itself (a fossil shows the foreign move), never just the nature flame. */
-function cardIcon(c) { return c.type === 'fossil' ? c.slot : c.id; }
+function cardIcon(c) { return c.type === 'fossil' ? c.slot : c.icon || c.id; }
 const PASSIVE_IDS = Object.keys(PASSIVES);
 const DRONE_FIELDS = ['droneCd0','droneCd1','droneCd2','droneCd3'];
 function chip(g, x, y, id, lv, evo, color) {
@@ -1458,10 +1563,17 @@ export const momo = {
   starters: Object.values(STARTERS).map(s => ({ id: s.id, label: s.label, description: ({ ember: 'Fire and warmth · evolves into Coalbear and Emberward', green: 'Seeds and vines · evolves into Moorgrim and Groveprince', tide: 'Bubbles and waves · evolves into Spraycount and Tideduke' })[s.nature] })),
   defaultStarter: 'glimmo',
   tagline: 'Pick your Fernling, grow its nature powers and hold out until daybreak. Break the hex on the enchanted horde.',
-  howTo: 'Move your Fernling by touch, mouse drag or WASD/arrow keys. It attacks on its own. On a level-up pick a card with 1–3. Evolution at level 5 and 10. Rare fossil cards lend you a foreign move until the level ends. Esc pauses, R restarts.',
+  howTo: 'Move your Fernling by touch, mouse drag or WASD/arrow keys. Space dashes, Q throws the leaf disc and E releases your nature power. Follow lanterns for relics. Meet a heart to recruit a friend. With two friends your dash sets a tripwire. On a level-up pick a card with 1–3. Evolution at level 5 and 10. Rare fossil cards lend you a foreign move until the level ends. Esc pauses, R restarts.',
   levels: LEVELS,
+  cups: [
+    {id:'momo',name:'Arena',levels:LEVELS},
+    {id:'momo-sunball',name:'Sunball',levels:SUNBALL_COURTS,help:SUNBALL_HELP},
+  ],
   hero: 'GLIMMO',
   art: new URL('../../games-assets/covers/cover-momo.webp', import.meta.url).href,
-  create: (i, env) => new MomoSession(i, env),
+  mountTools: mountTrials,
+  challenge: NIGHT,
+  create: (i, env) => new MomoSession(env?.challenge ? NIGHT.index(Math.floor(i/11)) : i, { ...env, trials: true }),
+  warmStart: true,
   view3d: () => import('./momo-3d.js'),
 };

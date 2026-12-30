@@ -1,3 +1,4 @@
+import { gameStorage as localStorage, trialSelection } from './preview-storage.js';
 /**
  * Fernwork Games · shared frame for every game on tools/games.html.
  *
@@ -26,6 +27,8 @@ import { loadingCacheStats } from '../../games-assets/fernworld/runtime/loading-
 import { loadingBarHTML, bindLoadingStatus } from './loading-status.js';
 import { icon } from '../../../assets/kit/icons.js';
 import * as Profile from './profile.js';
+import { levelMedal } from './expedition-medals.js';
+import { ResolutionBudget } from './frame-resolution.js';
 import { glProbe } from './gl-probe.js';
 import { HELP, TIPS, glyph, introSeen, markIntro, tipSeen, markTip, tipsOn, setTipsOn, tipText } from './games-help.js';
 
@@ -68,19 +71,22 @@ export function gameProgress(gameId, levels) {
 
 // ─────────────────────────────── sound (synthesised, no files) ───────────────────────────────
 const soundChannels = new Set();
+// One audio device per page, opened only after player interaction. Each
+// game keeps its own gain and effect cooldowns when switching tabs.
+let audioDevice = null, noise = null;
 export class Sound {
   constructor() { this.on = readJSON('sound', true) !== false; this.ctx = null; this.last = new Map(); soundChannels.add(this); }
   unlock() {
     if (!this.on) return;
-    if (!this.ctx) {
+    if (!audioDevice || audioDevice.state === 'closed') {
       const AC = window.AudioContext || window.webkitAudioContext;
       if (!AC) return;
-      try { this.ctx = new AC(); } catch { return; }
+      try { audioDevice = new AC(); } catch { return; }
+      noise = null;
+    }
+    if (this.ctx !== audioDevice) {
+      this.ctx = audioDevice;
       this.master = this.ctx.createGain(); this.master.gain.value = 0.22; this.master.connect(this.ctx.destination);
-      const len = this.ctx.sampleRate * 0.5;
-      this.noiseBuf = this.ctx.createBuffer(1, len, this.ctx.sampleRate);
-      const data = this.noiseBuf.getChannelData(0);
-      for (let i = 0; i < len; i++) data[i] = Math.random() * 2 - 1;
     }
     if (this.ctx.state === 'suspended') this.ctx.resume().catch(() => {});
   }
@@ -90,13 +96,21 @@ export class Sound {
     // All four games share the saved preference, including already mounted games.
     for (const channel of soundChannels) {
       channel.on = enabled;
-      if (!enabled) channel.ctx?.suspend?.().catch(() => {});
       channel.onChange?.();
     }
     if (enabled) this.unlock();
+    else audioDevice?.suspend?.().catch(() => {});
     return enabled;
   }
-  dispose() { soundChannels.delete(this); this.ctx?.close?.().catch(() => {}); }
+  dispose() {
+    soundChannels.delete(this);
+    this.master?.disconnect();
+    this.ctx = this.master = null;
+    if (!soundChannels.size) {
+      audioDevice?.close?.().catch(() => {});
+      audioDevice = noise = null;
+    }
+  }
   tone(freq, dur, { type = 'square', vol = 0.3, to = null, delay = 0 } = {}) {
     const c = this.ctx, t = c.currentTime + delay;
     const o = c.createOscillator(), g = c.createGain();
@@ -108,7 +122,13 @@ export class Sound {
   noise(dur, { vol = 0.3, freq = 1200, type = 'lowpass', delay = 0 } = {}) {
     const c = this.ctx, t = c.currentTime + delay;
     const s = c.createBufferSource(), f = c.createBiquadFilter(), g = c.createGain();
-    s.buffer = this.noiseBuf; f.type = type; f.frequency.value = freq;
+    if (!noise) {
+      const len = Math.floor(c.sampleRate * .5);
+      noise = c.createBuffer(1, len, c.sampleRate);
+      const data = noise.getChannelData(0);
+      for (let i = 0; i < len; i++) data[i] = Math.random() * 2 - 1;
+    }
+    s.buffer = noise; f.type = type; f.frequency.value = freq;
     g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(0.001, t + dur);
     s.connect(f).connect(g).connect(this.master); s.start(t, Math.random() * 0.3); s.stop(t + dur + 0.02);
   }
@@ -171,7 +191,14 @@ const isDark = () => {
 
 export function mountGame(root, game) {
   const sound = new Sound();
-  const progress = game.createProgress?.(Profile, game.levels) ?? gameProgress(game.id, game.levels);
+  const cups = game.cups ?? [];
+  const cupKey = 'cup:' + game.id;
+  const storedCup = cups.length && readJSON(cupKey);
+  let cup = cups.find(c => c.id === storedCup) ?? cups[0];
+  // Both campaigns share a map. Keep a local level view so switching
+  // never alters the exported campaign or any other mounted game.
+  if (cup) game = { ...game, levels: cup.levels.slice() };
+  let progress = game.createProgress?.(Profile, game.levels) ?? gameProgress(cup?.id ?? game.id, game.levels);
   const starters = game.starters ?? [];
   let selectedStarter = readJSON(`starter:${game.id}`, starters[0]?.id);
   if (!starters.some(s => s.id === selectedStarter)) selectedStarter = starters[0]?.id;
@@ -206,6 +233,12 @@ export function mountGame(root, game) {
       </div>
       <section class="gm-screen gm-menu" aria-label="${game.title} menu">
         <div class="gm-owhost" hidden></div>
+        ${cups.length || game.challenge ? `<div class="gm-cups${!cups.length?' gm-challenge':''}" role="group" aria-label="Campaign">
+          ${cups.map(c => `<button type="button" data-cup="${c.id}" aria-pressed="${c === cup}">
+            <span>${c.name}</span><small></small></button>`).join('')}
+          ${game.challenge ? `<button type="button" class="gm-run" data-act="challenge" title="${game.challenge.title}">${!cups.length||game.challenge.record?`<span>${game.challenge.title}</span><small>${game.challenge.label}</small>`:game.challenge.label}</button>` : ''}
+          ${game.editor ? '<button type="button" class="gm-build" data-act="build" title="Build your own table"><span aria-hidden="true">＋</span>Build</button>' : ''}
+        </div>` : ''}
         ${starters.length ? `<label class="gm-starter-picker">Dein Fernling
           <select data-ref="starter" aria-label="Deinen Fernling wählen">${starters.map(s => `<option value="${s.id}">${s.label}</option>`).join('')}</select>
           <span data-ref="starter-description"></span></label>` : ''}
@@ -231,6 +264,7 @@ export function mountGame(root, game) {
       <section class="gm-screen gm-pause" aria-label="Paused" hidden>
         <div class="gm-card gm-card--small">
           <h2 class="gm-title">Paused</h2>
+          <p class="gm-medal" data-ref="pausemedal" hidden></p>
           <button type="button" class="fw-btn fw-btn--primary fw-btn--lg" data-act="resume">${icon('play', { size: 18 })}Resume</button>
           <button type="button" class="fw-btn" data-act="restart">${icon('rotate-ccw', { size: 16 })}Restart level</button>
           <button type="button" class="fw-btn fw-btn--ghost" data-act="help">${icon('circle-help', { size: 16 })}How to play</button>
@@ -244,8 +278,10 @@ export function mountGame(root, game) {
           <h2 class="gm-title" data-ref="rtitle"></h2>
           <div class="gm-result__stars" data-ref="rstars"></div>
           <p class="gm-result__reason" data-ref="reason"></p>
+          <p class="gm-medal" data-ref="resultmedal" hidden></p>
           <dl class="gm-result__score"><div><dt>Score</dt><dd class="fw-num" data-ref="rscore"></dd></div><div><dt>Best</dt><dd class="fw-num" data-ref="rbest"></dd></div><div data-ref="rcoinsbox" hidden><dt>Coins</dt><dd class="fw-num" data-ref="rcoins"></dd></div></dl>
           <button type="button" class="fw-btn fw-btn--primary fw-btn--lg" data-act="next">Next level${icon('arrow-right', { size: 18 })}</button>
+          <button type="button" class="fw-btn" data-act="rewind" hidden>${icon('rotate-ccw', { size: 16 })}Undo last pull</button>
           <button type="button" class="fw-btn" data-act="retry">${icon('rotate-ccw', { size: 16 })}Restart level</button>
           <button type="button" class="fw-btn fw-btn--ghost" data-act="menu">${icon('layout-grid', { size: 16 })}All levels</button>
         </div>
@@ -275,7 +311,8 @@ export function mountGame(root, game) {
   const glCanvas = root.querySelector('.gm-canvas--gl');
   const g = canvas.getContext('2d');
   // The 3D view (Three.js) loads on first activation; until then, or without WebGL, the 2D renderer draws everything.
-  let gl = null, glLoading = null, glScale = 1, slowFrames = 0;
+  let gl = null, glLoading = null;
+  const resolution = new ResolutionBudget();
   let levelRequest = 0, preparedSession = null, prepareQueue = Promise.resolve();
   let loadController = null, prefetchController = null, prefetchTimer = 0, loadingMap = false;
   const loadHistory = []; let currentLoad = null;
@@ -292,14 +329,34 @@ export function mountGame(root, game) {
   }
   // The renderer's one-off set-up for a world (decoding, baking, shader links) runs while the player is still on the map, so Play finds it done.
   // It goes through prepareQueue, so a Play pressed meanwhile waits for it instead of repeating it.
-  let warmedWorld = null;
+  let warmedWorld = null, warmRun = null;
   function warmUp(i, session, renderer) {
     const world = game.levels[i].world ?? 0;
-    if (!renderer.prepare || warmedWorld === world) return;
+    if (!renderer.prepare || (warmedWorld === world && !game.warmStart)) return;
     warmedWorld = world;
-    const work = prepareQueue.catch(() => {}).then(() => renderer.prepare(session, { background: true })).then(() => renderer.precompile?.(session, view));
+    const candidate = game.warmStart && !session.preview
+      ? { i, cup, starter: selectedStarter, dark: view.dark, session, ready:false } : null;
+    warmRun = candidate;
+    const work = prepareQueue.catch(() => {}).then(async () => {
+      // Only the latest committed selection needs a board. Starting a game
+      // before this job begins makes the foreground request its owner.
+      if (candidate && candidate !== warmRun) return;
+      recoverAtLoad(renderer);
+      await renderer.prepare(session, { background: true });
+      await renderer.precompile?.(session, view);
+      if (!candidate) return;
+      // Link time alone doesn't include the tower bake, table antialiasing
+      // or their first material uploads. Keep the board alive behind the
+      // map. No simulation advances and no input or sound is dispatched.
+      if (active && screen === 'menu' && candidate === warmRun)
+        renderer.warmBoard?.(session, view);
+      candidate.ready = true;
+    });
     prepareQueue = work;
-    work.catch((error) => { if (warmedWorld === world) warmedWorld = null; if (error?.name !== 'AbortError') console.warn('[games] background preparation failed', error); });
+    work.catch(error => {
+      if (candidate === warmRun) { warmedWorld = null; warmRun = null; }
+      if (error?.name !== 'AbortError') console.warn('[games] background preparation failed', error);
+    });
   }
   function schedulePrefetch(i) {
     cancelPrefetch();
@@ -312,23 +369,29 @@ export function mountGame(root, game) {
         if (controller.signal.aborted || !active || screen !== 'menu') return;
         const renderer = await loadGl();
         if (controller.signal.aborted || !active || screen !== 'menu' || !renderer) return;
-        const candidate = game.create(i, { sound, preview: true, starter: selectedStarter, hint: () => false });
+        // Opted-in games can prepare the real run on the map. It has no
+        // live sound, no input and does not advance until the player starts.
+        if (warmRun?.i === i && warmRun.cup === cup && warmRun.starter === selectedStarter && warmRun.dark === view.dark) return;
+        const candidate = game.create(i, {
+          sound: game.warmStart ? undefined : sound, cup: cup?.id,
+          preview: !game.warmStart, starter:selectedStarter, hint: () => false,
+        });
         if (renderer.prefetch) await renderer.prefetch(candidate, { signal: controller.signal });
         if (controller.signal.aborted || !active || screen !== 'menu') return;
         warmUp(i, candidate, renderer);
       } catch (error) { if (error.name !== 'AbortError') console.warn('[games] selected level prefetch deferred', error); }
     }, 700);
   }
-  // 3D renders at up to 1.5× (the crisp 2D overlay keeps the full ratio). Only a device that keeps missing frames
-  // steps its 3D resolution down (85 %, then 70 %); everything else, shadows included, stays as it is.
-  const glDpr = () => Math.min(view.dpr, 1.5) * glScale;
+  // Keep the 2D overlay sharp. Boards with expensive scenery bakes
+  // recover at the next level load, never during a shot or pin pull.
+  const glDpr = () => Math.min(view.dpr, 1.5) * resolution.scale;
+  function recoverAtLoad(renderer) {
+    if (renderer && resolution.recover()) renderer.resize(view.w, view.h, glDpr());
+  }
   function adapt(frameMs) {
-    if (!gl || glScale <= 0.7) return;
-    slowFrames = frameMs > 24 ? slowFrames + 1 : Math.max(0, slowFrames - 0.5);
-    if (slowFrames > 90) {
-      slowFrames = 0;
-      glScale = glScale > 0.9 ? 0.85 : 0.7;
+    if (gl && resolution.sample(frameMs, !gl.warmBoard)) {
       gl.resize(view.w, view.h, glDpr());
+      repaint = true;
     }
   }
   // Rolling frame cost in ms (exponential average) for the test hook and tuning.
@@ -347,7 +410,10 @@ export function mountGame(root, game) {
     }).catch((err) => { gl = null; glLoading = null; throw err; });
     return glLoading;
   }
-  const ref = (name) => root.querySelector(`[data-ref="${name}"]`);
+  // Keep the frame loop away from selector walks and unchanged DOM writes.
+  const refs = new Map(Array.from(root.querySelectorAll('[data-ref]'), el => [el.dataset.ref, el]));
+  const ref = name => refs.get(name);
+  const setText = (el, text) => { if (el.textContent !== text) el.textContent = text; };
   const loadStatus = bindLoadingStatus(root.querySelector('.gm-loading'));
   const screens = { menu: root.querySelector('.gm-menu'), pause: root.querySelector('.gm-pause'), result: root.querySelector('.gm-result'), loading: root.querySelector('.gm-loading') };
   const hud = root.querySelector('.gm-hud');
@@ -357,6 +423,12 @@ export function mountGame(root, game) {
   let startedAt = 0;
   let session = null, level = 0, screen = 'menu', active = false, raf = 0, lastT = 0, acc = 0, settlementTime = 0, hintTimer = 0, hintAt = 0, hintAfterChoice = null, resultAt = 0;
   let preview = null;
+  let editor, customLevel;
+  if (game.editor) {
+    screens.editor = document.createElement('section');
+    screens.editor.hidden = true;
+    stage.append(screens.editor);
+  }
   const starterSelect = ref('starter');
   function syncStarter() {
     if (!starterSelect) return;
@@ -367,7 +439,7 @@ export function mountGame(root, game) {
     if (screen !== 'menu' || !starters.some(s => s.id === id)) return;
     selectedStarter = id;
     writeJSON(`starter:${game.id}`, selectedStarter);
-    preview = null;
+    preview = warmRun = null;
     syncStarter();
     ow?.refreshHero?.();
     schedulePrefetch(lastPicked ?? nextOpenLevel());
@@ -377,10 +449,16 @@ export function mountGame(root, game) {
 
   function setScreen(name) {
     if(screen==='play'&&name!=='play')session?.cancelInput?.();
+    if(raf && name!=='play' && name!=='result') {
+      cancelAnimationFrame(raf);
+      raf = 0;
+    }
+    if (screen === 'editor' && name !== 'editor') editor?.hide();
     screen = name;
     stage.dataset.screen = name;
     for (const [key, el] of Object.entries(screens)) el.hidden = key !== name && !(key === 'menu' && name === 'loading' && loadingMap);
     if(name==='pause'||name==='result')screens[name].scrollTop=0;
+    if(name==='pause')showMedal('pausemedal',customLevel || session?.challenge ? null : medalFor(level));
     screens.menu.inert = name === 'loading';
     if (ow) { if (name === 'menu' && active) { ow.refresh(); ow.activate(); } else ow.deactivate(); }
     hud.hidden = !(name === 'play' || name === 'pause');
@@ -389,7 +467,23 @@ export function mountGame(root, game) {
       : name === 'result' ? root.querySelector('.gm-result [data-act]:not([hidden])') : null;
     if (focusEl && active) focusEl.focus({ preventScroll: true });
     if (name === 'play' && !helpOpen) canvas.focus?.({ preventScroll: true });
+    if (name === 'editor') editor.show();
     if (name !== 'play') clearTips();
+    syncTools();
+  }
+
+  function medalFor(i) {
+    return levelMedal(Profile.profile(), cup?.id ?? game.id, progress.keys[i], game.levels[i]);
+  }
+  function showMedal(where, medal, fresh = false) {
+    const node = ref(where);
+    node.hidden = !medal;
+    if (!medal) return;
+    node.classList.toggle('is-earned', fresh || medal.earned);
+    const prize = fresh ? 'Medal earned · +'+Profile.MEDAL_COINS
+      : medal.earned ? 'Medal won' : 'Medal';
+    const readout = !fresh && !medal.earned && session ? medal.status?.(session) : '';
+    node.textContent = prize+' · '+(readout ? readout+' · ' : '')+medal.goal;
   }
 
   function nextOpenLevel() {
@@ -415,7 +509,13 @@ export function mountGame(root, game) {
         starters, onStarter: chooseStarter,
         getSound: () => sound.on, onSound: () => sound.toggle(),
         state: {
-          stars: progress.star, best: progress.bestOf, open: progress.open, worldOpen: progress.worldOpen,
+          profileId: () => cup?.id ?? game.id,
+          route: () => cup?.name,
+          keepsake: i => (cup ?? game).keepsake?.(i, Profile.profile().games[cup?.id ?? game.id]),
+          region: syncChallenge,
+          medal: medalFor,
+          stars: i => progress.star(i), best: i => progress.bestOf(i),
+          open: i => progress.open(i), worldOpen: i => progress.worldOpen(i),
           need: (w) => game.worldRequirement?.(w) ?? (w === 4
             ? 'Complete the Vulkara campaign to unlock Sturmbastion.'
             : `Beat the World ${w} boss and collect ${Profile.STAR_GATES[w]} stars`),
@@ -436,20 +536,61 @@ export function mountGame(root, game) {
     });
     return owLoading;
   }
-  let lastPicked = null;
+  let lastPicked = trialSelection(game.id);
+  const lastByCup = new Map();
+  function selectCup(next) {
+    if (!next || next === cup || (screen !== 'menu' && screen !== 'result')) return;
+    cancelPrefetch();
+    lastByCup.set(cup.id, lastPicked);
+    cup = next;
+    game.levels.splice(0, game.levels.length, ...cup.levels);
+    progress = gameProgress(cup.id, game.levels);
+    writeJSON(cupKey, cup.id);
+    lastPicked = lastByCup.get(cup.id) ?? null;
+    preview = warmRun = null; warmedWorld = null;
+    ow?.changeCup();
+    if (screen === 'menu') {
+      renderMenu(); draw(); schedulePrefetch(lastPicked ?? nextOpenLevel());
+    }
+  }
+
+  // Select the same region for the record on the launch button and for
+  // the actual run, including the grid fallback and a bonus island.
+  function challengeLevel(island) {
+    const current = nextOpenLevel();
+    const world = island != null && progress.worldOpen(island) ? island : game.levels[current].world;
+    return game.challenge.index(world);
+  }
+
+  function syncChallenge(island) {
+    const challenge = game.challenge;
+    if (!challenge?.record) return;
+    const level = challengeLevel(island);
+    const record = challenge.record(Profile, game.levels[level].world);
+    const text = record?.score > 0 ? 'Best ' + record.score.toLocaleString('en') : challenge.label;
+    const sub = root.querySelector('.gm-run small');
+    if (sub.textContent !== text) sub.textContent = text;
+  }
 
   function renderMenu() {
+    syncChallenge(ow?.world);
+    for (const button of root.querySelectorAll('[data-cup]')) {
+      const c = cups.find(c => c.id === button.dataset.cup);
+      const n = Object.values(Profile.profile().games[c.id]?.stars ?? {}).filter(v => v > 0).length;
+      button.setAttribute('aria-pressed', String(c === cup));
+      button.querySelector('small').textContent = n + '/' + c.levels.length;
+    }
     const list = ref('levels');
+    const scores = progress.stars, n = nextOpenLevel();
     list.innerHTML = game.levels.map((lv, i) => {
-      const open = progress.open(i), stars = progress.stars[i];
+      const open = progress.open(i), stars = scores[i];
       const name = `Level ${i + 1}: ${lv.name}` + (open ? `, ${stars} of 3 stars` : ', locked');
-      return `<button type="button" role="listitem" class="gm-level${open ? '' : ' is-locked'}${i === nextOpenLevel() ? ' is-next' : ''}" data-level="${i}" ${open ? '' : 'disabled'} aria-label="${name}" title="${lv.name}">
+      return `<button type="button" role="listitem" class="gm-level${open ? '' : ' is-locked'}${i === n ? ' is-next' : ''}" data-level="${i}" ${open ? '' : 'disabled'} aria-label="${name}" title="${lv.name}">
         <span class="gm-level__n">${open ? i + 1 : icon('lock', { size: 16 })}</span><span class="gm-level__stars">${starsHtml(stars)}</span></button>`;
     }).join('');
-    const total = progress.stars.reduce((a, b) => a + b, 0);
+    const total = scores.reduce((a, b) => a + b, 0);
     ref('total').innerHTML = `${icon('star', { size: 14 })}<span class="fw-num">${total}</span> / ${game.levels.length * 3}`;
-    const n = nextOpenLevel();
-    ref('playlabel').textContent = progress.stars.some((s) => s) ? `Play level ${n + 1}` : 'Play';
+    ref('playlabel').textContent = scores.some((s) => s) ? `Play level ${n + 1}` : 'Play';
     syncSoundButton();
   }
   function syncSoundButton() {
@@ -461,19 +602,25 @@ export function mountGame(root, game) {
   sound.onChange = () => { syncSoundButton(); ow?.syncSound?.(); };
 
   // ── sizing and drawing ──
-  function resize() {
+  function resize(force = false) {
     const r = stage.getBoundingClientRect();
-    view.w = Math.max(1, Math.round(r.width)); view.h = Math.max(1, Math.round(r.height));
-    view.dpr = Math.min(2, window.devicePixelRatio || 1);
-    canvas.width = Math.round(view.w * view.dpr); canvas.height = Math.round(view.h * view.dpr);
-    canvas.style.width = view.w + 'px'; canvas.style.height = view.h + 'px';
-    if (gl) gl.resize(view.w, view.h, glDpr());
+    const w = Math.max(1, Math.round(r.width)), h = Math.max(1, Math.round(r.height));
+    const dpr = Math.min(2, window.devicePixelRatio || 1);
+    // Activating a tab and its first ResizeObserver callback often report
+    // identical bounds. Do not clear the backing stores or invalidate a
+    // cached table on a redundant callback.
+    if (w !== view.w || h !== view.h || dpr !== view.dpr || !canvas.style.width) {
+      view.w = w; view.h = h; view.dpr = dpr;
+      canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
+      canvas.style.width = w + 'px'; canvas.style.height = h + 'px';
+      if (gl) gl.resize(w, h, glDpr());
+    } else if (!force) return;
     draw();
   }
-  function draw() {
-    if (screen === 'loading') return;
+  function draw(retainScene = false) {
+    if (screen === 'loading' || screen === 'editor') return;
     if (ow && screen === 'menu') { g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, canvas.width, canvas.height); return; }
-    const s = session || preview || (preview = game.create(screen === 'menu' ? nextOpenLevel() : level, { sound, preview: true, starter: selectedStarter, hint: () => false }));
+    const s = session || preview || (preview = game.create(screen === 'menu' ? nextOpenLevel() : level, { sound, cup: cup?.id, preview: true, starter: selectedStarter, hint: () => false }));
     // Some start supplies appear after the first simulation steps. Pause an
     // already visible instruction too, rather than letting its wall-clock timer
     // expire while the player reads a card.
@@ -482,15 +629,20 @@ export function mountGame(root, game) {
       clearTimeout(hintTimer);hintAt=0;
     }
     if(s===session&&!s.choice&&screen==='play'&&!helpOpen&&hintAfterChoice)showLevelHint(hintAfterChoice);
-    if(s===session&&hintAt&&!s.choice&&!helpOpen)ref('hint').hidden=false;
-    if (s === session && Number.isFinite(s.levelHintUntil) && s.t >= s.levelHintUntil) ref('hint').hidden = true;
-    // A choice owns the playfield. Neither the opening hint nor a queued tip may
-    // cover its card names or intercept a player's reading of the options.
-    if(s===session&&s.choice){ref('hint').hidden=true;if(tipShown)hideTip();}
+    if(s===session){
+      // Setting hidden again still mutates an attribute in a browser. Keep
+      // expiring instructions and a draft from fighting over the same node.
+      const expired=Number.isFinite(s.levelHintUntil) && s.t>=s.levelHintUntil;
+      const hint=ref('hint');
+      if(s.choice || expired){
+        if(!hint.hidden)hint.hidden=true;
+        if(s.choice && tipShown)hideTip();
+      }else if(hintAt && !helpOpen && hint.hidden)hint.hidden=false;
+    }
     g.setTransform(view.dpr, 0, 0, view.dpr, 0, 0);
     g.clearRect(0, 0, view.w, view.h);
     let t0 = performance.now();
-    if (gl && preparedSession === s) {
+    if (!retainScene && gl && preparedSession === s) {
       try { gl.render(s, view); } catch (err) { showLoadError(err); return; }
     }
     const t1 = performance.now(); avg('gl', t1 - t0); t0 = t1;
@@ -502,19 +654,58 @@ export function mountGame(root, game) {
   function syncHud() {
     if (!session) return;
     const h = session.hud();
-    ref('score').textContent = String(Math.round(h.score || 0));
-    ref('label').textContent = h.label || '';
+    setText(ref('score'), h.scoreText ?? String(Math.round(h.score || 0)));
+    setText(ref('label'), h.label || '');
     const bar = ref('bar');
-    bar.parentElement.hidden = h.progress == null;
-    if (h.progress != null) bar.style.transform = `scaleX(${clamp(h.progress, 0, 1)})`;
+    if (bar.parentElement.hidden !== (h.progress == null)) bar.parentElement.hidden = h.progress == null;
+    if (h.progress != null) {
+      const value = Math.round(clamp(h.progress, 0, 1) * 1000) / 1000;
+      if (value !== lastProgress) { lastProgress = value; bar.style.transform = `scaleX(${value})`; }
+    }
+    syncTools();
+  }
+
+  let lastProgress;
+  // Turn-based mechanisms and equipment panels can suspend the simulation
+  // completely. The panel owns its own inputs while the 3D view is at rest.
+  const tools = game.mountTools?.(stage, {
+    session: () => screen === 'play' && !helpOpen ? session : null,
+    hint: showLevelHint,
+    refresh() {
+      if (!session || screen !== 'play') return;
+      if (!session.result) settlementTime = 0;
+      syncHud();
+      if (!session.intermission) startLoop();
+    },
+  });
+  function syncTools() {
+    tools?.sync(screen === 'play' && !helpOpen ? session : null);
+    // Pause the reading time too. A charge about to hit the convoy or
+    // a timed arena objective takes precedence over a general tutorial.
+    if (tipShown) {
+      const covered = tipsCovered();
+      if (covered !== tipEl.hidden) {
+        tipEl.hidden = covered;
+        if (covered) {
+          clearTimeout(tipTimer);
+          tipLeft = Math.max(0,tipDeadline-performance.now());
+        } else runTipTimer(tipLeft);
+      }
+    }
   }
 
   // ── loop ──
+  // A 120/144/240 Hz panel can present the same fixed pose several
+  // times. Redraw it immediately on input. Keep all intermediate frames
+  // for games with an interpolated camera or interpolated characters.
+  let repaint = true;
   function frame(t) {
     raf = 0;
     if (!active || helpOpen) return; // the help card pauses everything; closing it restarts the loop
+    if (screen === 'play' && session?.intermission) { syncTools(); return; }
     const dt = Math.min(0.1, (t - (lastT || t)) / 1000); lastT = t;
-    if (screen === 'play') { adapt(dt * 1000); avg('frame', dt * 1000); }
+    const choice = session?.choice;
+    if (screen === 'play' && !choice) { adapt(dt * 1000); avg('frame', dt * 1000); }
     // A 60 Hz display delivers 16.4-16.9 ms frames: unsnapped, the accumulator then alternates 1, 0 and 2 simulation steps and
     // every game without interpolation judders. Within 2.5 % of the step the frame counts as exactly one step (59.94 Hz drifts 0.1 %).
     const stepDt = Math.abs(dt - STEP) < STEP * 0.025 ? STEP : dt;
@@ -524,15 +715,28 @@ export function mountGame(root, game) {
       acc += stepDt;
       let steps = 0;
       const tu = performance.now();
-      while (acc >= STEP && steps < 6) { step(); acc -= STEP; steps++; }
+      while (acc >= STEP && steps < 6 && !session.intermission) { step(); acc -= STEP; steps++; }
       if (steps) avg('update', (performance.now() - tu) / steps);
       if (steps === 6) acc = 0;
+      // A synchronous first paint already has the zero-time pose. The
+      // next callback establishes the clock without submitting it again.
+      if (!steps && !repaint && (dt===0 || game.renderOnStep) && screen === 'play') {
+        if (!session.sleeping && !(choice?.t > .55 && !session.autoPick)) raf = requestAnimationFrame(frame);
+        return;
+      }
+      repaint = false;
       syncHud();
     }
     view.time = t / 1000;
     view.alpha = animate && session ? acc / STEP : 1;
-    draw();
-    if (animate) raf = requestAnimationFrame(frame);
+    // Keep the 3D canvas while the cards slide in. After the last one
+    // settles, both canvases sleep until input, resize, or an explicit draw.
+    draw(!!choice && choice === session?.choice && choice.t > 0);
+    // finish() can schedule the result animation inside step(). A second
+    // request here would keep rendering every pose twice, even on Retry.
+    if (!raf && animate && !session?.intermission && !session?.sleeping && !(session?.choice?.t > .55 && !session.autoPick)) {
+      raf = requestAnimationFrame(frame);
+    }
   }
   function step() {
     session.update(STEP);
@@ -542,7 +746,11 @@ export function mountGame(root, game) {
     const settlement = Math.max(session.result?.won ? .9 : 1.1, Number(session.settlementSeconds) || 0);
     if (session.result && resultReady && settlementTime >= settlement) finish(session.result);
   }
-  function startLoop() { if (!raf && active) { lastT = 0; raf = requestAnimationFrame(frame); } }
+  function startLoop(redraw = true) {
+    if (helpOpen || (screen !== 'play' && screen !== 'result')) return;
+    repaint = redraw;
+    if (!raf && active) { lastT = 0; raf = requestAnimationFrame(frame); }
+  }
 
   function showLoadError(error) {
     console.error('[games] region could not be prepared', error);
@@ -555,7 +763,28 @@ export function mountGame(root, game) {
     if (currentLoad) currentLoad.error = String(error);
   }
 
-  async function startLevel(i, { retry = false } = {}) {
+  async function openEditor(button) {
+    if (!game.editor || screen !== 'menu') return;
+    if (!editor) {
+      button.disabled = true;
+      try {
+        const mount = await game.editor();
+        editor = mount(screens.editor, {
+          back: () => { toMenu(); button.focus({preventScroll:true}); },
+          play: custom => startLevel(0, { custom }),
+        });
+      } catch {
+        button.textContent = 'Retry build';
+        button.title = 'Could not load the table workshop. Tap to retry.';
+        return;
+      } finally { button.disabled = false; }
+    }
+    if (!active || screen !== 'menu' || helpOpen) return;
+    cancelPrefetch();
+    setScreen('editor');
+  }
+
+  async function startLevel(i, { retry = false, custom, challenge = false } = {}) {
     if (!Number.isInteger(i) || i < 0 || i >= game.levels.length) return;
     const request = ++levelRequest;
     loadingMap = screen === 'menu' || (screen === 'loading' && loadingMap);
@@ -565,41 +794,74 @@ export function mountGame(root, game) {
     loadHistory.push(currentLoad);if(loadHistory.length>12)loadHistory.shift();
     sound.unlock();
     session?.cancelInput?.();
-    level = i; settlementTime = 0; acc = 0; hintAfterChoice = null;
+    level = i; settlementTime = 0; acc = 0; lastT = 0; hintAfterChoice = null;
     if (!retry) runStarter = selectedStarter;
-    session = game.create(i, { sound, preview: false, starter: runStarter, hint: requestTip });
+    if (!retry) customLevel = custom;
+    else challenge = !!session?.challenge;
+    // The warm run is single-use. A level change, new starter, playtest,
+    // retry or challenge always gets its own fresh state. If preparation is
+    // still in flight, prepareQueue below joins it without racing the loader.
+    const reuse = screen === 'menu' && !retry && !challenge && !customLevel &&
+      warmRun?.i === i && warmRun.cup === cup && warmRun.starter === runStarter &&
+      warmRun.dark === view.dark && warmRun.session.t === 0 ? warmRun : null;
+    warmRun = null;
+    session = reuse?.session ?? game.create(i, {
+      sound, cup: cup?.id, custom: customLevel, challenge, preview: false, starter: runStarter, hint: requestTip,
+    });
+    if (reuse) session.sound = sound;
+    const levelInfo = session.L ?? customLevel ?? game.levels[i];
+    if (game.editor) for (const b of root.querySelectorAll('.gm-pause [data-act="menu"],.gm-result [data-act="menu"]')) {
+      b.lastChild.textContent = customLevel ? 'Edit table' : 'All levels';
+    }
     const preparing = session;
     preparedSession = null;
     preview = null;
     playT = 0; tickN = 0; clearTips();
-    loadStatus.begin(game.levels[i].name);
-    setScreen('loading');
-    // A cancelled load cannot overwrite a newer renderer preparation.
-    const work = prepareQueue.catch(() => {}).then(async () => {
+    if (reuse?.ready) {
+      // The board and its GPU resources already belong to this session.
+      // Avoid exposing a loading screen, a second map teardown and a
+      // mandatory layout pass for what is now a single state change.
+      currentLoad.warm = true;
+      preparedSession = preparing;
+      warmedWorld = levelInfo.world ?? 0;
+    } else {
+      loadStatus.begin(levelInfo.name);
+      setScreen('loading');
+      // A cancelled load cannot overwrite a newer renderer preparation.
+      const work = prepareQueue.catch(() => {}).then(async () => {
+        if (request !== levelRequest) return;
+        const renderer = await loadGl();
+        if (request !== levelRequest) return;
+        // A failed warm-up leaves ready=false. Always allow a foreground retry.
+        currentLoad.warm = !!reuse?.ready;
+        if (!currentLoad.warm) {
+          recoverAtLoad(renderer);
+          await renderer?.prepare?.(preparing, { signal, onProgress: event => reportProgress(event, request) });
+          if (request === levelRequest) await renderer?.precompile?.(preparing, view);
+        }
+        if (request === levelRequest) { preparedSession = preparing; warmedWorld = levelInfo.world ?? 0; }
+      });
+      prepareQueue = work;
+      try { await work; } catch (error) { warmedWorld = null; if (request === levelRequest) showLoadError(error); return; }
       if (request !== levelRequest) return;
-      const renderer = await loadGl();
-      if (request !== levelRequest) return;
-      await renderer?.prepare?.(preparing, { signal, onProgress: event => reportProgress(event, request) });
-      if (request === levelRequest) await renderer?.precompile?.(preparing, view);
-      if (request === levelRequest) { preparedSession = preparing; warmedWorld = game.levels[i].world ?? 0; }
-    });
-    prepareQueue = work;
-    try { await work; } catch (error) { warmedWorld = null; if (request === levelRequest) showLoadError(error); return; }
-    if (request !== levelRequest) return;
-    loadStatus.finish();
+      loadStatus.finish();
+    }
     startedAt = performance.now();
     currentLoad.milliseconds = startedAt-currentLoad.started;currentLoad.complete = true;
     const k = progress.keys[i];
-    ref('level').textContent = worlds ? `${k.n === 'boss' ? `World ${k.world} boss` : `${k.world}-${k.n}`} · ${game.levels[i].name}` : `${i + 1} · ${game.levels[i].name}`;
+    ref('level').textContent = session.challenge ? session.challenge.title : customLevel ? 'Playtest · ' + levelInfo.name : worlds ? `${k.n === 'boss' ? `World ${k.world} boss` : `${k.world}-${k.n}`} · ${game.levels[i].name}` : `${i + 1} · ${game.levels[i].name}`;
     setScreen(active ? 'play' : 'pause');
-    const text = session.inputHint?.(inputMode) ?? (session.hint || game.levels[i].hint);
+    const text = session.inputHint?.(inputMode) ?? (session.challenge || customLevel ? session.hint : session.hint || game.levels[i].hint);
     // a game's very first level opens the help card first; the level's own hint follows when it closes
     root.querySelector('[data-act="puzzle-hint"]').hidden = !session?.puzzleHintAvailable;
-    if (active && HELP[game.id] && !introSeen(game.id)) { markIntro(game.id); showLevelHint(''); hintAfterHelp = text; openHelp(); }
+    const intro = session.help ? game.id+'-'+session.mode :
+      session.challenge?.help ? game.id+'-challenge' : cup?.help ? cup.id : game.id;
+    if (active && HELP[game.id] && !introSeen(intro)) { markIntro(intro); showLevelHint(''); hintAfterHelp = text; openHelp(); }
     else showLevelHint(text);
     syncHud();
+    view.alpha = 0;
     if (active) draw(); // lay the board out now, so input in the very first frame lands where it is drawn
-    startLoop();
+    startLoop(false);
   }
   function showLevelHint(text) {
     const hint = ref('hint');
@@ -612,24 +874,42 @@ export function mountGame(root, game) {
   function finish(result) {
     if (screen !== 'play') return;
     const stars = result.won ? clamp(result.stars | 0, 1, 3) : 0;
-    const before = progress.bestOf(level);
-    const out = progress.finish(level, { won: !!result.won, stars, score: result.score | 0, seconds: Math.round((performance.now() - startedAt) / 1000), stats: result.stats || {} });
+    const challenge = session?.challenge;
+    const separate = customLevel || challenge;
+    // Keep side runs and workbench playtests out of level unlocks and rewards.
+    const before = challenge ? challenge.saved?.(Profile,session,result.score) ?? 0 : customLevel ? 0 : progress.bestOf(level);
+    const medal = separate ? null : medalFor(level);
+    const out = separate ? { coins:0 } : progress.finish(level, {
+      won: !!result.won, stars, score: result.score | 0, stats: result.stats || {},
+      seconds: Math.round((performance.now() - startedAt) / 1000),
+      medal: !!(result.won && medal?.met(session)),
+    });
+    showMedal('resultmedal', medal, out.newMedal);
     ref('rcoinsbox').hidden = !out.coins;
     ref('rcoins').textContent = `+${out.coins}`;
-    lastPicked = result.won ? Math.min(level + 1, game.levels.length - 1) : level;
-    if (!progress.open(lastPicked)) lastPicked = level;
+    if (!separate) {
+      lastPicked = result.won ? Math.min(level + 1, game.levels.length - 1) : level;
+      if (!progress.open(lastPicked)) lastPicked = level;
+    }
     sound.play(result.won ? 'win' : 'lose');
     const key = progress.keys[level];
-    ref('kicker').textContent = worlds ? (key.n === 'boss' ? `World ${key.world} boss` : `Level ${key.world}-${key.n}`) : `Level ${level + 1}`;
-    ref('rtitle').textContent = result.won ? (stars === 3 ? 'Perfect!' : 'Level complete') : 'Failed';
+    ref('kicker').textContent = challenge ? challenge.title : customLevel ? 'Workshop · Playtest' : worlds ? (key.n === 'boss' ? `World ${key.world} boss` : `Level ${key.world}-${key.n}`) : `Level ${level + 1}`;
+    ref('rtitle').textContent = challenge ? challenge.result(session) : result.won ? (stars === 3 ? 'Perfect!' : 'Level complete') : 'Failed';
+    ref('rstars').hidden = !!challenge?.unranked;
+    ref('rscore').closest('dl').hidden = !!challenge?.unranked;
     ref('rstars').innerHTML = starsHtml(stars, ' gm-star--pop');
     ref('rstars').setAttribute('aria-label', `${stars} of 3 stars`);
     ref('reason').textContent = (result.reason || '') + (out.bonusUnlocked ? ' Sturmbastion freigeschaltet! In der neuen Sonderwelt warten elf weitere Einsätze.' : '');
     ref('rscore').textContent = String(result.score | 0);
+    ref('rbest').parentElement.hidden = !!customLevel;
     ref('rbest').textContent = String(Math.max(before, result.won ? result.score | 0 : 0));
     root.querySelector('.gm-result').dataset.won = String(!!result.won);
+    root.querySelector('[data-act="rewind"]').hidden = result.won || !session?.rewind || !session.past?.length;
     const next = root.querySelector('[data-act="next"]');
-    next.hidden = !result.won || level >= game.levels.length - 1 || !progress.open(level + 1);
+    const nextCup = cup && cups[cups.indexOf(cup)+1];
+    const last = level === game.levels.length - 1;
+    next.hidden = !!separate || !result.won || (last ? !nextCup : !progress.open(level + 1));
+    if (cup) next.innerHTML = (last && nextCup ? (nextCup.nextLabel || nextCup.name + ' Cup') : 'Next level') + icon('arrow-right', { size: 18 });
     root.querySelector('[data-act="retry"]').classList.toggle('fw-btn--primary', !result.won || level >= game.levels.length - 1);
     resultAt = performance.now();
     setScreen('result');
@@ -637,10 +917,19 @@ export function mountGame(root, game) {
   }
   function pause() { if (screen === 'play') { setScreen('pause'); draw(); } }
   function resume() { if (screen === 'pause') { setScreen('play'); startLoop(); } }
-  function toMenu() { levelRequest++;loadController?.abort();cancelPrefetch(); session = null; preparedSession = null; preview = null; renderMenu(); setScreen('menu'); draw();schedulePrefetch(lastPicked ?? nextOpenLevel()); }
+  function toMenu() {
+    levelRequest++; loadController?.abort(); cancelPrefetch();
+    session = null; preparedSession = null; preview = null;
+    if (customLevel && editor) {
+      customLevel = null;
+      loadStatus.finish(); setScreen('editor');
+      return;
+    }
+    renderMenu(); setScreen('menu'); draw(); schedulePrefetch(lastPicked ?? nextOpenLevel());
+  }
 
   // ── help: the How to play card ──
-  const helpData = HELP[game.id] || null;
+  const helpForLevel = () => session?.help ?? session?.challenge?.help ?? cup?.help ?? HELP[game.id];
   const tips = TIPS[game.id] || [];
   const helpEl = root.querySelector('.gm-help'), tipEl = root.querySelector('.gm-tip');
   let helpOpen = false, helpReturn = null, helpMode = 'keys', hintAfterHelp = null;
@@ -657,10 +946,11 @@ export function mountGame(root, game) {
     + `<span class="gm-help__text">${r.b ? `<b>${esc(r.b)}:</b> ` : ''}${esc(r.t)}</span></li>`;
   function renderHelp(mode) {
     helpMode = mode;
+    const helpData=helpForLevel();
     ref('helpgoal').textContent = helpData.goal;
     ref('helpcontrols').innerHTML = (helpData[mode] || []).map(row).join('');
     ref('helpcontrols').setAttribute('aria-labelledby', `gm-help-${game.id}-${mode}`);
-    ref('helprules').innerHTML = (helpData.rules || []).map(row).join('');
+    ref('helprules').innerHTML = (helpData.rules || []).filter(r=>!r.when||r.when(session)).map(row).join('');
     for (const b of helpEl.querySelectorAll('[role="tab"]')) {
       const on = b.dataset.mode === mode;
       b.setAttribute('aria-selected', String(on)); b.tabIndex = on ? 0 : -1;
@@ -668,10 +958,11 @@ export function mountGame(root, game) {
     ref('helptips').checked = tipsOn();
   }
   function openHelp() {
-    if (!helpData || helpOpen) return;
+    if (!helpForLevel() || helpOpen) return;
     session?.cancelInput?.();
     helpReturn = document.activeElement;
     helpOpen = true;
+    syncTools();
     if (raf) { cancelAnimationFrame(raf); raf = 0; }
     renderHelp(inputMode);
     helpEl.hidden = false;
@@ -682,6 +973,7 @@ export function mountGame(root, game) {
   function closeHelp() {
     if (!helpOpen) return;
     helpOpen = false;
+    syncTools();
     helpEl.hidden = true;
     stage.classList.remove('has-help');
     if (hintAfterHelp != null && screen === 'play') showLevelHint(hintAfterHelp);
@@ -714,13 +1006,21 @@ export function mountGame(root, game) {
 
   // ── mechanic tips: once each, a small banner while playing (games-help.js TIPS) ──
   let tipQueue = [], tipShown = null, tipTimer = 0, playT = 0, tickN = 0;
+  let tipDeadline = 0, tipLeft = 0;
+  function tipsCovered() {
+    return screen !== 'play' || helpOpen || !!(session?.intermission || session?.choice || tools?.announcing);
+  }
+  function runTipTimer(ms) {
+    tipDeadline = performance.now() + ms;
+    tipTimer = setTimeout(hideTip,ms);
+  }
   /** Called after every simulation step: play time, and a look at the tips four times a second. */
   function tipTick() {
     playT += STEP;
     if (++tickN >= 15) { tickN = 0; checkTips(); }
   }
   function checkTips() {
-    if (!session || session.result || session.choice || !tips.length || !tipsOn()) return;
+    if (!session || session.result || session.choice || session.challenge || session.help || cup?.help || !tips.length || !tipsOn()) return;
     const ctx = { t: playT, mode: inputMode, level };
     for (const tip of tips) {
       if (tip === tipShown || tipQueue.includes(tip) || tipSeen(game.id, tip.id)) continue;
@@ -740,11 +1040,20 @@ export function mountGame(root, game) {
     return true;
   }
   function pumpTips() {
-    if (tipShown || !tipQueue.length || helpOpen || session?.choice || screen !== 'play') return;
+    if (tipShown || !tipQueue.length || tipsCovered()) return;
     // the level's own hint gets a moment first, then a tip takes its place
     const wait = hintAt ? 1600 - (performance.now() - hintAt) : 0;
     clearTimeout(tipTimer);
     if (wait > 0) { tipTimer = setTimeout(pumpTips, wait + 20); return; }
+    // A player can discover the action while its tip is queued or
+    // while reading another message. Retire that obsolete instruction.
+    while (tipQueue[0]?.done) {
+      try {
+        if (!tipQueue[0].done(session,{t:playT,mode:inputMode,level})) break;
+        markTip(game.id, tipQueue.shift().id);
+      } catch { tipQueue.shift(); }
+    }
+    if (!tipQueue.length) return;
     const tip = tipQueue.shift();
     tipShown = tip;
     markTip(game.id, tip.id);
@@ -754,7 +1063,7 @@ export function mountGame(root, game) {
     ref('tiptext').textContent = text;
     tipEl.dataset.tip = tip.id;
     tipEl.hidden = false;
-    tipTimer = setTimeout(hideTip, clamp(2000 + text.length * 55, 4500, 9000));
+    runTipTimer(clamp(2000 + text.length * 55, 4500, 9000));
   }
   function hideTip() {
     clearTimeout(tipTimer);
@@ -774,31 +1083,67 @@ export function mountGame(root, game) {
     if (screen !== 'play' || !session) return;
     sound.unlock();
     try { canvas.setPointerCapture(e.pointerId); } catch { /* synthetic or already released pointer */ }
+    const choosing = !!session.choice;
     session.pointer('down', ...pos(e), e);
+    if (session.intermission) syncTools();
+    else if (choosing || !session.sleeping) startLoop();
     e.preventDefault();
   });
-  canvas.addEventListener('pointermove', (e) => { if (screen === 'play' && session) session.pointer('move', ...pos(e), e); });
-  const up = (e) => { if (session) session.pointer('up', ...pos(e), e); };
+  canvas.addEventListener('pointermove', (e) => {
+    if (screen !== 'play' || !session || session.intermission) return;
+    const selected = session.choice?.sel;
+    session.pointer('move', ...pos(e), e);
+    repaint = true;
+    if (!raf && !session.sleeping && !helpOpen && (!session.choice || selected !== session.choice.sel)) startLoop();
+  });
+  const up = (e) => { if (session) { session.pointer('up', ...pos(e), e); repaint = true; } };
   canvas.addEventListener('pointerup', up);
   canvas.addEventListener('pointercancel', up);
   canvas.addEventListener('contextmenu', (e) => e.preventDefault());
   stage.addEventListener('pointerdown', (e) => { if (e.pointerType) { inputMode = e.pointerType === 'mouse' ? 'keys' : 'touch'; view.touch = inputMode === 'touch'; } }, true);
   // iOS: no page scroll or double-tap zoom while playing.
-  stage.addEventListener('touchmove', (e) => { if (screen === 'play' && !helpOpen) e.preventDefault(); }, { passive: false });
+  stage.addEventListener('touchmove', (e) => { if (screen === 'play' && !helpOpen && !session?.intermission) e.preventDefault(); }, { passive: false });
 
   root.addEventListener('click', (e) => {
+    const tab = e.target.closest('button[data-cup]');
+    if (tab && screen === 'menu') {
+      sound.unlock(); sound.play('click');
+      selectCup(cups.find(c => c.id === tab.dataset.cup)); return;
+    }
     const lv = e.target.closest('.gm-level[data-level]');
     if (lv && !lv.disabled) { sound.unlock(); sound.play('click'); startLevel(Number(lv.dataset.level)); return; }
     const act = e.target.closest('[data-act]')?.dataset.act;
     if (!act) return;
     sound.unlock();
     if (act !== 'pause') sound.play('click');
-    if (act === 'play') startLevel(nextOpenLevel());
+    if (act === 'build') openEditor(e.target.closest('button'));
+    else if (act === 'challenge' && game.challenge?.choose && screen==='menu') {
+      const button = e.target.closest('button');
+      button.disabled = true;
+      game.challenge.choose(stage).then(i=>{
+        if (Number.isInteger(i) && active && screen==='menu') startLevel(i,{challenge:true});
+      }).catch(error=>{
+        console.warn('[games] challenge unavailable',error);
+        button.title = 'Could not load. Tap to retry.';
+      }).finally(()=>{button.disabled=false;});
+    }
+    else if (act === 'challenge' && game.challenge && screen==='menu') {
+      startLevel(challengeLevel(ow?.world),{challenge:true});
+    }
+    else if (act === 'play') startLevel(nextOpenLevel());
     else if (act === 'pause') pause();
     else if (act === 'resume') resume();
     else if (act === 'restart') { if (screen === 'play' || screen === 'pause') startLevel(level, { retry: true }); }
+    else if (act === 'rewind' && screen === 'result' && session?.rewind?.()) {
+      settlementTime = 0; acc = 0; startedAt = performance.now();
+      setScreen('play'); syncHud(); draw(); startLoop(false);
+    }
     else if (act === 'retry') startLevel(level, { retry: true });
-    else if (act === 'next') startLevel(Math.min(level + 1, game.levels.length - 1));
+    else if (act === 'next') {
+      if (cup && level === game.levels.length - 1 && cups[cups.indexOf(cup)+1]) {
+        selectCup(cups[cups.indexOf(cup)+1]); startLevel(nextOpenLevel());
+      } else startLevel(Math.min(level+1,game.levels.length-1));
+    }
     else if (act === 'menu') toMenu();
     else if (act === 'sound') { sound.toggle(); syncSoundButton(); }
     else if (act === 'fullscreen') toggleFullscreen();
@@ -815,7 +1160,7 @@ export function mountGame(root, game) {
   function syncFullscreen() {
     const on = fsElement() === stage || stage.classList.contains('is-max');
     stage.classList.toggle('is-fullscreen', on);
-    document.documentElement.classList.toggle('gm-max-open', stage.classList.contains('is-max'));
+    if (active) document.documentElement.classList.toggle('gm-max-open', stage.classList.contains('is-max'));
     for (const b of root.querySelectorAll('[data-act="fullscreen"]')) {
       b.setAttribute('aria-label', on ? 'Exit full screen' : 'Full screen');
       b.innerHTML = icon(on ? 'minimize-2' : 'maximize', { size: 20 });
@@ -834,7 +1179,8 @@ export function mountGame(root, game) {
   window.addEventListener('keydown', (e) => {
     if (!active || e.defaultPrevented || e.metaKey || e.ctrlKey || e.altKey) return;
     if (helpOpen) { helpKey(e); return; }
-    if (e.target.closest?.('input, textarea, select, [contenteditable]')) return;
+    if (screen === 'editor' || e.target.closest?.('dialog, input, textarea, select, [contenteditable]')) return;
+    if (screen === 'play' && tools?.key?.(e)) { e.preventDefault(); return; }
     if (/^(Digit|Numpad)[0-9]$/.test(e.code) || e.key.startsWith('Arrow')) view.keyboard = true;
     if (!/^(Shift|Control|Alt|Meta)/.test(e.key)) { inputMode = 'keys'; view.touch = false; }
     if (e.code === 'KeyH' && screen !== 'result') { openHelp(); e.preventDefault(); return; }
@@ -845,7 +1191,12 @@ export function mountGame(root, game) {
     if (screen === 'play' && session) {
       if (e.key === 'Escape' || e.key === 'p' || e.key === 'P') { pause(); e.preventDefault(); return; }
       if (e.key === 'r' || e.key === 'R') { startLevel(level, { retry: true }); e.preventDefault(); return; }
-      if (session.key(e.code, true, e)) e.preventDefault();
+      const choosing = !!session.choice;
+      if (session.key(e.code, true, e)) {
+        e.preventDefault();
+        if (choosing || !session.sleeping) startLoop();
+        if (session.intermission) syncTools();
+      }
     } else if (screen === 'pause' && (e.key === 'Escape' || e.key === 'p' || e.key === 'P')) { resume(); e.preventDefault(); }
   });
   window.addEventListener('keyup', (e) => { if (active && screen === 'play' && session && session.key(e.code, false, e)) e.preventDefault(); });
@@ -854,7 +1205,12 @@ export function mountGame(root, game) {
   window.addEventListener('fw-games-texture', () => { if (active && !raf) draw(); });
   const ro = new ResizeObserver(() => { if (active) resize(); });
   ro.observe(stage);
-  const retheme = () => { view.dark = isDark(); if (active) draw(); };
+  const retheme = () => {
+    view.dark = isDark();
+    if (!active) return;
+    if (screen === 'menu' && game.warmStart) schedulePrefetch(ow?.selected ?? lastPicked ?? nextOpenLevel());
+    draw();
+  };
   document.addEventListener('oo-theme-change', retheme);
   window.addEventListener('fw-theme-change', retheme);
   window.matchMedia?.('(prefers-color-scheme: dark)').addEventListener?.('change', retheme);
@@ -865,18 +1221,64 @@ export function mountGame(root, game) {
   // last level shows while it loads (the grid comes back only if the overworld fails)
   if (worlds && hasWebGL()) { root.querySelector('.gm-owhost').hidden = false; screens.menu.classList.add('has-ow'); }
 
+  // Importing a save in the arcade replaces the profile object. A suspended
+  // level, a half-painted board and its undo history still belong to the old
+  // save. Do not write any of those into the new one on the next visit.
+  let mountedProfile = Profile.profile();
   const controller = {
-    activate() { if (active) return; active = true; resize(); loadOverworld();if(!worlds)schedulePrefetch(lastPicked ?? nextOpenLevel()); if (ow && screen === 'menu') { ow.refresh(); ow.activate(); } if (screen === 'play' || screen === 'result') startLoop(); },
-    deactivate() { cancelPrefetch();loadController?.abort();loadStatus.finish();if(screen==='loading'){levelRequest++;session=null;preparedSession=null;setScreen('menu');}pause(); active = false; if (raf) cancelAnimationFrame(raf); raf = 0; ow?.deactivate(); },
+    activate() {
+      if (active) return;
+      if (mountedProfile !== Profile.profile()) {
+        mountedProfile = Profile.profile();
+        lastPicked = warmedWorld = customLevel = session = preparedSession = preview = null;
+        lastByCup.clear();
+        closeHelp();
+        ow?.changeCup();
+        renderMenu();
+        setScreen('menu');
+      }
+      active = true;
+      document.body.classList.toggle('gm-playing', screen === 'play' || screen === 'pause');
+      resize(true);
+      loadOverworld();
+      if (screen === 'menu' && (!worlds || ow)) schedulePrefetch(ow?.selected ?? lastPicked ?? nextOpenLevel());
+      if (ow && screen === 'menu') { ow.refresh(); ow.activate(); }
+      if (screen === 'play' || screen === 'result') startLoop();
+    },
+    deactivate() {
+      if (!active) return;
+      warmRun = null;
+      cancelPrefetch();
+      loadController?.abort();
+      loadStatus.finish();
+      if (screen === 'loading') {
+        levelRequest++;
+        session = preparedSession = customLevel = null;
+        setScreen('menu');
+      }
+      if (screen === 'editor') editor?.hide();
+      pause();
+      // The next tab may be the arcade rather than another game.
+      document.body.classList.remove('gm-playing');
+      if (stage.classList.contains('is-max')) {
+        stage.classList.remove('is-max');
+        syncFullscreen();
+      }
+      active = false;
+      if (raf) cancelAnimationFrame(raf);
+      raf = 0;
+      ow?.deactivate();
+    },
   };
   // Test hooks (also handy from the console): state, deterministic fast-forward, jump to a result.
   window.__fwGames = window.__fwGames || {};
   window.__fwGames[game.id] = {
     get screen() { return screen; },
     get gl() { return !!gl; },
-    loading: () => ({ cache:loadingCacheStats(), history:loadHistory.map(item=>({...item,bytes:Object.fromEntries(item.bytes)})) }),
-    perf: () => ({ ...perf, glScale, shadows: !!gl?.renderer?.shadowMap?.enabled }),
+    loading: () => ({ cache:loadingCacheStats(), readyLevel:warmRun?.ready ? warmRun.i : null, history:loadHistory.map(item=>({...item,bytes:Object.fromEntries(item.bytes)})) }),
+    perf: () => ({ ...perf, glScale:resolution.scale, shadows: !!gl?.renderer?.shadowMap?.enabled }),
     get level() { return level; },
+    get cup() { return cup?.id; },
     get session() { return session; },
     progress: () => ({ stars: progress.stars, best: progress.best }),
     get overworld() { return ow; },
@@ -885,9 +1287,10 @@ export function mountGame(root, game) {
     fastForward(seconds) {
       if (!session) return null;
       const n = Math.round(seconds / STEP);
-      for (let i = 0; i < n && screen === 'play'; i++) { session.update(STEP); tipTick(); if (session.result) break; }
+      for (let i = 0; i < n && screen === 'play' && !session.intermission; i++) { session.update(STEP); tipTick(); if (session.result) break; }
       if (session.result) finish(session.result);
       syncHud(); view.alpha = 1; draw();
+      if (screen === 'play' && !session.intermission) startLoop();
       return session.result || null;
     },
     finish: (result) => finish(result),
@@ -897,7 +1300,7 @@ export function mountGame(root, game) {
     openHelp: () => openHelp(),
     closeHelp: () => closeHelp(),
     hint: (id) => requestTip(id),
-    reset() { delete Profile.profile().games[game.id]; Profile.save(); toMenu(); },
+    reset() { delete Profile.profile().games[cup?.id ?? game.id]; Profile.save(); toMenu(); },
   };
   return controller;
 }

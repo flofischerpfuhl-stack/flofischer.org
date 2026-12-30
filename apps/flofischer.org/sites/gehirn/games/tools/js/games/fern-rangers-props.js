@@ -22,7 +22,7 @@ export class RangerProps {
     constructor(scene, art, env) { this.scene = scene; this.art = art; this.env = env; this.batches = new Map(); this.labels = []; this.labelIndex = 0; this.v = new T.Vector3(); this.q = new T.Quaternion(); this.scale = new T.Vector3(); this.m = new T.Matrix4(); this.temp = new T.Matrix4(); this.fx = []; this.lastTurret = false; this.gateGlass = new T.InstancedMesh(new T.PlaneGeometry(1, 1), new T.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: .34, depthWrite: false, side: T.DoubleSide, toneMapped: false }), 12); this.gateGlass.frustumCulled = false; this.gateGlass.count = 0; this.gateGlass.renderOrder = 5; scene.add(this.gateGlass); this.gateCount = 0; this.hazard = new T.InstancedMesh(new T.BoxGeometry(1, 1, 1), new T.MeshBasicMaterial({ transparent: true, opacity: .65, depthWrite: false }), 96); this.hazard.instanceMatrix.setUsage(T.DynamicDrawUsage); this.hazard.frustumCulled = false; this.scene.add(this.hazard); this.hazardCount = 0; this.color = new T.Color(); }
     assetIds(s) {
         const ids = new Set(['LANDING_POD', 'ESCAPE_POD', 'FERNSTONE_GRENADE']);
-        for (const e of s.ents) {
+        for (const e of (s.roster || s.ents)) {
             const id = this.id(e);
             if (id)
                 ids.add(id);
@@ -30,7 +30,7 @@ export class RangerProps {
                 for (const g of ['LANDING_GATE_FRAME', 'JAMMER_GATE_FRAME', 'FIRE_RATE_CELL_GATE'])
                     ids.add(g);
         }
-        if (s.ents.some(e => e.kind === 'pickup' && e.type === 'turret'))
+        if ((s.roster || s.ents).some(e => e.kind === 'pickup' && e.type === 'turret'))
             ids.add('TURRET_DROP');
         return ids;
     }
@@ -42,10 +42,10 @@ export class RangerProps {
             const t = await this.art.template(id, 'lo');
             this.batches.set(id, await this.art.batch(id, 100, 'lo', propClips(t)));
         }
-        if (s.ents.some(e => e.kind === 'cage'))
+        if ((s.roster || s.ents).some(e => e.kind === 'cage'))
             for (const id of ['MINER_HUMAN', 'MINER_HALFGROWN', 'MINER_DWARF'])
                 await this.art.batch(id, 16, 'lo');
-        if(s.ents.some(e=>e.kind==='fork'))await this.art.channel('fw_wall_stone_straight',320);
+        if((s.roster || s.ents).some(e=>e.kind==='fork'))await this.art.channel('fw_wall_stone_straight',320);
         if(!this.escapePod){
         const escape = await this.art.library.create('ESCAPE_POD', 'lo');
         escape.materials = ownMaterials(escape.scene);
@@ -94,7 +94,7 @@ export class RangerProps {
             this.put(id, x, 0, -z, { width: scale, height: .78 });
             // The opening glows in the gate's colour (blue helps, red costs), readable from far down the road.
             const n = this.gateCount++; if (n < 12) { this.m.makeScale(width * .9, 1.55, 1).setPosition(x, .86, -z); this.gateGlass.setMatrixAt(n, this.m); this.gateGlass.setColorAt(n, this.color.setHex(e.op === 'rate' ? 0xffc23a : gateGood(e) ? 0x3a9bff : 0xff4a5a)); }
-            // Large, camera-projected decision text is drawn by session.drawLabels.
+            // Large, camera-projected decision text is drawn by the decision overlay.
         }
         else if (e.kind === 'cage') {
             this.put(id,x,0,-z,{size:MINER_CAGE_SCALE,clip:e.alive?'Rest':'Open',time:age});
@@ -146,7 +146,7 @@ export class RangerProps {
         for (const g of s.throws || [])
             if (!g.done) {
                 const k = Math.min(1, g.t / g.dur);
-                this.put('FERNSTONE_GRENADE', g.x0 + (g.tx - g.x0) * k, .6 + Math.sin(k * Math.PI) * 2.6, -(g.d0 + (g.td - g.d0) * k - s.pos), { yaw: s.t * 5 });
+                this.put('FERNSTONE_GRENADE', g.x0 + (g.tx - g.x0) * k, .6 + (g.wing ? (1-k)*1.13 : 0) + Math.sin(k * Math.PI) * 2.6, -(g.d0 + (g.td - g.d0) * k - s.pos), { yaw: s.t * 5 });
             }
         let f = 0, pods = 0;
         for (const e of [...(s.visualEvents || [])].reverse()) {

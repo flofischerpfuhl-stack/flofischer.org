@@ -10,8 +10,9 @@
   <link rel="stylesheet" href="../assets/kit/tokens.css?v=20261023t">
   <link rel="stylesheet" href="../assets/style.css?v=20261023t">
   <link rel="stylesheet" href="../assets/kit/components.css?v=20261023t">
-  <link rel="stylesheet" href="./games.css?v=20261030wm">
-  <link rel="stylesheet" href="./games-hub.css?v=20261029h1">
+  <link rel="stylesheet" href="./games.css?v=20261230exp">
+  <link rel="stylesheet" href="./games-hub.css?v=20261230exp">
+  <link rel="stylesheet" href="./games-expedition.css?v=20261230exp">
   <link rel="canonical" href="https://gehirn.flofischer.org/games/tools/games">
   <meta property="og:site_name" content="Fernwork">
   <meta property="og:title" content="Fernworld Games | Fernwork">
@@ -62,12 +63,12 @@
   </main>
   <script type="module">
     import { initNav, setupTabs } from '../assets/nav.js?v=20261024a';
-    import { mountGames } from './js/games/games.js?v=20261028fw';
+    import { mountGames } from './js/games/games.js?v=20261230exp';
     initNav();
     const games = mountGames();
     setupTabs({
       containerId: 'games-tabs',
-      pageTitle: 'Games',
+      pageTitle: new URLSearchParams(location.search).get('probe') === '1' ? 'Probefahrt' : 'Games',
       home: { id: 'arcade', label: 'Arcade' },
       tabs: [
         { id: 'fern-rangers', label: 'Fern Rangers' },

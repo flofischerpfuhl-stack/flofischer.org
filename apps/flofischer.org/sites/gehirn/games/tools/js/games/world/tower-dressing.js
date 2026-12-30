@@ -254,3 +254,83 @@ export function windowSpots(L, random, max = 5) {
   }
   return out;
 }
+
+/** Gilding below the machinery. One inlay in the wall texture for each vault.
+ * The brightest colours stay at the edges, off the paths of moving pieces. */
+export function engraveVault(map, world, level) {
+  const g = map.image.getContext('2d'), { width, height } = g.canvas;
+  const gold = ['#fcdf88','#ffeabd','#dcfcff','#ffb46b'][world];
+  const tint = ['#154642','#712b23','#142951','#1d1027'][world];
+  const accent = ['#55cfab','#26beb0','#6fe6fc','#ef663e'][world];
+  const turn = Math.PI * 2;
+  g.save();
+  g.scale(width / 512, height / 1024);
+  // A pale shaft of daylight running diagonally down the masonry.
+  const wash = g.createLinearGradient(0,200,512,0);
+  for (const [t,a] of [[0,'00'],[.46,'00'],[.47,'16'],[.57,'1c'],[.58,'08'],[.61,'08'],[.62,'1c'],[.83,'0a'],[.84,'00']])
+    wash.addColorStop(t,gold+a);
+  g.fillStyle = wash; g.fillRect(0,0,512,1024);
+  const occ = g.createLinearGradient(0,0,512,0);
+  for (const [t,a] of [[0,'bc'],[.1,'53'],[.33,'07'],[.66,'05'],[.9,'43'],[1,'bc']]) occ.addColorStop(t,tint+a);
+  g.fillStyle = occ; g.fillRect(0,0,512,1024);
+  const line = (x,y,x2,y2,c,w) => {
+    g.strokeStyle=c; g.lineWidth=w; g.beginPath(); g.moveTo(x,y); g.lineTo(x2,y2); g.stroke();
+  };
+  const circle = (r,c,w) => {g.beginPath(); g.arc(0,0,r,0,turn);g.strokeStyle=c;g.lineWidth=w;g.stroke();};
+  const gem = (x,y,w,h,c) => {
+    g.beginPath(); g.moveTo(x,y-h); g.lineTo(x+w,y); g.lineTo(x,y+h); g.lineTo(x-w,y);g.closePath();
+    g.fillStyle=c;g.fill();
+  };
+  for (const x of [30,482]) {
+    line(x,10,x,1014,tint+'74',26);
+    for (const side of [-1,1]) {
+      line(x+side*13,12,x+side*13,1012,gold+'66',2);
+      line(x+side*9,12,x+side*9,1012,accent+'46',3);
+    }
+    for (let y=56;y<1024;y+=76) {
+      gem(x,y,10,19,gold+'93'); gem(x,y,7,14,tint+'ef'); gem(x,y,4,8,accent+'bc');
+      line(x,y+24,x,y+52,gold+'6e',2);
+    }
+  }
+  g.translate(256,458+(level%3)*54);
+  // A regional seal in low relief. A row of inlaid ticks tracks the climb.
+  const crown = level % 11 + 1;
+  for (const [r,c,w] of [[174,tint+'64',15],[184,gold+'66',2.2],[167,gold+'42',2.5],[143,tint+'4d',6],[139,gold+'35',2.5],[81,gold+'38',3],[72,tint+'64',10],[66,gold+'46',2]])
+    circle(r,c,w);
+  g.save();
+  for(let i=0;i<48;i++) {
+    g.rotate(turn/48);
+    line(0,-171,0,-179,gold+(i%4?'52':'b8'),i%4?1.8:4);
+    if(!(i%4)) gem(0,-154,5,8,accent+'8a');
+  }
+  g.restore();
+  g.save();
+  const rays = [8,12,6,9][world];
+  for(let i=0;i<rays;i++) {
+    g.rotate(turn/rays);
+    if(world===0) {
+      g.beginPath(); g.moveTo(0,-84);g.bezierCurveTo(-25,-99,-7,-118,6,-131);g.bezierCurveTo(14,-102,18,-95,0,-84);
+      g.fillStyle=accent+'44';g.fill();g.strokeStyle=gold+'63';g.lineWidth=2;g.stroke();
+      line(0,-85,4,-117,gold+'56',2);
+    } else if(world===2) {
+      line(0,-82,0,-136,gold+'57',6);
+      for(const sign of [-1,1])for(const y of [92,106])line(0,-y,sign*19,-y-15,accent+'89',4);
+    } else {
+      gem(0,-110,world===3?18:11,25,gold+'58'); gem(0,-110,6,19,accent+'89');
+    }
+  }
+  g.restore();
+  // Ammonite cut in the keystone.
+  g.beginPath();
+  for(let j=0;j<=110;j++) {
+    const a=turn*j/48,r=3+Math.pow(j/110,1.55)*54;
+    g.lineTo(Math.cos(a)*r, Math.sin(a)*r);
+  }
+  g.strokeStyle=tint+'86';g.lineWidth=10;g.stroke(); g.strokeStyle=gold+'6c';g.lineWidth=5;g.stroke();
+  for(let i=0;i<11;i++) {
+    const a=(i-5)*.136;
+    gem(202*Math.sin(a),202*Math.cos(a),4.6,6.6,i<crown?gold+'8c':tint+'7d');
+  }
+  g.restore();
+  map.needsUpdate=true;
+}

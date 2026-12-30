@@ -3,13 +3,18 @@
  *
  * Layers, from the road outwards: a flowering verge, hedge and fence runs that frame the road with gaps for views,
  * groves of round trees and bushes on gentle side slopes, and a landmark every ~40 units (windmill hill, hamlet,
- * wheat field, camp, mill pond, orchard). Everything is merged, vertex-coloured geometry in 32-unit chunks that repeat
+ * wheat field, camp, mill pond, orchard). Everything is merged, vertex-coloured geometry in 16-unit chunks that repeat
  * every P units; scrolling is one group offset (`update(pos)`), like the other Rangers route layers.
  *
  * Assets: the original Fernwork sculpts (tools/games-assets/models), the Fernworld meadow flora, and a few CC0 Kenney
  * pieces (tools/games-assets/kenney, Nature Kit and Fantasy Town Kit 2.0) recoloured to the same palette.
  */
 import { THREE } from './three-kit.js';
+import { paintedGround as gardenTile } from './world/arena-ground.js';
+import { landscapeLight } from './fern-rangers-landlight.js';
+import { inn } from './fern-rangers-hamlet.js';
+import { roadWindow } from './fern-rangers-strip.js';
+import { sunlit, distantLandscape } from './world/landscape-detail.js';
 import { loadModel } from './models.js';
 import { Batch, mtx, rng, createNoise, smoothstep, flower, tuft } from './world/decor.js';
 import { terrace, paintedGround, worldPalette, composeWorld } from './fern-rangers-worlds.js';
@@ -65,10 +70,10 @@ export function kenneyModel(path, { recolour = true, grey = null } = {}) {
   return kenneyCache.get(key);
 }
 
-const CH = 32;
+const CH = 16;
 /** A strip of chunky grass spikes, 1 unit long (console-map style lawn edge), dark at the root, light at the tips. */
 function frill(height = 0.34, spikes = 7, rows = 2) {
-  const pos = [], col = [], root = new THREE.Color(0x2f7a1e), tip = new THREE.Color(0x8fd04e);
+  const pos = [], col = [], root = new THREE.Color(0x265647), tip = new THREE.Color(0x98cb60);
   for (let r = 0; r < rows; r++) for (let k = 0; k < spikes; k++) {
     const x0 = k / spikes - 0.5 + (r ? 0.5 / spikes : 0), x1 = x0 + 1 / spikes, xm = (x0 + x1) / 2 + (r ? 0.02 : -0.02), h = height * (0.75 + ((k * 7 + r * 3) % 5) * 0.1), zr = r ? -0.06 : 0.04;
     pos.push(x0, 0, zr, x1, 0, zr, xm, h, zr + 0.02);
@@ -79,27 +84,16 @@ function frill(height = 0.34, spikes = 7, rows = 2) {
   g.setAttribute('normal', new THREE.Float32BufferAttribute(new Array(pos.length / 3).fill([0, 0.6, 0.8]).flat(), 3));
   return g;
 }
-/**
- * Stylised mown lawn (one tile = 10 units): two broad soft bands of light and deeper green across the road, a gentle
- * wave in the band edges and a faint fleck of blades — low frequency like a hand-painted console map, not a photo.
- */
-let lawn = null;
-export function lawnTexture() {
-  if (lawn) return lawn;
-  const S = 256, cv = document.createElement('canvas'); cv.width = cv.height = S;
-  const g = cv.getContext('2d'), img = g.createImageData(S, S), A = [0x3f, 0x96, 0x24], B = [0x74, 0xc4, 0x3a];
-  let seed = 7; const r = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-  const fleck = new Float32Array(S * S); for (let i = 0; i < 2600; i++) { const x = (r() * S) | 0, y = (r() * S) | 0, v = (r() - 0.5) * 0.12; for (let k = 0; k < 3; k++) fleck[((y + k) % S) * S + x] += v; }
-  for (let y = 0; y < S; y++) for (let x = 0; x < S; x++) {
-    // band position along the road (v), with a wave across it; tileable in both directions
-    const v = y / S + 0.035 * Math.sin((x / S) * Math.PI * 2) + 0.015 * Math.sin((x / S) * Math.PI * 6 + 1);
-    const t = 0.5 + 0.5 * Math.sin(v * Math.PI * 2), band = t * t * (3 - 2 * t), f = 1 + fleck[y * S + x];
-    const i = (y * S + x) * 4;
-    for (let c = 0; c < 3; c++) img.data[i + c] = Math.max(0, Math.min(255, (A[c] + (B[c] - A[c]) * band) * f));
-    img.data[i + 3] = 255;
+// Share the hand-painted local tile with Viridis. Give terrain a separate
+// texture object because these meshes receive lighting in linear space.
+let lawn;
+export function lawnTexture(){
+  if(!lawn) {
+    lawn=gardenTile(0).clone();
+    lawn.colorSpace=THREE.SRGBColorSpace;
+    lawn.anisotropy=2;
+    lawn.needsUpdate=true;
   }
-  g.putImageData(img, 0, 0);
-  lawn = new THREE.CanvasTexture(cv); lawn.colorSpace = THREE.SRGBColorSpace; lawn.wrapS = lawn.wrapT = THREE.RepeatWrapping; lawn.anisotropy = 4;
   return lawn;
 }
 
@@ -115,18 +109,18 @@ export class MeadowScenery {
   /** library: the Rangers ChannelLibrary (Fernworld meadow flora); road: half width of the road. */
   static async create({ library, road = 3, P = 256, low = false, world = 'meadow' }) {
     const self = new MeadowScenery();
-    self.P = P; self.group = new THREE.Group(); self.chunks = []; self.windmills = [];
+    self.P = P; self.group = new THREE.Group(); self.windmills = [];
     const noise = createNoise(41), rand = rng(1337);
     const old = async (n) => loadModel(n, 'lo');
     const [tree, bush, cottage, rock, windmill, fernA, log, stump, hedge, fence, gateK, lantern, wheat, pumpkin, tent, fire, logs, stall, cart, roof] = world !== 'meadow' ? [] : await Promise.all([
-      old('TREE_ROUND'), old('BUSH'), old('COTTAGE'), old('ROCK'), old('WINDMILL'),
+      old('TREE_ROUND'), old('BUSH'), inn(), old('ROCK'), old('WINDMILL'),
       library.model('meadow_fern_arching', 'lo'), library.model('woodland_fallen_log', 'lo'), library.model('woodland_stump_rings', 'lo'),
       kenneyModel('town/hedge-large', { grey: 0x3f6a2a }), kenneyModel('nature/fence_simple', { recolour: false }), kenneyModel('nature/fence_gate', { recolour: false }), kenneyModel('town/lantern', { recolour: false }),
       kenneyModel('nature/crops_wheatStageB', { recolour: false }), kenneyModel('nature/crop_pumpkin', { recolour: false }), kenneyModel('nature/tent_detailedOpen', { recolour: false }),
       kenneyModel('nature/campfire_stones', { recolour: false }), kenneyModel('nature/log_stack', { recolour: false }), kenneyModel('town/stall-green', { recolour: false }), kenneyModel('town/cart', { recolour: false }),
       kenneyModel('town/banner-green', { recolour: false }),
     ]);
-    const NC = Math.ceil(P / CH), chunks = Array.from({ length: NC }, () => ({ matte: new Batch(), glow: new Batch() }));
+    const NC = Math.ceil(P / CH), chunks = Array.from({ length: NC }, () => ({ matte: new Batch(), hills: new Batch(), glow: new Batch() }));
     // levelled terraces (the wheat field, ponds, streams) are cut into the slope: terrain, soil and props share one height
     const pads = [], levels = new Map();
     const pad = (x0, x1, z0, z1, y, edge = 2.4) => { const p = { x0, x1, z0, z1, y, edge }; pads.push(p); return p; };
@@ -155,7 +149,7 @@ export class MeadowScenery {
       const m = mtx([x, ground - sink * s, zz], [0, yaw, 0], [s * sx, s * sy, s]), t = tint instanceof THREE.Color ? tint : new THREE.Color(tint);
       for (const g of model) {
         if (g.ch === 'spin') continue;
-        (g.mat === 'glow' ? bin.glow : bin.matte).add(g.geometry, m, t);
+        (g.mat === 'glow' ? bin.glow : Math.abs(x) > 11 ? bin.hills : bin.matte).add(g.geometry, m, t);
       }
       if (shade) {
         const [fx, fz] = foot(model), w = fx * s * sx, d = fz * s;
@@ -188,7 +182,7 @@ export class MeadowScenery {
         const zs = []; for (let z = -k * CH; z >= -(k + 1) * CH - 0.001; z -= 2) zs.push(z);
         const pos = [], col = [], idx = [], uv = [];
         for (const z of zs) for (const ax of xs) {
-          const x = side * ax, y = H(x, z) - 0.03; pos.push(x, y, z); uv.push(x / 10, z / 10);
+          const x = side * ax, y = H(x, z) - 0.03; pos.push(x, y, z); uv.push(x / 10, -z / 10);
           const n = noise.fbm2(x * 0.12, z * 0.12, 3) * 0.5 + 0.5, slope = smoothstep(9, 20, ax);
           if (pal) c.copy(c1).multiply(cTint).multiplyScalar(0.92 + n * 0.16).lerp(cFar, smoothstep(30, 85, ax) * 0.5);
           else c.copy(c0).lerp(c1, n * 0.8).lerp(c2, smoothstep(0.62, 0.9, noise.fbm2(x * 0.05 + 7, z * 0.05, 2) * 0.5 + 0.5) * 0.5 * slope).lerp(cFar, smoothstep(30, 85, ax) * 0.55);
@@ -293,7 +287,12 @@ export class MeadowScenery {
       },
       (z, side) => { // hamlet: three cottages around a market stall, a banner over the lane
         const x = side * 13;
-        for (const [dx, dz, yaw] of [[0, -3, 0.2], [-side * 4.5, 2, 1.4], [side * 4, 3.5, -1.1]]) put(cottage, x + dx, z + dz, { s: 3.4 + rand() * 0.6, yaw });
+        const row=[[cottage,0,-3,.2],[inn(0x397d81,0xcf6735),-side*4.5,2,-side*1.04],[inn(0xd98632,0x41749b),side*4,3.5,-1.1]];
+        for (const [house,dx,dz,yaw] of row) {
+          const u=x+dx,v=z+dz,y=H(u,v);
+          pad(u-1.6,u+1.6,v-1.6,v+1.6,y-.06);
+          put(house,u,v,{s:3.4+rand()*.6,yaw,y});
+        }
         put(stall, x - side * 3.2, z - 3.5, { s: 1.9, yaw: -side * 1.4 }); put(roof, x - side * 5.8, z, { s: 2.4, yaw: Math.PI / 2 });
         put(tree, x + side * 6, z - 6, { s: 3, tint: leafTint() }); put(tree, x - side * 1, z + 7, { s: 2.6, tint: leafTint() });
       },
@@ -323,44 +322,18 @@ export class MeadowScenery {
     }
     buildTerrain();
 
-    // assemble: one opaque mesh (terrain + props share the lambert-ish standard material) and one glow mesh per chunk
-    // Lambert: the scenery is matte and fills most of the screen, so it takes the cheapest lit shading (HD 630 budget)
-    const matte = new THREE.MeshLambertMaterial({ vertexColors: true });
+    // The light direction in camera space is fixed. Keep the rim on glossy
+    // parts and the texture on the terraces, and paint the static forest once.
+    const matte = new THREE.MeshBasicMaterial({ vertexColors: true });
     const glow = new THREE.MeshBasicMaterial({ vertexColors: true, toneMapped: false });
-    // the slopes carry the same painted grass as the flat road-side ground (10 units per tile)
-    const slope = new THREE.MeshLambertMaterial({ vertexColors: true });
+    const slope = new THREE.MeshBasicMaterial({ vertexColors: true, toneMapped:world!=='meadow' });
     slope.map = world === 'meadow' ? lawnTexture() : paintedGround(world);
     self.materials = [matte, glow, slope];
-    chunks.forEach((c, k) => {
-      const g = new THREE.Group(); g.userData.z = -(k + 0.5) * CH;
-      for (const t of c.terrain || []) { const m = new THREE.Mesh(t, slope); m.receiveShadow = true; g.add(m); }
-      if (!c.matte.empty) { const m = new THREE.Mesh(c.matte.geometry(), matte); m.receiveShadow = true; g.add(m); }
-      if (!c.glow.empty) g.add(new THREE.Mesh(c.glow.geometry(), glow));
-      self.group.add(g); self.chunks.push(g);
-    });
-    // the next repeat follows right behind (shared geometry), so the far road is never bare late in a level
-    for (const g of [...self.chunks]) { const c = g.clone(); c.position.z = -P; c.userData.z = g.userData.z - P; self.group.add(c); self.chunks.push(c); }
-    // contact shadows: one instanced soft disc per standing prop, drawn over the ground and slopes
-    {
-      const cv = document.createElement('canvas'); cv.width = cv.height = 64;
-      const ctx = cv.getContext('2d'), gr = ctx.createRadialGradient(32, 32, 2, 32, 32, 31);
-      gr.addColorStop(0, 'rgba(20,40,10,0.62)'); gr.addColorStop(0.55, 'rgba(20,40,10,0.38)'); gr.addColorStop(1, 'rgba(20,40,10,0)');
-      ctx.fillStyle = gr; ctx.fillRect(0, 0, 64, 64);
-      const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace;
-      const geo = new THREE.PlaneGeometry(1, 1); geo.rotateX(-Math.PI / 2);
-      const mat = new THREE.MeshBasicMaterial({ map: tex, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 });
-      self.materials.push(mat);
-      const q = new THREE.Quaternion(), e = new THREE.Euler(), M = new THREE.Matrix4(), v = new THREE.Vector3(), sc = new THREE.Vector3();
-      for (const [k, opacity] of [[1, 0.85], [0.55, 0.42]]) {
-        const list = shadows.filter((d) => d.k === k), m = k === 1 ? mat : mat.clone();
-        m.opacity = opacity; if (m !== mat) self.materials.push(m);
-        const mesh = new THREE.InstancedMesh(geo, m, list.length);
-        list.forEach((d, i) => { M.compose(v.set(d.x, d.y, d.z), q.setFromEuler(e.set(0, d.yaw, 0)), sc.set(d.w, 1, d.d)); mesh.setMatrixAt(i, M); });
-        mesh.frustumCulled = false; mesh.renderOrder = 1; self.group.add(mesh);
-        const wrap = mesh.clone(); wrap.position.z = -P; self.group.add(wrap); // the next repeat
-      }
-      self.shadowTex = tex;
-    }
+    const key = { meadow:0xffe6bf,dunes:0xffd29a,frost:0xffffff,ember:0xffc08a }[world];
+    const paint = geometry => sunlit(geometry, [-5,12,10], key, 1.12);
+    self.window = roadWindow(self.group,chunks,{matte,slope,glow},CH,P,paint,distantLandscape);
+    self.light=landscapeLight(P,shadows);
+    self.light.apply(slope);
     // windmill sails turn: their own small meshes per mill (the bodies are merged above)
     const sails = (windmill || []).filter((g) => g.ch === 'spin');
     self.sails = [];
@@ -376,10 +349,11 @@ export class MeadowScenery {
     return self;
   }
 
-  update(pos, t = 0) {
+  update(pos, t = 0, aspect = 1) {
     const off = ((pos % this.P) + this.P) % this.P;
     this.group.position.z = off;
-    for (const c of this.chunks) { const z = c.userData.z + off; c.visible = z > -165 && z < 34; }
+    this.window(off,aspect);
+    this.light.update(off);
     for (const s of this.sails) { s.pivot.rotation.z = -t * 0.7; const z = s.z + off; s.holder.visible = z > -175 && z < 40; }
   }
 
@@ -387,7 +361,8 @@ export class MeadowScenery {
     this.group.removeFromParent();
     const done = new Set();
     this.group.traverse((o) => { if (o.isMesh && !done.has(o.geometry) && !this.sails.some((s) => s.pivot.children.includes(o))) { done.add(o.geometry); o.geometry?.dispose(); } });
+    this.group.traverse(o=>{ if(o.isInstancedMesh)o.dispose(); });
     for (const m of this.materials) m.dispose();
-    this.shadowTex?.dispose();
+    this.light.dispose();
   }
 }

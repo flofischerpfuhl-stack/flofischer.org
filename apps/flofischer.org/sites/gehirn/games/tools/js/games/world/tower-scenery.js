@@ -4,8 +4,10 @@
 import { THREE as T } from "../three-kit.js";
 import { Batch, mtx, rng } from "./decor.js";
 import { skyMaterial } from "./sky.js";
+import { courtyard } from "./tower-courtyard.js";
+import { belfries, vane } from "./tower-belfries.js";
 import { RoundedBoxGeometry } from "../../../vendor/three-0.170.0/RoundedBoxGeometry.js";
-import { STYLE, masonry, shingles, archShape, hipRoofGeometry, windowSpots } from "./tower-dressing.js";
+import { STYLE, engraveVault, masonry, shingles, archShape, hipRoofGeometry, windowSpots } from "./tower-dressing.js";
 
 const BX = (x) => x - 180,
   BY = (y) => 320 - y;
@@ -13,8 +15,8 @@ export const WORLD = [
   {
     name: "Viridis · Fernhaven fossil vaults",
     sky: {
-      top: 0x477d82,
-      horizon: 0xc6d8ba,
+      top: 0x176e98,
+      horizon: 0xffe6af,
       glow: 0xffedbb,
       cloud: 0xf2eee0,
       shade: 0x8fa9a4,
@@ -28,21 +30,16 @@ export const WORLD = [
     channel: [
       "fw_granite_moss",
       "woodland_oak_old",
-      "woodland_bush_hazel",
-      "woodland_exposed_roots",
       "woodland_ivy_hanging",
-      "meadow_fern_arching",
-      "meadow_moss",
       "meadow_grass_short",
-      "meadow_daisy",
     ],
     plant: ["CUSHION_MOSS"],
   },
   {
     name: "Sahrun · Sandstone archive",
     sky: {
-      top: 0x677e94,
-      horizon: 0xe5cba6,
+      top: 0x3f679c,
+      horizon: 0xffcf89,
       glow: 0xffdab0,
       cloud: 0xf6e5c7,
       shade: 0xb49785,
@@ -56,9 +53,6 @@ export const WORLD = [
     channel: [
       "fw_sandstone_bedded",
       "woodland_palm_sahrun",
-      "fw_market_stall",
-      "fw_planter_terracotta",
-      "fw_river_pebble_strip",
     ],
     plant: [
       "DESERT_FERN",
@@ -70,7 +64,7 @@ export const WORLD = [
   {
     name: "Hibern · Glacial fossil vaults",
     sky: {
-      top: 0x547b98,
+      top: 0x324d88,
       horizon: 0xd4e6eb,
       glow: 0xe3f5ef,
       cloud: 0xe9f0ee,
@@ -85,7 +79,6 @@ export const WORLD = [
     channel: [
       "fw_granite_moss",
       "woodland_spruce_tiered",
-      "fw_snow_wind_drift",
       "fw_ice_crystal_cluster",
     ],
     plant: ["ALPINE_DWARF_PINE", "ALPINE_FERN", "FROST_GRASS", "ALPINE_BLOOM"],
@@ -93,7 +86,7 @@ export const WORLD = [
   {
     name: "Vulkara · Basalt fossil vaults",
     sky: {
-      top: 0x363144,
+      top: 0x292047,
       horizon: 0x9c6d60,
       glow: 0xe5a06e,
       cloud: 0x8f7a78,
@@ -105,7 +98,7 @@ export const WORLD = [
     ground: 0x514e52,
     light: 0xffc795,
     ambient: { kind: "ember" },
-    channel: ["fw_basalt_columns", "fw_lava_fissure", "fw_petra_raw_fossil"],
+    channel: ["fw_basalt_columns", "fw_lava_fissure"],
     plant: [
       "ASH_GRASS_CLUMP",
       "BASALT_ROOT_SHRUB",
@@ -116,15 +109,8 @@ export const WORLD = [
   },
 ];
 const COMMON = [
-  "fw_cliff_straight",
-  "fw_cliff_corner",
-  "fw_wall_stone_arch",
-  "fw_wall_stone_straight",
   "fw_pillar_carved",
   "fw_petra_raw_fossil",
-  "fw_floor_timber",
-  "fw_stairs_wood",
-  "fw_railing_stone",
   "fw_shelves_oak",
   "fw_books_stack",
   "fw_crates_stack",
@@ -140,19 +126,18 @@ export async function prepareTowerScenery(library, channels, world) {
   const W = WORLD[world] || WORLD[0],
     models = new Map(),
     plants = new Map();
-  await Promise.all(
-    [...new Set([...COMMON, ...W.channel])].map(async (id) =>
-      models.set(id, await channels.model(id, "hi")),
-    ),
-  );
-  await Promise.all(
-    W.plant.map(async (id) => plants.set(id, await library.template(id, "hi"))),
-  );
+  // The plants and the baked architecture have no dependencies on
+  // each other. Start both sets of selected assets on the same turn.
+  await Promise.all([
+    ...[...COMMON, ...W.channel].map(async (id) => models.set(id, await channels.model(id, "hi"))),
+    ...W.plant.map(async (id) => plants.set(id, await library.template(id, "hi"))),
+  ]);
   return { models, plants };
 }
 
 export function buildTowerScenery({
   L,
+  index = 0,
   world = 0,
   dark = false,
   low = false,
@@ -236,6 +221,7 @@ export function buildTowerScenery({
     groundMat = material(W.ground);
   const backTex = masonryTex(S.wall, S.back, S.mortar, seed + 1),
     pierTex = masonryTex(S.wall, S.pier, S.mortar, seed + 2, [1, 2.2]);
+  engraveVault(backTex.map, world, index);
   const withGlow = (t, k) =>
     t.emissive
       ? { emissive: 0xffffff, emissiveMap: t.emissive, emissiveIntensity: k }
@@ -284,11 +270,12 @@ export function buildTowerScenery({
   sun.shadow.bias = -0.0004;
   scene.add(hemi, sun, sun.target);
   const sky = new T.Mesh(
-    geometry(new T.PlaneGeometry(6000, 5000)),
+    geometry(new T.PlaneGeometry(1, 1)),
     skyMaterial(W.sky, world, dark ? 1 : 0),
   );
   ownedMaterial.add(sky.material);
-  sky.position.set(0, 600, -2100);
+  sky.position.z = -2100;
+  sky.frustumCulled = false;
   scene.add(sky);
   // A continuous ground excavation, not a floating island or the same map as another game.
   box(0, -336, -250, 2600, 100, 1500, groundMat, 12);
@@ -357,35 +344,23 @@ export function buildTowerScenery({
   for (let i = 0; i < 4; i++)
     add(
       "fw_cloud_cumulus",
-      [(i - 1.5) * 580, 650 + random() * 250, -1700],
-      95,
+      [(i - 1.5) * 660, 397 + random() * 310, -1700],
+      [115, 61, 93],
       [0, random() * 6, 0],
     );
 
-  // Side piers: textured masonry in the world's colour, boulders and plants in front.
-  for (let side of [-1, 1]) {
-    box(side * 255, 5, -115, 172, 662, 106, pierMat, 12);
-    box(side * 168, 5, -60, 8, 640, 20, frameMat, 2);
-    for (let i = 0; i < 7; i++) {
-      const y = -290 + i * 98;
-      if ((i + (side > 0 ? 1 : 0) + variant) % (world === 3 ? 2 : 3) === 0) continue;
-      add(
-        rocks,
-        [side * (250 + random() * 22), y, -70 - random() * 14],
-        50 + random() * 16,
-        [0, random() * 2, side * 0.1],
-        S.rockTint,
-      );
-    }
-    add("fw_cliff_corner", [side * 268, -323, -70], 45, [0, side > 0 ? Math.PI / 2 : 0, 0], S.rockTint);
-    for (let i = 0; i < 12; i++) {
-      const y = -290 + i * 50,
-        x = side * (223 + random() * 55);
-      if (W.plant.length)
-        plant(W.plant[i % W.plant.length], [x, y, 16], 18 + random() * 22, [0, random() * 6, 0]);
-      if (world === 0)
-        add(i % 2 ? "meadow_fern_arching" : "meadow_moss", [x, y, 6], 14 + random() * 13, [0, random() * 6, 0]);
-    }
+  // Two working belfries, with the arcade recessed behind the pin handles.
+  const roofTex = texture(shingles(S.roof, S.roofLip, world === 2, seed + 3));
+  roofTex.wrapS = T.RepeatWrapping;
+  const tiles = texture(shingles(
+    [0x376f76,0x297589,0x495d8d,0x633455][world],
+    [0x254751,0x394252,0xdaeaf8,0x442438][world],world === 2,seed+7));
+  tiles.wrapS = T.RepeatWrapping;
+  belfries({scene, batch, add, plant, geometry, material, texture, box, pierMat, world, seed,
+    variant, dark, S, W, roofMap:tiles});
+  for (const side of [-1,1]) {
+    box(side*175,-3,-111,29,572,98,pierMat,4);
+    box(side*167,-3,-60,8,572,20,frameMat,2);
   }
   for (let i = 0; i < 6; i++)
     add(
@@ -399,6 +374,9 @@ export function buildTowerScenery({
   // Recessed back wall (the world's masonry) and the exact puzzle walls as slabs with a lip.
   box(0, 0, -46, 286, 568, 22, backMat, 7);
   const seamMat = material(new T.Color(S.mortar).multiplyScalar(0.9));
+  const collars = material(new T.Color(S.frame).lerp(new T.Color(0x653f28), .32), .55);
+  const brass = material(S.emblem, .34, { metalness: .12, emissive: S.lamp, emissiveIntensity: .12 });
+  const enamel = material(S.banner, .45);
   const lips = [];
   for (const [ax, ay, bx, by] of L.walls) {
     const len = Math.hypot(bx - ax, by - ay),
@@ -424,6 +402,23 @@ export function buildTowerScenery({
       const lip = box(cx - sn * 3.5, cy + cs * 3.5, 1, len + 14, 5, 68, lipMat, 2);
       lip.rotation.z = angle;
       lips.push([ax, ay, bx, by, len]);
+    }
+    // Brass ferrules and rivets are part of the one-time relief. No part of
+    // their silhouette extends beyond the collision face of the stone.
+    if (len >= 52) {
+      for (const side of [-1,1]) {
+        const d = side * (len * .5 - 4), x = cx + d*cs, y = cy + d*sn;
+        const sleeve = box(x,y,35.6,11,11,1.5,collars,1);
+        sleeve.rotation.z = angle;
+        for (const step of [-4,4]) {
+          const strip = box(x+step*cs, y+step*sn,36.5,1.35,10.6,1,brass);
+          strip.rotation.z = angle;
+        }
+        const rivet=box(x,y,37,4.7,4.7,1.6,brass, .5);
+        rivet.rotation.z=angle+Math.PI/4;
+        const core=box(x,y,38,2.4,2.4,1,enamel);
+        core.rotation.z=rivet.rotation.z;
+      }
     }
     // Shallow stone joints, merged once; all remain on the wall itself.
     for (let k = 25; k < len - 15; k += 38) {
@@ -475,7 +470,6 @@ export function buildTowerScenery({
   }
 
   // The roof: a hipped roof with a round window, a finial with a flag and a banner pair.
-  const roofTex = texture(shingles(S.roof, S.roofLip, world === 2, seed + 3));
   const hip = new T.Mesh(geometry(hipRoofGeometry(158, 52, 86, 46)), material(0xffffff, 0.85, { map: roofTex }));
   hip.position.set(0, 290, -4);
   hip.castShadow = true;
@@ -492,9 +486,7 @@ export function buildTowerScenery({
   scene.add(ring);
   const poleX = variant === 1 ? -70 : variant === 2 ? 70 : 0;
   box(poleX, 345, -6, 2.4, 52, 2.4, frameMat);
-  const flag = new T.Mesh(geometry(new T.PlaneGeometry(30, 17)), material(S.banner, 0.9, { side: T.DoubleSide }));
-  flag.position.set(poleX + 16, 360, -6);
-  scene.add(flag);
+  vane(poleX,359,-5,S,batch("masonry"));
   for (const side of [-1, 1]) {
     const bn = new T.Shape(),
       by0 = 250 - (variant === (side > 0 ? 0 : 1) ? 40 : 0);
@@ -505,11 +497,11 @@ export function buildTowerScenery({
     bn.lineTo(-9, -64);
     bn.closePath();
     const cloth = new T.Mesh(geometry(new T.ShapeGeometry(bn)), material(S.banner, 0.9, { side: T.DoubleSide }));
-    cloth.position.set(side * 205, by0, -58);
+    cloth.position.set(side * 187, by0, -22);
     cloth.castShadow = true;
     scene.add(cloth);
-    glow(new T.CircleGeometry(4, 12), S.emblem, side * 205, by0 - 26, -57.5);
-    box(side * 205, by0 + 2, -58, 28, 3, 3, frameMat);
+    glow(new T.CircleGeometry(4, 12), S.emblem, side * 187, by0 - 26, -21.5);
+    box(side * 187, by0 + 2, -42, 28, 3, 44, frameMat);
   }
 
   // pillars and props at the foot, mirrored in some levels
@@ -540,6 +532,7 @@ export function buildTowerScenery({
       add("fw_lava_fissure", [(i % 2 ? 1 : -1) * 200, -270 + i * 105, -14], 28, [0, i * 0.7, 0]);
   }
   const torches = [];
+  courtyard({batch,world,seed,low,torches,dark});
   for (const side of [-1, 1])
     for (const y of [-270, 10, 265]) {
       add("fw_street_light_sporecell", [side * 176, y, 22], 25);
@@ -562,7 +555,16 @@ export function buildTowerScenery({
     ambient: W.ambient,
     textures: [],
     fogColor: horizon.clone().lerp(new T.Color(W.sky.top), 0.12),
-    fit() {},
+    fit(camera, res) {
+      // The sky shader paints the complete view in UVs. Fitting the plane
+      // keeps the horizon low, the sun round and the aurora inside the frame.
+      const distance = camera.position.z-sky.position.z;
+      const height = 2*distance*Math.tan(camera.fov*Math.PI/360)*1.01;
+      sky.scale.set(height*camera.aspect,height,1);
+      sky.position.y = camera.position.y;
+      sky.material.uniforms.aspect.value = camera.aspect;
+      sky.material.uniforms.res.value = res;
+    },
     dispose() {
       scene.clear();
       for (const g of ownedGeometry) g.dispose();

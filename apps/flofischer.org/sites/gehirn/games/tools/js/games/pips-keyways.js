@@ -1,0 +1,56 @@
+// Pin index (zero based), par for the direct route and the bone detour,
+// chamber name and tracks. Both pars are verified against the solver.
+// The first two are optional. A lock needs every amber tooth (*) and the
+// green keyhole (E). The biscuit (+) anywhere off that route is an extra.
+// # stone, ! brake, arrows turn, a swaps A/B, O box, _ pit, = lifts |,
+// : crumbles, 0/1 tunnels, slanted mirrors change tilt after each bounce.
+const plan = (pin, par, fullPar, name, layout, clue) => ({ pin, par, fullPar, name, rows: layout.split(' '), clue });
+export const KEYWAYS = [
+  plan(-1, 2, 4, 'On the rails', '@.* .#. +.E', 'Ride to a wall. Collect the amber diamond, then reach the green keyhole.'),
+  plan(-1, 3, 4, 'The long way', '@..+ .#.E *... ....', 'You can cross the keyhole before it lights. The bone is a bonus.'),
+  plan(1, 2, 4, 'First latch', '.... +.#. .@.. .*.E', 'Slide to a wall. Take the diamond to the keyhole. The bone is optional.'),
+  plan(2, 3, 4, 'The false summit', '.##. ...+ *.@. ...E', 'The edge of a chamber is a stop too.'),
+  plan(1, 4, 7, 'Brake shoe', '..#.+ E*.#. ..#.. .!.@.', 'The blue brake stops you mid-track. Turn there.'),
+  plan(0, 5, 6, 'Branch line', '!**.. .#+@. ..E#. ..... ...#.', 'Collect both diamonds. The brake gives you a new line into the middle.'),
+  plan(2, 5, 6, 'Headwind', '..... >..#* @#... #.*.E #+...', 'An arrow changes your direction, even when you enter from the side.'),
+  plan(0, 7, 9, 'Crosswind', '...E. ..#.. <.+.. ..#*@ *^.##', 'Approach the arrows from another side to find a different stop.'),
+  plan(2, 6, 12, 'Sunrise', 'a!.E. ..... .A+.. .*.## ...@#', 'Cross the sun switch to open the amber bars. Crossing again closes them.'),
+  plan(1, 7, 9, 'Eclipse', '@.#.. B+.Aa *.... #*.E. #..#.', 'The same switch closes the blue moon gate while opening the sun gate.'),
+  plan(2, 10, 18, 'The moss crown', '.EB... ..@..# ...#a* .+##A< ..*.!.', 'Reach both diamonds and return through the moon gate. Watch the switch on the way back.'),
+
+  plan(1, 6, 9, 'A little shove', '#E... ...O. .@.!+ ..#.# *....', 'Bump a crate to push it one tile and stop in its old place.'),
+  plan(1, 7, 8, 'Bridge works', '.....# ...#E+ .....@ ..#.*. !*_O..', 'A crate fills a pit permanently. Biscuit cannot cross an empty pit.'),
+  plan(1, 9, 12, 'Hold the lift', '.!... .O*.| .=#+. ...E. @....', 'Push a crate onto the striped plate to lift the striped bars.'),
+  plan(0, 11, 13, 'The freight yard', '..=.|E ..O@.# *+.... *.!... .#.#..', 'The plate needs the crate. You may want to use the crate as a brake first.'),
+  plan(0, 12, 14, 'Sunken treasure', '*#.@.. _O.... !.##.. ...#*a ..+... ..E#.A', 'An empty pit blocks the whole ride. Enter the bridge from the side with the crate.'),
+  plan(1, 8, 9, 'Hairline cracks', '..*:. ....: @...# !...# ..+.. *#.E.', 'A cracked tile becomes a wall after you leave it. Use it to stop on the way back.'),
+  plan(2, 9, 11, 'Closing time', '.*...# .#.#.. ..@#.# .::*A. ..+..a .B...E', 'A bridge can give you a new stopping point. A switch can take one away.'),
+  plan(1, 9, 12, 'Causeway', '.#*.#. ...!.. +E...* .....: #:_O.@', 'Once you fill the pit, the crate is gone. Plan the next turn first.'),
+  plan(4, 10, 16, 'Portcullis', 'E|.... #..... >...*O .+.#*= .#...@ ...#.#', 'Check which side lets you push towards the plate before you leave the east wall.'),
+  plan(1, 10, 12, 'Heavy traffic', '#..... .#...O O+.!*_ .#...# .....@ .E*!*.', 'Two crates, three diamonds and one pit. Decide which crate makes the better bridge.'),
+  plan(2, 13, 16, 'The sand crown', '.A..|E ...a!# ..O=.. #*.... .#+.B* .#..@.', 'The striped gate needs weight. The other two gates share the sun switch.'),
+
+  plan(1, 7, 11, 'Through the ice', 'E.@.. 0..*. +.... #!... .0... .*###', 'A violet tunnel preserves your direction. Look beyond its other end.'),
+  plan(0, 8, 10, 'Ice sails', '..<.#. *..... ...E@+ #0.!.# #*...0 ...^..', 'The wind turns you. A tunnel sends you straight through.'),
+  plan(0, 10, 11, 'A borrowed path', '.#a... ..E..# ..*.#. @0A#.* .....0 +B.:..', 'Remember which gate will be open when you emerge.'),
+  plan(2, 10, 11, 'The long thaw', '..#.#* 0O.@.0 E_.... ...... .#*... +!#.#.', 'The tunnel can take you behind the crate.'),
+  plan(1, 9, 12, 'Lift station', '.0.... 0*=!#. ..O..@ +...#* #..... E|..#.', 'Pass through the plate to stop. Come back from below to weigh it down.'),
+  plan(0, 8, 9, 'Turn the mirror', '....+. ..#... .!.E.. ...@*. ../.#. #*...#', 'A mirror reflects you around a corner and flips over for next time.'),
+  plan(0, 9, 10, 'Two reflections', '..E#.. .*..#. ..#\\#. @+...* !...*. ...!./', 'The mirrors flip independently. Trace the next reflection before you slide.'),
+  plan(2, 11, 13, 'Glacier mill', '.*..A# E.+..@ ..:... .a#.*# .0../0 .....#', 'The first reflection may give you a stopping point near the tunnel.'),
+  plan(0, 14, 18, 'Winter solstice', '!.>... *..... *.B../ ..@..# .#A.Ea .#..#+', 'Use the switch to change where you stop, then let the mirror turn you back.'),
+  plan(1, 14, 17, 'Under the floe', '*/._*. .0.O*@ ....#. ...0.. #.+#.. !E..##', 'Keep the crate on the line with the pit until the bridge is built.'),
+  plan(1, 15, 17, 'The frost crown', '...#*|E #@....# *.!...+ ..#...# .0./.#. =O..*.0', 'The plate is on the far edge. Find a stop on the right of the crate.'),
+
+  plan(1, 9, 11, 'Twin tunnels', '.#...1 ....## .E@.0* *:.+.1 0!.... .#....', 'Tunnel marks match in pairs. A single dot and a double dot go to different places.'),
+  plan(0, 11, 14, 'Chimney draft', '..#@## .0.... .1!..1 *#E.+. v....0 ..#:.*', 'Air currents and tunnels can turn a short slide into a trip around the chamber.'),
+  plan(0, 10, 12, 'Glass foundry', './:..* .#.:@. BaA#.. #*...* ..!.#. +.E#.#', 'Once the glass breaks you have a new wall beside the mirror.'),
+  plan(1, 12, 18, 'Lava ferry', '...*.. ##.A#. ...!.# ....*. 0*@.O0 +.#B_a .#.E..', 'The crate can bridge the gap from above. Leave yourself a way to turn towards it.'),
+  plan(1, 12, 16, 'Hall of smoke', '*#!.+0 ..#./* ...#.# ....:0 .E.\\.. @.#.*. ....#.', 'Turn the mirrors in separate trips. The cracked bridge only holds once.'),
+  plan(0, 14, 16, 'Brass orchestra', '.@..*\\. /....*. ...##.. ...##*! #...O=+ E|..#..', 'A stop against a mirror is still a reflection. Check its new angle.'),
+  plan(0, 16, 18, 'Night train', '*O=B!.. .#@#0.. ....0.a *...#*. .A#...# #..+... E|.....', 'Cross the top row from the west when you are ready to move the crate.'),
+  plan(1, 14, 16, 'Last bridge', '...+/.. ..#.:.! #.#.... *.#0.E* ...O... ##*_.!. :@..0..', 'Approach the crate from above. The way back depends on which glass tiles are left.'),
+  plan(0, 22, 24, 'The turning forge', '@A..#.. .E.:#0. #..#*.. +...:\\. ..*#/.. ..0.!.B .*..#a.', 'The starting gate changes the final approach to the keyhole. Save a path back.'),
+  plan(3, 17, 19, 'Midnight express', '.=O./|E .....0# ...B**. ..A.a!! .#0..+. @.##.#. #...*..', 'The mirror can take you behind the crate. The sun switch changes the way home.'),
+  plan(0, 18, 21, 'The ember crown', '.*!.... .@.B.!. */.+... .#.=A:* .#.O0.. #a.0... E|###..', 'Three teeth, a crate and two clocks. Look for a way to push up from the tunnel.'),
+];

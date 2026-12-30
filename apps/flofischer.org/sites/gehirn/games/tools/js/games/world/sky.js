@@ -60,6 +60,10 @@ void main(){
     c = mix(c, cc, m * (.85 - fk * .25));
   }
   gl_FragColor = vec4(c * (1. - night * .5), 1.);
+  #ifdef DISPLAY_SKY
+    #include <tonemapping_fragment>
+    #include <colorspace_fragment>
+  #endif
 }`;
 
 

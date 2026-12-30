@@ -7,6 +7,58 @@ import * as THREE from 'three';
 import { glProbe } from './gl-probe.js';
 
 export { THREE };
+
+/** Most pools are sized for a late boss wave. Mark only the active prefix
+ * and keep empty pools out of the render list altogether. */
+export function uploadPrefix(attr,count) {
+  if (!attr || !count) return;
+  attr.clearUpdateRanges();
+  attr.addUpdateRange(0,count*attr.itemSize);
+  attr.needsUpdate=true;
+}
+
+/** Effect recipes live in world-space instance buffers. Their display
+ * groups never move. Keep all recipes available for a sudden boss cast,
+ * but only transfer matrices and attributes for live particles. The
+ * vendor pools already increment .version in update()/flush(). */
+export function effectRanges(pool, dynamicColour = false) {
+  const root=pool.root;
+  root.matrixAutoUpdate=false;
+  const rows=root.children.map(mesh=>{
+    mesh.matrixAutoUpdate=false;
+    const {aOpacity,aShell}=mesh.geometry.attributes;
+    const arrays=[mesh.instanceMatrix,aOpacity,aShell];
+    if(dynamicColour)arrays.push(mesh.instanceColor);
+    return {mesh,arrays};
+  });
+  return ()=>{
+    root.visible=pool.active>0;
+    if(!root.visible)return;
+    for(const {mesh,arrays} of rows){
+      const n=mesh.count;
+      if(!n)continue;
+      for(const attr of arrays){
+        attr.clearUpdateRanges();
+        attr.addUpdateRange(0,n*attr.itemSize);
+      }
+    }
+  };
+}
+
+/** A benched evolution has no sockets in use and casts no shadow. It
+ * re-enters through the same complete matrix update as a new actor. */
+export class ActorGroup extends THREE.Group {
+  updateMatrixWorld(force) {
+    if(this.visible||force)super.updateMatrixWorld(force);
+  }
+}
+
+function flushInstances(mesh, count) {
+  mesh.count=count;
+  mesh.visible=count>0;
+  uploadPrefix(mesh.instanceMatrix,count);
+  uploadPrefix(mesh.instanceColor,count);
+}
 const ASSETS = new URL('../../games-assets/', import.meta.url);
 
 export const webglAvailable = () => glProbe().ok;
@@ -71,7 +123,7 @@ export function studioEnvironment(renderer, size = window.__envSize || 64) {
  * at a fraction of the cost; shiny things keep the real reflections (pass envMap to them).
  */
 // Diffuse irradiance of studioEnvironment for normals pointing up / sideways / down (linear; measured with a white
-// rough plane, ~/AgentWork/fernwork-games/calib.mjs).
+// rough plane, ~/Workspace/fernwork-games/calib.mjs).
 export const STUDIO_IRRADIANCE = {
   up: new THREE.Color().setRGB(1.265, 1.3235, 1.3617),
   side: new THREE.Color().setRGB(0.8971, 0.8834, 0.8459),
@@ -316,9 +368,7 @@ export class Crowd {
   }
   end() {
     for (const m of this.meshes) {
-      m.count = this.count;
-      m.instanceMatrix.needsUpdate = true;
-      if (m.instanceColor) m.instanceColor.needsUpdate = true;
+      flushInstances(m, this.count);
     }
   }
   dispose(scene) { for (const m of this.meshes) { scene.remove(m); m.geometry.dispose?.(); m.material.dispose(); } }
@@ -463,11 +513,9 @@ export class MergedCrowd {
   }
   end() {
     for (const c of this.channels) {
-      c.mesh.count = this.count;
-      if (c.shadow) c.shadow.count = this.count;
-      if (c.depth) c.depth.count = this.count;
-      c.mesh.instanceMatrix.needsUpdate = true;
-      if (c.mesh.instanceColor) c.mesh.instanceColor.needsUpdate = true;
+      flushInstances(c.mesh, this.count);
+      if (c.shadow) {c.shadow.count = this.count;c.shadow.visible = this.count>0;}
+      if (c.depth) {c.depth.count = this.count;c.depth.visible = this.count>0;}
     }
   }
 }
@@ -550,7 +598,7 @@ export class BlobShadows {
     this._m.makeScale(r, 1, r * 0.9).setPosition(x, y, z);
     this.mesh.setMatrixAt(this.n++, this._m);
   }
-  end() { this.mesh.count = this.n; this.mesh.instanceMatrix.needsUpdate = true; }
+  end() { flushInstances(this.mesh,this.n); }
 }
 
 /** Instanced particles: small lit cubes/spheres with per-instance colour and scale. */
@@ -559,7 +607,8 @@ export class Particles {
     this.mesh = new THREE.InstancedMesh(geo, material || new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.5, emissive: 0x000000 }), max);
     this.mesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
     this.mesh.frustumCulled = false; this.mesh.count = 0;
-    for (let i = 0; i < max; i++) this.mesh.setColorAt(i, WHITE);
+    this.mesh.setColorAt(0, WHITE);
+    this.mesh.instanceColor.setUsage(THREE.DynamicDrawUsage);
     this.max = max; this.n = 0; this._m = new THREE.Matrix4(); this._c = new THREE.Color();
     this._q = new THREE.Quaternion(); this._v = new THREE.Vector3(); this._s = new THREE.Vector3(); this._e = new THREE.Euler();
     scene.add(this.mesh);
@@ -573,7 +622,7 @@ export class Particles {
     this.mesh.setColorAt(this.n, typeof color === 'number' || typeof color === 'string' ? this._c.set(color) : color);
     this.n++;
   }
-  end() { this.mesh.count = this.n; this.mesh.instanceMatrix.needsUpdate = true; if (this.mesh.instanceColor) this.mesh.instanceColor.needsUpdate = true; }
+  end() { flushInstances(this.mesh,this.n); }
 }
 
 /** A plane with text drawn on a canvas (gate numbers, signs). Call .set(text, colors) to redraw. */

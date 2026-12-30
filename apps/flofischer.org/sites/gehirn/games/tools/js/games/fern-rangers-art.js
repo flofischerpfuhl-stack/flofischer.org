@@ -1,10 +1,12 @@
 /** Fern Rangers owns these bounded render pools. Authored files stay immutable. */
+import { CrowdInk } from './crowd-ink.js';
 import { THREE as T, MergedCrowd, BlobShadows, applyIbl } from './three-kit.js';
 import { troopId, TROOP_PROFILES } from './fern-rangers-formation.js';
 import { legionaryMotion } from './fern-rangers-motion.js';
 import { ChannelLibrary } from '../../games-assets/fernworld/runtime/channel-library.js';
 import { bakeRigid } from '../../games-assets/fernworld/runtime/baked-rigid.js';
-import { BakedCrowd, bakeCrowd } from '../../games-assets/fernworld/runtime/baked-crowd.js';
+import { GameCrowd, uploadPrefix } from './crowd-motion.js';
+import { bakeCrowd } from '../../games-assets/fernworld/runtime/baked-crowd.js';
 export const ENEMY_ASSET = { zorbling: 'KLONK', zipper: 'DARTER', klonk: 'KLONKBOT', shield: 'SHIELD_KLONK', spitter: 'SQUIRTER', blorb: 'HULK', buzz: 'BUZZ_DRONE' };
 // Screen-height calibration against the current live cast at identical cameras.
 export const ENEMY_DRAW_SCALE = {zorbling:1.45,zipper:1.078,klonk:.945,shield:1.017,spitter:1.136,blorb:.939,buzz:1.034};
@@ -13,6 +15,13 @@ export const PICKUP_ASSET = { medkit: 'MEDIC_CASE', grenade: 'FERNSTONE_GRENADE'
 export const matrix = new T.Matrix4(), position = new T.Vector3(), scale = new T.Vector3(), rotation = new T.Quaternion(), Y = new T.Vector3(0, 1, 0);
 export function transform(x, y, z, yaw = 0, size = 1) { return matrix.compose(position.set(x, y, z), rotation.setFromAxisAngle(Y, yaw), scale.setScalar(size)); }
 const instanceTint = new T.Color(), tipMatrix = new T.Matrix4();
+const UNIFORMS = {
+    CAPTAIN_HAZEL:[0x1b478a,0xffcb50],
+    HUMAN_LEGIONARY:[0x176882,0xfbda82],
+    HALFGROWN_LEGIONARY:[0x4c4a8f,0xeb9971],
+    GIANT_LEGIONARY:[0x395575,0xff7458],
+    DUCK_LEGIONARY:[0x2454a0,0x68edcf],
+};
 const materialList = o => Array.isArray(o.material) ? o.material : [o.material];
 export function ownMaterials(root) { const clones = new Map(); root.traverse(o => { if (!o.material)
     return; const values = materialList(o).map(m => { if (!clones.has(m))
@@ -27,7 +36,8 @@ export class PropBatch {
         p.mesh.setMatrixAt(this.n, this.tmp.multiplyMatrices(m, p.bind)); this.n++; }
     end() { for (const p of this.items) {
         p.mesh.count = this.n;
-        p.mesh.instanceMatrix.needsUpdate = true;
+        p.mesh.visible = this.n > 0;
+        uploadPrefix(p.mesh.instanceMatrix,this.n);
     } }
     dispose() { this.root.removeFromParent(); for (const p of this.items) {
         for (const m of materialList(p.mesh))
@@ -81,8 +91,9 @@ class RotaryBatch {
     }
     end() { for (const p of this.items) {
         p.mesh.count = this.n;
-        p.mesh.instanceMatrix.needsUpdate = true;
-        if(p.mesh.instanceColor)p.mesh.instanceColor.needsUpdate=true;
+        p.mesh.visible = this.n > 0;
+        uploadPrefix(p.mesh.instanceMatrix,this.n);
+        uploadPrefix(p.mesh.instanceColor,this.n);
     } }
     dispose() { this.root.removeFromParent(); for (const p of this.items) {
         for (const m of materialList(p.mesh))
@@ -92,7 +103,7 @@ class RotaryBatch {
 }
 class AtlasBatch {
     constructor(scene, template, capacity) { this.template=template; let skinned = false; template.scene.traverse(o => { if (o.isSkinnedMesh)
-        skinned = true; }); this.atlas = (skinned ? bakeCrowd : bakeRigid)(template, { fps: template.motionFps || (template.lod === 'far' ? 12 : 24) }); this.batch = new BakedCrowd(this.atlas, capacity); this.root = this.batch.root; scene.add(this.root); this.n = 0; this.capacity = capacity; }
+        skinned = true; }); this.atlas = (skinned ? bakeCrowd : bakeRigid)(template, { fps: template.motionFps || (template.lod === 'far' ? 12 : 24) }); this.batch = new GameCrowd(this.atlas, capacity); this.root = this.batch.root; scene.add(this.root); this.n = 0; this.capacity = capacity; }
     begin() { this.n = 0; }
     add(m, clip, time, options = {}) { if (this.n >= this.capacity)
         throw new Error('Rangers crowd pool exceeded'); this.batch.setMatrix(this.n, m);
@@ -102,11 +113,13 @@ class AtlasBatch {
             const frame = t*c.rate, a = Math.floor(frame), b = Math.min(c.count-1,a+1);
             this.batch.motion.setXYZ(this.n++,c.start+a,c.start+b,frame-a);
         } else this.batch.setPose(this.n++, clip, time, options); }
-    end() { this.batch.setCount(this.n); this.batch.flush(); for(const mesh of this.batch.parts)if(mesh.instanceColor)mesh.instanceColor.needsUpdate=true; }
+    end() { this.batch.setCount(this.n); this.batch.flush(); }
     dispose() { this.batch.dispose(); this.atlas.dispose(); }
 }
 export class RangersArt {
-    constructor(scene, env) { this.scene = scene; this.env = env; this.library = new ChannelLibrary(); this.batches = new Map(); this.channels = new Map(); this.templates = new Map(); this.actors = []; this.troopTemplates = []; this.shadows = new BlobShadows(scene, 680, .22); }
+    constructor(scene, env) {
+        this.ink = env?.userData?.shading?.variant === 'c' ? new CrowdInk() : null;
+        this.scene = scene; this.env = env; this.library = new ChannelLibrary(); this.batches = new Map(); this.channels = new Map(); this.templates = new Map(); this.actors = []; this.troopTemplates = []; this.shadows = new BlobShadows(scene, 680, .33); }
     async template(id, lod = 'lo') { const k = id + ':' + lod; if (!this.templates.has(k))
         this.templates.set(k, await this.library.template(id, lod)); return this.templates.get(k); }
     async batch(id, capacity = 320, lod = 'far', animations) {
@@ -122,6 +135,7 @@ export class RangersArt {
         }
         this.library.signal?.throwIfAborted();const bakeStarted=performance.now();this.library.progress({phase:'bake',id,lod,done:false});
         const template = animations ? { ...original, animations } : original, batch = id === 'TURRET_DROP' ? new PropBatch(this.scene, template, capacity) : ['BUZZ_DRONE', 'HULK', 'SQUIRTER'].includes(id) ? new RotaryBatch(this.scene, template, capacity) : new AtlasBatch(this.scene, template, capacity);
+        this.ink?.paint(batch.batch);
         applyIbl(batch.root, this.env, .55);
         this.batches.set(key,batch);this.library.progress({phase:'bake',id,lod,done:true,milliseconds:performance.now()-bakeStarted});
         return batch;
@@ -155,7 +169,8 @@ export class RangersArt {
         const poseMatrix=transform(x,y,z,yaw,size);
         if(lean){this.leanEuler??=new T.Euler();rotation.setFromEuler(this.leanEuler.set(lean,yaw,0));poseMatrix.compose(position.set(x,y,z),rotation,scale.setScalar(size));}
         b.add(poseMatrix,base,phase,{next:walking?'WalkFire':'IdleFire',nextTime:phase,blend:recall?0:Math.max(0,Math.min(1,firing))});
-        this.shadows.add(x,z,(id==='GIANT_LEGIONARY'?.7:.32)*size);
+        const radius=(id==='GIANT_LEGIONARY'?.8:.42)*size;
+        this.shadows.add(x+.15*radius,z-.12*radius,radius);
         const socket=b.muzzleSocket;if(!socket)return null;
         const o=(b.n-1)*3,frame=b.batch.motion.array[o],next=b.batch.motion.array[o+1],blend=b.batch.motion.array[o+2],data=b.atlas.parts[0].data,stride=b.atlas.rigidNodes;
         const m=this.muzzleMatrix||(this.muzzleMatrix=new T.Matrix4()),v=this.muzzlePoint||(this.muzzlePoint=new T.Vector3());
@@ -217,7 +232,14 @@ export class RangersArt {
             const template = legionaryMotion(id, id==='DUCK_LEGIONARY'?await this.template(id,'lo'):await this.library.model(id,'lo'));
             this.troopTemplates.push(template);
             this.library.signal?.throwIfAborted();const started=performance.now();this.library.progress({phase:'bake',id,lod:'lo',done:false});
-            const b = new AtlasBatch(this.scene,template,id==='DUCK_LEGIONARY'?160:96);this.library.progress({phase:'bake',id,lod:'lo',done:true,milliseconds:performance.now()-started}); applyIbl(b.root,this.env,.55); this.batches.set(id+':lo',b);
+            const b = new AtlasBatch(this.scene,template,id==='DUCK_LEGIONARY'?160:96);this.library.progress({phase:'bake',id,lod:'lo',done:true,milliseconds:performance.now()-started});
+            b.root.traverse(o=>{
+                if(o.isMesh)for(const m of materialList(o))m.userData.uniformCloth=true;
+            });
+            const [coat,ribbon]=UNIFORMS[id];
+            this.ink?.paint(b.batch,{coat,ribbon,height:TROOP_PROFILES[id].max[1]});
+            applyIbl(b.root,this.env,.55);
+            this.batches.set(id+':lo',b);
         }
         for(const [id,profile] of Object.entries(TROOP_PROFILES)) {
             const b=this.batches.get(id+':lo');b.template.scene.updateMatrixWorld(true);

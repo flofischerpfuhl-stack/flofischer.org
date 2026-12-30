@@ -175,6 +175,13 @@ export class TouchPad {
     g.fillStyle = deny ? 'rgba(127,29,29,.75)' : 'rgba(15,23,42,.6)';
     g.beginPath(); g.arc(0, 0, b.r, 0, TAU); g.fill();
     g.lineWidth = 2.5; g.strokeStyle = free > 0 ? 'rgba(250,204,21,.9)' : 'rgba(148,163,184,.6)'; g.stroke();
+    if (s.duel) {
+      g.fillStyle='#ffdc78';g.textAlign='center';g.textBaseline='middle';
+      g.font='800 24px system-ui';g.fillText(s.duel.ammo.symbol,0,-6);
+      g.font='800 11px system-ui';g.fillText('AMMO',0,13);
+      g.restore();
+      return;
+    }
     // the mine: a dome with a light
     g.fillStyle = free > 0 ? '#facc15' : '#64748b';
     g.beginPath(); g.ellipse(0, 3, 14, 7, 0, 0, TAU); g.fill();

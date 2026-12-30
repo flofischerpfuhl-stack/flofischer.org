@@ -1,12 +1,14 @@
 /** Bounce-only rigid toy actors. Immutable authored clips are sampled through masks;
  * no AnimationMixer, full-rest action overlap, origin recentering, or simulation RNG. */
 import { THREE as T } from './three-kit.js';
+import { mergeStatic } from './hub-merge.js';
 import { AssetLibrary } from '../../games-assets/fernworld/runtime/asset-library.js';
 
 export const TOY_IDS = { player:'TOY_HAZEL', rookie:'TOY_ROOKIE', scout:'TOY_SCOUT', zip:'TOY_ZIPPER', miner:'TOY_MINER', banker:'TOY_BANKER', swarm:'TOY_SWARMER', ghost:'TOY_GHOST', ace:'TOY_ACE', klonk:'TOY_GANTER_PARADE_TANK', drill:'TOY_QUOTA', walker:'TOY_BRIGADIER', mothership:'TOY_EQUALITY' };
 export const GAMEPLAY_SCALE = { TOY_GANTER_PARADE_TANK:.55, TOY_QUOTA:.55, TOY_BRIGADIER:.68, TOY_EQUALITY:.58 };
 const Y = new T.Vector3(0,1,0), q = new T.Quaternion(), delta = new T.Quaternion();
 const fields = {position:'translation',quaternion:'rotation',scale:'scale'};
+const axes = ['x','y','z'];
 const wheel = /^(WheelsFront|WheelsRear|WheelLeft|WheelRight|Wheel-1|Wheel1|DriveL|DriveR)$/;
 const elapsed = (time, start) => Math.max(0,time-start);
 export const toyId = tk => TOY_IDS[tk.boss || tk.type || 'player'];
@@ -20,8 +22,16 @@ export function requiredToys(session) {
 export class ToyInstances {
   constructor(template, parent, capacity) {
     this.parts=[];this.capacity=capacity;this.n=0;this.matrix=new T.Matrix4();
-    template.scene.updateMatrixWorld(true);
-    template.scene.traverse(node=>{
+    let scene=template.scene;
+    this.owned=[];
+    if(template.id==='TIMBER_BREAK_WALL'){
+      // Its five fixed planks use one paint. Preserve the template and
+      // bake their relative transforms once for all breakable cells.
+      scene=scene.clone(true);
+      mergeStatic(scene,{geo:g=>{this.owned.push(g);return g;}});
+    }
+    scene.updateMatrixWorld(true);
+    scene.traverse(node=>{
       if(!node.isMesh)return;
       if(node.isSkinnedMesh)throw new Error('Rigid toy batch cannot discard skinning');
       const mesh=new T.InstancedMesh(node.geometry,node.material,capacity);
@@ -33,8 +43,17 @@ export class ToyInstances {
   }
   begin(){this.n=0;}
   add(matrix){if(this.n>=this.capacity)return;for(const p of this.parts)p.mesh.setMatrixAt(this.n,this.matrix.multiplyMatrices(matrix,p.local));this.n++;}
-  end(){for(const {mesh}of this.parts){mesh.count=this.n;mesh.instanceMatrix.needsUpdate=true;}}
-  dispose(){for(const {mesh}of this.parts){mesh.removeFromParent();mesh.dispose();}}
+  end(){
+    for(const {mesh} of this.parts) {
+      mesh.count=this.n;
+      mesh.visible=this.n>0;
+      if(!this.n)continue;
+      mesh.instanceMatrix.clearUpdateRanges();
+      mesh.instanceMatrix.addUpdateRange(0,this.n*16);
+      mesh.instanceMatrix.needsUpdate=true;
+    }
+  }
+  dispose(){for(const {mesh}of this.parts){mesh.removeFromParent();mesh.dispose();}for(const g of this.owned)g.dispose();}
 }
 
 export class ToyActor {
@@ -50,6 +69,18 @@ export class ToyActor {
         n.material=Array.isArray(n.material)?n.material.map(copy):copy(n.material);
       }
     });
+    // Only clip channels and the aim pivot can change. Decorative children
+    // retain their local matrices for the whole match.
+    const live = new Map(), movers = new Set();
+    const channel = (name,property) => {
+      const key = name + '.' + property;
+      if (!live.has(key)) {
+        const node = this.nodes.get(name), rest = this.rest.get(name)[property];
+        live.set(key, {node, property, rest, previous:rest.clone()});
+        movers.add(node);
+      }
+      return live.get(key);
+    };
     this.clips=new Map();
     for(const clip of template.animations){
       const mask=layering?.clip_channel_masks?.[clip.name],tracks=[];
@@ -60,15 +91,18 @@ export class ToyActor {
         const base=rest[property].toArray(),width=base.length;
         // Authored complete diagnostics include thousands of rest keys: never let
         // those overwrite another gameplay layer. Explicit masks still reset at end.
-        const changed=Array.from(track.values).some((v,i)=>Math.abs(v-base[i%width])>1e-5);
+        const changed=track.values.some((v,i)=>Math.abs(v-base[i%width])>1e-5);
         if(!changed)continue;
-        tracks.push({node,name,property,rest:rest[property],sample:track.createInterpolant(),width});
+        tracks.push({node,name,property,rest:rest[property],sample:track.createInterpolant(),channel:channel(name,property)});
       }
       this.clips.set(clip.name,{duration:clip.duration,loop:clip.userData?.loop,speed:clip.userData?.controllerSpeed,tracks});
     }
     this.shadow=this.nodes.get('GroundShadow');this.lastT=-Infinity;this.disabledAim=null;
     this.debug={layers:[],id:this.id};
-    this.previous=new Map([...this.rest].map(([n,r])=>[n,{position:r.position.clone(),quaternion:r.quaternion.clone(),scale:r.scale.clone()}]));
+    for (const name of ['TurretYaw','Mortar']) if (this.nodes.has(name)) channel(name,'quaternion');
+    this.live = [...live.values()];
+    this.movers = [...movers];
+    this.root.traverse(n=>{ n.updateMatrix(); n.matrixAutoUpdate=false; });
     this.transitions=new Map();
   }
   /** Apply only changing, masked channels. Event deltas preserve the controller yaw. */
@@ -84,7 +118,7 @@ export class ToyActor {
         if(deltaPose){delta.copy(tr.rest).invert().multiply(q);q.copy(prop).multiply(delta);}
         prop.slerp(q,weight);
       }else{
-        for(let i=0;i<3;i++){const key=['x','y','z'][i];const target=deltaPose&&tr.property==='position'?prop[key]+value[i]-tr.rest[key]:value[i];prop[key]+=(target-prop[key])*weight;}
+        for(let i=0;i<3;i++){const key=axes[i];const target=deltaPose&&tr.property==='position'?prop[key]+value[i]-tr.rest[key]:value[i];prop[key]+=(target-prop[key])*weight;}
       }
     }
   }
@@ -92,16 +126,23 @@ export class ToyActor {
     const clip=this.clips.get(name);if(!clip||time>clip.duration)return;
     let transition=this.transitions.get(name);
     if(!transition||transition.stamp!==stamp){
-      transition={stamp,from:new Map(clip.tracks.map(tr=>[tr.name+'.'+tr.property,this.previous.get(tr.name)[tr.property].clone()]))};
+      transition={stamp,from:new Map(clip.tracks.map(tr=>[tr,tr.channel.previous.clone()]))};
       this.transitions.set(name,transition);
     }
     this.sample(name,time,options);
     const weight=Math.min(1,time/.08);
-    if(weight<1)for(const tr of clip.tracks){const value=tr.node[tr.property],from=transition.from.get(tr.name+'.'+tr.property);if(tr.property==='quaternion'){q.copy(from).slerp(value,weight);value.copy(q);}else value.lerp(from,1-weight);}
+    if(weight<1)for(const tr of clip.tracks){const value=tr.node[tr.property],from=transition.from.get(tr);if(tr.property==='quaternion'){q.copy(from).slerp(value,weight);value.copy(q);}else value.lerp(from,1-weight);}
+  }
+  reset() {
+    this.disabledAim = null;
+    this.lastT = -Infinity;
+    this.transitions.clear();
+    for (const c of this.live) c.previous.copy(c.rest);
   }
   pose(tk,session){
-    const time=session.t;this.debug.layers=[];
-    for(const [name,r]of this.rest){const n=this.nodes.get(name);n.position.copy(r.position);n.quaternion.copy(r.quaternion);n.scale.copy(r.scale);}
+    const time=session.t;this.debug.layers.length=0;
+    if (!tk.alive && time - tk.disabledAt >= 2) { this.root.visible=false; return; }
+    for (const c of this.live) c.node[c.property].copy(c.rest);
     const heading=tk.boss==='mothership'?tk.aim:tk.ang;
     this.root.position.set(tk.x-10,tk.boss==='mothership'?.14:0,tk.y-6);
     this.root.rotation.set(0,Math.PI/2-heading,0);
@@ -117,10 +158,13 @@ export class ToyActor {
     else this.sample('Idle',time,{filter:tr=>tr.property==='position'&&tr.name==='TurretYaw'});
     const turret=this.nodes.get(tk.boss==='walker'?'Mortar':'TurretYaw');
     if(turret)turret.quaternion.multiply(q.setFromAxisAngle(Y,-(tk.aim-heading)));
-    const activeWarning=session.warn.find(w=>!w.done&&(tk.boss==='walker'?w.kind==='shell':tk.boss==='mothership'?w.kind==='beam':false));
-    if(activeWarning)this.sample(tk.boss==='walker'?'Mortar_Charge':'Beam_Charge1.5s',activeWarning.max-activeWarning.t,{deltaPose:true});
-    const firedWarning=session.warn.find(w=>w.done&&w.t>=-.6&&(tk.boss==='walker'?w.kind==='shell':tk.boss==='mothership'?w.kind==='beam':false));
-    if(firedWarning)this.sample(tk.boss==='walker'?'Mortar_Fire':'Beam_Fire',-firedWarning.t,{deltaPose:true});
+    if (tk.boss==='walker'||tk.boss==='mothership') {
+      const mortar = tk.boss==='walker', kind = mortar ? 'shell' : 'beam';
+      const active=session.warn.find(w=>!w.done&&w.kind===kind);
+      if(active)this.sample(mortar?'Mortar_Charge':'Beam_Charge1.5s',active.max-active.t,{deltaPose:true});
+      const fired=session.warn.find(w=>w.done&&w.t>=-.6&&w.kind===kind);
+      if(fired)this.sample(mortar?'Mortar_Fire':'Beam_Fire',-fired.t,{deltaPose:true});
+    }
     if(tk.boss==='drill'){
       if(tk.under){if(tk.special<.45)this.sample('Pop_Up',.45-Math.max(0,tk.special),{deltaPose:true});else this.sample('Burrow_Down',Math.min(.3,elapsed(time,tk.underAt)),{deltaPose:true});}
       else if(time-tk.surfaceAt<.48)this.sample('RingShot',elapsed(time,tk.surfaceAt),{deltaPose:true});
@@ -140,14 +184,20 @@ export class ToyActor {
       this.event('Toy_Disabled',Math.min(clip?.duration||0,elapsed(time,tk.disabledAt)),tk.disabledAt,{deltaPose:true});
     }
     const ghost=tk.def?.ghost,opacity=ghost?(session.ghostVisible(tk)?.85:.085):1;
-    for(const m of this.materials){m.opacity=opacity;if(m.emissive)m.emissive.setScalar(tk.flash>0?.32:0);}
+    const flash=tk.flash>0;
+    if (opacity!==this.opacity||flash!==this.flashing) {
+      this.opacity=opacity;this.flashing=flash;
+      for(const m of this.materials){m.opacity=opacity;if(m.emissive)m.emissive.setScalar(flash?.32:0);}
+    }
     this.root.visible=(!tk.under||time-tk.underAt<.3||tk.special<.3)&& (tk.alive||time-tk.disabledAt<2);
-    this.root.updateMatrixWorld(true);this.lastT=time;
-    for(const [name,r]of this.previous){const n=this.nodes.get(name);r.position.copy(n.position);r.quaternion.copy(n.quaternion);r.scale.copy(n.scale);}
+    this.root.updateMatrix();
+    for (const node of this.movers) node.updateMatrix();
+    this.root.updateMatrixWorld(true);this.paint?.sync();this.lastT=time;
+    for (const c of this.live) c.previous.copy(c.node[c.property]);
   }
   socket(name,target=new T.Vector3()){
     const n=this.nodes.get(name);if(!n)throw new Error(`${this.id}: missing live socket ${name}`);
-    return n.getWorldPosition(target);
+    return target.setFromMatrixPosition(n.matrixWorld);
   }
   muzzle(tk,angle,session){
     this.pose(tk,session);
@@ -157,11 +207,11 @@ export class ToyActor {
     else if(tk.type==='swarm')name=`MuzzleSocket_${tk.shotSerial%3+1}`;
     else if(tk.boss==='drill'&&session.t-tk.surfaceAt<.01){
       const i=((Math.round((angle-.2)/(Math.PI/4))%8)+8)%8;name=`RingShotSocket${String((8-i)%8).padStart(2,'0')}`;
-      this.root.rotation.y=1.1707963267948966;this.root.position.y=0;this.root.updateMatrixWorld(true);
+      this.root.rotation.y=1.1707963267948966;this.root.position.y=0;this.root.updateMatrix();this.root.updateMatrixWorld(true);
     }
     return this.socket(name);
   }
-  dispose(){this.root.removeFromParent();for(const m of this.materials)m.dispose();}
+  dispose(){this.paint?.dispose();this.root.removeFromParent();for(const m of this.materials)m.dispose();}
 }
 
 export class BounceArt {

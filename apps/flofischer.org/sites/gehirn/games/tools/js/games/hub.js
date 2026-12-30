@@ -6,7 +6,7 @@
 import { THREE, createRenderer, applyIbl, studioEnvironment, LOW_GPU } from './three-kit.js';
 import { bindLoadingStatus, loadingBarHTML } from './loading-status.js';
 import { ChannelLibrary } from '../../games-assets/fernworld/runtime/channel-library.js';
-import { hubProgress } from './hub-progress-view.js';
+import { hubProgress, tournamentProgress } from './hub-progress-view.js';
 import { profile, save as saveProfile, game as gameProfile, exportCode, importCode, onChange } from './profile.js';
 import { purchaseUpgrade, acceptJob, claimJob, selectTournamentRing } from './hub-progress.js';
 import { readPalette, siteIsDark } from './hub-theme.js';
@@ -19,10 +19,10 @@ import { CHARACTERS, FORMS, TOPIC_TITLES, askHTML, panelHTML, money, esc } from 
 
 const ASSETS = new URL('../../games-assets/', import.meta.url);
 export const GAMES = [
-  { id: 'fern-rangers', title: 'Fern Rangers', color: '#567553', accent: '#edc76b', cover: 'cover-fern-rangers', tagline: 'Together we keep Fernhaven free.', blurb: 'Lead Captain Hazel and her legion through four regions. Grow your squad, free the prisoners and stop Orvan’s machines. After the finale the Storm Bastion awaits.', levels: 55 },
-  { id: 'pips-tower', title: 'Pip’s Tower', color: '#be682b', accent: '#ffd48b', cover: 'cover-pips-tower', tagline: 'One move changes everything.', blurb: 'Pip and Biscuit explore sealed fossil vaults. Solve the mechanisms, steer water and lava, and collect gold and Groschen. Fernstones give Pip new abilities.', levels: 44 },
-  { id: 'momo', title: 'Fernling-Arena', color: '#37745e', accent: '#b6e6c1', cover: 'cover-momo', tagline: 'Your Fernling. Your evolution. Your arena.', blurb: 'Choose Glimmo, Mossel or Plashling. Evolve your Fernling, combine its abilities and prove yourself in the arenas of the four regions.', levels: 44 },
-  { id: 'tanks', title: 'Bounce Brigade', color: '#487a9d', accent: '#f1c166', cover: 'cover-tanks', tagline: 'The best path is rarely straight.', blurb: 'Hazel enters the big tournament in her toy tank. Use the walls, dodge the rubber shells and take on the rival clubs.', levels: 44 },
+  { id: 'fern-rangers', title: 'Fern Rangers', color: '#567553', accent: '#edc76b', cover: 'cover-fern-rangers', tagline: 'Together we keep Fernhaven free.', blurb: 'Pick a gate, merge drones and outfit your convoy. Break the vault or take your team to the Storm Bastion.', levels: 55 },
+  { id: 'pips-tower', title: 'Pip’s Tower', color: '#be682b', accent: '#ffd48b', cover: 'cover-pips-tower', tagline: 'One move changes everything.', blurb: 'Slide Biscuit through 44 locks and save the gold. In 44 Clockwork towers, punch a card that can run a whole puzzle in one go.', levels: 88 },
+  { id: 'momo', title: 'Fernling-Arena', color: '#37745e', accent: '#b6e6c1', cover: 'cover-momo', tagline: 'Your Fernling. Your evolution. Your arena.', blurb: 'Catch the leaf disc, recruit friends and combine relics. Play a season of Sunball or survive Night watch.', levels: 88 },
+  { id: 'tanks', title: 'Bounce Brigade', color: '#487a9d', accent: '#f1c166', cover: 'cover-tanks', tagline: 'The best path is rarely straight.', blurb: 'Three cups, 132 tables. Take on Classic and Encore, steal flags in Trickshot or build a table. Play a friend in a local duel.', levels: 132 },
 ];
 const ACTOR_IDS = ['PROFESSOR_OWLBERT', 'PIP_KESSEL', 'MAYOR_TORTELLINI'];
 const FERNS = ['meadow_fern_arching', 'meadow_fern_rosette', 'meadow_fern_fiddleheads'];
@@ -302,14 +302,30 @@ export function mountHub(host, { onPlay }) {
   }
 
   // ───────────── DOM state ─────────────
-  const progressFor = g => hubProgress(g.id, gameProfile(g.id), g.id === 'fern-rangers' ? profile().games['fern-rangers-sturmbastion'] : undefined);
+  const progressFor = g => {
+    const second = { 'momo':'momo-sunball', 'tanks':'tanks-trickshot', 'pips-tower':'pips-clockwork' }[g.id];
+    const main = gameProfile(g.id), games=profile().games;
+    if (g.id==='tanks') return tournamentProgress(main,games[second],g.id,games['tanks-encore']);
+    if (second) return tournamentProgress(main,games[second],g.id);
+    return hubProgress(g.id,main,g.id==='fern-rangers'?games['fern-rangers-sturmbastion']:undefined);
+  };
   function renderHud() {
     const g = GAMES[index], t = progressFor(g), p = gameProfile(g.id);
+    const bonus = { 'momo':'momo-sunball', 'tanks':'tanks-trickshot', 'pips-tower':'pips-clockwork', 'fern-rangers':'fern-rangers-sturmbastion' }[g.id];
+    const other = profile().games[bonus];
+    const entries = [p,other];
+    if(g.id==='tanks')entries.push(profile().games['tanks-encore']);
+    const played = entries.some(entry=>!!entry?.plays);
+    const medals = entries.reduce((n,x) => n + Object.keys(x?.medals ?? {}).length, 0);
     coinsEl.innerHTML = money(profile().coins);
-    playBtn.querySelector('span').textContent = p.plays ? 'Continue' : 'Play';
-    playBtn.setAttribute('aria-label', `${p.plays ? 'Continue' : 'Play'} ${g.title}`);
+    playBtn.querySelector('span').textContent = played ? 'Continue' : 'Play';
+    playBtn.setAttribute('aria-label', `${played ? 'Continue' : 'Play'} ${g.title}`);
     playProgress.innerHTML = `<span>★ ${t.stars} / ${t.maxStars}</span><span aria-hidden="true">·</span><span>${t.cleared} / ${t.levels} levels cleared</span>`;
     srTitle.textContent = g.title; srProgress.textContent = `${g.tagline} Stars ${t.stars} of ${t.maxStars}, ${t.cleared} of ${t.levels} levels cleared.`;
+    if (medals) {
+      playProgress.insertAdjacentHTML('beforeend', `<span class="gm-medal is-earned" aria-label="${medals} medals">${medals}</span>`);
+      srProgress.textContent += ' '+medals+' medals.';
+    }
     dots.querySelectorAll('button').forEach((b, i) => b.setAttribute('aria-current', String(i === index)));
   }
   function syncUi() {

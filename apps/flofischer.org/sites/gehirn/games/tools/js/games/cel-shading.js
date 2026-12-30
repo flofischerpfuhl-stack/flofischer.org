@@ -22,6 +22,7 @@
  *    NO hull; they get an in-shader ink edge instead (darkened silhouette from the view angle, zero extra draw calls).
  */
 import { THREE } from './three-kit.js';
+import { contourRange } from './silhouette.js';
 
 export const SHADE_VARIANTS = ['a', 'b', 'c'];
 /** `?shade=a|b|c|none`. Default is the shared Wind Waker cel look (c). */
@@ -81,7 +82,7 @@ const FRAG_BODY = `{
     shCol *= mix(vec3(1.), clamp(shIrr / shIl, .6, 1.5), uShAmb);
   }
   float shNV = clamp(dot(normalize(normal), normalize(vViewPosition)), 0., 1.);
-  shCol = mix(shCol, uShRim, smoothstep(.34, .16, shNV) * smoothstep(.12, .55, shT) * uShCfg.z);
+  shCol = mix(shCol, uShRim, (1. - smoothstep(.16, .34, shNV)) * smoothstep(.12, .55, shT) * uShCfg.z);
   #if NUM_DIR_LIGHTS > 0
   if (uShSpec > 0.) {
     vec3 shH = normalize(normalize(directionalLights[0].direction) + normalize(vViewPosition));
@@ -91,19 +92,49 @@ const FRAG_BODY = `{
     #endif
     // one smooth blob per form: wide cosine lobe, one soft step (anti-aliased by the lobe slope)
     float shSp = smoothstep(.62, .68, pow(max(dot(shGN, shH), 0.), 18.));
-    shCol = mix(shCol, vec3(1., .98, .9), shSp * shS1 * .85);
+    shCol = mix(shCol, vec3(1., .98, .9), shSp * shS1 * .85 * uShSpec);
   }
   #endif
   // in-shader ink edge for things without a hull (crowds, scenery): darken the silhouette from the view angle
-  if (uShInk > 0.) shCol *= mix(1., .38, uShInk * smoothstep(.3, .14, shNV));
+  if (uShInk > 0.) shCol *= mix(1., .38, uShInk * (1. - smoothstep(.14, .3, shNV)));
   // theme exposure: scenes that dim their lights (not their colours) in the dark theme would otherwise stay bright
   shCol *= mix(1., uShDim, uShDimK);
   outgoingLight = shCol + totalEmissiveRadiance;
 }
 `;
 
+/** Use a single pose transform for position, normal, tangent and ink. A
+ * painted vertex on a rigid attachment often has only one active joint.
+ * Test all remaining weights independently, including sparse weight sets.
+ * Keep the original program for materials with their own skinning hook. */
+export function sharedPose(vertex) {
+  if (!vertex.includes('#include <skinbase_vertex>') ||
+      !vertex.includes('#include <skinnormal_vertex>') ||
+      !vertex.includes('#include <skinning_vertex>')) return vertex;
+  return vertex
+    .replace('#include <skinbase_vertex>', `
+      #ifdef USE_SKINNING
+        mat4 skinMatrix = getBoneMatrix(skinIndex.x) * skinWeight.x;
+        if(skinWeight.y!=0.) skinMatrix += getBoneMatrix(skinIndex.y) * skinWeight.y;
+        if(skinWeight.z!=0.) skinMatrix += getBoneMatrix(skinIndex.z) * skinWeight.z;
+        if(skinWeight.w!=0.) skinMatrix += getBoneMatrix(skinIndex.w) * skinWeight.w;
+        skinMatrix = bindMatrixInverse * skinMatrix * bindMatrix;
+      #endif`)
+    .replace('#include <skinnormal_vertex>', `
+      #ifdef USE_SKINNING
+        objectNormal = mat3(skinMatrix) * objectNormal;
+        #ifdef USE_TANGENT
+          objectTangent = mat3(skinMatrix) * objectTangent;
+        #endif
+      #endif`)
+    .replace('#include <skinning_vertex>', `
+      #ifdef USE_SKINNING
+        transformed = (skinMatrix * vec4(transformed,1.)).xyz;
+      #endif`);
+}
+
 /** Averaged normals per position, so the hull has no cracks at hard edges. */
-function smoothNormals(geometry) {
+export function smoothNormals(geometry) {
   const pos = geometry.attributes.position, nor = geometry.attributes.normal, n = pos.count;
   // vertices at the same position (to 1e-4) share one slot; an open-addressing table over the quantised coordinates replaces string keys
   const q = new Int32Array(n * 3), size = 1 << Math.ceil(Math.log2(Math.max(4, n * 2))), table = new Int32Array(size).fill(-1), slot = new Int32Array(n), sum = new Float64Array(n * 3);
@@ -126,7 +157,7 @@ const radiusOf = mesh => { const g = mesh.geometry; if (!g.boundingSphere) g.com
 const isLit = m => m && (m.isMeshStandardMaterial || m.isMeshLambertMaterial);
 
 /** opts.ambient: 0..1, how much of the scene's own ambient hue (hemisphere light) tints the cel colours (hub: 0, Rangers: worlds differ). */
-export function createShading(variant = 'c', { ambient = 0 } = {}) {
+export function createShading(variant = 'c', { ambient = 0, compactContours = false } = {}) {
   const P = PRESETS[variant] ?? PRESETS.c;
   const U = {
     uShEdge: { value: new THREE.Vector3(P.edge[0], P.edge[1], P.soft) }, uShLv: { value: new THREE.Vector3(...P.lv) }, uShTint: { value: new THREE.Vector3(...P.tone.light) },
@@ -151,17 +182,36 @@ export function createShading(variant = 'c', { ambient = 0 } = {}) {
       const u = known; u.uShSpec.value = Math.max(u.uShSpec.value, spec); u.uShInk.value = Math.max(u.uShInk.value, ink); return;
     }
     const u = { uShSpec: { value: spec }, uShInk: { value: ink }, uShBias: { value: bias }, uShLevels: { value: flat ? P.levels : 0 }, uShAmb: { value: ambient }, uShDimK: { value: skinned ? .3 : 1 } };
+    // Keep individual navy coats and hats legible in a dense formation.
+    // Narrow warm piping on the sun side, with the same day/night tint.
+    if (material.userData.uniformCloth && P === PRESETS.c) {
+      u.uShCfg = { value:new THREE.Vector4(1.07,1,.093,.21) };
+      u.uShEdge = { value:new THREE.Vector3(.26,.65,.055) };
+      u.uShLv = { value:new THREE.Vector3(.93,1,1.11) };
+      u.uShLevels.value = 10;
+    }
+    if (material.userData.toyFinish && P === PRESETS.c) {
+      // A lacquer highlight on the outer flanks keeps dark vehicles
+      // distinct from their own tyres, even on Vulkara's dark timber.
+      u.uShCfg = { value:new THREE.Vector4(1.05,1,.21,.115) };
+      u.uShLv = { value:new THREE.Vector3(.97,1.08,1.26) };
+      u.uShEdge = { value:new THREE.Vector3(.19,.62,.055) };
+      u.uShTint = { value:new THREE.Vector3(.85,.91,1.08) };
+      u.uShAmb.value=.28;
+      u.uShSpec.value=.45;
+    }
     done.set(material, u);
     const prev = material.onBeforeCompile, prevKey = material.customProgramCacheKey?.bind(material);
     material.onBeforeCompile = (sh, renderer) => {
       prev?.call(material, sh, renderer);
       Object.assign(sh.uniforms, U, u);
+      if (compactContours && skinned) sh.vertexShader = sharedPose(sh.vertexShader);
       let frag = sh.fragmentShader.replace('#include <opaque_fragment>', FRAG_BODY + '#include <opaque_fragment>');
       // lower mip for painted textures (texture2D with a bias argument is plain GLSL ES 3.00)
       if (bias > 0 && material.map) frag = frag.replace('#include <map_fragment>', THREE.ShaderChunk.map_fragment.replace('texture2D( map, vMapUv )', 'texture2D( map, vMapUv, uShBias )'));
       sh.fragmentShader = FRAG_PARS + frag;
     };
-    material.customProgramCacheKey = () => (prevKey ? prevKey() : '') + key + (bias > 0 ? 'b' : '');
+    material.customProgramCacheKey = () => (prevKey ? prevKey() : '') + key + (bias > 0 ? 'b' : '') + (compactContours && skinned ? '-pose' : '');
     material.needsUpdate = true;
   }
 
@@ -178,8 +228,13 @@ export function createShading(variant = 'c', { ambient = 0 } = {}) {
           hullN = (skinMatrix * vec4(hullN, 0.)).xyz;
         #endif
         transformed += normalize(hullN) * uHullW;`);
+      if (compactContours) sh.vertexShader = sharedPose(sh.vertexShader);
     };
-    mat.customProgramCacheKey = () => 'hull' + (src.vertexColors ? 'v' : '');
+    if (src.userData.extraHull) {
+      const base = mat.onBeforeCompile;
+      mat.onBeforeCompile = sh => { base(sh); src.userData.extraHull(sh); };
+    }
+    mat.customProgramCacheKey = () => (compactContours?'pose-hull':'hull') + (src.vertexColors ? 'v' : '') + (src.userData.extraHull ? src.userData.extraKey : '');
     mat.userData.u = u;
     return mat;
   }
@@ -193,15 +248,29 @@ export function createShading(variant = 'c', { ambient = 0 } = {}) {
     if (!mesh.geometry.attributes.normal) return false;
     if (mesh.isSkinnedMesh && (DETAIL_PART.test(mesh.name) || (biggest > 0 && radiusOf(mesh) < biggest * .18))) return false;
     let geo = smoothCache.get(mesh.geometry);
-    if (!geo) { geo = mesh.geometry.clone(); geo.setAttribute('smoothN', smoothNormals(geo)); smoothCache.set(mesh.geometry, geo); }
+    if (!geo) {
+      geo = mesh.geometry.clone();
+      if (!geo.attributes.smoothN) geo.setAttribute('smoothN', smoothNormals(geo));
+      if (compactContours && mesh.isSkinnedMesh) geo.userData = { ...geo.userData, contour:contourRange(geo) };
+      smoothCache.set(mesh.geometry, geo);
+    }
+    const contour = geo.userData.contour;
     const mat = hullMaterial(m), hull = mesh.isSkinnedMesh ? new THREE.SkinnedMesh(geo, mat) : new THREE.Mesh(geo, mat);
     hull.userData.isHull = true; hull.userData.srcGeo = mesh.geometry; hull.frustumCulled = false; hull.renderOrder = mesh.renderOrder; hull.castShadow = false; hull.receiveShadow = false;
     if (mesh.isSkinnedMesh) { hull.position.copy(mesh.position); hull.quaternion.copy(mesh.quaternion); hull.scale.copy(mesh.scale); hull.bind(mesh.skeleton, mesh.bindMatrix); }
     hull.onBeforeRender = (renderer, scene, camera) => {
-      mesh.getWorldScale(wsc); mesh.getWorldPosition(wp);
+      // Three has propagated the current pose before the render list. Avoid
+      // walking the full chain of parents twice for each outlined part.
+      wsc.setFromMatrixScale(mesh.matrixWorld); wp.setFromMatrixPosition(mesh.matrixWorld);
       const s = (Math.abs(wsc.x) + Math.abs(wsc.y) + Math.abs(wsc.z)) / 3 || 1, dist = Math.max(.1, camera.position.distanceTo(wp));
-      hullColor(m, mat.color); // follows theme changes of the source colour
-      mat.userData.u.uHullW.value = P.outline * dist * 2 * Math.tan(camera.fov * Math.PI / 360) / Math.max(1, renderer.domElement.height) / s;
+      if(hull.userData.player)mat.color.set(0x78ffdf);
+      else hullColor(m, mat.color); // follows theme changes of the source colour
+      const texel = dist * 2 * Math.tan(camera.fov * Math.PI / 360) / Math.max(1, renderer.domElement.height) / s;
+      mat.userData.u.uHullW.value = P.outline * texel;
+      if (contour) {
+        if (texel >= contour.unit) geo.setDrawRange(contour.count, contour.far);
+        else geo.setDrawRange(0, contour.count);
+      }
     };
     // skinned: sibling bound to the same skeleton; rigid: child of the mesh, so animated node transforms carry it along
     (mesh.isSkinnedMesh ? mesh.parent : mesh).add(hull); mesh.userData.hull = hull; hulls.add(hull);

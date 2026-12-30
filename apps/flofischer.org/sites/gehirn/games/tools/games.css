@@ -44,7 +44,7 @@ body[data-fw-cat="games"] { overflow: hidden; }
 }
 .gm-hud[hidden] { display: none; }
 .gm-hud > * { pointer-events: auto; }
-.gm-hud__status { display: flex; flex: 1 1 auto; min-width: 0; align-items: center; gap: var(--space-2); }
+.gm-hud__status { pointer-events: none; display: flex; flex: 1 1 auto; min-width: 0; align-items: center; gap: var(--space-2); }
 .gm-hud__btn.fw-iconbtn {
   flex: none; width: var(--hit-min); height: var(--hit-min);
   border-radius: var(--radius-pill);
@@ -220,7 +220,7 @@ body[data-fw-cat="games"] { overflow: hidden; }
 .gm-loadbar[hidden],.gm-loadbar [hidden] {display:none!important}
 .gm-loadbar.is-done {opacity:0}
 .gm-loadbar__track {height:4px;margin:8px 12px 0;border-radius:999px;background:var(--border-subtle);overflow:hidden}
-.gm-loadbar__fill {height:100%;border-radius:inherit;background:var(--accent,#15803d);transform-origin:left center;transform:scaleX(0);transition:transform .2s ease-out}
+.gm-loadbar__fill {height:100%;border-radius:inherit;background:var(--accent);transform-origin:left center;transform:scaleX(0);transition:transform .2s ease-out}
 .gm-loadbar__row {display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px;padding:8px 12px}
 .gm-loadbar__caption {padding:2px 10px;border-radius:999px;background:var(--surface-overlay);color:var(--text-2);font:500 var(--text-xs) var(--font-ui)}
 .gm-loadbar__caption:empty {display:none}
@@ -465,7 +465,11 @@ html.gm-max-open, html.gm-max-open body { overflow: hidden; }
     padding-left: max(var(--space-2), env(safe-area-inset-left));
     padding-right: max(var(--space-2), env(safe-area-inset-right));
   }
-  .gm-game[data-game="tanks"] .gm-hud__mid { visibility: hidden; }
+  /* Keep the middle of the far wall clear for aim taps. The wide status
+     wrapper used to intercept touches even with the level card hidden. */
+  .gm-game[data-game="tanks"] .gm-hud__status { display: contents; }
+  .gm-game[data-game="tanks"] .gm-hud__mid { display: none; }
+  .gm-game[data-game="tanks"] .gm-hud [data-act="help"] { margin-inline-start: auto; }
   /* the score tucks under the full screen button, inside the right margin */
   .gm-game[data-game="tanks"] .gm-hud__score {
     position: absolute; top: calc(var(--hit-min) + var(--space-2) * 2); right: max(var(--space-2), env(safe-area-inset-right));
@@ -482,7 +486,7 @@ html.gm-max-open, html.gm-max-open body { overflow: hidden; }
 .fw-canteen__services {position:absolute;right:20px;top:20px;display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;max-width:55%;z-index:2}
 .fw-canteen button {border:1px solid var(--border-strong);background:var(--surface-overlay);color:var(--text-1);padding:10px 13px;border-radius:8px;font:600 var(--text-sm) var(--font-ui);cursor:pointer;min-height:44px}
 .fw-canteen button:hover {background:var(--surface-hover)}
-.fw-canteen button:focus-visible {outline:3px solid var(--accent-fill);outline-offset:3px}
+.fw-canteen button:focus-visible {outline:3px solid var(--accent-ring);outline-offset:3px}
 .fw-canteen button:disabled {opacity:.5;cursor:default}
 .fw-canteen__places {position:absolute;inset:0;pointer-events:none}
 .fw-canteen__places button {position:absolute;transform:translate(-50%,-100%);pointer-events:auto;display:grid;gap:2px;box-shadow:var(--shadow-2);white-space:nowrap}
@@ -543,7 +547,7 @@ html.gm-max-open, html.gm-max-open body { overflow: hidden; }
 .gm-ow__list button[aria-current=step] {background:var(--accent-subtle-bg)}
 .gm-ow__list button:disabled {color:var(--text-3);cursor:default}
 .gm-ow__list span {font-size:var(--text-xs);white-space:nowrap}
-.gm-ow button:focus-visible {outline:2px solid var(--accent-fill);outline-offset:2px}
+.gm-ow button:focus-visible {outline:2px solid var(--accent-ring);outline-offset:2px}
 @media(max-width:639px){
  .gm-ow__journey{bottom:10px;width:calc(100% - 20px);justify-content:space-between;gap:0;padding:4px;box-sizing:border-box}.gm-ow__journey button{padding:4px 6px;flex-direction:column;gap:3px;font-size:var(--text-2xs);min-width:0;flex:1}.gm-ow__journey small{display:none}.gm-ow__regionmark{width:22px;height:22px}
  .gm-ow__card{left:12px;right:12px;bottom:128px;width:auto;padding:10px 12px;gap:3px 10px;grid-template-columns:1fr auto}.gm-ow__play{grid-column:2;grid-row:1 / 3;min-height:44px}.gm-ow__cardstars{grid-column:1;grid-row:2}.gm-ow__best{display:none}.gm-ow__cardhead strong{font-size:var(--text-sm)}
@@ -556,7 +560,7 @@ html.gm-max-open, html.gm-max-open body { overflow: hidden; }
 .gm-ow__sr:focus-within {width:auto!important;height:auto!important;clip:auto!important;clip-path:none!important;left:12px!important;right:12px!important;top:auto!important;bottom:16px!important;margin:0!important;padding:8px!important;z-index:10}
 .gm-ow__hint {position:absolute;bottom:12px;left:50%;transform:translateX(-50%);margin:0;padding:6px 12px;max-width:calc(100% - 32px);box-sizing:border-box;border-radius:20px;background:var(--surface-overlay);color:var(--text-2);font-size:var(--text-2xs);white-space:nowrap;pointer-events:none}
 @media(max-height:480px) and (min-width:480px){.gm-ow__hint{display:none}}
-.gm-ow__canvas:focus-visible {outline:2px solid var(--accent-fill);outline-offset:-4px}
+.gm-ow__canvas:focus-visible {outline:2px solid var(--accent-ring);outline-offset:-4px}
 .gm-ow__context {pointer-events:none}
 @media(max-width:639px){.gm-ow__hint{font-size:var(--text-2xs);white-space:normal;text-align:center;bottom:8px;width:max-content}}
 

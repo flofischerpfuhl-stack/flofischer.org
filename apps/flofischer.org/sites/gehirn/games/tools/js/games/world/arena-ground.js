@@ -1,54 +1,143 @@
-/** Painted, low-frequency arena ground in the cel language of the Rangers lawn: broad soft bands, a few big shapes and
- * flat colour per region instead of a photo texture. One 10m tile per world plus the ring/band painting that goes into
- * the arena overlay. */
+/** Ground paint uses display colours. The same 10 m tile is mixed with
+ * the much larger map of garden beds and paths in the ground shader. */
 import { THREE } from '../three-kit.js';
 
-const TAU = Math.PI * 2, TILE = 256;
-const step = (a, b, x) => { const t = Math.max(0, Math.min(1, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
-const mixc = (A, B, t) => [A[0] + (B[0] - A[0]) * t, A[1] + (B[1] - A[1]) * t, A[2] + (B[2] - A[2]) * t];
+const TAU = Math.PI * 2, TILE = 512;
 
-/** Region palettes: tile colours (a darker, b lighter), the overlay rings (light/dark rgb strings) and the ring accent. */
 export const GROUND_PALETTE = [
-  { a: [0x4a, 0xa0, 0x2a], b: [0x72, 0xc2, 0x3a], blot: [0x3a, 0x8e, 0x28], light: '156,220,78', dark: '34,112,40', accent: '255,236,150' },
-  { a: [0xe6, 0xa4, 0x4c], b: [0xf2, 0xc2, 0x72], blot: [0xdc, 0x96, 0x44], light: '255,232,160', dark: '196,118,52', accent: '255,246,206' },
-  { a: [0xd4, 0xe4, 0xf4], b: [0xfb, 0xfe, 0xff], blot: [0xa9, 0xc9, 0xea], light: '255,255,255', dark: '132,178,222', accent: '255,255,255' },
-  { a: [0x46, 0x34, 0x40], b: [0x6c, 0x54, 0x60], blot: [0x2a, 0x1e, 0x2a], light: '138,108,120', dark: '18,12,20', accent: '168,86,60' },
+  { base:'#75a969', pool:'#347c58', tip:'#b5cc7e', light:'164,205,116', dark:'40,108,76', accent:'232,214,124' },
+  { base:'#dca970', pool:'#b77553', tip:'#ffda96', light:'255,217,149', dark:'174,105,66', accent:'255,233,185' },
+  { base:'#c4dfed', pool:'#749dc7', tip:'#ffffff', light:'235,252,255', dark:'102,155,204', accent:'220,245,255' },
+  { base:'#574d67', pool:'#26243e', tip:'#8c7290', light:'153,118,144', dark:'35,31,63', accent:'205,127,99' },
 ];
+
+function brush(seed) {
+  return () => (seed = seed * 16807 % 2147483647) / 2147483647;
+}
+
+// Repeat only the strokes which touch a seam. Paths and centres are chosen
+// once so opposite sides keep matching even in the outermost mip level.
+function stamp(x, y, radius, draw) {
+  const x1 = x < radius ? TILE : x > TILE-radius ? -TILE : 0;
+  const y1 = y < radius ? TILE : y > TILE-radius ? -TILE : 0;
+  draw(x,y);
+  if (x1) draw(x+x1,y);
+  if (y1) draw(x,y+y1);
+  if (x1 && y1) draw(x+x1,y+y1);
+}
+
+function basin(g, r, palette) {
+  for (let i=0; i<70; i++) {
+    const radius=14+r()*108, color=i%3 ? palette.pool : palette.tip;
+    stamp(r()*TILE,r()*TILE,radius,(x,y) => {
+      const stain=g.createRadialGradient(x,y,0,x,y,radius);
+      stain.addColorStop(0,color+'59');stain.addColorStop(1,color+'00');
+      g.fillStyle=stain;
+      g.fillRect(x-radius,y-radius,radius*2,radius*2);
+    });
+  }
+}
+
+function meadow(g, r) {
+  // Folded tufts, clover and little groups of daisies.
+  for (let i=0; i<410; i++) {
+    const size=.5+r(), dx=3+r()*5, dy=5+r()*4, petals=i%29===1;
+    stamp(r()*TILE,r()*TILE,21,(x,y) => {
+      g.save(); g.translate(x,y); g.scale(size,size);
+      g.fillStyle='#1749343d';g.beginPath();g.ellipse(0,0,6,2.4,-.23,0,TAU);g.fill();
+      g.beginPath();g.moveTo(-2,0);g.lineTo(-dx,-dy*.8);g.lineTo(0,-2);
+      g.lineTo(2,-dy);g.lineTo(2,-1);g.lineTo(dx,-4);g.lineTo(3,0);
+      g.fillStyle=i%4 ? '#30684599' : '#96be64';g.fill();
+      g.beginPath();g.moveTo(-2,-.8);g.lineTo(-dx,-dy*.8);g.lineTo(-1,-3);
+      g.lineTo(2,-dy);g.lineTo(.7,-2.5);
+      g.fillStyle=i%3 ? '#cce875ac' : '#79cb85a1';g.fill();
+      if (petals) {
+        for(let k=0;k<5;k++) {
+          g.rotate(TAU/5);g.beginPath();g.ellipse(0,2.7,1.3,1.8,0,0,TAU);
+          g.fillStyle='#fff4c2';g.fill();
+        }
+        g.fillStyle='#ffae45';g.fillRect(-1.5,-1.5,3,3);
+      }
+      g.restore();
+    });
+  }
+}
+
+function dunes(g,r,ice) {
+  // Cross-bedded wind strokes. Snow ridges catch a much colder rim.
+  g.lineCap='round';
+  for(let i=0;i<32;i++) {
+    const length=12+44*r(), angle=r()*.4-(ice?.56:.4), count=2+Math.floor(r()*4);
+    stamp(r()*TILE,r()*TILE,91,(x,y)=>{
+      g.save();g.translate(x,y);g.rotate(angle);
+      for(let j=0;j<count;j++){
+        const d=length*(1-j*.12), h=j*(ice?5:7);
+        g.beginPath();g.moveTo(-d,h);
+        g.bezierCurveTo(-.5*d,h+2.5,.4*d,h-5,d,h+.6);
+        g.strokeStyle=ice?'#4c81b422':'#90472929';g.lineWidth=j?3:6;g.stroke();
+        g.translate(0,-1.5);g.strokeStyle=ice?'#ffffff99':'#ffe0a390';
+        g.lineWidth=j?1.5:2.5;g.stroke();g.translate(0,1.5);
+      }
+      g.restore();
+    });
+  }
+  for(let i=0;i<150;i++){
+    const s=1+3*r(),a=r()*TAU;
+    stamp(r()*TILE,r()*TILE,9,(x,y)=>{
+      g.save();g.translate(x,y);g.rotate(a);
+      g.fillStyle=ice?'#79acc899':'#94512b77';
+      g.beginPath();g.moveTo(0,-s);g.lineTo(1.7*s,0);g.lineTo(0,s);g.lineTo(-s,0);g.fill();
+      g.fillStyle=ice?'#f4ffffcc':'#ffcd85ab';g.beginPath();g.moveTo(0,-s);g.lineTo(s,0);g.lineTo(-s,0);g.fill();
+      g.restore();
+    });
+  }
+}
+
+function basalt(g,r) {
+  // Irregular cooled plates, continuous across the wrap. Shallow bevels
+  // have a reflected lavender edge, never the red/orange of live lava.
+  const n=7, unit=TILE/n;
+  const knots=Array.from({length:n*n},()=>[(r()-.5)*.49,(r()-.5)*.55]);
+  const p=(x,z)=>{
+    const a=knots[((z+n)%n)*n+(x+n)%n];
+    return [(x+a[0]+((z+n)%2?.43:0))*unit,(z+a[1])*unit];
+  };
+  // Reuse the same row offset at either edge.
+  const point=(x,z)=>{
+    const iz=(z+n)%n;
+    const [u,v]=p(x,iz);
+    return [u,v+(z-iz)*unit];
+  };
+  for(let j=-1;j<=n;j++)for(let i=-1;i<=n;i++){
+    const a=point(i,j),b=point(i+1,j),c=point(i+1,j+1),d=point(i,j+1);
+    const t=knots[((j+n)%n)*n+(i+n)%n][1];
+    g.beginPath();g.moveTo(...a);g.lineTo(...b);g.lineTo(...c);g.lineTo(...d);g.closePath();
+    g.fillStyle=t>0?'#ab81973e':'#2321343d';g.fill();g.strokeStyle='#28213f9c';g.lineWidth=2.8;g.stroke();
+    g.beginPath();g.moveTo(a[0]+2,a[1]+3);g.lineTo(b[0]-3,b[1]+3);
+    g.strokeStyle='#d2a3b44f';g.lineWidth=1.5;g.stroke();
+  }
+}
 
 const cache = new Map();
 export function paintedGround(world) {
-  if (cache.has(world)) return cache.get(world);
-  const cv = document.createElement('canvas'); cv.width = cv.height = TILE;
-  const g = cv.getContext('2d'), img = g.createImageData(TILE, TILE), P = GROUND_PALETTE[world];
-  let seed = 11 + world * 5; const r = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-  const blots = Array.from({ length: world === 3 ? 0 : 3 }, () => ({ x: r(), y: r(), s: 0.1 + r() * 0.1 }));
-  const cells = []; for (let i = 0; i < 3; i++) for (let j = 0; j < 3; j++) cells.push({ x: (i + 0.2 + r() * 0.6) / 3, y: (j + 0.2 + r() * 0.6) / 3, h: r() });
-  const wrap = (d) => d - Math.round(d);
-  for (let y = 0; y < TILE; y++) for (let x = 0; x < TILE; x++) {
-    const u = x / TILE, v = y / TILE; let col;
-    if (world === 3) {
-      let d1 = 9, d2 = 9, c1 = null;
-      for (const c of cells) for (let ox = -1; ox <= 1; ox++) for (let oy = -1; oy <= 1; oy++) {
-        const d = Math.hypot(u - c.x - ox, v - c.y - oy);
-        if (d < d1) { d2 = d1; d1 = d; c1 = c; } else if (d < d2) d2 = d;
-      }
-      const edge = d2 - d1, plate = 0.3 + 0.3 * (Math.floor(c1.h * 3) / 2) + 0.25 * step(0.2, 0.03, d1);
-      col = mixc(P.a, P.b, Math.min(1, plate * 0.9));
-      if (edge < 0.05) col = mixc(col, [0x16, 0x0e, 0x16], step(0.05, 0.015, edge));
-    } else {
-      let t;
-      if (world === 1) { const w = (u * 2 + v) * TAU + 0.7 * Math.sin(u * TAU * 2 + 1) + 0.5 * Math.sin(v * TAU * 3); t = 0.5 + 0.5 * Math.sin(w); t = step(0.25, 0.75, t); }
-      else { const w = v + 0.04 * Math.sin(u * TAU) + 0.018 * Math.sin(u * TAU * 3 + 1); t = 0.5 + 0.5 * Math.sin(w * TAU); t = step(0.3, 0.7, t); }
-      col = mixc(P.a, P.b, t);
-      for (const b of blots) { const d = Math.hypot(wrap(u - b.x), wrap(v - b.y) * 1.2); col = mixc(col, P.blot, step(b.s, b.s * 0.62, d) * 0.4); }
-    }
-    const i = (y * TILE + x) * 4;
-    for (let c = 0; c < 3; c++) img.data[i + c] = Math.max(0, Math.min(255, col[c]));
-    img.data[i + 3] = 255;
+  if(cache.has(world))return cache.get(world);
+  const cv=document.createElement('canvas');cv.width=cv.height=TILE;
+  const g=cv.getContext('2d',{alpha:false}),r=brush(314+73*world),p=GROUND_PALETTE[world];
+  g.fillStyle=p.base;g.fillRect(0,0,TILE,TILE);
+  basin(g,r,p);
+  if(world===0)meadow(g,r);
+  else if(world===3)basalt(g,r);
+  else dunes(g,r,world===2);
+  // Dabs at several scales break the long flat strokes at close range.
+  for(let i=0;i<2100;i++){
+    g.fillStyle=i%2?p.pool+'42':p.tip+'4c';
+    const w=1+r()*3,h=1+r()*1.5;
+    stamp(r()*TILE,r()*TILE,5,(x,y)=>g.fillRect(x,y,w,h));
   }
-  g.putImageData(img, 0, 0);
-  const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace; tex.wrapS = tex.wrapT = THREE.RepeatWrapping; tex.anisotropy = 4; tex.repeat.set(16, 16);
-  cache.set(world, tex);
+  const tex=new THREE.CanvasTexture(cv);
+  tex.wrapS=tex.wrapT=THREE.RepeatWrapping;
+  tex.flipY=false;
+  cache.set(world,tex);
   return tex;
 }
 

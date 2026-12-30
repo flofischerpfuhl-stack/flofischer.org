@@ -5,12 +5,22 @@ import {
   createRenderer,
   addLights,
   Particles,
+  uploadPrefix,
+  effectRanges,
   LOW_GPU,
   compileReady,
 } from "./three-kit.js";
 import { createShading, shadeFromUrl } from "./cel-shading.js";
 import { BOARD_W, BOARD_H } from "./pips-tower.js";
+import { ClockStage } from "./pips-clockwork-3d.js";
+import { ContactShadows } from "./contact-shadows.js";
+import { Pools, Steam } from "./pips-pools.js";
+import { smallGroschen } from "./pips-groschen.js";
+import { cardFraming } from "./pips-winding.js";
 import { Baker } from "./world/decor.js";
+import { EdgePass, markFigure } from "./edge-pass.js";
+import { crystal, GrainPoses, TowerAir } from "./pips-elements.js";
+import { prepareSkin } from "./skin-detail.js";
 import {
   buildTowerScenery,
   prepareTowerScenery,
@@ -101,13 +111,16 @@ function coinMaterial() {
 
 export class PipsTower3D {
   constructor(canvas) {
-    this.renderer = createRenderer(canvas);
+    this.renderer = createRenderer(canvas, { antialias: false });
+    const variant = shadeFromUrl();
+    this.postAA = !LOW_GPU && !window.__noAA && (window.devicePixelRatio || 1) < 1.5
+      ? new EdgePass({ layered:true, figures:variant==='c' }) : null;
     this.scene = new THREE.Scene();
+    this.scene.matrixAutoUpdate = false;
     this.scene.environment = studioEnvironment(this.renderer);
     this.scene.environmentIntensity = 0.8;
     // shared Wind Waker cel look (cel-shading.js); ?shade=none keeps the old look
-    const variant = shadeFromUrl();
-    this.shading = variant ? createShading(variant, { ambient: 0.6 }) : null;
+    this.shading = variant ? createShading(variant, { ambient: 0.6, compactContours: true }) : null;
     this.camera = new THREE.PerspectiveCamera(28, 1, 10, 6000);
     this.w = 1;
     this.h = 1;
@@ -131,16 +144,9 @@ export class PipsTower3D {
         this.materials.add(m);
         return m;
       };
-    this.baker = new Baker();
+    this.baker = new Baker({ layered: !!this.postAA });
     s.add(this.baker.quad);
-    this.catcher = new THREE.Mesh(
-      ownG(new THREE.PlaneGeometry(1, 1)),
-      ownM(new THREE.ShadowMaterial({ opacity: 0.27, depthWrite: false })),
-    );
-    this.catcher.receiveShadow = true;
-    this.catcher.renderOrder = -900;
-    this.catcher.visible = !LOW_GPU;
-    s.add(this.catcher);
+    this.contact = new ContactShadows(s, 112, true);
     this.lights = addLights(s, {
       dir: [-260, 520, 620],
       shadowBox: 420,
@@ -150,36 +156,22 @@ export class PipsTower3D {
       sky: 0xe8f0ff,
       ground: 0x8a6a48,
     });
+    // Only the masonry bake renders a shadow map. The live backdrop is a
+    // flat wall and receives a contact layer in the same board coordinates.
+    this.lights.light.castShadow = false;
     this.lights.light.shadow.camera.far = 2000;
     this.lights.light.shadow.bias = -0.0004;
     const mat = (color, extras = {}) =>
       ownM(
         new THREE.MeshStandardMaterial({ color, roughness: 0.6, ...extras }),
       );
+    this.pools = new Pools(s);
+    this.steam = new Steam(s);
+    this.grains = new GrainPoses();
     const specs = {
-      water: [
-        new THREE.SphereGeometry(PR * 1.85, 12, 10),
-        ownM(
-          new THREE.MeshPhysicalMaterial({
-            color: 0x438fc0,
-            roughness: 0.09,
-            clearcoat: 1,
-            emissive: 0x17476b,
-            emissiveIntensity: 0.22,
-            transparent: true,
-            opacity: 0.86,
-          }),
-        ),
-        false,
-      ],
-      lava: [
-        new THREE.SphereGeometry(PR * 1.8, 12, 10),
-        mat(0xf36a2a, { emissive: 0xc33d0d, emissiveIntensity: 0.6 }),
-        false,
-      ],
       stone: [
-        new THREE.IcosahedronGeometry(PR * 1.4, 1),
-        mat(0x797573, { flatShading: true }),
+        new THREE.IcosahedronGeometry(PR * 1.48, 0),
+        ownM(crystal()),
         false,
       ],
       gem: [
@@ -189,16 +181,7 @@ export class PipsTower3D {
       ],
       sand: [
         new THREE.IcosahedronGeometry(PR * 1.25, 0),
-        mat(0xdab785, { roughness: 1 }),
-        false,
-      ],
-      goo: [
-        new THREE.SphereGeometry(PR * 1.75, 12, 8),
-        mat(0x8f4bb4, {
-          roughness: 0.21,
-          emissive: 0x421359,
-          emissiveIntensity: 0.34,
-        }),
+        ownM(crystal(true)),
         false,
       ],
       gas: [
@@ -223,7 +206,7 @@ export class PipsTower3D {
       mesh.receiveShadow = false;
       s.add(mesh);
       this.parts[id] = mesh;
-      if (id !== "gem") this.shading?.convert(m, mesh);
+      if (id === "gas") this.shading?.convert(m, mesh);
     }
     this.parts.gas.renderOrder = 2;
     this.flapGuide = new THREE.InstancedMesh(
@@ -284,17 +267,7 @@ export class PipsTower3D {
         blending: THREE.AdditiveBlending,
       }),
     );
-    this.amb = new Particles(
-      s,
-      140,
-      new THREE.SphereGeometry(1, 6, 4),
-      new THREE.MeshBasicMaterial({
-        color: 0xffffff,
-        transparent: true,
-        opacity: 0.8,
-        depthWrite: false,
-      }),
-    );
+    this.air = new TowerAir(s);
     this.ambGlow = new Particles(
       s,
       90,
@@ -319,7 +292,7 @@ export class PipsTower3D {
         depthWrite: false,
       }),
     );
-    for (const p of [this.amb, this.ambGlow, this.smoke])
+    for (const p of [this.ambGlow, this.smoke])
       p.mesh.renderOrder = 3;
     this.ring = new THREE.Mesh(
       ownG(new THREE.TorusGeometry(1, 0.06, 6, 40)),
@@ -342,6 +315,7 @@ export class PipsTower3D {
     this.sc = new THREE.Vector3();
     this.ac = new THREE.Color();
     this.effects = createEffectInstances(THREE, s, { capacity: 64 });
+    this.flushEffects = effectRanges(this.effects);
     this.reactions = Array.from({ length: 32 }, () => ({
       start: -99,
       x: 0,
@@ -372,6 +346,15 @@ export class PipsTower3D {
     this.channels.setProgressListener(onProgress, signal);
     if (this.disposed) throw new Error("Pip renderer disposed");
     if (this.level === sess && this.ready) return;
+    if (this.ready && this.level?.L === sess.L && this.level.index === sess.index) {
+      // Retry the same vault with fresh gameplay state. All moving pieces
+      // read the new session by index. The wall, sockets, tiles and puppets
+      // stay resident. Use the same actor reset as a physical undo.
+      this.level = sess;
+      this.heroStart = sess.t;
+      this.rewinds = -1;
+      return;
+    }
     const ids = new Set([
       "PIP_KESSEL",
       "BISCUIT_GLEAMPUP",
@@ -426,6 +409,7 @@ export class PipsTower3D {
     this.look = LOOKS[sess.world];
     this.stage = new THREE.Group();
     this.scene.add(this.stage);
+    if(sess.clock)this.clock=new ClockStage(this.stage,sess.clock,sess.world,this.scene.environment);
     const make = async (id, scale = 1) => {
       const a = new TowerActor(await this.library.create(id, lod(id)), scale);
       this.actors.push(a);
@@ -489,6 +473,7 @@ export class PipsTower3D {
       this.pinActors.push(a);
       const b = await make("PIN_SOCKET");
       socketTransform(b.root, p, inset);
+      b.still = true;
       this.socketActors.push(b);
     }
     this.flapActors = [];
@@ -580,6 +565,7 @@ export class PipsTower3D {
       a.place((pt.from[0] + pt.from[2]) / 2, pt.from[3] + 0.22 * a.scale, 0, 0);
       const b = await make("STAR_TELEPORT_PAD", 25);
       b.place(pt.to[0], pt.to[1] + 0.22 * 25, -7, 0);
+      a.still = b.still = true;
       this.portalActors.push([a, b]);
     }
     for (const [type, x0, y0, x1] of sess.L.fill) {
@@ -591,6 +577,7 @@ export class PipsTower3D {
         21,
       );
       a.place((x0 + x1) / 2, y0 + 8, -25, 0);
+      a.still = true;
     }
     const cache = await make("FERNSTONE_CACHE", 19);
     cache.place(
@@ -644,9 +631,18 @@ export class PipsTower3D {
       this.parts.gem.material = coinMaterial();
       this.materials.add(this.parts.gem.material);
       this.shading?.convert(this.parts.gem.material, this.parts.gem);
-      this.nativeGem = true;
+      this.nativeGem = { geometry:g, material:this.parts.gem.material };
+      this.tinyGem = smallGroschen(g);
+      this.geometry.add(this.tinyGem.geometry);
+      this.materials.add(this.tinyGem.material);
     }
-    for (const a of this.actors) this.cel(a.root, { outline: "skinned", all: true });
+    for (const a of this.actors) {
+      const mark=this.postAA?.figures && !a.still;
+      this.cel(a.root, { outline: mark ? false : "skinned", all: true });
+      if(mark)markFigure(a.root,a===this.biscuit || this.pinActors.includes(a));
+    }
+    this.hero.releaseSkin = prepareSkin(this.hero.root, { cells: 43 });
+    this.biscuit.releaseSkin = prepareSkin(this.biscuit.root, { cells: 38 });
     this.deadParts = new Uint8Array(Math.max(520, sess.parts.length));
     for (const r of this.reactions) r.start = -99;
     this.effects.clear();
@@ -663,17 +659,27 @@ export class PipsTower3D {
       this.buildLevel(sess, view.dark);
       this.resize(this.w, this.h, this.renderer.getPixelRatio());
     }
+    if (this.linked) return;
     // the diorama is baked into a half-float target from its own scene (with distance fog): link those programs too
     const sc = this.scenery, probe = new THREE.WebGLRenderTarget(4, 4, { type: THREE.HalfFloatType });
     sc.scene.fog ??= new THREE.Fog(sc.fogColor, this.dist * 1.06, this.dist * 2.8);
-    await Promise.all([compileReady(this.renderer, this.scene, this.camera), compileReady(this.renderer, sc.scene, this.camera, null, 4000, probe)]);
-    probe.dispose();
+    try {
+      await Promise.all([compileReady(this.renderer, this.scene, this.camera), compileReady(this.renderer, sc.scene, this.camera, null, 4000, probe)]);
+      if (this.scenery === sc) this.linked = true;
+    } finally { probe.dispose(); }
+  }
+  warmBoard(sess, view) {
+    if (!this.ready || this.level !== sess || this.disposed) return;
+    this.render(sess, view);
   }
   releaseLevel() {
+    this.linked = false;
+    this.clock?.dispose();this.clock=null;
     this.scenery?.dispose();
     this.scenery = null;
     this.stage?.removeFromParent();
     for (const actor of this.actors) {
+      actor.releaseSkin?.();
       this.shading?.release(actor.root);
       actor.dispose();
     }
@@ -684,14 +690,13 @@ export class PipsTower3D {
   buildLevel(sess, dark) {
     if (this.level !== sess)
       throw new Error("Pip level must be prepared before rendering");
-    const L = sess.L,
-      b = L.bounds || [40, 40, 320, 600],
-      look = this.look;
+    const L = sess.L, look = this.look;
     this.dark = dark;
+    this.linked = false;
     this.renderer.toneMappingExposure = look.exposure * (dark ? 0.92 : 1);
     this.scenery?.dispose();
     this.scenery = buildTowerScenery({
-      L,
+      L, index: sess.index,
       world: sess.world,
       dark,
       low: LOW_GPU,
@@ -704,13 +709,14 @@ export class PipsTower3D {
     this.sceneryDark = dark;
     this.bakeDirty = true;
     this.texReady = -1;
-    this.catcher.scale.set(b[2] - b[0], b[3] - b[1], 1);
-    this.catcher.position.set(
-      BX((b[0] + b[2]) / 2),
-      BY((b[1] + b[3]) / 2),
-      -32 + 0.5,
-    );
+    // Sockets, spouts and portal bases never move. Their authored geometry,
+    // shadows and occlusion now travel with the supersampled wall.
+    this.scenery.scene.environment = this.scene.environment;
+    this.scenery.scene.environmentIntensity = this.scene.environmentIntensity;
+    for (const actor of this.actors) if (actor.still) this.scenery.scene.add(actor.root);
     const li = this.lights;
+    this.parts.stone.material.uniforms.night.value = +!!dark;
+    this.parts.sand.material.uniforms.night.value = +!!dark;
     li.light.color.set(look.sun);
     li.hemi.color.set(look.sky);
     li.hemi.groundColor.set(look.ground);
@@ -723,6 +729,26 @@ export class PipsTower3D {
       this.buildLevel(sess, view.dark);
       this.resize(this.w, this.h, this.renderer.getPixelRatio());
     }
+    if (this.rewinds !== sess.rewinds) {
+      this.rewinds = sess.rewinds;
+      this.effects.clear();
+      this.hero.deadAt = this.hero.happyAt = null;
+      for (const a of this.woodActors) {
+        a.deadAt = null;
+        for (const piece of a.fragments) piece.node.rotation.z = 0;
+      }
+      this.enemyActors.forEach((a, i) => {
+        a.deadAt = null;
+        a.distance = 0;
+        a.lastX = sess.enemies[i].x;
+        a.lamps?.forEach((m, j) => {
+          m.emissive?.copy(a.lampOriginal[j].emissive);
+          m.color.copy(a.lampOriginal[j].color);
+        });
+      });
+      for (const r of this.reactions) r.start = -10;
+      this.deadParts.fill(0);
+    }
     this.bake();
     const shake = sess.shake > 0 && !view.reduced ? sess.shake * 6 : 0;
     const tanH = Math.tan((this.camera.fov * Math.PI) / 360),
@@ -732,7 +758,13 @@ export class PipsTower3D {
       ((Math.random() - 0.5) * k) / this.camera.aspect,
       (Math.random() - 0.5) * k,
     );
-    sess.pins.forEach((p, i) => pinTransform(this.pinActors[i].root, p));
+    sess.pins.forEach((p, i) => {
+      const a = this.pinActors[i];
+      if (p.off !== a.off || p.state !== a.positionState) {
+        pinTransform(a.root, p);
+        a.off = p.off; a.positionState = p.state;
+      }
+    });
     sess.levers.forEach((lv, i) => {
       updateFlap(this.flapActors[i], lv);
       leverTransform(this.leverActors[i], lv);
@@ -774,17 +806,48 @@ export class PipsTower3D {
       (-Math.PI / 180) *
       105 *
       Math.min(1, sess.collected / Math.max(1, sess.need));
+    this.clock?.draw(sess.clock);
     this.drawGuides(sess);
     this.drawCharacters(sess, view);
+    this.castContacts(sess);
     this.drawParticles(sess, view);
     this.drawFx(sess);
     this.drawReactions(sess);
     this.drawAmbient(sess, view);
     // A zero-count InstancedMesh still makes Three prepare its material/program.
     // Hide empty particle batches before submission; every live instance is unchanged.
-    for (const p of [this.fx, this.glow, this.amb, this.ambGlow, this.smoke])
+    for (const p of [this.fx, this.glow, this.ambGlow, this.smoke])
       p.mesh.visible = p.mesh.count > 0;
-    this.renderer.render(this.scene, this.camera);
+    // A shifted picture needs the sampling shader, the steady one
+    // transfers both attachments in hardware.
+    if (this.postAA) this.postAA.render(this.renderer, this.scene, this.camera,
+      shake ? null : this.baker.final, this.baker.quad);
+    else this.renderer.render(this.scene, this.camera);
+  }
+  castContacts(s) {
+    const batch = this.contact;
+    batch.begin();
+    for (const p of s.pins) {
+      if (p.state === "out") continue;
+      const x = p.bx + p.dx * (p.off - p.len / 2), y = p.by + p.dy * (p.off - p.len / 2);
+      batch.add(BX(x)+8, BY(y)-13, p.len+12, 14, .26, -Math.atan2(p.dy,p.dx), -31, Math.max(0,1-14/(p.len+12)));
+    }
+    for (const l of s.levers) {
+      const { ax,ay,bx,by } = l.plat, w = Math.hypot(ax-bx,ay-by)+16;
+      batch.add(BX((ax+bx)/2)+9,BY((ay+by)/2)-14,w,22,.32,Math.atan2(ay-by,bx-ax),-31,1-16/w);
+    }
+    const body = b => {
+      if (b.dead && s.t-b.diedAt > 1) return;
+      const x = BX(b.x), y = BY(b.y+b.r);
+      batch.add(x+9, y+b.h*.4-16, b.w*1.52, b.h*1.16, .29, .2, -31);
+      batch.add(x, y+1, b.w*1.25, 9, .42, 0, 7);
+    };
+    body(s.hero);
+    if(s.clock)for(const o of s.clock.stones)batch.add(BX(o.x)+4,BY(o.y)-6,36,33,.36,0,-3);
+    batch.add(this.biscuit.root.position.x, this.biscuit.root.position.y, 26, 7, .36, 0, -5);
+    for (const e of s.enemies) body(e);
+    for (const r of s.rocks) if (r.alive) batch.add(BX(r.x)+9,BY(r.y)-13,r.r*2.7,r.r*2.7,.32,0,-31);
+    batch.end();
   }
   drawGuides(sess) {
     let count = 0;
@@ -801,7 +864,7 @@ export class PipsTower3D {
     }
     this.flapGuide.count = count;
     this.flapGuide.visible = count > 0;
-    this.flapGuide.instanceMatrix.needsUpdate = count > 0;
+    uploadPrefix(this.flapGuide.instanceMatrix, count);
     const c = sess.controls[sess.hover >= 0 ? sess.hover : sess.hintControl];
     this.controlHalo.visible = !!c && c.state === "in";
     if (this.controlHalo.visible)
@@ -1005,6 +1068,7 @@ export class PipsTower3D {
       this.effects.add("spark_chain", this.m4, 1 - age);
     }
     this.effects.flush();
+    this.flushEffects();
   }
   /** Bake the static diorama for the current level and view (again when a texture finishes loading). */
   bake() {
@@ -1044,19 +1108,31 @@ export class PipsTower3D {
     this.h = h;
     this.renderer.setPixelRatio(dpr);
     this.renderer.setSize(w, h, false);
+    this.postAA?.resize(this.renderer);
     this.camera.aspect = w / h;
-    // Fit the board (with roof) below the HUD; the z = 0 plane fills `fit` of the free height.
-    const boardH = BOARD_H + 70,
-      boardW = BOARD_W + 40;
-    const availH = Math.max(80, h - HUD - 6);
+    // On a short sideways display the HUD is in the left margin. Open
+    // the camera all the way to the working chamber, especially the
+    // clockwork whose gears only occupy y=45..522. Real vertical gravity,
+    // projections and all hit targets stay aligned.
+    const short=w>=510 && h<=515 && w/h>=1.43;
+    const mechanism=short && !!this.level?.clock;
+    const boardH=mechanism?522:short?BOARD_H+34:BOARD_H+70;
+    const boardW=BOARD_W+40;
+    const availH = Math.max(80,h-(short?0:HUD)-6);
     const tanH = Math.tan((this.camera.fov * Math.PI) / 360);
     const distH = (boardH / 2 / tanH) * (h / availH);
     const distW = boardW / 2 / (tanH * this.camera.aspect);
-    this.dist = Math.max(distH, distW);
+    const card=this.level?.clock && cardFraming(w,h);
+    this.dist = card?h/(2*tanH*card.scale):Math.max(distH, distW);
     // shift the camera so the board's centre sits in the middle of the free area under the HUD
     const pxPerUnit = h / (2 * this.dist * tanH);
-    const centreY = BY(BOARD_H / 2 - 35);
-    this.camY = centreY + HUD / 2 / pxPerUnit;
+    if (this.nativeGem) {
+      const gem = this.tinyGem.diameter * pxPerUnit * dpr < 24 ? this.tinyGem : this.nativeGem;
+      this.parts.gem.geometry = gem.geometry;
+      this.parts.gem.material = gem.material;
+    }
+    const centreY = BY(mechanism?277:short?BOARD_H/2:BOARD_H/2-35);
+    this.camY = card ? BY(280) + card.offset/pxPerUnit : centreY + (short?0:HUD) / 2 / pxPerUnit;
     this.camera.position.set(0, this.camY, this.dist);
     this.camera.lookAt(0, this.camY, 0);
     this.camera.near = this.dist * 0.1;
@@ -1073,21 +1149,19 @@ export class PipsTower3D {
   }
 
   drawParticles(sess, view) {
-    const counts = {
-      water: 0,
-      lava: 0,
-      stone: 0,
-      gem: 0,
-      sand: 0,
-      goo: 0,
-      gas: 0,
-    };
+    const counts = { stone: 0, gem: 0, sand: 0, gas: 0 };
+    const pools = this.pools;
+    pools.begin();
     const meshes = this.parts;
     const { m4, q, e, v, sc } = this;
     let sparks = 0;
     for (let i = 0; i < sess.parts.length; i++) {
       const p = sess.parts[i];
       if (p.dead) continue;
+      if (p.t === "water" || p.t === "lava" || p.t === "goo") {
+        pools.put(BX(p.x), BY(p.y), p.t === "water" ? 0 : p.t === "lava" ? 1 : 2);
+        continue;
+      }
       const mesh = meshes[p.t],
         n = counts[p.t]++;
       if (n >= mesh.instanceMatrix.count) continue;
@@ -1102,24 +1176,15 @@ export class PipsTower3D {
             sess.t * 0.45 + i * 0.9,
           ),
         );
-      else if (p.t === "stone" || p.t === "sand")
-        q.setFromEuler(e.set(i, i * 0.7, 0));
-      else {
+      else if (p.t === "stone" || p.t === "sand") {
+        this.grains.put(mesh, n, i, BX(p.x), BY(p.y), z);
+        continue;
+      } else {
         q.identity();
-        if (p.t === "lava" || p.t === "goo")
-          k = 1 + Math.sin(sess.t * 6 + i) * 0.08;
-        else if (p.t === "gas") k = 0.85 + Math.sin(sess.t * 3 + i) * 0.15;
+        k = 0.85 + Math.sin(sess.t * 3 + i) * 0.15;
       }
       m4.compose(
-        v.set(
-          BX(p.x),
-          BY(p.y),
-          p.t === "water" || p.t === "lava" || p.t === "goo"
-            ? z * 1.4
-            : p.t === "gas"
-              ? z * 2
-              : z,
-        ),
+        v.set(BX(p.x), BY(p.y), p.t === "gas" ? z * 2 : z),
         q,
         sc.set(k, k, k),
       );
@@ -1146,13 +1211,14 @@ export class PipsTower3D {
         q, sc.setScalar(1 - f * 0.45));
       meshes.gem.setMatrixAt(n, m4);
     }
+    pools.draw(this.renderer, view.reduced ? 0 : sess.t, view.dark);
     this.sparkle.count = sparks;
     this.sparkle.visible = sparks > 0;
-    this.sparkle.instanceMatrix.needsUpdate = sparks > 0;
+    uploadPrefix(this.sparkle.instanceMatrix, sparks);
     for (const [t, mesh] of Object.entries(meshes)) {
       mesh.count = Math.min(counts[t], mesh.instanceMatrix.count);
       mesh.visible = mesh.count > 0;
-      mesh.instanceMatrix.needsUpdate = mesh.visible;
+      uploadPrefix(mesh.instanceMatrix, mesh.count);
     }
   }
 
@@ -1161,6 +1227,7 @@ export class PipsTower3D {
       gl = this.glow;
     fx.begin();
     gl.begin();
+    this.steam.begin();
     this.ring.visible = false;
     for (const f of sess.fx) {
       if (f.ring) {
@@ -1172,18 +1239,7 @@ export class PipsTower3D {
         continue;
       }
       const life = Math.max(0, Math.min(1, (f.life / f.max) * 1.5));
-      if (f.puff)
-        gl.add(
-          BX(f.x),
-          BY(f.y),
-          20,
-          f.size * 1.2 * (0.4 + life),
-          f.color.startsWith("rgba(241")
-            ? 0x8a8f99
-            : f.color.startsWith("#a855f7") || f.color.startsWith("rgba(216")
-              ? 0x4a1a6a
-              : 0x3a3530,
-        );
+      if (f.puff) this.steam.add(f, BX(f.x), BY(f.y));
       else
         fx.add(
           BX(f.x),
@@ -1202,106 +1258,21 @@ export class PipsTower3D {
         y = BY(c.y) + (target.y + 12 - BY(c.y)) * q + Math.sin(q * Math.PI) * 30;
       gl.add(x, y, 25, PR * (0.8 - q * 0.4), 0xffce62);
     }
-    // lava glow
-    for (let i = 0; i < sess.parts.length; i += 3) {
-      const p = sess.parts[i];
-      if (!p.dead && p.t === "lava")
-        gl.add(
-          BX(p.x),
-          BY(p.y),
-          18,
-          9 + Math.sin(sess.t * 5 + i) * 2,
-          0x5a1800,
-        );
-    }
     fx.end();
     gl.end();
+    this.steam.end();
   }
 
   /** The world's ambient life (cheap: one instanced draw each); none on software WebGL. */
   drawAmbient(sess, view) {
-    const a = this.amb,
-      g = this.ambGlow,
-      sm = this.smoke,
-      c = this.ac;
-    a.begin();
+    const g = this.ambGlow, sm = this.smoke, c = this.ac;
     g.begin();
     sm.begin();
     const sc = this.scenery;
-    if (!LOW_GPU && sc && !view.reduced) {
-      const t = sess.t,
-        kind = sc.ambient.kind,
-        dark = this.dark;
-      const h = (i, k) => {
-        const v = Math.sin(i * 127.1 + k * 311.7) * 43758.5453;
-        return v - Math.floor(v);
-      };
-      const wrap = (v, lo, hi) =>
-        lo + ((((v - lo) % (hi - lo)) + (hi - lo)) % (hi - lo));
-      const n =
-        kind === "snow"
-          ? 110
-          : kind === "ember"
-            ? 60
-            : kind === "dust"
-              ? 60
-              : dark
-                ? 50
-                : 36;
-      for (let i = 0; i < n; i++) {
-        const x0 = (h(i, 1) * 2 - 1) * 640,
-          z = -170 + h(i, 2) * 260,
-          sp = 0.5 + h(i, 3);
-        if (kind === "snow") {
-          const y = wrap(380 - t * 26 * sp - h(i, 4) * 760, -360, 400),
-            x = x0 + Math.sin(t * 0.9 * sp + i) * 16 + t * 6;
-          a.add(
-            wrap(x, -660, 660),
-            y,
-            z,
-            1.1 + h(i, 5) * 1.6,
-            c.setRGB(1, 1, 1),
-          );
-        } else if (kind === "dust") {
-          const x = wrap(x0 + t * 18 * sp, -660, 660),
-            y = -320 + h(i, 4) * 300 + Math.sin(t * 0.7 + i) * 12;
-          a.add(x, y, z, 0.7 + h(i, 5) * 0.9, c.setRGB(1, 0.86, 0.62));
-        } else if (kind === "ember") {
-          const y = wrap(-330 + t * 30 * sp + h(i, 4) * 700, -340, 380),
-            x = x0 + Math.sin(t * 1.3 * sp + i) * 14;
-          if (i % 3)
-            g.add(
-              x,
-              y,
-              z,
-              0.8 + h(i, 5) * 1.1,
-              c.setRGB(1.6, 0.55 + h(i, 6) * 0.3, 0.12),
-            );
-          else
-            a.add(
-              x,
-              wrap(380 - t * 12 * sp - h(i, 4) * 700, -340, 380),
-              z,
-              1 + h(i, 5),
-              c.setRGB(0.45, 0.4, 0.42),
-            );
-        } else {
-          // pollen by day, fireflies at night
-          const x = x0 + Math.sin(t * 0.4 * sp + i * 2) * 40,
-            y =
-              -300 +
-              h(i, 4) * (dark ? 520 : 380) +
-              Math.sin(t * 0.8 * sp + i) * 20;
-          const pulse = dark ? 0.6 + 0.4 * Math.sin(t * 3 * sp + i * 5) : 1;
-          g.add(
-            x,
-            y,
-            z,
-            (dark ? 1.6 : 0.9 + h(i, 5) * 0.7) * pulse,
-            dark ? c.setRGB(0.9, 1.4, 0.45) : c.setRGB(1, 0.95, 0.55),
-          );
-        }
-      }
+    const enabled = !LOW_GPU && sc && !view.reduced;
+    this.air.draw(sess.t,sess.world,this.dark,enabled);
+    if (enabled) {
+      const t = sess.t;
       // torch and lantern flames flicker over their baked glow
       sc.torches.forEach((tr, i) => {
         if (tr.smoke) {
@@ -1332,7 +1303,6 @@ export class PipsTower3D {
         );
       });
     }
-    a.end();
     g.end();
     sm.end();
   }
@@ -1343,7 +1313,14 @@ export class PipsTower3D {
     this.releaseLevel();
     this.effects.dispose();
     this.baker.dispose();
-    for (const p of [this.fx, this.glow, this.amb, this.ambGlow, this.smoke]) {
+    this.postAA?.dispose();
+    this.pools.dispose();
+    this.steam.dispose();
+    this.air.dispose();
+    this.contact.dispose();
+    for (const mesh of Object.values(this.parts)) mesh.dispose();
+    this.sparkle.dispose();
+    for (const p of [this.fx, this.glow, this.ambGlow, this.smoke]) {
       p.mesh.removeFromParent();
       p.mesh.geometry.dispose();
       p.mesh.material.dispose();

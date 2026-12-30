@@ -1,3 +1,4 @@
+import { gameStorage as localStorage } from './preview-storage.js';
 /**
  * Fernwork Games · in-game help: the "How to play" card of every game and the one-time mechanic tips.
  *
@@ -139,7 +140,10 @@ export const HELP = {
     rules: [
       { g: 'bounce', t: 'Shells bounce once. The aim line shows where; red means it comes back at you.' },
       { g: 'mine', t: 'Mines blow up when an enemy comes close or after 9 s. Keep clear yourself.' },
-      { g: 'clash', t: 'Shells that meet cancel out: shoot incoming ones down.' },
+      { g: 'clash', t: 'Shoot incoming shells to intercept them.' },
+      { g: 'goal', t: 'Encore has 44 more Classic tables. Knock out every rival to win. The diamond tracks an optional style medal for this match.' },
+      { g: 'goal', t: 'Pick Trickshot on the map for 44 new boards. Flags, rings, stars and numbered bells have their own win conditions.' },
+      { g: 'bounce', t: 'Use a bank shot for blue locks and stars. Silver ramps turn shots. Violet portals carry both tanks and shots.' },
     ],
   },
   'fern-rangers': {
@@ -147,15 +151,26 @@ export const HELP = {
     touch: [
       { g: 'drag', b: 'Steer', t: 'drag left and right anywhere' },
       { g: 'grenade', b: 'Grenade', t: 'orange button, bottom right' },
+      { g: 'tap', b: 'Focus or Boost', t: 'tap the controls by the convoy badge' },
+      { g: 'tap', b: 'Workshop', t: 'tap the wrench, then drag matching parts together' },
+      { g: 'cage', b: 'Outpost', t: 'after the first gate, tap Outpost in the workshop to rescue an escort' },
     ],
     keys: [
       { g: 'mouse-move', b: 'Steer', t: 'move the mouse, or hold A / D or ← →' },
       { k: ['Space'], b: 'Grenade', t: 'Space or G' },
+      { k: ['Q'], b: 'Focus', t: 'toggle a tight stream of shots' },
+      { k: ['C'], b: 'Workshop', t: '1–6 sockets, B build, Z undo, Esc drive' },
+      { k: ['T'], b: 'Outpost', t: '1–4 towers, Z undo, I scout, R reset. Choose 5 or 6 to dispatch an escort.' },
+      { k: ['E'], b: 'Boost', t: 'double damage with a full gauge' },
       { k: ['Esc'], b: 'Pause', t: 'R restarts, F full screen' },
     ],
     rules: [
       { g: 'gate-plus', t: 'Walk through one gate of a pair: blue adds Rangers, red takes them.' },
-      { g: 'gate-minus', t: 'Shooting a gate raises its number. Red can turn blue.' },
+      { g: 'gate-minus', t: 'Keep firing at a gate to forge its vehicle part to rank II. A red number can turn blue.' },
+      { g: 'cage', t: 'Break cases and complete road jobs for cargo and Boost. Freeze and burn the same target to shatter it.' },
+      { g: 'squad', t: 'Different neighbours up front combine their attacks. Back row drones boost the gun above them. Merge identical parts for a stronger drone.' },
+      { g: 'cage', t: 'In an outpost, climb from the bottom. Guards join you if you match or beat them. Reach the scout count with all keys to send a biplane or airship to your convoy.' },
+      { g: 'boss', t: 'Shoot a boss coil, then steer into its blue spark to send it back. Each return breaks a shield.' },
       { g: 'squad', t: 'Enemies that reach you cost Rangers. Lose them all and you lose.' },
     ],
   },
@@ -164,32 +179,50 @@ export const HELP = {
     touch: [
       { g: 'tap', b: 'Pull a pin', t: 'tap it' },
       { g: 'flap', b: 'Swing a flap', t: 'tap it, as often as you like' },
+      { g: 'key', b: 'Unlock', t: 'tap Biscuit or a brass lock, then swipe from stop to stop' },
     ],
     keys: [
       { g: 'mouse-l', b: 'Pull a pin, swing a flap', t: 'click it' },
       { k: ['1', '…', '9'], b: 'Or by number', t: 'the keys pull the numbered pins' },
+      { k: ['B'], b: 'Biscuit’s lock', t: 'slide with the arrows or WASD, Esc returns to the tower' },
+      { k: ['Z'], b: 'Undo', t: 'take back a slide or the last pull' },
       { k: ['R'], b: 'Start over', t: 'Esc pauses' },
     ],
     rules: [
       { g: 'stone', t: 'Water turns lava into stone.' },
       { g: 'lava', t: 'Lava melts gold coins and wax Klonks, and hurts Pip.' },
       { g: 'gem', t: 'Fill the bar at the top with gold coins to win.' },
+      { g: 'key', t: 'Slide through all diamonds and into the keyhole. An open lock stays open. Find a shorter route or bring Biscuit his bone.' },
     ],
   },
   momo: {
     goal: 'Choose your Fernling, steer through the arena and free the hexed creatures. Your Fernling attacks on its own and evolves as you collect sparks.',
     touch: [
       { g: 'stick', b: 'Move', t: 'drag anywhere' },
+      { g: 'tap', b: 'Dash or power', t: 'tap the matching button at the bottom right' },
+      { g: 'tap', b: 'Leaf disc', t: 'tap Throw to aim at the nearest foe or drag and release to aim yourself' },
+      { g: 'tap', b: 'Party orders', t: 'tap the heart badge after making a friend' },
       { g: 'tap', b: 'Pick a card', t: 'tap it on a level-up' },
     ],
     keys: [
       { k: ['W', 'A', 'S', 'D'], b: 'Move', t: 'or arrows, or hold the mouse' },
+      { k: ['Space'], b: 'Dash', t: 'or Shift. Dash through an attack to gain power' },
+      { k: ['Q'], b: 'Leaf disc', t: 'tap to auto-aim or aim with the right mouse button and release' },
+      { k: ['E'], b: 'Nature power', t: 'unleash when full' },
+      { k: ['T'], b: 'Party orders', t: 'after meeting a friend, choose Follow, Flank or Camp and inspect relic pairs' },
       { k: ['1', '2', '3'], b: 'Pick a card', t: 'or click it' },
       { k: ['Esc'], b: 'Pause', t: 'R restarts, F full screen' },
     ],
     rules: [
-      { g: 'goal', t: 'Goals: survive, guard the keepstone pedestal, free the elites or subdue the boss.' },
-      { g: 'spark', t: 'Walk over the sparks enemies drop; a full meter is a level-up.' },
+      { g: 'goal', t: 'Survive, guard the keepstone pedestal, free the elites or subdue the boss.', when:s=>!s?.night },
+      { g: 'goal', t: 'Night watch pits you against two waves and a guardian. Pick a hazard and its boon after each wave. High danger doubles the wave bonus.' },
+      { g: 'cards', t: 'After each guardian, ring the bell to end with 25% extra points or keep all your powers into the next night.', when:s=>!!s?.night },
+      { g: 'spark', t: 'Recall the disc early to move its turn. Lead the return through sparks or behind shields. Tap again or dash in the green catch window for up to three ranks of extra power.' },
+      { g: 'spark', t: 'Glimmo detonates at the turn. Mossel roots on return. Plashling freezes on the way out.' },
+      { g: 'spark', t: 'Gather sparks to level up. Follow trails for extra relics. Match a pair to unlock a pact.' },
+      { g: 'spark', t: 'Meet a heart to befriend a creature. Meet another of the same kind to rank up. A pair on Follow lays a tripwire when you dash. Perfect dodges refresh their moves.' },
+      { g: 'goal', t: 'Turn hostile relays into towers by dashing through or standing in the red circle.', when:s=>!!s?.gen },
+      { g: 'goal', t: 'Dash through purple boss seals for six seconds of double damage.' },
       { g: 'cards', t: 'Pick moves and traits of your nature. Your Fernling evolves at levels 5 and 10. Rare fossils lend one foreign move.' },
     ],
   },
@@ -221,7 +254,7 @@ const fluid = (s, t) => s.parts.some((p) => !p.dead && p.t === t);
 const pipEnemy = (type) => (s) => s.enemies.some((e) => !e.dead && e.type === type);
 /** Lever kinds (a lever's `type`, none = a platform that tips). Other kinds get their own entry here. */
 export const LEVER_TIPS = {
-  tip: { touch: 'Levers tip a platform. Tap the handle to throw it; it can’t be undone.', keys: 'Levers tip a platform. Click the handle (or press its number) to throw it; it can’t be undone.' },
+  tip: { touch: 'Tap a lever to tip its platform. Use Undo to take back the whole fall.', keys: 'Click a lever or press its number to tip its platform. Z takes back the whole fall.' },
 };
 
 // Momo: the enemy pool
@@ -255,6 +288,20 @@ export const TIPS = {
   ],
   'fern-rangers': [
     { id: 'gates', g: 'gate-plus', text: 'Steer through one gate of each pair. Blue gates add Rangers, ×2 doubles them.', when: (s) => ahead(s, (e) => e.kind === 'gate', 20) },
+    {
+      id: 'drone', g: 'drone',
+      touch: 'Tap the wrench to pause. Merge your two free parts, then move the drone to the front row.',
+      keys: 'C opens the workshop. Merge your free pair, then put the drone in the front row.',
+      when: s => !!s.convoy?.workshop.newParts,
+      done: s => s.convoy?.workshop.moves > 0,
+    },
+    {
+      id:'outpost',g:'cage',
+      touch:'Open the wrench and tap Outpost for a tower rescue. The crew can send air support.',
+      keys:'Press T for a tower rescue. The crew can send a biplane or an airship.',
+      when:s=>!!s.convoy?.outpost && s.convoy.workshop.ready && s.t>12,
+      done:s=>!!s.convoy?.outpost?.claimed,
+    },
     { id: 'gate-red', g: 'gate-minus', text: 'Red gates cost Rangers. Keep shooting one: its number rises until it helps you.', when: (s) => ahead(s, badGate, 20) },
     { id: 'gate-rate', g: 'gate-rate', text: 'Fire-rate gates make the whole squad shoot faster.', when: (s) => ahead(s, (e) => e.kind === 'gate' && e.op === 'rate') },
     {
@@ -273,13 +320,19 @@ export const TIPS = {
     { id: 'fork', g: 'fork', text: 'The road splits. Pick a side early.', when: (s) => ahead(s, (e) => e.kind === 'fork', 16) },
     { id: 'geyser', g: 'geyser', text: 'Lava geysers glow before they burst. Steer clear of a glowing one.', when: (s) => ahead(s, (e) => e.kind === 'geyser', 16) },
     { id: 'strike', g: 'warn', text: 'A shadow on the road marks a strike from above. Get out of it.', when: (s) => ahead(s, (e) => e.kind === 'strike', 14) },
-    { id: 'boss', g: 'boss', text: 'Boss! Keep shooting it and dodge its attacks. It calls in more enemies.', when: (s) => !!s.boss && s.boss.active },
+    { id: 'boss', g: 'boss', text: 'Aim at the coils and catch their sparks on both sides. Dodge red marks and Boost when the core opens.', when: (s) => !!s.boss && s.boss.active },
   ],
   'pips-tower': [
     {
       id: 'pins', g: 'pin',
       touch: 'Tap a golden pin to pull it. Think first: what falls where?', keys: 'Click a golden pin to pull it, or press its number. Think first: what falls where?',
       when: (s) => s.pins.length > 0, done: (s) => s.pulled > 0,
+    },
+    {
+      id:'lock', g:'key',
+      touch:'Tap the brass lock. Slide Biscuit to the diamonds, then into the green keyhole.',
+      keys:'B opens the lock. Slide Biscuit to the diamonds with the arrow keys, then into the green keyhole.',
+      when: s => s.lock?.plan.pin >= 0 && !s.lock.open, done: s => !!s.lock?.open,
     },
     { id: 'lava-water', g: 'stone', text: 'Water turns lava into stone. Cool the lava before it reaches Pip or the gold coins.', when: (s) => fluid(s, 'lava') && fluid(s, 'water') },
     { id: 'lava', g: 'lava', text: 'Lava melts gold coins and hurts Pip. Keep it away from both.', when: (s) => fluid(s, 'lava') },
@@ -305,6 +358,18 @@ export const TIPS = {
     { id: 'walk', g: 'walk', text: 'Pip walks to gold coins on his floor once the way is clear.', when: (s) => s.walking },
   ],
   momo: [
+    {
+      id:'dash', g:'spark',
+      touch:'Tap Dash to slip through a hit. A close dodge charges your nature power.',
+      keys:'Press Space just before a hit. A close dodge charges your nature power.',
+      when: s => !!s.trials && s.t>1.8, done: s => s.trials?.totalDashes>0,
+    },
+    {
+      id:'disc', g:'spark',
+      touch:'Drag Throw to aim your disc. Tap Catch when the ring turns green to throw again.',
+      keys:'Tap Q to throw a disc. Or aim with the right mouse button. Press Q again in the green ring to catch it.',
+      when: s => !!s.trials && s.t>6, done: s => s.trials?.disc?.catches>0,
+    },
     { id: 'sparks', g: 'spark', text: 'Walk over the sparks enemies drop. A full spark meter is a level-up.', when: (s) => s.gems.n > 0 },
     {
       id: 'cards', g: 'cards',

@@ -11,7 +11,7 @@ export function purchaseUpgrade(key) {
   if (!item || level >= item.max || p.coins < item.cost * (level + 1)) return false;
   p.coins -= item.cost * (level + 1); p.upgrades[key] = level + 1; save(); return true;
 }
-const games = ['fern-rangers', 'pips-tower', 'momo', 'tanks'];
+const games = ['fern-rangers', 'pips-tower', 'pips-clockwork', 'momo', 'momo-sunball', 'tanks', 'tanks-trickshot', 'tanks-encore'];
 const JOBS = [
   { id: 'stars', title: 'A good start', description: 'Earn three new campaign stars.', target: 3, reward: 50, measure: () => games.reduce((n, id) => n + starsTotal(id), 0) },
   { id: 'score', title: 'For Fernhaven', description: 'Improve your campaign best scores by 1,000 points in total.', target: 1000, reward: 70, measure: () => games.reduce((n,id) => n + Object.values(profile().games[id]?.best ?? {}).reduce((a,b)=>a+b,0),0) },

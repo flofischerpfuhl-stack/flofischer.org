@@ -259,7 +259,9 @@ varying vec2 vUv;
 uniform sampler2D tColor; uniform sampler2D tDepth; uniform vec2 shift;
 void main(){
   vec2 uv = clamp(vUv - shift * .5, vec2(.0005), vec2(.9995));
-  gl_FragColor = vec4(texture2D(tColor, uv).rgb, 1.);
+  // Zero marks scenery for the optional edge pass. When presenting
+  // directly the same fragment must be opaque to the compositor.
+  gl_FragColor = vec4(texture2D(tColor, uv).rgb, SCENERY_ALPHA);
   gl_FragDepth = texture2D(tDepth, uv).x;
 }`;
 // Once per bake: average the supersampled HDR image down to screen size, tone-map and encode it (as the screen would),
@@ -271,7 +273,7 @@ uniform sampler2D tColor; uniform sampler2D tDepth; uniform vec2 texel; uniform 
 void main(){
   vec3 c = texture2D(tColor, vUv).rgb;
   c = tone > .5 ? ACESFilmicToneMapping(c) : c * toneMappingExposure; // (ACES applies the exposure itself)
-  gl_FragColor = sRGBTransferOETF(vec4(c, 1.));
+  gl_FragColor = sRGBTransferOETF(vec4(c, 0.));
   float d = texture2D(tDepth, vUv + texel * vec2(-.25, -.25)).x;
   d = min(d, texture2D(tDepth, vUv + texel * vec2(.25, -.25)).x);
   d = min(d, texture2D(tDepth, vUv + texel * vec2(-.25, .25)).x);
@@ -287,8 +289,9 @@ void main(){
  * Camera shake: shift(), a screen-space offset applied to both the quad and the live camera, so they stay together.
  */
 export class Baker {
-  constructor() {
+  constructor({ layered = false } = {}) {
     this.mat = new THREE.ShaderMaterial({
+      defines: { SCENERY_ALPHA: layered ? '0.' : '1.' },
       vertexShader: BAKE_VS, fragmentShader: BAKE_FS, depthTest: true, depthFunc: THREE.AlwaysDepth, depthWrite: true, toneMapped: false, // (depth writes need the test on)
       uniforms: { tColor: { value: null }, tDepth: { value: null }, shift: { value: new THREE.Vector2() } },
     });

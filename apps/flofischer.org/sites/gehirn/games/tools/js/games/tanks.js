@@ -11,6 +11,12 @@
  */
 import { clamp, rng, label, roundRect } from './core.js';
 import { LEVELS, WORLDS, W, H, T } from './tanks-levels.js';
+import { Trickshot, REBOUND } from './tanks-trickshot.js';
+import { TRICKSHOT, TRICKSHOT_ID } from './tanks-trickshot-levels.js';
+import { ENCORE, ENCORE_ID, EncoreCard } from './tanks-encore.js';
+import { drawTrickshots, drawNameplate, drawEncore } from './tanks-trickshot-view.js';
+import { COURTS, DUEL, TableDuel, SPEED as DUEL_SPEED } from './tanks-duel.js';
+import { drawDuel, mountDuel } from './tanks-duel-view.js';
 import { TouchPad, MOVE_R, MOVE_DEAD } from './tanks-touch.js';
 
 const TAU = Math.PI * 2;
@@ -53,7 +59,7 @@ const solidS = (t) => t === T.WALL || t === T.CRATE;                 // blocks s
 export class TankSession {
   constructor(levelIndex, env = {}) {
     this.index = levelIndex;
-    const L = (this.L = LEVELS[levelIndex]);
+    const L = (this.L = env.custom ?? (env.cup === TRICKSHOT_ID ? TRICKSHOT : env.cup === ENCORE_ID ? ENCORE : LEVELS)[levelIndex]);
     this.W = WORLDS[L.world];
     this.sound = env.sound || { play() {} };
     this.preview = !!env.preview;
@@ -88,6 +94,9 @@ export class TankSession {
     // path distances to the player (enemy steering) and to mines (danger)
     this.dist = new Int16Array(W * H); this.distT = 0;
     this.queue = new Int32Array(W * H);
+    if (L.pieces) this.cup = new Trickshot(this);
+    if (L.encore) this.encore = new EncoreCard(this);
+    if (env.challenge) { this.challenge=DUEL; this.duel=new TableDuel(this); }
   }
 
   addTank({ team, x, y, type, boss }) {
@@ -121,7 +130,7 @@ export class TankSession {
     this.fireQueued = false; this.mineQueued = false;
   }
   pointer(type, x, y, e = {}) {
-    if (this.result) { this.pad.reset(); return; }
+    if (this.result || this.duel?.waiting || this.duel?.fired) { this.pad.reset(); return; }
     if (e.pointerType === 'mouse' || e.pointerType === 'pen' || !e.pointerType) {
       this.touchMode = false; this.aimAng = null; this.pad.reset();
       const w = this.screenPoint(x, y);
@@ -195,7 +204,12 @@ export class TankSession {
   shellsReady() { return PLAYER.maxShells - this.player.live; }
   /** The player's live mines, fuse left as 0..1, soonest first (the mine button's cooldown pips). */
   ownMineFuses() { return this.mines.filter((m) => m.alive && m.owner === this.player.id).map((m) => clamp(m.fuse / MINE_FUSE, 0, 1)).sort((a, b) => a - b); }
-  key(code, down) {
+  key(code, down, event) {
+    if (this.duel && down) {
+      if (this.duel.waiting || this.duel.fired) return false;
+      if (event?.repeat && !/^(?:Key[WASD]|Arrow)/.test(code)) return true;
+      if (/^(Digit|Numpad)[1-4]$/.test(code)) { this.duel.equip(this,+code.at(-1)-1);return true; }
+    }
     const k = this.keys;
     switch (code) {
       case 'ArrowUp': case 'KeyW': k.u = down; return true;
@@ -230,44 +244,57 @@ export class TankSession {
     return { x: mx, y: my };
   }
 
+  get intermission(){ return !!this.duel?.waiting; }
+
   hud() {
-    const left = this.tanks.filter((t) => t.team === 1 && t.alive).length;
-    return { progress: 1 - left / Math.max(1, this.total), score: this.score, label: 'Score' };
+    if (this.duel) return {progress:this.duel.fuel/4,score:this.duel.turn,label:this.duel.name+' · Turn'};
+    let left = 0;
+    for (const t of this.tanks) if (t.alive && t.team) left++;
+    const progress = this.cup?.total ? this.cup.count / this.cup.total : 1 - left / Math.max(1, this.total);
+    return { progress, score: this.score, label: 'Score' };
   }
 
   // ── simulation ──
   update(dt) {
+    if (this.duel) return this.duel.update(this,dt);
     this.t += dt;
     this.updateFx(dt);
     if (this.result) { for (const s of this.shells) this.moveShell(s, dt); this.shells = this.shells.filter((s) => s.alive); return; }
     if (this.t < READY) { this.fireQueued = false; this.mineQueued = false; return; }
     this.distT -= dt;
     if (this.distT <= 0) { this.distT = 0.3; this.computeDist(); }
+    this.cup?.update(this, dt);
+    const enemyStep = this.cup?.clock > 0 ? dt * .44 : dt;
     this.updateVents(dt);
     for (const tk of this.tanks) {
       if (!tk.alive) continue;
-      tk.cd -= dt; tk.mineCd -= dt; tk.flash = Math.max(0, tk.flash - dt); tk.armour = Math.max(0, (tk.armour || 0) - dt); tk.recoil = Math.max(0, tk.recoil - dt * 4);
+      const step = tk.team ? enemyStep : dt;
+      tk.cd -= step; tk.mineCd -= step; tk.flash = Math.max(0, tk.flash - dt); tk.armour = Math.max(0, (tk.armour || 0) - dt); tk.recoil = Math.max(0, tk.recoil - dt * 4);
       if (tk.team === 0) this.updatePlayer(tk, dt);
-      else if (tk.boss) this.updateBoss(tk, dt);
-      else this.updateEnemy(tk, dt);
+      else if (tk.boss) this.updateBoss(tk, step);
+      else this.updateEnemy(tk, step);
+      this.cup?.floor(this, tk, step);
     }
     this.separate();
-    for (const s of this.shells) this.moveShell(s, dt);
+    if(this.encore?.test==='home')this.encore.drive(this);
+    for (const s of this.shells) this.moveShell(s, s.team ? enemyStep : dt);
     this.shellsVsShells();
     this.shells = this.shells.filter((s) => s.alive);
     this.updateMines(dt);
-    this.updateWarnings(dt);
+    this.updateWarnings(enemyStep);
     // the end
     if (!this.player.alive) this.end(false, this.loseReason || 'Your tank was hit');
-    else if (this.tanks.every((t) => t.team === 0 || !t.alive)) this.end(true);
+    else if (this.cup ? this.cup.done(this) : this.tanks.every((t) => t.team === 0 || !t.alive)) this.end(true);
   }
 
   end(won, reason = '') {
     if (this.result) return;
-    const par = this.L.par;
+    const par = this.L.par + (this.cup ? READY : 0);
     const stars = !won ? 0 : this.t <= par ? 3 : this.t <= par * 1.8 ? 2 : 1;
     if (won) this.score += Math.max(0, Math.round((par * 1.8 - this.t) * 20));
     this.result = { won, stars, score: this.score, reason: won ? (stars === 3 ? `All tanks down in ${Math.round(this.t)} s` : `Cleared in ${Math.round(this.t)} s · 3 ★ under ${par} s`) : reason, stats: { kills: this.kills, shots: this.shots } };
+    this.cup?.summary(this);
+    if (this.encore) this.encore.finish = this.t;
     this.sound.play(won ? 'good' : 'bad');
   }
 
@@ -376,9 +403,13 @@ export class TankSession {
   fireShell(tk, ang, speed, bounces, { x = tk.x, y = tk.y, kind = speed >= 8 ? 1 : 0 } = {}) {
     const renderFrom = this.visualMuzzle?.(tk, ang) ?? null;
     const s = { renderFrom, x, y, vx: Math.cos(ang) * speed, vy: Math.sin(ang) * speed, speed, bounces, owner: tk.id, team: tk.team, age: 0, alive: true, kind, trail: 0 };
+    this.cup?.fresh(this, s);
     // the shell leaves from the muzzle; a muzzle inside a wall bounces it straight away
     this.moveShell(s, (tk.boss ? tk.r + 0.2 : BARREL) / speed, true);
-    if (!s.alive) { this.puff(s.x, s.y, 0.6); return null; }
+    if (!s.alive) {
+      if (this.cup && tk.team === 0) { this.shots++; tk.shotAt = this.t; tk.recoil = 1; }
+      this.puff(s.x, s.y, 0.6); return null;
+    }
     this.shells.push(s);
     tk.live++; tk.recoil = 1; tk.shotAt = this.t; tk.shotSerial++; this.shots += tk.team === 0 ? 1 : 0;
     this.events.push({ e: 'shot', x: s.x, y: s.y, ang, team: tk.team });
@@ -394,18 +425,35 @@ export class TankSession {
     while (left > 1e-6 && s.alive) {
       const step = Math.min(0.1, left); left -= step;
       const h = step / s.speed;
-      const nx = s.x + s.vx * h, ny = s.y + s.vy * h;
-      if (solidS(this.tile(nx, ny))) {
-        let hx = solidS(this.tile(nx, s.y)), hy = solidS(this.tile(s.x, ny));
-        if (!hx && !hy) hx = hy = true;
-        if (hx) s.vx = -s.vx; if (hy) s.vy = -s.vy;
-        s.bounces--; s.renderFrom = null; // A ricochet immediately ends the cosmetic muzzle-to-path join.
-        if (s.bounces < 0) { this.killShell(s, true); return; }
+      let bounce = false;
+      if (this.cup) {
+        const stop = this.cup.step(this,s,h);
+        bounce = stop === REBOUND;
+        if (stop && !bounce) {
+          // A switch immediately at the muzzle consumes an unregistered shell.
+          if (launch) s.alive = false; else this.killShell(s,false);
+          return;
+        }
+      } else {
+        const nx = s.x + s.vx * h, ny = s.y + s.vy * h;
+        if (solidS(this.tile(nx, ny))) {
+          let hx = solidS(this.tile(nx, s.y)), hy = solidS(this.tile(s.x, ny));
+          if (!hx && !hy) hx = hy = true;
+          if (hx) s.vx = -s.vx; if (hy) s.vy = -s.vy;
+          s.bounces--; s.renderFrom = null;
+          bounce = true;
+        } else { s.x = nx; s.y = ny; }
+      }
+      if (bounce) {
+        if (s.bounces < 0) {
+          if (this.cup && launch) s.alive = false;
+          else this.killShell(s, true);
+          return;
+        }
         this.events.push({ e: 'bounce', x: s.x, y: s.y });
         if (!launch) this.sound.play('hit', 30);
         continue;
       }
-      s.x = nx; s.y = ny;
       if (launch) continue;
       // tanks
       for (const tk of this.tanks) {
@@ -444,9 +492,12 @@ export class TankSession {
 
   hitTank(tk, src) {
     if (!tk.alive || tk.under) return;
+    if (this.duel) return this.duel.hit(this,tk,src);
     // a boss's armour rings after every hit: for a moment more shells just clank off
     if (tk.boss && tk.armour > 0) { this.spark(tk.x, tk.y); this.sound.play('hit', 50); return; }
-    tk.hp -= src?.blast ? 3 : 1; tk.flash = 0.25; tk.hitAt = this.t;
+    if (!tk.team && this.cup?.stopHit(this)) return;
+    this.cup?.hit(this, tk, src);
+    tk.hp -= src?.blast ? 3 : tk.boss && src?.team === 0 && src.banks > 0 ? 2 : 1; tk.flash = 0.25; tk.hitAt = this.t;
     if (tk.boss) tk.armour = 1.1;
     if (tk.hp > 0) { this.spark(tk.x, tk.y); this.sound.play('hit'); return; }
     tk.alive = false; tk.disabledAt = this.t;
@@ -457,6 +508,7 @@ export class TankSession {
     this.buzz(tk.team === 0 ? [70, 40, 140] : 30);
     if (tk.team === 1) {
       this.kills++; this.score += tk.def.score;
+      if (this.encore && !this.result) this.encore.defeat(this,src);
       this.fx.push({ kind: 'pop', x: tk.x, y: tk.y, t: 0, max: 1, text: `+${tk.def.score}` });
     } else {
       const o = src && src.owner ? this.tanks.find((t) => t.id === src.owner) : null;
@@ -466,6 +518,7 @@ export class TankSession {
   }
 
   layMineAt(tk) {
+    if (this.encore && !tk.team) this.encore.laid = true;
     tk.mineAt = this.t;
     const renderFrom = this.visualMine?.(tk) ?? null;
     const m = { renderFrom, x: tk.x, y: tk.y, owner: tk.id, team: tk.team, fuse: MINE_FUSE, age: 0, trig: -1, alive: true };
@@ -497,6 +550,7 @@ export class TankSession {
   blast(x, y, r, { own = false } = {}) {
     this.fx.push({ kind: 'blast', x, y, t: 0, max: 0.8, r });
     this.events.push({ e: 'blast', x, y, r });
+    this.cup?.blast(this,x,y,r);
     this.sound.play('boom');
     for (const tk of this.tanks) if (tk.alive && !tk.under && !tk.def?.fly && Math.hypot(tk.x - x, tk.y - y) < r + tk.r * 0.5) this.hitTank(tk, { blast: true, own });
     for (const s of this.shells) if (s.alive && Math.hypot(s.x - x, s.y - y) < r) this.killShell(s, true);
@@ -662,49 +716,88 @@ export class TankSession {
     const lead = Math.hypot(p.x - tk.x, p.y - tk.y) / speed;
     const px = p.x + p.vx * lead * 0.7, py = p.y + p.vy * lead * 0.7;
     let ang = Math.atan2(py - tk.y, px - tk.x);
-    const direct = this.traceShot(tk, ang, bounces, speed, 18);
+    const cells = this.indexTargets(tk);
+    const direct = this.traceShot(tk, ang, bounces, speed, 18, cells);
     if (direct.hit === p) return ang;
     if (!fan || bounces < 1) return null;
     let best = null, bestLen = Infinity;
     const off = this.rand() * TAU / fan;
     for (let i = 0; i < fan; i++) {
       const a = off + (i / fan) * TAU;
-      const r = this.traceShot(tk, a, bounces, speed, 22);
+      const r = this.traceShot(tk, a, bounces, speed, 22, cells);
       if (r.hit === p && r.len < bestLen) { bestLen = r.len; best = a; }
     }
     // refine around the best ray
     if (best != null) {
       for (const d of [-0.05, -0.025, 0.025, 0.05]) {
-        const r = this.traceShot(tk, best + d, bounces, speed, 22);
+        const r = this.traceShot(tk, best + d, bounces, speed, 22, cells);
         if (r.hit === p && r.len < bestLen) { bestLen = r.len; ang = best + d; }
       }
       return bestLen < Infinity ? (ang === Math.atan2(py - tk.y, px - tk.x) ? best : ang) : null;
     }
     return null;
   }
-  /** Follows a shell's path without spawning it: → { hit: tank | null, len }. */
-  traceShot(tk, ang, bounces, speed, maxLen) {
-    let x = tk.x, y = tk.y, vx = Math.cos(ang), vy = Math.sin(ang), len = 0, b = bounces;
-    const out = this._trace || (this._trace = { hit: null, len: 0 });
+  /** Build one occupancy mask for an entire bank-shot fan. Stamp the precise
+   * friendly/enemy margins used by the aim probes, including the shooter's
+   * own hull. Public probes always start fresh, even between two AI turns. */
+  indexTargets(shooter, guide = false) {
+    const cells = this._sights ||= new Uint32Array(W * H);
+    cells.fill(0);
+    for (let i=0; i<this.tanks.length; i++) {
+      const o=this.tanks[i];
+      if (!o.alive || o.under || (guide && o.def?.ghost && !this.ghostVisible(o))) continue;
+      const r = o.r + SHELL_R + (guide ? 0 : o.team === shooter.team ? .15 : -.05);
+      const x0 = Math.max(0, Math.floor(o.x-r)), y0 = Math.max(0, Math.floor(o.y-r));
+      const x1 = Math.min(W-1, Math.floor(o.x+r)), y1 = Math.min(H-1, Math.floor(o.y+r));
+      const bit = 1 << (i & 31);
+      for(let y=y0; y<=y1; y++) for(let x=x0; x<=x1; x++) cells[y*W+x] |= bit;
+    }
+    return cells;
+  }
+
+  sightHit(bits, x, y, shooter, ignoreSelf, guide = false) {
+    for(let page=0;page<this.tanks.length;page+=32) {
+      let mask=bits;
+      while(mask) {
+        const i = page + 31 - Math.clz32(mask & -mask);
+        mask &= mask-1;
+        const o=this.tanks[i];
+        if (!o || !o.alive || o.under || (o===shooter && ignoreSelf)) continue;
+        if (guide && o.def?.ghost && !this.ghostVisible(o)) continue;
+        const r = o.r + SHELL_R + (guide ? 0 : o.team === shooter.team ? .15 : -.05);
+        if ((o.x-x)**2 + (o.y-y)**2 < r*r) return o;
+      }
+    }
+    return null;
+  }
+
+  /** Follows a shell's path without spawning it. Inside an empty cell the
+   * original 0.1 additions preserve the exact corner and reflection rounding. */
+  traceShot(tk, ang, bounces, speed, maxLen, cells = this.indexTargets(tk)) {
+    if (this.cup) return this.cup.trace(this, tk, ang, bounces, maxLen, false, cells, speed);
+    let x = tk.x, y = tk.y, dx = Math.cos(ang)*.1, dy = Math.sin(ang)*.1, len = 0;
+    const out = this._trace ||= { hit: null, len: 0 };
     out.hit = null;
     const start = tk.boss ? tk.r + 0.2 : BARREL;
     while (len < maxLen) {
-      const st = 0.1, nx = x + vx * st, ny = y + vy * st;
-      if (solidS(this.tile(nx, ny))) {
-        let hx = solidS(this.tile(nx, y)), hy = solidS(this.tile(x, ny));
-        if (!hx && !hy) hx = hy = true;
-        if (hx) vx = -vx; if (hy) vy = -vy;
-        if (--b < 0) break;
+      const nx = x + dx, ny = y + dy;
+      const u = Math.floor(nx), v = Math.floor(ny), cell = v*W+u;
+      if (u < 0 || v < 0 || u >= W || v >= H || solidS(this.grid[cell])) {
+        if (--bounces < 0) break;
+        const hx = solidS(this.tile(nx, y)), hy = solidS(this.tile(x, ny));
+        if (hx || !hy) dx = -dx;
+        if (hy || !hx) dy = -dy;
         continue;
       }
-      x = nx; y = ny; len += st;
-      if (len < start) continue;
-      for (const o of this.tanks) {
-        if (!o.alive || o.under) continue;
-        if (o === tk && len < start + 0.6) continue;
-        // its own side counts wide (never risk a friend or itself), the other side narrow (only sure hits)
-        const rr = o.r + SHELL_R + (o.team === tk.team ? 0.15 : -0.05);
-        if ((o.x - x) ** 2 + (o.y - y) ** 2 < rr * rr) { out.hit = o; out.len = len; return out; }
+      const bits = cells[cell];
+      x = nx; y = ny; len += .1;
+      if (bits) {
+        if (len >= start && (out.hit = this.sightHit(bits,x,y,tk,len<start+.6))) break;
+      } else {
+        const edgeX = u+1, edgeY = v+1;
+        while (len < maxLen && x+dx >= u && x+dx < edgeX && y+dy >= v && y+dy < edgeY) {
+          x += dx; y += dy; len += .1;
+        }
       }
     }
     out.len = len;
@@ -900,11 +993,13 @@ export class TankSession {
     const p = this.player, touch = this.touchMode;
     const dt = Math.min(0.1, Math.max(0, (view.time || 0) - (this.lastDraw ?? view.time ?? 0))); this.lastDraw = view.time || 0;
     this.pad.layout(w, h); // also before the first touch: a thumb may land on the mine button straight away
+    if (this.cup) drawTrickshots(g, this, view);
+    if (this.encore) drawEncore(g, this, view);
     // aim line: from the muzzle to the first wall, the bounce, and what the shell would hit first. Mouse: always;
     // touch: bright while the aim stick is pulled, faint along the held aim otherwise.
-    if (p.alive && !this.result && this.t > READY && !this.botMove) {
+    if (p.alive && !this.result && this.t > READY && !this.botMove && !this.duel?.fired && !this.duel?.waiting) {
       const pulled = touch && !!this.pad.aimVector();
-      const show = touch ? this.aimAng != null : !!this.aimAt;
+      const show = !!this.duel || (touch ? this.aimAng != null : !!this.aimAt);
       if (show) this.drawAimLine(g, p, touch && !pulled ? 0.4 : 1, touch);
       if (!touch && this.aimAt) {
         const q = this.proj(this.aimAt.x, this.aimAt.y, 0);
@@ -912,7 +1007,7 @@ export class TankSession {
       }
     }
     // Small screens: team rings keep the green Banker and black Ace distinct from Hazel.
-    if (touch || this.proj(W / 2, H / 2, 0).s < 30) {
+    if (!this.duel && (touch || this.proj(W / 2, H / 2, 0).s < 30)) {
       for (const tk of this.tanks) {
         if (!tk.alive || tk.under || (tk.def?.ghost && !this.ghostVisible(tk))) continue;
         this.ring(g, tk.x, tk.y, tk.r * 1.2, tk.team === 0 ? (this.tournamentRingColor || '#55b582') : 'rgba(248,113,113,.8)');
@@ -926,6 +1021,11 @@ export class TankSession {
     }
     // floating score pops
     for (const f of this.fx) if (f.kind === 'pop') { const q = this.proj(f.x, f.y, 1 + f.t * 1.2); label(g, f.text, q.x, q.y, 15, '#fde047'); }
+    if (this.duel) {
+      drawDuel(g,this,view);
+      if (touch && !this.result && !this.duel.waiting && !this.duel.fired) this.pad.draw(g,dt);
+      return;
+    }
     // status: enemies left, shells ready, mines (touch: out from under the thumbs; the mine button shows the mines)
     const left = this.tanks.filter((t) => t.team === 1 && t.alive);
     const ready = PLAYER.maxShells - p.live;
@@ -952,12 +1052,11 @@ export class TankSession {
     if (this.t < READY + 0.5) {
       const a = this.t < READY ? 1 : 1 - (this.t - READY) / 0.5;
       g.globalAlpha = Math.max(0, a);
-      label(g, this.t < READY ? `${this.L.name}` : 'GO!', w / 2, h * 0.42, Math.min(46, w / 12), '#fff');
       if (this.t < READY) {
         const clubs=[...new Set(this.tanks.filter(t=>t.type).map(t=>CLUBS[t.type]))];
-        const caption=this.boss?'Concordia · An evening of peace':`${clubs.length===1?clubs[0]:clubs.length+' rival clubs'} · ${this.total} toy${this.total===1?'':'s'}`;
-        label(g, caption, w / 2, h * 0.42 + 38, Math.min(17,w/24), '#fde68a');
-      }
+        const caption=this.encore ? 'Encore · '+this.L.encore.label : this.cup ? this.cup.goal : this.boss?'Concordia · An evening of peace':`${clubs.length===1?clubs[0]:clubs.length+' rival clubs'} · ${this.total} toy${this.total===1?'':'s'}`;
+        drawNameplate(g,view,this.L,caption,this.t);
+      } else label(g,'GO!',w/2,h*.42,Math.min(46,w/12),'#fff');
       g.globalAlpha = 1;
     }
     if (this.boss && this.boss.alive && this.t >= READY) {
@@ -993,7 +1092,9 @@ export class TankSession {
    * it would come back into the shooter).
    */
   aimTrace(tk, ang, bounces) {
-    const pts = [];
+    if (this.duel) return this.cup.trace(this,tk,ang,this.duel.ammo.banks,DUEL_SPEED*8+.62,true,undefined,DUEL_SPEED);
+    if (this.cup) return this.cup.trace(this, tk, ang, bounces, 27, true);
+    const pts = [], cells = this.indexTargets(tk, true);
     let x = tk.x + Math.cos(ang) * BARREL, y = tk.y + Math.sin(ang) * BARREL, vx = Math.cos(ang), vy = Math.sin(ang), b = bounces, len = 0, bounceAt = -1, hit = null;
     walk: while (len < 18 && pts.length < 70) {
       const st = 0.1, nx = x + vx * st, ny = y + vy * st;
@@ -1006,23 +1107,33 @@ export class TankSession {
         continue;
       }
       x = nx; y = ny; len += st;
-      for (const o of this.tanks) {
-        if (!o.alive || o.under || (o === tk && len < 0.9) || (o.def?.ghost && !this.ghostVisible(o))) continue;
-        if ((o.x - x) ** 2 + (o.y - y) ** 2 < (o.r + SHELL_R) ** 2) { hit = o; pts.push([x, y]); break walk; }
-      }
+      const mask = cells[Math.floor(y)*W+Math.floor(x)];
+      if (mask && (hit=this.sightHit(mask,x,y,tk,len<.9,true))) { pts.push([x,y]); break walk; }
       if (Math.round(len * 10) % 4 === 0) pts.push([x, y]);
     }
     return { pts, hit, self: hit === tk, bounceAt };
   }
   aimPath(tk, ang, bounces) { return this.aimTrace(tk, ang, bounces).pts; }
-  drawAimLine(g, p, alpha, big) {
-    const tr = this.aimTrace(p, p.aim, PLAYER.bounces);
+  drawAimLine(g, p, alpha, big, delta=0) {
+    if (this.duel && !delta && this.duel.round===2) {
+      for (const da of this.duel.ammo.angles) if (da) this.drawAimLine(g,p,alpha*.67,false,da);
+    }
+    const tr = this.aimTrace(p, p.aim+delta, PLAYER.bounces);
     const r1 = big ? 3.2 : 2.4, r2 = big ? 2.3 : 1.6;
     g.save(); g.globalAlpha = alpha;
-    for (let i = 0; i < tr.pts.length; i++) {
-      const q = this.proj(tr.pts[i][0], tr.pts[i][1], 0.35), after = tr.bounceAt >= 0 && i >= tr.bounceAt;
-      g.beginPath(); g.arc(q.x, q.y, after ? r2 : r1, 0, TAU);
-      g.fillStyle = tr.self && after ? 'rgba(248,113,113,.95)' : 'rgba(255,255,255,.92)'; g.fill();
+    // Each half of the trajectory shares one stroke and one fill.
+    const split = tr.bounceAt < 0 ? tr.pts.length : tr.bounceAt;
+    for (let pass = 0; pass < 2; pass++) {
+      const first=pass?split:0, end=pass?tr.pts.length:split;
+      if (first === end) continue;
+      const radius = pass ? r2 : r1;
+      g.beginPath();
+      for (let i = first; i < end; i++) {
+        const q = this.proj(tr.pts[i][0], tr.pts[i][1], .35);
+        g.moveTo(q.x+radius,q.y); g.arc(q.x,q.y,radius,0,TAU);
+      }
+      g.fillStyle = tr.self && pass ? 'rgba(248,113,113,.95)' : 'rgba(255,255,255,.92)';
+      g.fill();
       g.lineWidth = 1; g.strokeStyle = 'rgba(0,0,0,.4)'; g.stroke();
     }
     // what it hits: a target ring on an enemy, a warning on Hazel's own tank
@@ -1053,9 +1164,21 @@ export const tanks = {
   tagline: 'Toy tank duels with Captain Hazel: bank your shells off the walls, lay mines, challenge eight rival clubs for an evening of peace.',
   howTo: 'Drive with WASD / arrow keys, aim with the mouse, click or Space fires; shells bounce once. Right-click, E or Shift lays a mine. Touch: drag on the left to drive, drag on the right to aim and let go to fire (slide back to cancel), tap the arena to fire there, MINE button for mines. Esc pauses, R restarts.',
   levels: LEVELS,
+  cups: [
+    { id: 'tanks', name: 'Classic', levels: LEVELS },
+    { id: TRICKSHOT_ID, name: 'Trickshot', levels: TRICKSHOT },
+    { id: ENCORE_ID, name: 'Encore', levels: ENCORE, nextLabel: 'Start Encore' },
+  ],
   hero: 'TOY_HAZEL',
   // The legacy cover depicts an unrelated crewed tank. Canonical 3D stages supply the art.
   art: new URL('../../games-assets/covers/cover-tanks.webp', import.meta.url).href,
-  create: (i, env) => new TankSession(i, env),
+  editor: () => import('./tanks-board-editor.js').then(module => module.mountBoardEditor),
+  mountTools: mountDuel,
+  challenge: DUEL,
+  create: (i, env) => env?.challenge
+    ? new TankSession(i,{...env,custom:COURTS.find(c=>c.index===i) ?? COURTS[0]})
+    : new TankSession(i,env),
+  warmStart: true,
+  renderOnStep: true,
   view3d: () => import('./tanks-3d.js'),
 };
