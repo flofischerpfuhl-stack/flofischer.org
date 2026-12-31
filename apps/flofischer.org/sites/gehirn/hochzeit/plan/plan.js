@@ -269,9 +269,10 @@ function renderCalendar() {
     const list = tasks
       .filter((t) => {
         if (t.timingType === "jederzeit") return false;
-        if (t.dueDate && t.dueDate.startsWith(m.key)) return true;
-        if (t.month === m.key) return true;
-        return false;
+        const targetMonth = t.timingType === "fester_termin" && t.dueDate
+          ? t.dueDate.slice(0, 7)
+          : (t.month || (t.dueDate ? t.dueDate.slice(0, 7) : null));
+        return targetMonth === m.key;
       })
       .sort((a, b) => {
         if (a.timingType !== b.timingType) return a.timingType === "fester_termin" ? -1 : 1;

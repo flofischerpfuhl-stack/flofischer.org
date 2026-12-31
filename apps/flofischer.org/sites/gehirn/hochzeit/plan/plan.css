@@ -705,8 +705,10 @@ dialog::backdrop { background: rgba(15, 34, 28, 0.55); backdrop-filter: blur(3px
 }
 
 @media (max-width: 680px) {
+  .topbar { position: static; }
   .topbar-inner { flex-direction: column; }
   .site-switch { align-self: flex-start; }
+  .view-tabs button { padding: 8px 10px; font-size: 12.5px; }
   .kanban-grid { grid-template-columns: 1fr; }
   .field-row { grid-template-columns: 1fr; }
   .tl-item { grid-template-columns: 1fr; gap: 3px; }
