@@ -16,6 +16,14 @@ let index = 0, viewer, keepGallery = false, hintTimer;
 const is3D = () => !$("scene").hidden;
 const pressed = (element, value) => element.setAttribute("aria-pressed", String(value));
 
+function showPicture() {
+  const url = buttons[index].firstChild.src;
+  if (!url) return;
+  $("gallery").style.setProperty("--back", `url("${url}")`);
+  $("picture").src = url;
+  $("picture").alt = labels[index];
+}
+
 function select(i) {
   index = (i + labels.length) % labels.length;
   buttons.forEach((b, n) => pressed(b, n === index));
@@ -26,12 +34,7 @@ function select(i) {
     syncRoof();
   } else {
     keepGallery = true;
-    const url = buttons[index].firstChild.src;
-    if (url) {
-      $("gallery").style.setProperty("--back", `url("${url}")`);
-      $("picture").src = url;
-      $("picture").alt = labels[index];
-    }
+    showPicture();
   }
 }
 
@@ -107,13 +110,24 @@ $("gallery").ondragstart = () => false;
 async function load() {
   const manifest = await fetch("./data/manifest.json");
   if (!manifest.ok) throw Error();
-  const {revision, bytes} = await manifest.json();
+  const {revision, bytes, previews} = await manifest.json();
   if (!/^[a-f0-9]{24}$/.test(revision) || !(bytes > 0)) throw Error();
   const dir = `./data/${revision}/`;
-  buttons.forEach((b, i) => { b.firstChild.src = dir + (i + 1) + ".webp"; });
-  const selected = keepGallery;
-  select(index);
-  keepGallery = selected;
+  // All six small images arrive in one authenticated response. Replace each
+  // only once the full render has decoded, even if the user switches early.
+  buttons.forEach((button, i) => {
+    pressed(button, i === index);
+    if (previews?.[i]) button.firstChild.src = "data:image/webp;base64," + previews[i];
+    const full = new Image();
+    full.alt = "";
+    full.fetchPriority = i === index ? "high" : "auto";
+    full.onload = () => {
+      button.firstChild.replaceWith(full);
+      if (i === index && !is3D()) showPicture();
+    };
+    full.src = dir + (i + 1) + ".webp";
+  });
+  showPicture();
   status.textContent = "3D-Modell laden …";
   const module = import("./model.js");
   const response = await fetch(dir + "model.glb");
