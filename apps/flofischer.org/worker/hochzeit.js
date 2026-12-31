@@ -29,3 +29,45 @@ export async function weddingAsset(request, store, key) {
     return new Response(null, { status: 503, headers: { "Retry-After": "30" } });
   }
 }
+
+export async function weddingPlan(request, store) {
+  if (!store) return new Response(null, { status: 503 });
+  const baseHeaders = {
+    "Content-Type": "application/json; charset=utf-8",
+    "Cache-Control": "private, no-store",
+    "Cross-Origin-Resource-Policy": "same-origin",
+    "Vary": "Authorization",
+  };
+
+  if (request.method === "GET" || request.method === "HEAD") {
+    try {
+      const value = await store.get("plan.json", "text");
+      if (!value) return new Response(JSON.stringify({ error: "Plan nicht initialisiert" }), { status: 404, headers: baseHeaders });
+      return new Response(request.method === "HEAD" ? null : value, { status: 200, headers: baseHeaders });
+    } catch {
+      return new Response(JSON.stringify({ error: "Speicher vorübergehend nicht erreichbar" }), { status: 503, headers: baseHeaders });
+    }
+  }
+
+  if (request.method === "PUT") {
+    try {
+      const text = await request.text();
+      if (!text || text.length > 512 * 1024) {
+        return new Response(JSON.stringify({ error: "Ungültige Größe" }), { status: 413, headers: baseHeaders });
+      }
+      const data = JSON.parse(text);
+      if (!data || typeof data !== "object" || !Array.isArray(data.tasks) || !Array.isArray(data.people)) {
+        return new Response(JSON.stringify({ error: "Ungültiges Planformat" }), { status: 400, headers: baseHeaders });
+      }
+      const updatedAt = new Date().toISOString();
+      data.meta = { ...(data.meta || {}), updatedAt };
+      const encoded = JSON.stringify(data);
+      await store.put("plan.json", encoded);
+      return new Response(JSON.stringify({ ok: true, updatedAt }), { status: 200, headers: baseHeaders });
+    } catch {
+      return new Response(JSON.stringify({ error: "Speichern fehlgeschlagen" }), { status: 400, headers: baseHeaders });
+    }
+  }
+
+  return new Response(null, { status: 405, headers: { Allow: "GET, HEAD, PUT" } });
+}

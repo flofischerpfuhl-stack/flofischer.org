@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="theme-color" content="#163c34">
+  <title>Hochzeitsplaner · Anna &amp; Florian</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./plan.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="kicker">Single Source of Truth · 01.05.2027</span>
+        <h1>Anna &amp; Florian</h1>
+        <div class="meta-strip">
+          <span id="countdown" class="pill pill-accent">…</span>
+          <span id="progress-text" class="pill">Lade Plan …</span>
+          <span id="save-state" class="save-badge" role="status" aria-live="polite"></span>
+        </div>
+      </div>
+      <nav class="site-switch" aria-label="Bereich wechseln">
+        <a href="../" class="switch-link">3D-Rundgang</a>
+        <span class="switch-link active" aria-current="page">Planer</span>
+      </nav>
+    </div>
+
+    <div class="toolbar">
+      <div class="view-tabs" role="tablist" aria-label="Ansichten">
+        <button role="tab" data-view="kanban" aria-selected="true">Kanban</button>
+        <button role="tab" data-view="calendar" aria-selected="false">Kalender</button>
+        <button role="tab" data-view="people" aria-selected="false">Personen</button>
+        <button role="tab" data-view="overview" aria-selected="false">Ablauf &amp; Budget</button>
+      </div>
+      <div class="toolbar-actions">
+        <div id="kanban-mode" class="segmented" aria-label="Kanban-Gruppierung">
+          <button data-group="timing" aria-pressed="true">Nach Zeit</button>
+          <button data-group="status" aria-pressed="false">Nach Status</button>
+        </div>
+        <button id="add-task-btn" class="btn-primary">+ Aufgabe</button>
+      </div>
+    </div>
+
+    <div id="filterbar" class="filterbar">
+      <input id="search-input" type="search" placeholder="Suchen (Aufgabe, Punkt, Person …)" aria-label="Aufgaben durchsuchen">
+      <select id="person-filter" aria-label="Nach Person filtern">
+        <option value="">Alle Personen</option>
+      </select>
+      <select id="category-filter" aria-label="Nach Bereich filtern">
+        <option value="">Alle Bereiche</option>
+      </select>
+      <select id="owner-filter" aria-label="Nach Zuständigkeit filtern">
+        <option value="">Alle Zuständigen</option>
+        <option value="Anna & Flo">Anna &amp; Flo</option>
+        <option value="Flo">Flo</option>
+        <option value="Anna">Anna</option>
+      </select>
+      <label class="toggle-chip">
+        <input id="hide-done" type="checkbox">
+        <span>Geklärte ausblenden</span>
+      </label>
+      <button id="reset-filters" class="btn-ghost" hidden>Filter zurücksetzen</button>
+    </div>
+  </header>
+
+  <main id="app" class="app">
+    <div id="loading-state" class="empty-card">Plan wird geladen …</div>
+  </main>
+
+  <dialog id="task-dialog" class="modal">
+    <form id="task-form" method="dialog">
+      <div class="modal-head">
+        <h2 id="modal-title">Aufgabe bearbeiten</h2>
+        <button type="button" id="close-dialog" class="icon-btn" aria-label="Schließen">✕</button>
+      </div>
+
+      <div class="modal-body">
+        <label class="field">
+          <span>Titel</span>
+          <input id="f-title" type="text" required>
+        </label>
+
+        <div class="field-row">
+          <label class="field">
+            <span>Status</span>
+            <select id="f-status">
+              <option value="offen">Offen</option>
+              <option value="angefragt">Angefragt / Wartet</option>
+              <option value="geplant">Geplant</option>
+              <option value="geklaert">Geklärt</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Zeit-Kategorie</span>
+            <select id="f-timing">
+              <option value="fester_termin">Fester Termin</option>
+              <option value="zeitspanne">Zeitspanne / Vorlauf</option>
+              <option value="jederzeit">Jederzeit machbar</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="field-row">
+          <label class="field">
+            <span>Zieldatum (optional)</span>
+            <input id="f-due" type="date">
+          </label>
+          <label class="field">
+            <span>Zeitfenster / Anzeige</span>
+            <input id="f-window" type="text" placeholder="z. B. Jan – Feb 2027 oder Jederzeit">
+          </label>
+        </div>
+
+        <div class="field-row">
+          <label class="field">
+            <span>Bereich</span>
+            <select id="f-category">
+              <option value="Kirche">Kirche</option>
+              <option value="Location & Aufbau">Location &amp; Aufbau</option>
+              <option value="Essen & Getränke">Essen &amp; Getränke</option>
+              <option value="Musik & Programm">Musik &amp; Programm</option>
+              <option value="Deko & Outfits">Deko &amp; Outfits</option>
+              <option value="Gäste & Einladungen">Gäste &amp; Einladungen</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Zuständig</span>
+            <select id="f-owner">
+              <option value="Anna & Flo">Anna &amp; Flo</option>
+              <option value="Flo">Flo</option>
+              <option value="Anna">Anna</option>
+            </select>
+          </label>
+        </div>
+
+        <label class="field">
+          <span>Notizen / Details</span>
+          <textarea id="f-desc" rows="3"></textarea>
+        </label>
+
+        <div class="field">
+          <span>Ansprechpartner / Personen („Wen müssen wir fragen?“)</span>
+          <div id="f-contacts" class="people-picker"></div>
+        </div>
+
+        <div class="field">
+          <span>Checkliste</span>
+          <div id="f-checklist" class="checklist-edit"></div>
+          <div class="add-check-row">
+            <input id="new-check-text" type="text" placeholder="Neuen Unterpunkt hinzufügen …">
+            <button type="button" id="add-check-btn" class="btn-secondary">Hinzufügen</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-foot">
+        <button type="button" id="delete-task-btn" class="btn-danger">Löschen</button>
+        <div class="modal-foot-right">
+          <button type="button" id="cancel-dialog" class="btn-ghost">Abbrechen</button>
+          <button type="submit" class="btn-primary">Speichern</button>
+        </div>
+      </div>
+    </form>
+  </dialog>
+
+  <script type="module" src="./plan.js"></script>
+</body>
+</html>

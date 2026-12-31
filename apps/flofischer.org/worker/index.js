@@ -1,4 +1,4 @@
-import { weddingAsset } from "./hochzeit.js";
+import { weddingAsset, weddingPlan } from "./hochzeit.js";
 import { mockupName } from "./mockups.js";
 import { fetchGameModel } from "./game-models.js";
 import { GAME_ASSET_VERSION } from "./game-asset-version.js";
@@ -67,7 +67,7 @@ function withSiteHeaders(response, pathname, encodeBody = "automatic", immutable
       headers.set("Referrer-Policy", "no-referrer");
     }
     if (mockup === "mueller" || mockup === "hochzeit") {
-      headers.set("Cache-Control", "private, no-cache");
+      headers.set("Cache-Control", pathname === "/hochzeit/api/plan" ? "private, no-store" : "private, no-cache");
       headers.set("Referrer-Policy", "no-referrer");
     }
     if (mockup === "projects") {
@@ -184,9 +184,13 @@ export default {
     }
 
     if (wedding) {
-      if (pathname === "/hochzeit") {
+      if (pathname === "/hochzeit" || pathname === "/hochzeit/plan") {
         url.pathname += "/";
         return withSiteHeaders(Response.redirect(url.toString(), 308), pathname);
+      }
+      if (pathname === "/hochzeit/api/plan") {
+        const response = await weddingPlan(request, env.HOCHZEIT);
+        return withSiteHeaders(response, pathname);
       }
       if (pathname.startsWith("/hochzeit/data/")) {
         const response = await weddingAsset(request, env.HOCHZEIT, pathname.slice("/hochzeit/data/".length));

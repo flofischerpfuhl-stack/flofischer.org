@@ -26,7 +26,9 @@ button:active { transform:scale(.97) }
 svg { width:20px; height:20px; stroke:currentColor; stroke-width:1.75; stroke-linecap:round; stroke-linejoin:round; fill:none }
 nav,#views { display:flex; box-shadow:var(--shadow); background:var(--paper) }
 nav { padding:4px; border-radius:30px }
-nav button,#views button { box-shadow:none; min-height:44px }
+nav button,nav a,#views button { box-shadow:none; min-height:44px }
+nav a { cursor:pointer; padding:0 15px; display:flex; justify-content:center; align-items:center; gap:7px; background:transparent; color:var(--ink); border-radius:28px; text-decoration:none; font-size:14px; font-weight:600; white-space:nowrap; -webkit-tap-highlight-color:transparent; touch-action:manipulation }
+nav a:hover { background:#e8ece4 }
 button[aria-pressed=true]:not(#roof) { color:white; background:var(--ink) }
 footer { bottom:max(var(--air),env(safe-area-inset-bottom)); flex-direction:column; gap:12px }
 #tools { display:flex; gap:8px }
@@ -55,7 +57,7 @@ progress::-webkit-progress-value { background:#dbeabf }
   #views button { font-size:12px; padding:4px 4px 7px; gap:5px; border-radius:13px }
   #views img { height:clamp(34px,6svh,58px) }
   footer { gap:9px }
-  nav button { padding:0 10px; gap:5px; font-size:13px }
+  nav button,nav a { padding:0 10px; gap:5px; font-size:13px }
   nav { padding:3px }
   small { font-size:9px }
   #gallery:has(~ footer #views:not([hidden])) #picture { transform:translateY(-9vh) }
