@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="theme-color" content="#183c34">
+  <title>Ingoldingen · Rundgang</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./viewer.css">
+  <script type="importmap">
+    {"imports":{"three":"../fernlings/vendor/three.module.min.js","three/addons/":"../fernlings/vendor/addons/"}}
+  </script>
+</head>
+<body>
+  <svg aria-hidden="true" class="icons" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="cube" viewBox="0 0 24 24"><path d="M12 2 2.8 7v10l9.2 5 9.2-5V7zM3 7l9 5 9-5M12 12v10M7 4.7l9 5"/></symbol>
+    <symbol id="photo" viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="16" rx="3"/><circle cx="8" cy="9" r="1.5"/><path d="m3 17 4-4 3 3 5.5-6 6 6"/></symbol>
+    <symbol id="house" viewBox="0 0 24 24"><path d="M2 11 12 3l10 8M5 10v10h14V10M10 20v-6h4v6"/></symbol>
+    <symbol id="person" viewBox="0 0 24 24"><circle cx="14" cy="4" r="2"/><path d="m5 13 2-4 5-2 3 5 4 1M12 7l-2 8-5 6m5-7 5 3 1 5"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></symbol>
+  </svg>
+  <main>
+    <div id="gallery"><img id="picture" alt=""></div>
+    <canvas id="scene" hidden aria-label="3D-Modell der Mehrzweckhalle"></canvas>
+    <header>
+      <h1><small>Mehrzweckhalle</small>Ingoldingen</h1>
+      <nav aria-label="Darstellung">
+        <button id="photos" aria-pressed="true"><svg><use href="#photo"/></svg>Bilder</button>
+        <button id="three" aria-pressed="false" disabled><svg><use href="#cube"/></svg>3D</button>
+      </nav>
+    </header>
+    <div id="stick" hidden aria-label="Zum Gehen ziehen"><span></span></div>
+    <footer>
+      <div id="load" role="status"><span>Ansichten laden …</span><progress max="100"></progress><button id="retry" hidden>Erneut laden</button></div>
+      <div id="hint" hidden></div>
+      <div id="tools">
+        <button id="roof" aria-pressed="true" hidden><svg><use href="#house"/></svg><span>Dach an</span></button>
+        <button id="walk" aria-pressed="false" hidden><svg><use href="#person"/></svg><span>Gehen</span></button>
+        <button id="fold" aria-expanded="true" aria-controls="views" aria-label="Ansichten einklappen"><svg><use href="#arrow"/></svg></button>
+      </div>
+      <div id="views" role="group" aria-label="Kamerapositionen"></div>
+    </footer>
+  </main>
+  <script type="module" src="./viewer.js"></script>
+</body>
+</html>

@@ -21,10 +21,12 @@
     { "pattern": "gehirn.flofischer.org", "custom_domain": true }
   ],
   "kv_namespaces": [
+    { "binding": "HOCHZEIT", "id": "7c18ca7611914c31ab18bbf1b903e7e5" },
     { "binding": "PROGRESS", "id": "08883c5ac63b44598afd7df2bf1c9a4e" }
   ],
   "assets": {
     "directory": "./sites",
+    "run_worker_first": ["/gehirn/hochzeit", "/gehirn/hochzeit/*", "/hochzeit", "/hochzeit/*"],
     "binding": "ASSETS",
     "html_handling": "auto-trailing-slash",
     "not_found_handling": "404-page"

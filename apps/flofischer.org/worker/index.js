@@ -1,8 +1,9 @@
+import { weddingAsset } from "./hochzeit.js";
 import { mockupName } from "./mockups.js";
 import { fetchGameModel } from "./game-models.js";
 import { GAME_ASSET_VERSION } from "./game-asset-version.js";
 
-export const PROJECTS_PREVIEW = "https://bergwork.app/demo/projects/";
+const PROJECTS_PREVIEW = "https://bergwork.app/demo/projects/";
 
 /**
  * Host-based static routing for flofischer.org
@@ -65,7 +66,7 @@ function withSiteHeaders(response, pathname, encodeBody = "automatic", immutable
       headers.set("Cache-Control", "private, no-store");
       headers.set("Referrer-Policy", "no-referrer");
     }
-    if (mockup === "mueller") {
+    if (mockup === "mueller" || mockup === "hochzeit") {
       headers.set("Cache-Control", "private, no-cache");
       headers.set("Referrer-Policy", "no-referrer");
     }
@@ -164,7 +165,12 @@ export default {
       pathname = prefixMatch[2] || "/";
     }
 
-    const locked = site === "gehirn" ? PASSWORD_SHA256[pathname.split("/")[1]] : null;
+    // Never serve the internal static-assets path, including on the other hosts.
+    if (/^\/gehirn\/hochzeit(?:\/|$)/.test(pathname)) return new Response(null, { status: 404 });
+    const section = pathname.split("/")[1];
+    const wedding = site === "gehirn" && section === "hochzeit";
+    const locked = site === "gehirn" ? PASSWORD_SHA256[wedding ? "progress" : section] : null;
+    if (wedding && !locked) return new Response(null, { status: 503 });
     if (locked && !(await passwordOk(request, locked))) {
       return new Response("Passwort erforderlich", {
         status: 401,
@@ -175,6 +181,17 @@ export default {
           "Content-Type": "text/plain; charset=utf-8",
         },
       });
+    }
+
+    if (wedding) {
+      if (pathname === "/hochzeit") {
+        url.pathname += "/";
+        return withSiteHeaders(Response.redirect(url.toString(), 308), pathname);
+      }
+      if (pathname.startsWith("/hochzeit/data/")) {
+        const response = await weddingAsset(request, env.HOCHZEIT, pathname.slice("/hochzeit/data/".length));
+        return withSiteHeaders(response, pathname);
+      }
     }
 
     // Publish only the UI as assets. Read the private snapshot after authentication.

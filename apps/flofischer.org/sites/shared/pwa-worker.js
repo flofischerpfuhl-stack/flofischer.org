@@ -64,7 +64,7 @@ async function networkFirstStatic(request) {
   }
 }
 
-const MOCKUPS = ["flaechenfenster", "mueller", "projects", "fernwork", "builder", "win", "games", "fernlings", "fernwork-editor-entwurf-2026-11", "bergwork-pdf", "bergwork-web", "progress", "himmelcad-web", "himmelcad-web-fable"]; // keep in sync with worker/mockups.js
+const MOCKUPS = ["flaechenfenster", "mueller", "projects", "fernwork", "builder", "win", "games", "fernlings", "fernwork-editor-entwurf-2026-11", "bergwork-pdf", "bergwork-web", "hochzeit", "progress", "himmelcad-web", "himmelcad-web-fable"]; // keep in sync with worker/mockups.js
 
 self.addEventListener("fetch", (event) => {
   const { request } = event;
@@ -72,7 +72,8 @@ self.addEventListener("fetch", (event) => {
 
   const url = new URL(request.url);
   // Unlisted mockups (see worker/mockups.js) change often: never serve them from the cache.
-  if (MOCKUPS.some((m) => url.pathname.startsWith(`/${m}/`))) return;
+  const path = url.pathname.replace(/^\/__(?:root|seele|gehirn)(?=\/)/, "");
+  if (MOCKUPS.some((m) => path === `/${m}` || path.startsWith(`/${m}/`))) return;
   if (request.mode === "navigate") {
     event.respondWith(networkFirst(request));
     return;
